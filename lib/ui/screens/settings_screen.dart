@@ -1,0 +1,360 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:file_selector/file_selector.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+
+import '../../engine/backup_service.dart';
+import '../../state/app_controller.dart';
+import '../theme.dart';
+
+class SettingsScreen extends StatefulWidget {
+  const SettingsScreen({super.key, required this.controller});
+
+  final AppController controller;
+
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  String? _statusMessage;
+  bool _statusIsError = false;
+
+  void _setStatus(String msg, {bool isError = false}) {
+    setState(() {
+      _statusMessage = msg;
+      _statusIsError = isError;
+    });
+  }
+
+  Future<void> _exportToFile() async {
+    try {
+      final jsonStr = await widget.controller.exportProgressJson();
+      final bundle = BackupService.decodeAndVerify(jsonStr);
+      final fileName =
+          'ml_mastery_backup_${DateTime.now().toIso8601String().substring(0, 10)}.json';
+
+      String? savedPath;
+      try {
+        final location = await getSaveLocation(
+          suggestedName: fileName,
+          acceptedTypeGroups: const [
+            XTypeGroup(label: 'JSON Backup', extensions: ['json']),
+          ],
+        );
+        if (location != null) {
+          final file = File(location.path);
+          await file.writeAsString(jsonStr, encoding: utf8);
+          savedPath = location.path;
+        }
+      } catch (_) {
+        // Fallback for platforms where native save dialog is unavailable
+        final dir = await getApplicationDocumentsDirectory();
+        final outFile = File(p.join(dir.path, fileName));
+        await outFile.writeAsString(jsonStr, encoding: utf8);
+        savedPath = outFile.path;
+      }
+
+      if (savedPath != null) {
+        _setStatus(
+          'Exported SHA-256 verified backup to:\n$savedPath\nSHA-256: ${bundle.sha256Hex.substring(0, 16)}...',
+        );
+      }
+    } catch (e) {
+      _setStatus('Export failed: $e', isError: true);
+    }
+  }
+
+  Future<void> _copyBackupJson() async {
+    final jsonStr = await widget.controller.exportProgressJson();
+    final bundle = BackupService.decodeAndVerify(jsonStr);
+    await Clipboard.setData(ClipboardData(text: jsonStr));
+    _setStatus(
+      'Copied full SHA-256 verified backup JSON to clipboard.\nSHA-256: ${bundle.sha256Hex.substring(0, 20)}...',
+    );
+  }
+
+  Future<void> _importFromFile() async {
+    try {
+      final file = await openFile(
+        acceptedTypeGroups: const [
+          XTypeGroup(label: 'JSON Backup', extensions: ['json']),
+        ],
+      );
+      if (file == null) return;
+      final raw = await file.readAsString();
+      final bundle = await widget.controller.importProgressJson(raw);
+      _setStatus(
+        'Verified SHA-256 (${bundle.sha256Hex.substring(0, 16)}...) and restored progress from ${file.name}!',
+      );
+    } on BackupVerificationException catch (e) {
+      _setStatus('Integrity check rejected file: ${e.message}', isError: true);
+    } catch (e) {
+      _setStatus('Import failed: $e', isError: true);
+    }
+  }
+
+  Future<void> _importFromPasteDialog() async {
+    final ctrl = TextEditingController();
+    final pasted = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Paste Verified Backup JSON'),
+        content: SizedBox(
+          width: 480,
+          child: TextField(
+            controller: ctrl,
+            maxLines: 10,
+            decoration: const InputDecoration(
+              hintText: 'Paste exported .json backup contents here...',
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(ctrl.text),
+            child: const Text('Verify SHA-256 & Restore'),
+          ),
+        ],
+      ),
+    );
+    if (pasted == null || pasted.trim().isEmpty) return;
+    try {
+      final bundle = await widget.controller.importProgressJson(pasted);
+      _setStatus(
+        'SHA-256 verified (${bundle.sha256Hex.substring(0, 16)}...) and restored progress!',
+      );
+    } on BackupVerificationException catch (e) {
+      _setStatus('Tampered or invalid backup: ${e.message}', isError: true);
+    }
+  }
+
+  Future<void> _confirmReset() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Reset All Local Progress?'),
+        content: const Text(
+          'This clears local SQLite progress, quiz history, SM-2 schedules, and personal notes. Export a backup first if you want to keep a copy.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: AppTheme.accentRose),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Reset Everything'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      await widget.controller.resetAllProgress();
+      _setStatus('Local progress reset cleanly.');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = widget.controller.themeMode == ThemeMode.dark;
+    final stats = widget.controller.sitemap.stats;
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(20),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 760),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'Settings & Offline Backup',
+                style: theme.textTheme.headlineSmall
+                    ?.copyWith(fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 16),
+
+              // Privacy & 100% Offline Guarantee
+              Card(
+                color: AppTheme.accentEmerald.withValues(alpha: 0.1),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.shield_outlined,
+                          size: 28, color: AppTheme.accentEmerald),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '100% Offline-First • Zero Accounts • Zero Cloud',
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w800,
+                                color: AppTheme.accentEmerald,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              'All ${stats.totalLeafLessons} lessons, LaTeX formulas, quizzes, SM-2 schedules, and personal notes live exclusively on this device in local SQLite.',
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // Appearance
+              Card(
+                child: SwitchListTile(
+                  secondary: Icon(
+                    isDark ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
+                  ),
+                  title: const Text('Dark Mode',
+                      style: TextStyle(fontWeight: FontWeight.w700)),
+                  subtitle: const Text(
+                    'Distraction-free obsidian slate theme (saved locally in SQLite)',
+                  ),
+                  value: isDark,
+                  onChanged: (v) => widget.controller
+                      .setThemeMode(v ? ThemeMode.dark : ThemeMode.light),
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // SHA-256 Verified Export / Import Progress
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(Icons.verified_user_outlined,
+                              color: theme.colorScheme.secondary),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              'Portable Progress Transfer (SHA-256 Verified)',
+                              style: theme.textTheme.titleMedium
+                                  ?.copyWith(fontWeight: FontWeight.w800),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        'Move your mastery scores, quiz history, SM-2 review intervals, and personal notes between Windows PC, Android tablet, and Android phone without creating an account.',
+                        style: theme.textTheme.bodySmall?.copyWith(height: 1.45),
+                      ),
+                      const SizedBox(height: 16),
+                      Wrap(
+                        spacing: 10,
+                        runSpacing: 10,
+                        children: [
+                          FilledButton.icon(
+                            onPressed: _exportToFile,
+                            icon: const Icon(Icons.download_rounded),
+                            label: const Text('Export Progress (.json)'),
+                          ),
+                          FilledButton.tonalIcon(
+                            onPressed: _importFromFile,
+                            icon: const Icon(Icons.upload_file_rounded),
+                            label: const Text('Import Progress (.json)'),
+                          ),
+                          OutlinedButton.icon(
+                            onPressed: _copyBackupJson,
+                            icon: const Icon(Icons.copy_all_rounded),
+                            label: const Text('Copy JSON'),
+                          ),
+                          OutlinedButton.icon(
+                            onPressed: _importFromPasteDialog,
+                            icon: const Icon(Icons.paste_rounded),
+                            label: const Text('Paste JSON'),
+                          ),
+                        ],
+                      ),
+                      if (_statusMessage != null) ...[
+                        const SizedBox(height: 14),
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: (_statusIsError
+                                    ? AppTheme.accentRose
+                                    : AppTheme.accentEmerald)
+                                .withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: SelectableText(
+                            _statusMessage!,
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              color: _statusIsError
+                                  ? AppTheme.accentRose
+                                  : AppTheme.accentEmerald,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // Bundle & Danger Zone
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Offline Bundle Info',
+                          style: theme.textTheme.titleSmall
+                              ?.copyWith(fontWeight: FontWeight.w700)),
+                      const SizedBox(height: 6),
+                      Text(
+                        'App Version: v1.0.0\n'
+                        'Curriculum: ${stats.moduleCount} Modules • ${stats.depth1Topics} Topics • ${stats.depth2SubArticles} Nested Sub-Articles\n'
+                        'Active SM-2 Cards: ${widget.controller.allCards.length}',
+                        style: theme.textTheme.bodySmall?.copyWith(height: 1.5),
+                      ),
+                      const SizedBox(height: 12),
+                      OutlinedButton.icon(
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppTheme.accentRose,
+                        ),
+                        onPressed: _confirmReset,
+                        icon: const Icon(Icons.delete_forever_outlined),
+                        label: const Text('Reset All Local Progress'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

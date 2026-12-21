@@ -1,0 +1,1993 @@
+{
+  "schemaVersion": 1,
+  "rootUrl": "https://www.geeksforgeeks.org/machine-learning/machine-learning-tutorial/",
+  "crawledAt": "2026-12-21T19:12:54Z",
+  "stats": {
+    "moduleCount": 13,
+    "depth1Topics": 119,
+    "depth2SubArticles": 50,
+    "depth3References": 58,
+    "totalLeafLessons": 169,
+    "liveFetches": 203,
+    "cacheHits": 19,
+    "failedFetches": 12
+  },
+  "modules": [
+    {
+      "moduleNumber": 1,
+      "id": "ml-fundamentals",
+      "title": "ML Fundamentals",
+      "description": "Core foundations of Machine Learning, AI vs ML vs Deep Learning, and the end-to-end ML workflow.",
+      "topics": [
+        {
+          "slug": "introduction-to-machine-learning",
+          "title": "Introduction to Machine Learning",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/machine-learning-tutorial/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 767,
+          "children": []
+        },
+        {
+          "slug": "ai-vs-ml-vs-deep-learning",
+          "title": "AI vs ML vs Deep Learning",
+          "sourceUrl": "https://www.geeksforgeeks.org/artificial-intelligence/difference-between-artificial-intelligence-vs-machine-learning-vs-deep-learning/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 184,
+          "children": []
+        },
+        {
+          "slug": "machine-learning-workflow",
+          "title": "Machine Learning Workflow",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/machine-learning-lifecycle/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 898,
+          "children": []
+        },
+        {
+          "slug": "introduction",
+          "title": "Introduction",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/introduction-machine-learning/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 565,
+          "children": []
+        }
+      ]
+    },
+    {
+      "moduleNumber": 2,
+      "id": "python-for-ml",
+      "title": "Python for ML",
+      "description": "Python fundamentals and the core scientific stack: NumPy, Pandas, Matplotlib, Seaborn, and Scikit-learn.",
+      "topics": [
+        {
+          "slug": "python-introduction",
+          "title": "Python Introduction",
+          "sourceUrl": "https://www.geeksforgeeks.org/python/introduction-to-python/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 166,
+          "children": []
+        },
+        {
+          "slug": "python-variables",
+          "title": "Python Variables",
+          "sourceUrl": "https://www.geeksforgeeks.org/python/python-variables/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 491,
+          "children": []
+        },
+        {
+          "slug": "python-data-types",
+          "title": "Python Data Types",
+          "sourceUrl": "https://www.geeksforgeeks.org/python/python-data-types/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 481,
+          "children": []
+        },
+        {
+          "slug": "python-operators",
+          "title": "Python Operators",
+          "sourceUrl": "https://www.geeksforgeeks.org/python/python-operators/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 291,
+          "children": []
+        },
+        {
+          "slug": "conditional-statements-in-python",
+          "title": "Conditional Statements in Python",
+          "sourceUrl": "https://www.geeksforgeeks.org/python/conditional-statements-in-python/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 301,
+          "children": []
+        },
+        {
+          "slug": "loops-in-python",
+          "title": "Loops in Python",
+          "sourceUrl": "https://www.geeksforgeeks.org/python/loops-in-python/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 399,
+          "children": []
+        },
+        {
+          "slug": "python-functions",
+          "title": "Python Functions",
+          "sourceUrl": "https://www.geeksforgeeks.org/python/python-functions/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 533,
+          "children": []
+        },
+        {
+          "slug": "python-lists",
+          "title": "Python Lists",
+          "sourceUrl": "https://www.geeksforgeeks.org/python/python-lists/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 417,
+          "children": []
+        },
+        {
+          "slug": "python-dictionary",
+          "title": "Python Dictionary",
+          "sourceUrl": "https://www.geeksforgeeks.org/python/python-dictionary/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 384,
+          "children": []
+        },
+        {
+          "slug": "numpy-for-ml",
+          "title": "NumPy for ML",
+          "sourceUrl": "https://www.geeksforgeeks.org/python/numpy-tutorial/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 426,
+          "children": []
+        },
+        {
+          "slug": "pandas-for-ml",
+          "title": "Pandas for ML",
+          "sourceUrl": "https://www.geeksforgeeks.org/pandas/pandas-tutorial/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 737,
+          "children": []
+        },
+        {
+          "slug": "matplotlib-for-ml",
+          "title": "Matplotlib for ML",
+          "sourceUrl": "https://www.geeksforgeeks.org/python/matplotlib-tutorial/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 556,
+          "children": []
+        },
+        {
+          "slug": "seaborn-for-ml",
+          "title": "Seaborn for ML",
+          "sourceUrl": "https://www.geeksforgeeks.org/python/python-seaborn-tutorial/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 488,
+          "children": []
+        },
+        {
+          "slug": "scikit-learn-for-ml",
+          "title": "Scikit-learn for ML",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/learning-model-building-scikit-learn-python-machine-learning-library/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 271,
+          "children": []
+        },
+        {
+          "slug": "numpy",
+          "title": "NumPy",
+          "sourceUrl": "https://www.geeksforgeeks.org/numpy/python-numpy/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 484,
+          "children": []
+        },
+        {
+          "slug": "pandas",
+          "title": "Pandas",
+          "sourceUrl": "https://www.geeksforgeeks.org/pandas/pandas-step-by-step-guide/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 1669,
+          "children": []
+        },
+        {
+          "slug": "matplotlib",
+          "title": "Matplotlib",
+          "sourceUrl": "https://www.geeksforgeeks.org/data-visualization/data-visualization-using-matplotlib/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 1556,
+          "children": []
+        },
+        {
+          "slug": "seaborn",
+          "title": "Seaborn",
+          "sourceUrl": "https://www.geeksforgeeks.org/data-visualization/data-visualization-with-python-seaborn/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 1274,
+          "children": []
+        }
+      ]
+    },
+    {
+      "moduleNumber": 3,
+      "id": "mathematics-for-ml",
+      "title": "Mathematics for ML",
+      "description": "Probability, statistics, linear algebra, and calculus powering modern machine learning.",
+      "topics": [
+        {
+          "slug": "basic-probability",
+          "title": "Basic Probability",
+          "sourceUrl": "https://www.geeksforgeeks.org/maths/probability-in-maths/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 487,
+          "children": []
+        },
+        {
+          "slug": "conditional-probability",
+          "title": "Conditional Probability",
+          "sourceUrl": "https://www.geeksforgeeks.org/maths/conditional-probability/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 1276,
+          "children": []
+        },
+        {
+          "slug": "bayes-theorem",
+          "title": "Bayes' Theorem",
+          "sourceUrl": "https://www.geeksforgeeks.org/maths/bayes-theorem/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 1177,
+          "children": []
+        },
+        {
+          "slug": "probability-distributions",
+          "title": "Probability Distributions",
+          "sourceUrl": "https://www.geeksforgeeks.org/maths/probability-distribution/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 249,
+          "children": []
+        },
+        {
+          "slug": "descriptive-inferential-statistics",
+          "title": "Descriptive & Inferential Statistics",
+          "sourceUrl": "https://www.geeksforgeeks.org/maths/descriptive-statistics/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 1429,
+          "children": []
+        },
+        {
+          "slug": "skewness-and-kurtosis",
+          "title": "Skewness and Kurtosis",
+          "sourceUrl": "https://www.geeksforgeeks.org/maths/skewness-and-kurtosis-in-statistics/",
+          "depth": 1,
+          "fetched": false,
+          "wordCount": 0,
+          "children": []
+        },
+        {
+          "slug": "pearson-spearman-correlation",
+          "title": "Pearson & Spearman Correlation",
+          "sourceUrl": "https://www.geeksforgeeks.org/dsa/program-find-correlation-coefficient/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 285,
+          "children": []
+        },
+        {
+          "slug": "vectors",
+          "title": "Vectors",
+          "sourceUrl": "https://www.geeksforgeeks.org/maths/vectors-in-maths/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 697,
+          "children": []
+        },
+        {
+          "slug": "matrices",
+          "title": "Matrices",
+          "sourceUrl": "https://www.geeksforgeeks.org/maths/matrices/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 253,
+          "children": []
+        },
+        {
+          "slug": "dot-product",
+          "title": "Dot Product",
+          "sourceUrl": "https://www.geeksforgeeks.org/maths/dot-product/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 607,
+          "children": []
+        },
+        {
+          "slug": "linear-equations",
+          "title": "Linear Equations",
+          "sourceUrl": "https://www.geeksforgeeks.org/maths/linear-equations/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 244,
+          "children": []
+        },
+        {
+          "slug": "differentiation",
+          "title": "Differentiation",
+          "sourceUrl": "https://www.geeksforgeeks.org/maths/differentiation/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 388,
+          "children": []
+        },
+        {
+          "slug": "gradient-descent",
+          "title": "Gradient Descent",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/gradient-descent-algorithm-and-its-variants/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 1589,
+          "children": []
+        },
+        {
+          "slug": "descriptive-statistics",
+          "title": "Descriptive Statistics",
+          "sourceUrl": "https://www.geeksforgeeks.org/data-science/descriptive-statistic/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 646,
+          "children": []
+        }
+      ]
+    },
+    {
+      "moduleNumber": 4,
+      "id": "data-preparation",
+      "title": "Data Preparation",
+      "description": "Cleaning, handling missing values and outliers, splitting, scaling, selection, engineering, and imbalanced datasets.",
+      "topics": [
+        {
+          "slug": "data-preparation-introduction",
+          "title": "Data Preparation Introduction",
+          "sourceUrl": "https://www.geeksforgeeks.org/data-analysis/data-preprocessing-machine-learning-python/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 522,
+          "children": []
+        },
+        {
+          "slug": "data-cleaning",
+          "title": "Data Cleaning",
+          "sourceUrl": "https://www.geeksforgeeks.org/data-analysis/data-cleaning-introduction/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 1509,
+          "children": [
+            {
+              "slug": "k-nearest-neighbor-knn-algorithm",
+              "title": "K-Nearest Neighbor(KNN) Algorithm",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/k-nearest-neighbours/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 1310,
+              "children": [
+                {
+                  "title": "Cross-Validation",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/cross-validation-machine-learning/",
+                  "depth": 3
+                },
+                {
+                  "title": "Elbow Method",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/elbow-method-for-optimal-value-of-k-in-kmeans/",
+                  "depth": 3
+                },
+                {
+                  "title": "Implementation of KNN classifier using Sklearn.",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/k-nearest-neighbor-algorithm-in-python/",
+                  "depth": 3
+                }
+              ]
+            },
+            {
+              "slug": "decision-tree-in-machine-learning",
+              "title": "Decision Tree in Machine Learning",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/decision-tree-introduction-example/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 1195,
+              "children": []
+            }
+          ]
+        },
+        {
+          "slug": "handling-missing-values",
+          "title": "Handling Missing Values",
+          "sourceUrl": "https://www.geeksforgeeks.org/data-analysis/handling-missing-values-machine-learning/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 851,
+          "children": []
+        },
+        {
+          "slug": "handling-outliers",
+          "title": "Handling Outliers",
+          "sourceUrl": "https://www.geeksforgeeks.org/data-analysis/detect-and-remove-the-outliers-using-python/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 609,
+          "children": [
+            {
+              "slug": "what-are-outliers-in-data",
+              "title": "What are Outliers in Data?",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/what-are-outliers-in-data/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 1444,
+              "children": [
+                {
+                  "title": "Z-score",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/z-score-for-outlier-detection-python/",
+                  "depth": 3
+                },
+                {
+                  "title": "IQR method",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/interquartile-range-to-detect-outliers-in-data/",
+                  "depth": 3
+                },
+                {
+                  "title": "DBSCAN",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/dbscan-clustering-in-ml-density-based-clustering/",
+                  "depth": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "splitting-data-train-val-test",
+          "title": "Splitting Data (Train/Val/Test)",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/splitting-data-for-machine-learning-models/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 1000,
+          "children": [
+            {
+              "slug": "k-fold-cross-validation-in-machine-learning",
+              "title": "K- Fold Cross Validation in Machine Learning",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/k-fold-cross-validation-in-machine-learning/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 611,
+              "children": [
+                {
+                  "title": "Avoids Overfitting",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/how-to-avoid-overfitting-in-machine-learning/",
+                  "depth": 3
+                },
+                {
+                  "title": "Stratified K-Fold Cross Validation",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/stratified-k-fold-cross-validation/",
+                  "depth": 3
+                }
+              ]
+            },
+            {
+              "slug": "time-series-analysis-and-forecasting",
+              "title": "Time Series Analysis and Forecasting",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/time-series-analysis-and-forecasting/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 1389,
+              "children": [
+                {
+                  "title": "Stationarity",
+                  "url": "https://www.geeksforgeeks.org/python/how-to-check-if-time-series-data-is-stationary-with-python/",
+                  "depth": 3
+                },
+                {
+                  "title": "Differencing",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/seasonal-adjustment-and-differencing-in-time-series/",
+                  "depth": 3
+                },
+                {
+                  "title": "Moving Average (MA)",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/understanding-the-moving-average-ma-in-time-series-data/",
+                  "depth": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "feature-selection",
+          "title": "Feature Selection",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/feature-selection-techniques-in-machine-learning/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 853,
+          "children": [
+            {
+              "slug": "feature-selection-using-filter-methods",
+              "title": "Feature Selection using Filter Methods",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/feature-selection-filter-methods/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 594,
+              "children": [
+                {
+                  "title": "Variance",
+                  "url": "https://www.geeksforgeeks.org/maths/variance/",
+                  "depth": 3
+                },
+                {
+                  "title": "Correlation",
+                  "url": "https://www.geeksforgeeks.org/data-analysis/mathematics-covariance-and-correlation/",
+                  "depth": 3
+                },
+                {
+                  "title": "ANOVA",
+                  "url": "https://www.geeksforgeeks.org/data-science/analysis-of-variance-anova/",
+                  "depth": 3
+                }
+              ]
+            },
+            {
+              "slug": "variance-threshold",
+              "title": "Variance Threshold",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/variance-threshold/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 438,
+              "children": [
+                {
+                  "title": "classification",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/getting-started-with-classification/",
+                  "depth": 3
+                },
+                {
+                  "title": "Feature Selection in Python with Scikit-Learn",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/feature-selection-in-python-with-scikit-learn/",
+                  "depth": 3
+                },
+                {
+                  "title": "Optimal feature selection for Support Vector Machines",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/optimal-feature-selection-for-support-vector-machines/",
+                  "depth": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "feature-scaling",
+          "title": "Feature Scaling",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/feature-engineering-scaling-normalization-and-standardization/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 675,
+          "children": [
+            {
+              "slug": "feature-engineering",
+              "title": "Feature Engineering",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/what-is-feature-engineering/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 562,
+              "children": []
+            }
+          ]
+        },
+        {
+          "slug": "feature-extraction",
+          "title": "Feature Extraction",
+          "sourceUrl": "https://www.geeksforgeeks.org/nlp/feature-extraction-techniques-nlp/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 380,
+          "children": []
+        },
+        {
+          "slug": "handling-imbalanced-data",
+          "title": "Handling Imbalanced Data",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/ml-handling-imbalanced-data-with-smote-and-near-miss-algorithm-in-python/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 770,
+          "children": []
+        },
+        {
+          "slug": "outliers",
+          "title": "Outliers",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/machine-learning-outlier/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 867,
+          "children": [
+            {
+              "slug": "z-score-for-outlier-detection-python",
+              "title": "Z score for Outlier Detection - Python",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/z-score-for-outlier-detection-python/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 641,
+              "children": [
+                {
+                  "title": "IQR (Interquartile Range)",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/interquartile-range-to-detect-outliers-in-data/",
+                  "depth": 3
+                }
+              ]
+            },
+            {
+              "slug": "interquartile-range-to-detect-outliers-in-data",
+              "title": "Interquartile Range to Detect Outliers in Data",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/interquartile-range-to-detect-outliers-in-data/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 188,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moduleNumber": 5,
+      "id": "exploratory-data-analysis",
+      "title": "Exploratory Data Analysis",
+      "description": "Univariate, bivariate, multivariate analysis, data visualization, correlation analysis, and advanced EDA.",
+      "topics": [
+        {
+          "slug": "eda-introduction",
+          "title": "EDA Introduction",
+          "sourceUrl": "https://www.geeksforgeeks.org/data-analysis/what-is-exploratory-data-analysis/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 1002,
+          "children": []
+        },
+        {
+          "slug": "univariate-bivariate-multivariate-analysis",
+          "title": "Univariate, Bivariate & Multivariate Analysis",
+          "sourceUrl": "https://www.geeksforgeeks.org/data-analysis/univariate-bivariate-and-multivariate-data-and-its-analysis/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 632,
+          "children": []
+        },
+        {
+          "slug": "data-visualization",
+          "title": "Data Visualization",
+          "sourceUrl": "https://www.geeksforgeeks.org/data-visualization/data-visualization-and-its-importance/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 629,
+          "children": []
+        },
+        {
+          "slug": "correlation-analysis",
+          "title": "Correlation Analysis",
+          "sourceUrl": "https://www.geeksforgeeks.org/data-analysis/exploring-correlation-in-python/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 341,
+          "children": []
+        },
+        {
+          "slug": "advanced-eda",
+          "title": "Advanced EDA",
+          "sourceUrl": "https://www.geeksforgeeks.org/data-analysis/exploratory-data-analysis-in-python/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 849,
+          "children": []
+        },
+        {
+          "slug": "advance-eda",
+          "title": "Advance EDA",
+          "sourceUrl": "https://www.geeksforgeeks.org/data-analysis/advanced-eda/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 3355,
+          "children": []
+        }
+      ]
+    },
+    {
+      "moduleNumber": 6,
+      "id": "supervised-learning",
+      "title": "Supervised Learning",
+      "description": "Classification and regression algorithms from Linear/Logistic Regression to Trees, k-NN, Naïve Bayes, SVM, Ensembles, and Random Forests.",
+      "topics": [
+        {
+          "slug": "classification-regression-overview",
+          "title": "Classification & Regression Overview",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/supervised-machine-learning/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 805,
+          "children": [
+            {
+              "slug": "getting-started-with-classification",
+              "title": "Getting started with Classification",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/getting-started-with-classification/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 754,
+              "children": [
+                {
+                  "title": "Binary classification",
+                  "url": "https://www.geeksforgeeks.org/deep-learning/binary-cross-entropy-log-loss-for-binary-classification/",
+                  "depth": 3
+                },
+                {
+                  "title": "Multiclass classification",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/multiclass-classification-using-scikit-learn/",
+                  "depth": 3
+                },
+                {
+                  "title": "Multi label classification",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/an-introduction-to-multilabel-classification/",
+                  "depth": 3
+                }
+              ]
+            },
+            {
+              "slug": "regression-in-machine-learning",
+              "title": "Regression in Machine Learning",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/regression-in-machine-learning/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 896,
+              "children": [
+                {
+                  "title": "Simple Linear Regression",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/ml-linear-regression/",
+                  "depth": 3
+                },
+                {
+                  "title": "Multiple Linear Regression",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/ml-multiple-linear-regression-using-python/",
+                  "depth": 3
+                },
+                {
+                  "title": "Polynomial Regression",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/polynomial-regression-from-scratch-using-python/",
+                  "depth": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "linear-regression",
+          "title": "Linear Regression",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/ml-linear-regression/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 1868,
+          "children": [
+            {
+              "slug": "univariate-linear-regression-in-python",
+              "title": "Univariate Linear Regression in Python",
+              "sourceUrl": "https://www.geeksforgeeks.org/python/univariate-linear-regression-in-python/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 741,
+              "children": [
+                {
+                  "title": "gradient descent",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/gradient-descent-in-linear-regression/",
+                  "depth": 3
+                }
+              ]
+            },
+            {
+              "slug": "multivariate-regression",
+              "title": "Multivariate Regression",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/multivariate-regression/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 646,
+              "children": [
+                {
+                  "title": "normal equation",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/ml-normal-equation-in-linear-regression/",
+                  "depth": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "multiple-linear-regression",
+          "title": "Multiple Linear Regression",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/ml-multiple-linear-regression-using-python/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 693,
+          "children": [
+            {
+              "slug": "multicollinearity-in-regression-analysis",
+              "title": "Multicollinearity in Regression Analysis",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/multicollinearity-in-regression-analysis/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 965,
+              "children": [
+                {
+                  "title": "Variance Inflation Factor",
+                  "url": "https://www.geeksforgeeks.org/python/detecting-multicollinearity-with-vif-python/",
+                  "depth": 3
+                },
+                {
+                  "title": "Regression Coefficients",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/pyspark-linear-regression-get-coefficients/",
+                  "depth": 3
+                },
+                {
+                  "title": "Principal Component Analysis (PCA)",
+                  "url": "https://www.geeksforgeeks.org/data-analysis/principal-component-analysis-pca/",
+                  "depth": 3
+                }
+              ]
+            },
+            {
+              "slug": "detecting-multicollinearity-with-vif-python",
+              "title": "Detecting Multicollinearity with VIF - Python",
+              "sourceUrl": "https://www.geeksforgeeks.org/python/detecting-multicollinearity-with-vif-python/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 508,
+              "children": [
+                {
+                  "title": "R-squared( R^2 )",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/ml-r-squared-in-regression-analysis/",
+                  "depth": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "logistic-regression",
+          "title": "Logistic Regression",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/understanding-logistic-regression/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 1348,
+          "children": [
+            {
+              "slug": "softmax-activation-function-in-neural-networks",
+              "title": "Softmax Activation Function in Neural Networks",
+              "sourceUrl": "https://www.geeksforgeeks.org/deep-learning/the-role-of-softmax-in-neural-networks-detailed-explanation-and-applications/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 853,
+              "children": []
+            },
+            {
+              "slug": "precision-and-recall-in-machine-learning",
+              "title": "Precision and Recall in  Machine Learning",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/precision-and-recall-in-machine-learning/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 604,
+              "children": []
+            }
+          ]
+        },
+        {
+          "slug": "decision-tree-implementation",
+          "title": "Decision Tree Implementation",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/decision-tree-implementation-python/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 844,
+          "children": []
+        },
+        {
+          "slug": "k-nn-decision-boundaries",
+          "title": "k-NN Decision Boundaries",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/plotting-decision-boundary-for-knn/",
+          "depth": 1,
+          "fetched": false,
+          "wordCount": 0,
+          "children": []
+        },
+        {
+          "slug": "na-ve-bayes-classifier",
+          "title": "Naïve Bayes Classifier",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/naive-bayes-classifiers/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 1191,
+          "children": [
+            {
+              "slug": "gaussian-naive-bayes",
+              "title": "Gaussian Naive Bayes",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/gaussian-naive-bayes/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 845,
+              "children": [
+                {
+                  "title": "Bernoulli Naive Bayes",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/bernoulli-naive-bayes/",
+                  "depth": 3
+                },
+                {
+                  "title": "Gaussian Naive Bayes using Sklearn",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/gaussian-naive-bayes-using-sklearn/",
+                  "depth": 3
+                },
+                {
+                  "title": "Multinomial Naive Bayes",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/multinomial-naive-bayes/",
+                  "depth": 3
+                }
+              ]
+            },
+            {
+              "slug": "multinomial-naive-bayes",
+              "title": "Multinomial Naive Bayes",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/multinomial-naive-bayes/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 900,
+              "children": [
+                {
+                  "title": "accuracy_score:",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/sklearn-classification-metrics/",
+                  "depth": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "bernoulli-na-ve-bayes",
+          "title": "Bernoulli Naïve Bayes",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/bernoulli-naive-bayes/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 772,
+          "children": []
+        },
+        {
+          "slug": "linear-support-vector-machine-svm",
+          "title": "Linear Support Vector Machine (SVM)",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/support-vector-machine-algorithm/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 1689,
+          "children": [
+            {
+              "slug": "hinge-loss-relationship-with-support-vector-machines",
+              "title": "Hinge-loss & Relationship with Support Vector Machines",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/hinge-loss-relationship-with-support-vector-machines/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 502,
+              "children": []
+            },
+            {
+              "slug": "major-kernel-functions-in-support-vector-machine-svm",
+              "title": "Major Kernel Functions in Support Vector Machine (SVM)",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/major-kernel-functions-in-support-vector-machine-svm/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 1101,
+              "children": []
+            }
+          ]
+        },
+        {
+          "slug": "ensemble-learning-overview",
+          "title": "Ensemble Learning Overview",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/ensemble-methods-in-python/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 1336,
+          "children": [
+            {
+              "slug": "random-forest-algorithm-in-machine-learning",
+              "title": "Random Forest Algorithm in Machine Learning",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/random-forest-algorithm-in-machine-learning/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 661,
+              "children": [
+                {
+                  "title": "R-squared Score",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/ml-r-squared-in-regression-analysis/",
+                  "depth": 3
+                },
+                {
+                  "title": "Ensemble Learning",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/a-comprehensive-guide-to-ensemble-learning/",
+                  "depth": 3
+                }
+              ]
+            },
+            {
+              "slug": "xgboost",
+              "title": "XGBoost",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/xgboost/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 1168,
+              "children": [
+                {
+                  "title": "gradient boosting algorithm",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/ml-gradient-boosting/",
+                  "depth": 3
+                },
+                {
+                  "title": "boosting",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/boosting-in-machine-learning/",
+                  "depth": 3
+                },
+                {
+                  "title": "confusion matrix",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/confusion-matrix-machine-learning/",
+                  "depth": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "bagging-and-boosting",
+          "title": "Bagging and Boosting",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/bagging-vs-boosting-in-machine-learning/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 254,
+          "children": [
+            {
+              "slug": "bagging-classifier",
+              "title": "Bagging Classifier",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/what-is-bagging-classifier/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 889,
+              "children": [
+                {
+                  "title": "Ensemble learning",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/a-comprehensive-guide-to-ensemble-learning/",
+                  "depth": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "adaboost",
+          "title": "AdaBoost",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/adaboost-in-machine-learning/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 515,
+          "children": [
+            {
+              "slug": "gradient-boosting-in-ml",
+              "title": "Gradient Boosting in ML",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/ml-gradient-boosting/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 715,
+              "children": [
+                {
+                  "title": "AdaBoost",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/implementing-the-adaboost-algorithm-from-scratch/",
+                  "depth": 3
+                }
+              ]
+            },
+            {
+              "slug": "implementing-the-adaboost-algorithm-from-scratch",
+              "title": "Implementing the AdaBoost Algorithm From Scratch",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/implementing-the-adaboost-algorithm-from-scratch/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 466,
+              "children": [
+                {
+                  "title": "ensemble learning technique",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/a-comprehensive-guide-to-ensemble-learning/",
+                  "depth": 3
+                },
+                {
+                  "title": "DecisionTreeClassifier",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/building-and-implementing-decision-tree-classifiers-with-scikit-learn-a-comprehensive-guide/",
+                  "depth": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "random-forest-regression",
+          "title": "Random Forest Regression",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/random-forest-regression-in-python/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 866,
+          "children": [
+            {
+              "slug": "oob-errors-for-random-forests-in-scikit-learn",
+              "title": "OOB Errors for Random Forests in Scikit Learn",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/oob-errors-for-random-forests-in-scikit-learn/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 923,
+              "children": [
+                {
+                  "title": "hyperparameters",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/hyperparameter-tuning/",
+                  "depth": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "cost-function-in-logistic-regression",
+          "title": "Cost function in Logistic Regression",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/ml-cost-function-in-logistic-regression/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 295,
+          "children": []
+        },
+        {
+          "slug": "unsupervised-learning",
+          "title": "Unsupervised Learning",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/unsupervised-learning/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 971,
+          "children": [
+            {
+              "slug": "clustering-in-machine-learning",
+              "title": "Clustering in Machine Learning",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/clustering-in-machine-learning/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 798,
+              "children": [
+                {
+                  "title": "K-means",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/k-means-clustering-introduction/",
+                  "depth": 3
+                },
+                {
+                  "title": "intra cluster variance.",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/ml-intercluster-and-intracluster-distance/",
+                  "depth": 3
+                },
+                {
+                  "title": "K-medoids",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/k-medoids-clustering-in-machine-learning/",
+                  "depth": 3
+                }
+              ]
+            },
+            {
+              "slug": "k-means-clustering-introduction",
+              "title": "K means Clustering – Introduction",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/k-means-clustering-introduction/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 1087,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moduleNumber": 7,
+      "id": "model-evaluation-optimization",
+      "title": "Model Evaluation & Optimization",
+      "description": "Classification and regression metrics, cross-validation, bias-variance tradeoff, regularization, hyperparameter tuning, and model selection.",
+      "topics": [
+        {
+          "slug": "confusion-matrix",
+          "title": "Confusion Matrix",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/confusion-matrix-machine-learning/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 1286,
+          "children": [
+            {
+              "slug": "precision-recall-curve-ml",
+              "title": "Precision-Recall Curve - ML",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/precision-recall-curve-ml/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 1069,
+              "children": [
+                {
+                  "title": "ROC curve",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/auc-roc-curve/",
+                  "depth": 3
+                }
+              ]
+            },
+            {
+              "slug": "multiclass-classification-using-scikit-learn",
+              "title": "Multiclass classification using scikit-learn",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/multiclass-classification-using-scikit-learn/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 630,
+              "children": [
+                {
+                  "title": "Decision Tree Classifier",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/building-and-implementing-decision-tree-classifiers-with-scikit-learn-a-comprehensive-guide/",
+                  "depth": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "precision-recall-f1-score",
+          "title": "Precision, Recall & F1-Score",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/f1-score-in-machine-learning/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 805,
+          "children": []
+        },
+        {
+          "slug": "auc-roc-curve",
+          "title": "AUC-ROC Curve",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/auc-roc-curve/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 1174,
+          "children": [
+            {
+              "slug": "how-to-plot-roc-curve-in-python",
+              "title": "How to plot ROC curve in Python",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/how-to-plot-roc-curve-in-python/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 1020,
+              "children": []
+            }
+          ]
+        },
+        {
+          "slug": "regression-metrics-mae-mse-rmse-r",
+          "title": "Regression Metrics (MAE, MSE, RMSE, R²)",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/regression-metrics/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 523,
+          "children": []
+        },
+        {
+          "slug": "cross-validation",
+          "title": "Cross-Validation",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/cross-validation-machine-learning/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 833,
+          "children": []
+        },
+        {
+          "slug": "overfitting-underfitting",
+          "title": "Overfitting & Underfitting",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/underfitting-and-overfitting-in-machine-learning/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 638,
+          "children": [
+            {
+              "slug": "bias-variance-trade-off-machine-learning",
+              "title": "Bias-Variance Trade Off - Machine Learning",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/ml-bias-variance-trade-off/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 559,
+              "children": [
+                {
+                  "title": "Bias and variance",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/bias-vs-variance-in-machine-learning/",
+                  "depth": 3
+                },
+                {
+                  "title": "Regularization",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/regularization-in-machine-learning/",
+                  "depth": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "bias-variance-tradeoff",
+          "title": "Bias-Variance Tradeoff",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/bias-vs-variance-in-machine-learning/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 943,
+          "children": []
+        },
+        {
+          "slug": "regularization-l1-l2-elasticnet",
+          "title": "Regularization (L1/L2/ElasticNet)",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/regularization-in-machine-learning/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 791,
+          "children": [
+            {
+              "slug": "what-is-lasso-regression",
+              "title": "What is Lasso Regression",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/what-is-lasso-regression/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 812,
+              "children": [
+                {
+                  "title": "ridge regression",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/what-is-ridge-regression/",
+                  "depth": 3
+                }
+              ]
+            },
+            {
+              "slug": "ridge-regression",
+              "title": "Ridge Regression",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/what-is-ridge-regression/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 850,
+              "children": []
+            }
+          ]
+        },
+        {
+          "slug": "hyperparameter-tuning",
+          "title": "Hyperparameter Tuning",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/hyperparameter-tuning/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 730,
+          "children": [
+            {
+              "slug": "performing-feature-selection-with-gridsearchcv-in-sklearn",
+              "title": "Performing Feature Selection with gridsearchcv in Sklearn",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/performing-feature-selection-with-gridsearchcv-in-sklearn/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 594,
+              "children": [
+                {
+                  "title": "Recursive Feature Elimination (RFE)",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/recursive-feature-elimination-with-cross-validation-in-scikit-learn/",
+                  "depth": 3
+                }
+              ]
+            },
+            {
+              "slug": "how-to-optimize-logistic-regression-performance",
+              "title": "How to Optimize Logistic Regression Performance",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/how-to-optimize-logistic-regression-performance/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 1521,
+              "children": []
+            }
+          ]
+        },
+        {
+          "slug": "model-selection",
+          "title": "Model Selection",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/model-selection-for-machine-learning/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 914,
+          "children": []
+        }
+      ]
+    },
+    {
+      "moduleNumber": 8,
+      "id": "unsupervised-learning",
+      "title": "Unsupervised Learning",
+      "description": "Clustering, probabilistic mixture models, dimensionality reduction, association rules, and anomaly detection.",
+      "topics": [
+        {
+          "slug": "elbow-method",
+          "title": "Elbow Method",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/elbow-method-for-optimal-value-of-k-in-kmeans/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 564,
+          "children": []
+        },
+        {
+          "slug": "k-means",
+          "title": "K-Means++",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/ml-k-means-algorithm/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 691,
+          "children": []
+        },
+        {
+          "slug": "hierarchical-agglomerative-clustering",
+          "title": "Hierarchical & Agglomerative Clustering",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/hierarchical-clustering/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 993,
+          "children": [
+            {
+              "slug": "agglomerative-clustering",
+              "title": "Agglomerative Clustering",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/agglomerative-clustering/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 592,
+              "children": []
+            },
+            {
+              "slug": "difference-between-agglomerative-clustering-and-divisive-clustering",
+              "title": "Difference Between Agglomerative clustering and Divisive clustering",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/difference-between-agglomerative-clustering-and-divisive-clustering/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 428,
+              "children": []
+            }
+          ]
+        },
+        {
+          "slug": "dbscan-clustering",
+          "title": "DBSCAN Clustering",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/dbscan-clustering-in-ml-density-based-clustering/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 899,
+          "children": []
+        },
+        {
+          "slug": "optics-clustering",
+          "title": "OPTICS Clustering",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/ml-optics-clustering/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 453,
+          "children": []
+        },
+        {
+          "slug": "gaussian-mixture-models-gmm",
+          "title": "Gaussian Mixture Models (GMM)",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/gaussian-mixture-model/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 617,
+          "children": [
+            {
+              "slug": "kernel-density-estimation",
+              "title": "Kernel Density Estimation",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/kernel-density-estimation/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 611,
+              "children": []
+            }
+          ]
+        },
+        {
+          "slug": "expectation-maximization-em",
+          "title": "Expectation-Maximization (EM)",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/ml-expectation-maximization-algorithm/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 911,
+          "children": []
+        },
+        {
+          "slug": "principal-component-analysis-pca",
+          "title": "Principal Component Analysis (PCA)",
+          "sourceUrl": "https://www.geeksforgeeks.org/data-analysis/principal-component-analysis-pca/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 965,
+          "children": [
+            {
+              "slug": "covariance-matrix",
+              "title": "Covariance Matrix",
+              "sourceUrl": "https://www.geeksforgeeks.org/maths/covariance-matrix/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 786,
+              "children": [
+                {
+                  "title": "variance",
+                  "url": "https://www.geeksforgeeks.org/maths/variance/",
+                  "depth": 3
+                },
+                {
+                  "title": "Practice Questions on Covariance Matrix",
+                  "url": "https://www.geeksforgeeks.org/maths/practice-questions-on-covariance-matrix/",
+                  "depth": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "t-sne",
+          "title": "t-SNE",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/ml-t-distributed-stochastic-neighbor-embedding-t-sne-algorithm/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 460,
+          "children": []
+        },
+        {
+          "slug": "non-negative-matrix-factorization-nmf",
+          "title": "Non-Negative Matrix Factorization (NMF)",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/non-negative-matrix-factorization/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 518,
+          "children": []
+        },
+        {
+          "slug": "independent-component-analysis-ica",
+          "title": "Independent Component Analysis (ICA)",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/blind-source-separation-using-fastica-in-scikit-learn/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 547,
+          "children": []
+        },
+        {
+          "slug": "isomap",
+          "title": "Isomap",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/isomap-a-non-linear-dimensionality-reduction-technique/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 639,
+          "children": []
+        },
+        {
+          "slug": "apriori-algorithm",
+          "title": "Apriori Algorithm",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/apriori-algorithm/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 915,
+          "children": [
+            {
+              "slug": "implementing-apriori-algorithm-in-python",
+              "title": "Implementing Apriori algorithm in Python",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/implementing-apriori-algorithm-in-python/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 279,
+              "children": []
+            }
+          ]
+        },
+        {
+          "slug": "fp-growth-algorithm",
+          "title": "FP-Growth Algorithm",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/frequent-pattern-growth-algorithm/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 770,
+          "children": []
+        },
+        {
+          "slug": "anomaly-detection",
+          "title": "Anomaly Detection",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/machine-learning-for-anomaly-detection/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 283,
+          "children": [
+            {
+              "slug": "classifying-data-using-support-vector-machines-svms-in-python",
+              "title": "Classifying data using Support Vector Machines(SVMs) in Python",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/classifying-data-using-support-vector-machinessvms-in-python/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 800,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moduleNumber": 9,
+      "id": "reinforcement-learning",
+      "title": "Reinforcement Learning",
+      "description": "Markov Decision Processes, Bellman equations, value iteration, temporal-difference learning, and policy gradient methods.",
+      "topics": [
+        {
+          "slug": "markov-decision-processes-mdps-2",
+          "title": "Markov Decision Processes (MDPs)",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/markov-decision-process/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 597,
+          "children": []
+        },
+        {
+          "slug": "bellman-equation-2",
+          "title": "Bellman Equation",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/bellman-equation/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 673,
+          "children": [
+            {
+              "slug": "q-learning-in-reinforcement-learning",
+              "title": "Q-Learning in Reinforcement Learning",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/q-learning-in-python/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 1295,
+              "children": []
+            }
+          ]
+        },
+        {
+          "slug": "value-iteration",
+          "title": "Value Iteration",
+          "sourceUrl": "https://www.geeksforgeeks.org/python/implement-value-iteration-in-python/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 542,
+          "children": []
+        },
+        {
+          "slug": "sarsa",
+          "title": "SARSA",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/sarsa-reinforcement-learning/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 952,
+          "children": []
+        },
+        {
+          "slug": "reinforce-policy-gradient",
+          "title": "REINFORCE Policy Gradient",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/policy-gradient-methods-in-reinforcement-learning/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 1319,
+          "children": [
+            {
+              "slug": "reinforce-algorithm",
+              "title": "REINFORCE Algorithm",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/reinforce-algorithm/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 969,
+              "children": [
+                {
+                  "title": "Reinforcement Learning",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/what-is-reinforcement-learning/",
+                  "depth": 3
+                },
+                {
+                  "title": "Deep Q-Network (DQN)",
+                  "url": "https://www.geeksforgeeks.org/deep-learning/deep-q-learning/",
+                  "depth": 3
+                }
+              ]
+            },
+            {
+              "slug": "actor-critic-algorithm-in-reinforcement-learning",
+              "title": "Actor-Critic Algorithm in Reinforcement Learning",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/actor-critic-algorithm-in-reinforcement-learning/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 865,
+              "children": []
+            }
+          ]
+        },
+        {
+          "slug": "asynchronous-advantage-actor-critic-a3c",
+          "title": "Asynchronous Advantage Actor-Critic (A3C)",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/asynchronous-advantage-actor-critic-a3c-algorithm/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 596,
+          "children": [
+            {
+              "slug": "deep-q-learning-in-reinforcement-learning",
+              "title": "Deep Q-Learning in Reinforcement Learning",
+              "sourceUrl": "https://www.geeksforgeeks.org/deep-learning/deep-q-learning/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 983,
+              "children": [
+                {
+                  "title": "Reinforcement Learning",
+                  "url": "https://www.geeksforgeeks.org/machine-learning/what-is-reinforcement-learning/",
+                  "depth": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "reinforcement-learning",
+          "title": "Reinforcement Learning",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/what-is-reinforcement-learning/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 1264,
+          "children": []
+        }
+      ]
+    },
+    {
+      "moduleNumber": 10,
+      "id": "semi-self-supervised-learning",
+      "title": "Semi-Supervised & Self-Supervised Learning",
+      "description": "Leveraging unlabeled data via semi-supervised classification, self-training, and self-supervised representations.",
+      "topics": [
+        {
+          "slug": "semi-supervised-learning-classification",
+          "title": "Semi-Supervised Learning & Classification",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/ml-semi-supervised-learning/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 785,
+          "children": []
+        },
+        {
+          "slug": "self-training",
+          "title": "Self-Training",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/ml-self-training-in-semi-supervised-learning/",
+          "depth": 1,
+          "fetched": false,
+          "wordCount": 0,
+          "children": []
+        },
+        {
+          "slug": "self-supervised-learning",
+          "title": "Self-Supervised Learning",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/self-supervised-learning-ssl/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 751,
+          "children": []
+        }
+      ]
+    },
+    {
+      "moduleNumber": 11,
+      "id": "time-series-forecasting",
+      "title": "Time Series & Forecasting",
+      "description": "Temporal modeling, seasonality, stationarity testing, exponential smoothing, ARIMA, and SARIMA.",
+      "topics": [
+        {
+          "slug": "seasonality-in-time-series",
+          "title": "Seasonality in Time Series",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/seasonality-detection-in-time-series-data/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 688,
+          "children": []
+        },
+        {
+          "slug": "stationarity-in-time-series",
+          "title": "Stationarity in Time Series",
+          "sourceUrl": "https://www.geeksforgeeks.org/python/how-to-check-if-time-series-data-is-stationary-with-python/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 715,
+          "children": []
+        },
+        {
+          "slug": "exponential-smoothing",
+          "title": "Exponential Smoothing",
+          "sourceUrl": "https://www.geeksforgeeks.org/artificial-intelligence/exponential-smoothing-for-time-series-forecasting/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 1216,
+          "children": []
+        },
+        {
+          "slug": "arima",
+          "title": "ARIMA",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/python-arima-model-for-time-series-forecasting/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 341,
+          "children": []
+        },
+        {
+          "slug": "sarima",
+          "title": "SARIMA",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/sarima-seasonal-autoregressive-integrated-moving-average/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 790,
+          "children": []
+        }
+      ]
+    },
+    {
+      "moduleNumber": 12,
+      "id": "deployment-mlops",
+      "title": "Deployment & MLOps",
+      "description": "Serving ML models with Streamlit, Gradio, Flask, FastAPI, MLOps lifecycle, CI/CD pipelines, and end-to-end systems.",
+      "topics": [
+        {
+          "slug": "ml-model-deployment",
+          "title": "ML Model Deployment",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/deploy-a-machine-learning-model-using-streamlit-library/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 262,
+          "children": []
+        },
+        {
+          "slug": "streamlit-for-ml",
+          "title": "Streamlit for ML",
+          "sourceUrl": "https://www.geeksforgeeks.org/python/a-beginners-guide-to-streamlit/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 1617,
+          "children": []
+        },
+        {
+          "slug": "gradio-for-ml",
+          "title": "Gradio for ML",
+          "sourceUrl": "https://www.geeksforgeeks.org/python/build-and-deploy-machine-learning-web-apps-using-gradio/",
+          "depth": 1,
+          "fetched": false,
+          "wordCount": 0,
+          "children": []
+        },
+        {
+          "slug": "flask-ml-serving",
+          "title": "Flask ML Serving",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/deploy-machine-learning-model-using-flask/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 552,
+          "children": []
+        },
+        {
+          "slug": "fastapi-ml-serving",
+          "title": "FastAPI ML Serving",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/deploying-ml-models-as-api-using-fastapi/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 470,
+          "children": []
+        },
+        {
+          "slug": "mlops-foundations",
+          "title": "MLOps Foundations",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/what-is-mlops/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 993,
+          "children": []
+        },
+        {
+          "slug": "ci-cd-in-mlops",
+          "title": "CI/CD in MLOps",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/continuous-integration-and-continuous-deployment-ci-cd-in-mlops/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 700,
+          "children": []
+        },
+        {
+          "slug": "end-to-end-mlops-pipeline",
+          "title": "End-to-End MLOps Pipeline",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/end-to-end-mlops-pipeline/",
+          "depth": 1,
+          "fetched": false,
+          "wordCount": 0,
+          "children": []
+        },
+        {
+          "slug": "machine-learning-deployment",
+          "title": "Machine learning deployment",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/machine-learning-deployment/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 572,
+          "children": [
+            {
+              "slug": "deploy-your-machine-learning-model-on-render",
+              "title": "Deploy your Machine Learning  model on Render",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/deploy-your-machine-learning-web-app-streamlit-on-heroku/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 806,
+              "children": []
+            },
+            {
+              "slug": "python-create-uis-for-prototyping-machine-learning-model-with-gradio",
+              "title": "Python - Create UIs for Prototyping Machine Learning Model with Gradio",
+              "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/python-create-uis-for-prototyping-machine-learning-model-with-gradio/",
+              "depth": 2,
+              "fetched": true,
+              "wordCount": 446,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moduleNumber": 13,
+      "id": "projects-practice",
+      "title": "Projects & Practice",
+      "description": "Applied machine learning projects, conceptual interview mastery, and ML coding interview drills.",
+      "topics": [
+        {
+          "slug": "machine-learning-projects",
+          "title": "Machine Learning Projects",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/machine-learning-projects/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 926,
+          "children": []
+        },
+        {
+          "slug": "ml-interview-questions-answers",
+          "title": "ML Interview Questions & Answers",
+          "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/machine-learning-interview-questions/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 13318,
+          "children": []
+        },
+        {
+          "slug": "ml-coding-interview-questions",
+          "title": "ML Coding Interview Questions",
+          "sourceUrl": "https://www.geeksforgeeks.org/data-science/data-science-coding-interview-questions/",
+          "depth": 1,
+          "fetched": true,
+          "wordCount": 1620,
+          "children": []
+        }
+      ]
+    }
+  ]
+}

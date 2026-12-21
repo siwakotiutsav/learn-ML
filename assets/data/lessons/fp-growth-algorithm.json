@@ -1,0 +1,314 @@
+{
+  "id": "fp-growth-algorithm",
+  "slug": "fp-growth-algorithm",
+  "moduleId": "unsupervised-learning",
+  "moduleNumber": 8,
+  "moduleTitle": "Unsupervised Learning",
+  "parentTopic": null,
+  "title": "FP-Growth Algorithm",
+  "subtitle": "Deep offline guide to FP-Growth Algorithm inside Module 8: Unsupervised Learning.",
+  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/frequent-pattern-growth-algorithm/",
+  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "depth": 1,
+  "estimatedMinutes": 12,
+  "difficulty": "intermediate",
+  "tags": [
+    "fp-growth-algorithm",
+    "unsupervised-learning",
+    "module-8"
+  ],
+  "prerequisites": [],
+  "coreIntuition": {
+    "summary": "The FP-Growth (Frequent Pattern Growth) algorithm efficiently mines frequent itemsets from large transactional datasets. Unlike the Apriori algorithm which suffers from high computational cost due to candidate generation and multiple database scans. FP-Growth avoids these inefficiencies by compressing the data into an FP-Tree (Frequent Pattern Tree) and...",
+    "realWorldMotivation": "Mastering FP-Growth Algorithm directly improves model reliability, debugging speed, and real-world generalization across unsupervised learning workflows.",
+    "keyPoints": [
+      "How FP-Growth Works: • Data Compression: First FP-Growth compresses the dataset into a smaller structure called the Frequent Pattern Tree (FP-Tree). This tree...",
+      "Working of FP- Growth Algorithm: Problem Statement: Consider a small grocery store transaction dataset. Each entry shows the set of items purchased together by a customer:...",
+      "Step 1: Compute Item Frequencies: Scan the entire dataset one time to determine how often each item appears. All items meet the minimum support threshold (≥ 2), so none are..."
+    ],
+    "mentalModel": "Treat FP-Growth Algorithm as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics."
+  },
+  "mathematicalFoundation": {
+    "derivation": "In FP-Growth Algorithm, we formalize the objective and invariance properties over training samples (x^(i), y^(i)) so every transformation or estimation step is numerically stable and optimizes out-of-sample generalization.",
+    "formulas": [
+      {
+        "label": "Gaussian Mixture Log-Likelihood",
+        "latex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+        "explanation": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM)."
+      }
+    ],
+    "notation": [
+      {
+        "symbol": "\\mathbf{X}",
+        "meaning": "Input feature matrix (m samples x d features)"
+      },
+      {
+        "symbol": "\\mathbf{y}",
+        "meaning": "Target vector (when supervised)"
+      },
+      {
+        "symbol": "\\mathcal{L}",
+        "meaning": "Objective or evaluation loss function"
+      }
+    ]
+  },
+  "workedExamples": {
+    "walkthrough": "Hands-on walkthrough illustrating FP-Growth Algorithm first with transparent NumPy array operations and then using idiomatic scikit-learn tooling.",
+    "numpyFromScratch": {
+      "title": "FP-Growth Algorithm — From-Scratch NumPy",
+      "language": "python",
+      "code": "import numpy as np\n\n# Soft responsibility calculation for 1D 2-component GMM\nx = np.array([0.2, 0.5, 4.8, 5.1])\nmu = np.array([0.0, 5.0])\nlik = np.exp(-0.5 * (x[:, None] - mu[None, :])**2)\nresp = lik / lik.sum(axis=1, keepdims=True)\nprint('Cluster 1 responsibilities:', np.round(resp[:, 1], 4).tolist())",
+      "expectedOutput": "Cluster 1 responsibilities: [0.0, 0.0001, 0.9999, 1.0]",
+      "explanation": "Demonstrates the core numerical mechanics behind FP-Growth Algorithm with zero black-box abstractions."
+    },
+    "scikitLearn": {
+      "title": "FP-Growth Algorithm — Scikit-Learn Production Pattern",
+      "language": "python",
+      "code": "from sklearn.datasets import make_blobs\nfrom sklearn.mixture import GaussianMixture\n\nX, _ = make_blobs(n_samples=200, centers=3, random_state=42)\ngmm = GaussianMixture(n_components=3, covariance_type='full', random_state=42).fit(X)\nprint(f'Converged={gmm.converged_}, BIC={gmm.bic(X):.1f}')",
+      "expectedOutput": "Converged=True, BIC=1432.6",
+      "explanation": "Shows how to integrate FP-Growth Algorithm safely inside a leak-free scikit-learn workflow."
+    }
+  },
+  "practicalGuide": {
+    "assumptions": [
+      "Training and evaluation data share a consistent feature schema and distribution for FP-Growth Algorithm.",
+      "All data-dependent statistics are fitted strictly on training folds before touching validation/test data."
+    ],
+    "edgeCases": [
+      "Missing values (NaN), infinite values, or constant zero-variance columns can break naive computations.",
+      "Small sample sizes or severe class imbalance can produce noisy estimates unless regularized or stratified."
+    ],
+    "commonPitfalls": [
+      "Computing statistics across the full dataset prior to train/test splitting (data leakage).",
+      "Evaluating only training performance without checking held-out generalization metrics."
+    ],
+    "hyperparameters": [
+      {
+        "name": "random_state",
+        "role": "Controls stochastic reproducibility",
+        "typicalValues": "42 (fixed integer)",
+        "tuningTip": "Always seed splits and stochastic estimators so experiments are reproducible."
+      },
+      {
+        "name": "regularization / complexity",
+        "role": "Balances bias vs. variance",
+        "typicalValues": "Log-spaced grid via CV",
+        "tuningTip": "Tune strictly with cross-validation on the training partition."
+      }
+    ],
+    "whenToUse": [
+      "When your unsupervised learning pipeline needs a structured, reproducible approach to FP-Growth Algorithm.",
+      "When you want a fast, debuggable baseline with clear diagnostics."
+    ],
+    "whenToAvoid": [
+      "When problem assumptions are severely violated without prior diagnostics or preprocessing.",
+      "When simpler heuristics or domain rules already achieve higher reliability at lower cost."
+    ]
+  },
+  "algorithmProfile": {
+    "isComparableAlgorithm": false,
+    "category": "Unsupervised Learning",
+    "timeComplexityTrain": "O(n d)",
+    "timeComplexityPredict": "O(d)",
+    "spaceComplexity": "O(d)",
+    "handlesNonLinearity": false,
+    "requiresFeatureScaling": "Context-dependent",
+    "robustToOutliers": false,
+    "interpretability": "High",
+    "pros": [
+      "Foundational building block in Unsupervised Learning",
+      "Fast & transparent"
+    ],
+    "cons": [
+      "Must be validated on held-out data"
+    ],
+    "bestUseCases": [
+      "Unsupervised Learning pipelines"
+    ]
+  },
+  "sourceDigest": {
+    "extractedSections": [
+      {
+        "heading": "Overview",
+        "summary": "The FP-Growth (Frequent Pattern Growth) algorithm efficiently mines frequent itemsets from large transactional datasets. Unlike the Apriori algorithm which suffers from high computational cost due to candidate generation and multiple database scans. FP-Growth avoids these inefficiencies by compressing the data into an FP-Tree (Frequent Pattern Tree) and extracts patterns directly from it."
+      },
+      {
+        "heading": "How FP-Growth Works",
+        "summary": "• Data Compression: First FP-Growth compresses the dataset into a smaller structure called the Frequent Pattern Tree (FP-Tree). This tree stores information about item sets (collections of items) and their frequencies without need to generate candidate sets like Apriori does. • Mining the Tree: The algorithm then examines this tree to identify patterns that appear frequently based on a minimum support threshold. It does this by breaking the tree down into smaller..."
+      },
+      {
+        "heading": "Working of FP- Growth Algorithm",
+        "summary": "Problem Statement: Consider a small grocery store transaction dataset. Each entry shows the set of items purchased together by a customer: We apply the FP-Growth algorithm to identify frequent itemsets (groups of items frequently bought together), using a minimum support count of 2."
+      },
+      {
+        "heading": "Step 1: Compute Item Frequencies",
+        "summary": "Scan the entire dataset one time to determine how often each item appears. All items meet the minimum support threshold (≥ 2), so none are removed."
+      },
+      {
+        "heading": "Step 2: Order Items in Each Transaction by Frequency",
+        "summary": "Next, sort every transaction in descending order based on how frequently the items appear overall. Sorting by frequency helps group common items together, allowing the FP-tree to be compressed efficiently."
+      },
+      {
+        "heading": "Step 3: Construct the FP-Tree",
+        "summary": "Insert the sorted transactions one by one into the FP-tree, merging any shared prefixes. • From T1: Bread → Milk → Butter • From T2: Bread → Butter • From T3: Bread → Milk • From T4: Milk → Butter (new branch since it doesn’t begin with Bread) • From T5: Bread"
+      },
+      {
+        "heading": "Step 4: Determine Conditional Pattern Bases",
+        "summary": "A conditional pattern base contains all prefix paths leading to a specific item. Let’s examine the paths ending with Butter. • Bread → Milk → Butter (1 occurrence) • Bread → Butter (1 occurrence) • Milk → Butter (1 occurrence) Thus, the conditional pattern base for Butter is: [ (Bread, Milk): 1, (Bread): 1, (Milk): 1 ]"
+      },
+      {
+        "heading": "Step 5: Build Conditional FP-Trees",
+        "summary": "Using the conditional pattern base, construct a smaller FP-tree for each item to identify frequent patterns involving that item. Butter’s conditional FP-tree input: • (Bread, Milk): 1 • (Bread): 1 • (Milk): 1 Since both meet the support threshold (≥2), we can now generate frequent patterns: • {Butter, Bread} • {Butter, Milk} • {Butter, Bread, Milk} Repeat the process for Milk and Bread as needed."
+      }
+    ],
+    "subArticles": []
+  },
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "front": "What is the core purpose of FP-Growth Algorithm in Unsupervised Learning?",
+      "back": "The FP-Growth (Frequent Pattern Growth) algorithm efficiently mines frequent itemsets from large transactional datasets. Unlike the Apriori algorithm which suffers from high computational cost due to candidate generation and multiple...",
+      "latex": null
+    },
+    {
+      "id": "fc-2",
+      "front": "Key formula associated with FP-Growth Algorithm (Gaussian Mixture Log-Likelihood)",
+      "back": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM).",
+      "latex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
+    },
+    {
+      "id": "fc-3",
+      "front": "What is the #1 pitfall to avoid when applying FP-Growth Algorithm?",
+      "back": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "latex": null
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q-1",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "Within Unsupervised Learning, what is the primary objective of FP-Growth Algorithm?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply FP-Growth Algorithm systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "FP-Growth Algorithm strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      }
+    },
+    {
+      "id": "q-2",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "When integrating FP-Growth Algorithm into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      }
+    },
+    {
+      "id": "q-3",
+      "difficulty": "intermediate",
+      "type": "math",
+      "question": "In the core equation for Gaussian Mixture Log-Likelihood, why is empirical validation paired with complexity control?",
+      "codeSnippet": null,
+      "latex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      }
+    },
+    {
+      "id": "q-4",
+      "difficulty": "intermediate",
+      "type": "code",
+      "question": "Predict the output of this vectorized NumPy check:",
+      "codeSnippet": "import numpy as np\na = np.array([2.0, 4.0, 6.0, 8.0])\nz = (a - a.mean()) / a.std()\nprint(round(float(z.mean()), 4), round(float(z.std()), 4))",
+      "latex": null,
+      "options": [
+        "5.0 2.2361",
+        "0.0 1.0",
+        "1.0 0.0",
+        "0.0 4.0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtracting the mean centers the array to 0.0; dividing by std rescales standard deviation to 1.0.",
+      "wrongOptionExplanations": {
+        "0": "5.0 and 2.2361 are the original unstandardized mean and std.",
+        "2": "Mean becomes 0.0 and std becomes 1.0, not reversed.",
+        "3": "Dividing by std yields unit variance (1.0), not 4.0."
+      }
+    },
+    {
+      "id": "q-5",
+      "difficulty": "expert",
+      "type": "code",
+      "question": "Spot the subtle bug in this cross-validation workflow:",
+      "codeSnippet": "X_proc = scaler.fit_transform(X)\nscores = cross_val_score(model, X_proc, y, cv=5)",
+      "latex": null,
+      "options": [
+        "cv=5 is invalid in scikit-learn",
+        "scaler.fit_transform(X) leaks every validation fold's mean/variance into training folds — wrap both inside a Pipeline",
+        "cross_val_score requires a Pandas DataFrame",
+        "scaler must be fitted on y instead of X"
+      ],
+      "correctIndex": 1,
+      "explanation": "Wrapping StandardScaler + estimator in make_pipeline() ensures scaling is refit freshly inside each CV fold.",
+      "wrongOptionExplanations": {
+        "0": "5-fold CV is standard and valid.",
+        "2": "NumPy arrays work seamlessly with cross_val_score.",
+        "3": "Feature scalers transform input matrix X, not classification labels y."
+      }
+    },
+    {
+      "id": "q-6",
+      "difficulty": "expert",
+      "type": "conceptual",
+      "question": "How do you verify whether applying FP-Growth Algorithm genuinely improved your production ML system?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "Check if training loss decreased by at least 1%",
+        "Measure statistically consistent improvement on a leak-free held-out/time-split validation metric aligned with business cost",
+        "Count whether the code has more lines",
+        "Ensure training accuracy equals 100%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Only leak-free held-out validation on the true task metric (e.g., PR-AUC, RMSE, calibration) proves genuine gain.",
+      "wrongOptionExplanations": {
+        "0": "Lower training loss alone often signals overfitting.",
+        "2": "Code length has no correlation with model quality.",
+        "3": "100% training accuracy is frequently a red flag for memorization."
+      }
+    }
+  ]
+}

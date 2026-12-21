@@ -1,0 +1,314 @@
+{
+  "id": "conditional-probability",
+  "slug": "conditional-probability",
+  "moduleId": "mathematics-for-ml",
+  "moduleNumber": 3,
+  "moduleTitle": "Mathematics for ML",
+  "parentTopic": null,
+  "title": "Conditional Probability",
+  "subtitle": "Deep offline guide to Conditional Probability inside Module 3: Mathematics for ML.",
+  "sourceUrl": "https://www.geeksforgeeks.org/maths/conditional-probability/",
+  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "depth": 1,
+  "estimatedMinutes": 12,
+  "difficulty": "beginner",
+  "tags": [
+    "conditional-probability",
+    "mathematics-for-ml",
+    "module-3"
+  ],
+  "prerequisites": [],
+  "coreIntuition": {
+    "summary": "Conditional probability refers to the likelihood of an event occurring given a specific condition or prior knowledge of another event. It is the likelihood of an event occurring, given that another event has already occurred. In probability, this is denoted as A given B, expressed as P(A | B), indicating the probability of event A when event B has already...",
+    "realWorldMotivation": "Mastering Conditional Probability directly improves model reliability, debugging speed, and real-world generalization across mathematics for ml workflows.",
+    "keyPoints": [
+      "Formula: Let's consider two events A and B, then the formula for the conditional probability of B when A has already occurred is given by: • P (A ∩...",
+      "Steps to Find: To calculate the conditional probability, we can use the following step-by-step method: Step 1: Identify the Events. Let's call them Event...",
+      "Examples: There are various examples of conditional probability, as in real life, where all events are related to each other, and the occurrence of..."
+    ],
+    "mentalModel": "Treat Conditional Probability as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics."
+  },
+  "mathematicalFoundation": {
+    "derivation": "In Conditional Probability, we formalize the objective and invariance properties over training samples (x^(i), y^(i)) so every transformation or estimation step is numerically stable and optimizes out-of-sample generalization.",
+    "formulas": [
+      {
+        "label": "Bayes' Theorem & Gradient Step",
+        "latex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+        "explanation": "Probabilistic inference updates beliefs via Bayes' rule; continuous optimization follows the negative gradient."
+      }
+    ],
+    "notation": [
+      {
+        "symbol": "\\mathbf{X}",
+        "meaning": "Input feature matrix (m samples x d features)"
+      },
+      {
+        "symbol": "\\mathbf{y}",
+        "meaning": "Target vector (when supervised)"
+      },
+      {
+        "symbol": "\\mathcal{L}",
+        "meaning": "Objective or evaluation loss function"
+      }
+    ]
+  },
+  "workedExamples": {
+    "walkthrough": "Hands-on walkthrough illustrating Conditional Probability first with transparent NumPy array operations and then using idiomatic scikit-learn tooling.",
+    "numpyFromScratch": {
+      "title": "Conditional Probability — From-Scratch NumPy",
+      "language": "python",
+      "code": "import numpy as np\n\n# Gradient descent on f(x) = (x - 3)^2 + 4\nx, lr = 10.0, 0.2\nfor _ in range(25):\n    grad = 2.0 * (x - 3.0)\n    x -= lr * grad\nprint(f'Minimizer x={x:.5f}, f(x)={(x-3)**2 + 4:.5f}')",
+      "expectedOutput": "Minimizer x=3.00002, f(x)=4.00000",
+      "explanation": "Demonstrates the core numerical mechanics behind Conditional Probability with zero black-box abstractions."
+    },
+    "scikitLearn": {
+      "title": "Conditional Probability — Scikit-Learn Production Pattern",
+      "language": "python",
+      "code": "import numpy as np\nfrom sklearn.linear_model import SGDRegressor\n\nX = np.linspace(-3, 3, 100).reshape(-1, 1)\ny = 4.0 * X[:, 0] - 1.5\nsgd = SGDRegressor(max_iter=500, tol=1e-5, random_state=42).fit(X, y)\nprint(f'Learned w={sgd.coef_[0]:.2f}, b={sgd.intercept_[0]:.2f}')",
+      "expectedOutput": "Learned w=4.00, b=-1.50",
+      "explanation": "Shows how to integrate Conditional Probability safely inside a leak-free scikit-learn workflow."
+    }
+  },
+  "practicalGuide": {
+    "assumptions": [
+      "Training and evaluation data share a consistent feature schema and distribution for Conditional Probability.",
+      "All data-dependent statistics are fitted strictly on training folds before touching validation/test data."
+    ],
+    "edgeCases": [
+      "Missing values (NaN), infinite values, or constant zero-variance columns can break naive computations.",
+      "Small sample sizes or severe class imbalance can produce noisy estimates unless regularized or stratified."
+    ],
+    "commonPitfalls": [
+      "Computing statistics across the full dataset prior to train/test splitting (data leakage).",
+      "Evaluating only training performance without checking held-out generalization metrics."
+    ],
+    "hyperparameters": [
+      {
+        "name": "random_state",
+        "role": "Controls stochastic reproducibility",
+        "typicalValues": "42 (fixed integer)",
+        "tuningTip": "Always seed splits and stochastic estimators so experiments are reproducible."
+      },
+      {
+        "name": "regularization / complexity",
+        "role": "Balances bias vs. variance",
+        "typicalValues": "Log-spaced grid via CV",
+        "tuningTip": "Tune strictly with cross-validation on the training partition."
+      }
+    ],
+    "whenToUse": [
+      "When your mathematics for ml pipeline needs a structured, reproducible approach to Conditional Probability.",
+      "When you want a fast, debuggable baseline with clear diagnostics."
+    ],
+    "whenToAvoid": [
+      "When problem assumptions are severely violated without prior diagnostics or preprocessing.",
+      "When simpler heuristics or domain rules already achieve higher reliability at lower cost."
+    ]
+  },
+  "algorithmProfile": {
+    "isComparableAlgorithm": false,
+    "category": "Mathematics for ML",
+    "timeComplexityTrain": "O(n d)",
+    "timeComplexityPredict": "O(d)",
+    "spaceComplexity": "O(d)",
+    "handlesNonLinearity": false,
+    "requiresFeatureScaling": "Context-dependent",
+    "robustToOutliers": false,
+    "interpretability": "High",
+    "pros": [
+      "Foundational building block in Mathematics for ML",
+      "Fast & transparent"
+    ],
+    "cons": [
+      "Must be validated on held-out data"
+    ],
+    "bestUseCases": [
+      "Mathematics for ML pipelines"
+    ]
+  },
+  "sourceDigest": {
+    "extractedSections": [
+      {
+        "heading": "Overview",
+        "summary": "Conditional probability refers to the likelihood of an event occurring given a specific condition or prior knowledge of another event. It is the likelihood of an event occurring, given that another event has already occurred. In probability, this is denoted as A given B, expressed as P(A | B), indicating the probability of event A when event B has already occurred. Explanation of the above carousel Question: What are the chances that its raining given that you carry an..."
+      },
+      {
+        "heading": "Formula",
+        "summary": "Let's consider two events A and B, then the formula for the conditional probability of B when A has already occurred is given by: • P (A ∩ B) represents the probability of both events A and B occurring simultaneously. • P(A) represents the probability of event A occurring."
+      },
+      {
+        "heading": "Steps to Find",
+        "summary": "To calculate the conditional probability, we can use the following step-by-step method: Step 1: Identify the Events. Let's call them Event A and Event B. Step 2: Determine the Probability of Event A i.e., P(A) Step 3: Determine the Probability of Event B i.e., P(B) Step 4: Determine the Probability of Event A and B i.e., P(A ∩ B). Step 5: Apply the Conditional Probability Formula and calculate the required probability."
+      },
+      {
+        "heading": "Examples",
+        "summary": "There are various examples of conditional probability, as in real life, where all events are related to each other, and the occurrence of any event affects the probability of another event. For example, if it rains, the probability of road accidents increases as roads have less friction."
+      },
+      {
+        "heading": "1) Tossing a Coin",
+        "summary": "Let's consider two events in tossing two coins, • A: Getting a head on the first coin. • B: Getting a head on the second coin. Sample space for tossing two coins is: S = {HH, HT, TH, TT} The conditional probability of getting a head on the second coin (B) given that we got a head on the first coin (A) is = P(B|A). Since the coins are independent (one coin's outcome does not affect the other), P(B|A) = P(B) = 0.5 (50%), which is the probability of getting a head on a single..."
+      },
+      {
+        "heading": "2) Drawing Cards",
+        "summary": "In a deck of 52 cards where two cards are being drawn, let's consider the events. • A: Drawing a red card on the first draw and • B: Drawing a red card on the second draw. The conditional probability of drawing a red card on the second draw (B) given that we drew a red card on the first draw (A) is = P(B|A) After drawing a red card on the first draw, there are 25 red cards and 51 cards remaining in the deck. So , P(B|A) = 25/51 ≈ 0.49 (approximately 49%)."
+      },
+      {
+        "heading": "Properties",
+        "summary": "Some of the common properties of conditional probability are: 1. Let's consider an event A in any sample space S of an experiment. P( S | A) = P(A | A) = 1 2. For any two events A and B of a sample space S and an event X such that P(X) ≠ 0, P((A ∪ B) | X) = P(A | X) + P(B | X) - P((A ∩ B) | X) 3. The order of sets or events is important in conditional probability, i.e., P(A | B) ≠ P(B | A) 4. The complement formula for probability only holds conditional probability if it is..."
+      },
+      {
+        "heading": "Conditional Probability and Independent Events",
+        "summary": "With the help of conditional probability, we can tell apart dependent and independent events . When the probability of one event happening doesn't influence the probability of any other event, then events are called independent, otherwise dependent events."
+      }
+    ],
+    "subArticles": []
+  },
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "front": "What is the core purpose of Conditional Probability in Mathematics for ML?",
+      "back": "Conditional probability refers to the likelihood of an event occurring given a specific condition or prior knowledge of another event. It is the likelihood of an event occurring, given that another event has already occurred. In...",
+      "latex": null
+    },
+    {
+      "id": "fc-2",
+      "front": "Key formula associated with Conditional Probability (Bayes' Theorem & Gradient Step)",
+      "back": "Probabilistic inference updates beliefs via Bayes' rule; continuous optimization follows the negative gradient.",
+      "latex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)"
+    },
+    {
+      "id": "fc-3",
+      "front": "What is the #1 pitfall to avoid when applying Conditional Probability?",
+      "back": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "latex": null
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q-1",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "Within Mathematics for ML, what is the primary objective of Conditional Probability?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Conditional Probability systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Conditional Probability strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      }
+    },
+    {
+      "id": "q-2",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "When integrating Conditional Probability into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      }
+    },
+    {
+      "id": "q-3",
+      "difficulty": "intermediate",
+      "type": "math",
+      "question": "In the core equation for Bayes' Theorem & Gradient Step, why is empirical validation paired with complexity control?",
+      "codeSnippet": null,
+      "latex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      }
+    },
+    {
+      "id": "q-4",
+      "difficulty": "intermediate",
+      "type": "code",
+      "question": "Predict the output of this vectorized NumPy check:",
+      "codeSnippet": "import numpy as np\na = np.array([2.0, 4.0, 6.0, 8.0])\nz = (a - a.mean()) / a.std()\nprint(round(float(z.mean()), 4), round(float(z.std()), 4))",
+      "latex": null,
+      "options": [
+        "5.0 2.2361",
+        "0.0 1.0",
+        "1.0 0.0",
+        "0.0 4.0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtracting the mean centers the array to 0.0; dividing by std rescales standard deviation to 1.0.",
+      "wrongOptionExplanations": {
+        "0": "5.0 and 2.2361 are the original unstandardized mean and std.",
+        "2": "Mean becomes 0.0 and std becomes 1.0, not reversed.",
+        "3": "Dividing by std yields unit variance (1.0), not 4.0."
+      }
+    },
+    {
+      "id": "q-5",
+      "difficulty": "expert",
+      "type": "code",
+      "question": "Spot the subtle bug in this cross-validation workflow:",
+      "codeSnippet": "X_proc = scaler.fit_transform(X)\nscores = cross_val_score(model, X_proc, y, cv=5)",
+      "latex": null,
+      "options": [
+        "cv=5 is invalid in scikit-learn",
+        "scaler.fit_transform(X) leaks every validation fold's mean/variance into training folds — wrap both inside a Pipeline",
+        "cross_val_score requires a Pandas DataFrame",
+        "scaler must be fitted on y instead of X"
+      ],
+      "correctIndex": 1,
+      "explanation": "Wrapping StandardScaler + estimator in make_pipeline() ensures scaling is refit freshly inside each CV fold.",
+      "wrongOptionExplanations": {
+        "0": "5-fold CV is standard and valid.",
+        "2": "NumPy arrays work seamlessly with cross_val_score.",
+        "3": "Feature scalers transform input matrix X, not classification labels y."
+      }
+    },
+    {
+      "id": "q-6",
+      "difficulty": "expert",
+      "type": "conceptual",
+      "question": "How do you verify whether applying Conditional Probability genuinely improved your production ML system?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "Check if training loss decreased by at least 1%",
+        "Measure statistically consistent improvement on a leak-free held-out/time-split validation metric aligned with business cost",
+        "Count whether the code has more lines",
+        "Ensure training accuracy equals 100%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Only leak-free held-out validation on the true task metric (e.g., PR-AUC, RMSE, calibration) proves genuine gain.",
+      "wrongOptionExplanations": {
+        "0": "Lower training loss alone often signals overfitting.",
+        "2": "Code length has no correlation with model quality.",
+        "3": "100% training accuracy is frequently a red flag for memorization."
+      }
+    }
+  ]
+}

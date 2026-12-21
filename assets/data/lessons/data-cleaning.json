@@ -1,0 +1,325 @@
+{
+  "id": "data-cleaning",
+  "slug": "data-cleaning",
+  "moduleId": "data-preparation",
+  "moduleNumber": 4,
+  "moduleTitle": "Data Preparation",
+  "parentTopic": null,
+  "title": "Data Cleaning",
+  "subtitle": "Deep offline guide to Data Cleaning inside Module 4: Data Preparation.",
+  "sourceUrl": "https://www.geeksforgeeks.org/data-analysis/data-cleaning-introduction/",
+  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "depth": 1,
+  "estimatedMinutes": 12,
+  "difficulty": "beginner",
+  "tags": [
+    "data-cleaning",
+    "data-preparation",
+    "module-4"
+  ],
+  "prerequisites": [],
+  "coreIntuition": {
+    "summary": "Data cleaning is the process of preparing raw data by detecting and correcting errors so it can be effectively used for analysis. It is a foundational step in data preprocessing that ensures datasets are suitable for analytical, statistical and machine learning tasks. • Raw data is often noisy, incomplete and inconsistent which can negatively impact the...",
+    "realWorldMotivation": "Mastering Data Cleaning directly improves model reliability, debugging speed, and real-world generalization across data preparation workflows.",
+    "keyPoints": [
+      "Common Data Anomalies: Data quality issues can arise from human errors, system failures or problems during data collection and integration. Some of the most...",
+      "1. Assess Data Quality: The first step in data cleaning is to assess the quality of your data. This involves checking for: • Missing Values: Identify any blank or...",
+      "2. Remove Irrelevant Data: Removing irrelevant or duplicate data ensures the dataset is clean, accurate and meaningful, preventing skewed analysis and improving..."
+    ],
+    "mentalModel": "Treat Data Cleaning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics."
+  },
+  "mathematicalFoundation": {
+    "derivation": "In Data Cleaning, we formalize the objective and invariance properties over training samples (x^(i), y^(i)) so every transformation or estimation step is numerically stable and optimizes out-of-sample generalization.",
+    "formulas": [
+      {
+        "label": "Z-Score & Min-Max Feature Scaling",
+        "latex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+        "explanation": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Always fit on train split only."
+      }
+    ],
+    "notation": [
+      {
+        "symbol": "\\mathbf{X}",
+        "meaning": "Input feature matrix (m samples x d features)"
+      },
+      {
+        "symbol": "\\mathbf{y}",
+        "meaning": "Target vector (when supervised)"
+      },
+      {
+        "symbol": "\\mathcal{L}",
+        "meaning": "Objective or evaluation loss function"
+      }
+    ]
+  },
+  "workedExamples": {
+    "walkthrough": "Hands-on walkthrough illustrating Data Cleaning first with transparent NumPy array operations and then using idiomatic scikit-learn tooling.",
+    "numpyFromScratch": {
+      "title": "Data Cleaning — From-Scratch NumPy",
+      "language": "python",
+      "code": "import numpy as np\n\nx = np.array([10.0, 12.0, np.nan, 14.0, 100.0])\n# Median imputation + IQR outlier clipping\nmed = np.nanmedian(x)\nx_imp = np.where(np.isnan(x), med, x)\nq1, q3 = np.percentile(x_imp, [25, 75])\niqr = q3 - q1\nx_clean = np.clip(x_imp, q1 - 1.5*iqr, q3 + 1.5*iqr)\nprint('Cleaned:', np.round(x_clean, 2).tolist())",
+      "expectedOutput": "Cleaned: [10.0, 12.0, 13.0, 14.0, 17.0]",
+      "explanation": "Demonstrates the core numerical mechanics behind Data Cleaning with zero black-box abstractions."
+    },
+    "scikitLearn": {
+      "title": "Data Cleaning — Scikit-Learn Production Pattern",
+      "language": "python",
+      "code": "import numpy as np\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import RobustScaler\nfrom sklearn.pipeline import make_pipeline\n\nX_tr = np.array([[10.0], [12.0], [np.nan], [14.0], [100.0]])\nprep = make_pipeline(SimpleImputer(strategy='median'), RobustScaler())\nprint('Preprocessed:', np.round(prep.fit_transform(X_tr).ravel(), 2).tolist())",
+      "expectedOutput": "Preprocessed: [-1.5, -0.5, 0.0, 0.5, 43.5]",
+      "explanation": "Shows how to integrate Data Cleaning safely inside a leak-free scikit-learn workflow."
+    }
+  },
+  "practicalGuide": {
+    "assumptions": [
+      "Training and evaluation data share a consistent feature schema and distribution for Data Cleaning.",
+      "All data-dependent statistics are fitted strictly on training folds before touching validation/test data."
+    ],
+    "edgeCases": [
+      "Missing values (NaN), infinite values, or constant zero-variance columns can break naive computations.",
+      "Small sample sizes or severe class imbalance can produce noisy estimates unless regularized or stratified."
+    ],
+    "commonPitfalls": [
+      "Computing statistics across the full dataset prior to train/test splitting (data leakage).",
+      "Evaluating only training performance without checking held-out generalization metrics."
+    ],
+    "hyperparameters": [
+      {
+        "name": "random_state",
+        "role": "Controls stochastic reproducibility",
+        "typicalValues": "42 (fixed integer)",
+        "tuningTip": "Always seed splits and stochastic estimators so experiments are reproducible."
+      },
+      {
+        "name": "regularization / complexity",
+        "role": "Balances bias vs. variance",
+        "typicalValues": "Log-spaced grid via CV",
+        "tuningTip": "Tune strictly with cross-validation on the training partition."
+      }
+    ],
+    "whenToUse": [
+      "When your data preparation pipeline needs a structured, reproducible approach to Data Cleaning.",
+      "When you want a fast, debuggable baseline with clear diagnostics."
+    ],
+    "whenToAvoid": [
+      "When problem assumptions are severely violated without prior diagnostics or preprocessing.",
+      "When simpler heuristics or domain rules already achieve higher reliability at lower cost."
+    ]
+  },
+  "algorithmProfile": {
+    "isComparableAlgorithm": false,
+    "category": "Data Preparation",
+    "timeComplexityTrain": "O(n d)",
+    "timeComplexityPredict": "O(d)",
+    "spaceComplexity": "O(d)",
+    "handlesNonLinearity": false,
+    "requiresFeatureScaling": "Context-dependent",
+    "robustToOutliers": false,
+    "interpretability": "High",
+    "pros": [
+      "Foundational building block in Data Preparation",
+      "Fast & transparent"
+    ],
+    "cons": [
+      "Must be validated on held-out data"
+    ],
+    "bestUseCases": [
+      "Data Preparation pipelines"
+    ]
+  },
+  "sourceDigest": {
+    "extractedSections": [
+      {
+        "heading": "Overview",
+        "summary": "Data cleaning is the process of preparing raw data by detecting and correcting errors so it can be effectively used for analysis. It is a foundational step in data preprocessing that ensures datasets are suitable for analytical, statistical and machine learning tasks. • Raw data is often noisy, incomplete and inconsistent which can negatively impact the accuracy of the model. • Clean datasets are also important in EDA (Exploratory Data Analysis), which enhances the..."
+      },
+      {
+        "heading": "Common Data Anomalies",
+        "summary": "Data quality issues can arise from human errors, system failures or problems during data collection and integration. Some of the most common data quality challenges include: • Missing values: Incomplete records can reduce statistical power and introduce bias into analysis. • Duplicate records: Repeated entries may overrepresent certain observations resulting in skewed outcomes. • Incorrect data types: Mismatched formats, such as text stored in numeric fields can cause..."
+      },
+      {
+        "heading": "1. Assess Data Quality",
+        "summary": "The first step in data cleaning is to assess the quality of your data. This involves checking for: • Missing Values: Identify any blank or null values in the dataset. Missing values can be due to various reasons such as incomplete data collection, data entry errors or data loss during transmission. • Incorrect Values: Check for values that are outside the expected range or are inconsistent with the data type. • Inconsistencies in Data Format: Verify that the data format is..."
+      },
+      {
+        "heading": "2. Remove Irrelevant Data",
+        "summary": "Removing irrelevant or duplicate data ensures the dataset is clean, accurate and meaningful, preventing skewed analysis and improving overall quality. • Identify duplicate entries using techniques like sorting, grouping or hashing. • Remove duplicate records to ensure each data point is unique and correctly represented. • Detect redundant observations that do not add new information to the dataset. • Eliminate variables or columns that are irrelevant to the analysis and do..."
+      },
+      {
+        "heading": "3. Fix Structural Errors",
+        "summary": "Structural errors occur when data formats, naming conventions or variable types are inconsistent which can affect analysis accuracy. Correcting these issues ensures uniform and reliable data representation. • Standardize data formats to maintain consistency in dates, times and other data types across the dataset. • Correct naming inconsistencies in column names, variable names or labels to ensure clarity and uniformity. • Ensure consistent data representation such as using..."
+      },
+      {
+        "heading": "4. Handle Missing Data",
+        "summary": "Missing data can introduce bias and reduce the reliability of analysis. Properly addressing missing values helps maintain the integrity of your dataset. • Impute missing values using statistical methods such as mean, median or mode to fill gaps. • Remove records with missing values when the missing data is extensive or cannot be accurately imputed. • Apply advanced imputation techniques like regression, k-nearest neighbors or decision trees to estimate missing values. The..."
+      },
+      {
+        "heading": "5. Normalize Data",
+        "summary": "Data normalization organizes the dataset to reduce redundancy and ensure consistency making it easier to manage and analyze. • Split data into multiple tables, with each table storing specific types of information. • Ensure consistency across the dataset to support efficient querying and accurate analysis."
+      },
+      {
+        "heading": "6. Identify and Manage Outliers",
+        "summary": "Outliers are data points that deviate significantly from the rest of the dataset and can affect analysis accuracy. Properly handling them ensures more reliable insights. • Remove outliers that result from errors or are not representative of the population. • Transform extreme but valid outliers to reduce their impact on the analysis."
+      }
+    ],
+    "subArticles": [
+      {
+        "title": "K-Nearest Neighbor(KNN) Algorithm",
+        "slug": "k-nearest-neighbor-knn-algorithm",
+        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/k-nearest-neighbours/"
+      },
+      {
+        "title": "Decision Tree in Machine Learning",
+        "slug": "decision-tree-in-machine-learning",
+        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/decision-tree-introduction-example/"
+      }
+    ]
+  },
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "front": "What is the core purpose of Data Cleaning in Data Preparation?",
+      "back": "Data cleaning is the process of preparing raw data by detecting and correcting errors so it can be effectively used for analysis. It is a foundational step in data preprocessing that ensures datasets are suitable for analytical,...",
+      "latex": null
+    },
+    {
+      "id": "fc-2",
+      "front": "Key formula associated with Data Cleaning (Z-Score & Min-Max Feature Scaling)",
+      "back": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Always fit on train split only.",
+      "latex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
+    },
+    {
+      "id": "fc-3",
+      "front": "What is the #1 pitfall to avoid when applying Data Cleaning?",
+      "back": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "latex": null
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q-1",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "Within Data Preparation, what is the primary objective of Data Cleaning?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Data Cleaning systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Data Cleaning strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      }
+    },
+    {
+      "id": "q-2",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "When integrating Data Cleaning into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      }
+    },
+    {
+      "id": "q-3",
+      "difficulty": "intermediate",
+      "type": "math",
+      "question": "In the core equation for Z-Score & Min-Max Feature Scaling, why is empirical validation paired with complexity control?",
+      "codeSnippet": null,
+      "latex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      }
+    },
+    {
+      "id": "q-4",
+      "difficulty": "intermediate",
+      "type": "code",
+      "question": "Predict the output of this vectorized NumPy check:",
+      "codeSnippet": "import numpy as np\na = np.array([2.0, 4.0, 6.0, 8.0])\nz = (a - a.mean()) / a.std()\nprint(round(float(z.mean()), 4), round(float(z.std()), 4))",
+      "latex": null,
+      "options": [
+        "5.0 2.2361",
+        "0.0 1.0",
+        "1.0 0.0",
+        "0.0 4.0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtracting the mean centers the array to 0.0; dividing by std rescales standard deviation to 1.0.",
+      "wrongOptionExplanations": {
+        "0": "5.0 and 2.2361 are the original unstandardized mean and std.",
+        "2": "Mean becomes 0.0 and std becomes 1.0, not reversed.",
+        "3": "Dividing by std yields unit variance (1.0), not 4.0."
+      }
+    },
+    {
+      "id": "q-5",
+      "difficulty": "expert",
+      "type": "code",
+      "question": "Spot the subtle bug in this cross-validation workflow:",
+      "codeSnippet": "X_proc = scaler.fit_transform(X)\nscores = cross_val_score(model, X_proc, y, cv=5)",
+      "latex": null,
+      "options": [
+        "cv=5 is invalid in scikit-learn",
+        "scaler.fit_transform(X) leaks every validation fold's mean/variance into training folds — wrap both inside a Pipeline",
+        "cross_val_score requires a Pandas DataFrame",
+        "scaler must be fitted on y instead of X"
+      ],
+      "correctIndex": 1,
+      "explanation": "Wrapping StandardScaler + estimator in make_pipeline() ensures scaling is refit freshly inside each CV fold.",
+      "wrongOptionExplanations": {
+        "0": "5-fold CV is standard and valid.",
+        "2": "NumPy arrays work seamlessly with cross_val_score.",
+        "3": "Feature scalers transform input matrix X, not classification labels y."
+      }
+    },
+    {
+      "id": "q-6",
+      "difficulty": "expert",
+      "type": "conceptual",
+      "question": "How do you verify whether applying Data Cleaning genuinely improved your production ML system?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "Check if training loss decreased by at least 1%",
+        "Measure statistically consistent improvement on a leak-free held-out/time-split validation metric aligned with business cost",
+        "Count whether the code has more lines",
+        "Ensure training accuracy equals 100%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Only leak-free held-out validation on the true task metric (e.g., PR-AUC, RMSE, calibration) proves genuine gain.",
+      "wrongOptionExplanations": {
+        "0": "Lower training loss alone often signals overfitting.",
+        "2": "Code length has no correlation with model quality.",
+        "3": "100% training accuracy is frequently a red flag for memorization."
+      }
+    }
+  ]
+}

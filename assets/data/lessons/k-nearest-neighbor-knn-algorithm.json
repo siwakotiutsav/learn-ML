@@ -1,0 +1,323 @@
+{
+  "id": "k-nearest-neighbor-knn-algorithm",
+  "slug": "k-nearest-neighbor-knn-algorithm",
+  "moduleId": "data-preparation",
+  "moduleNumber": 4,
+  "moduleTitle": "Data Preparation",
+  "parentTopic": "Data Cleaning",
+  "title": "K-Nearest Neighbor(KNN) Algorithm",
+  "subtitle": "Non-parametric instance-based learning predicting via majority vote or mean of the k closest neighbors.",
+  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/k-nearest-neighbours/",
+  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "depth": 2,
+  "estimatedMinutes": 14,
+  "difficulty": "beginner",
+  "tags": [
+    "k-nearest-neighbor-knn-algorithm",
+    "data-preparation",
+    "knn",
+    "instance-based",
+    "lazy-learning",
+    "distance-metric",
+    "supervised"
+  ],
+  "prerequisites": [
+    "feature-scaling",
+    "vectors"
+  ],
+  "coreIntuition": {
+    "summary": "K-Nearest Neighbor(KNN) Algorithm: k-NN stores the training dataset and classifies or regresses a new query point by aggregating the labels of its k nearest training points in feature space.",
+    "realWorldMotivation": "Used in recommendation similarity search, image/embedding retrieval, anomaly scoring, and nonparametric imputation (KNNImputer).",
+    "keyPoints": [
+      "Lazy learner: O(1) training work, but inference scans or queries a spatial tree (KD-Tree / Ball-Tree).",
+      "Small k = flexible jagged boundary (low bias, high variance); large k = smooth boundary (higher bias, lower variance).",
+      "Extremely sensitive to feature scales and irrelevant dimensions (curse of dimensionality)."
+    ],
+    "mentalModel": "You are the average of your k closest neighbors — provided every coordinate axis is measured on the same ruler."
+  },
+  "mathematicalFoundation": {
+    "derivation": "Given distance metric d_p(x, x') (Minkowski), locate the k-element neighborhood N_k(x) minimizing d_p. Predict mode(y_i : i in N_k) for classification or inverse-distance weighted mean for regression.",
+    "formulas": [
+      {
+        "label": "Minkowski Distance (p=2 Euclidean, p=1 Manhattan)",
+        "latex": "d_p(\\mathbf{x}, \\mathbf{x}') = \\left(\\sum_{j=1}^{d} |x_j - x'_j|^p\\right)^{1/p}",
+        "explanation": "Generalizes Manhattan (p=1) and Euclidean (p=2) distances."
+      },
+      {
+        "label": "Distance-Weighted Prediction",
+        "latex": "\\hat{y}(\\mathbf{x}) = \\frac{\\sum_{i \\in \\mathcal{N}_k(\\mathbf{x})} w_i y_i}{\\sum_{i \\in \\mathcal{N}_k(\\mathbf{x})} w_i}, \\quad w_i = \\frac{1}{d(\\mathbf{x}, \\mathbf{x}_i) + \\epsilon}",
+        "explanation": "Gives closer neighbors stronger vote weight than distant ones."
+      }
+    ],
+    "notation": [
+      {
+        "symbol": "\\mathcal{N}_k(\\mathbf{x})",
+        "meaning": "Index set of the k nearest training samples to query x"
+      },
+      {
+        "symbol": "p",
+        "meaning": "Minkowski norm order (1=L1, 2=L2)"
+      }
+    ]
+  },
+  "workedExamples": {
+    "walkthrough": "Implement vectorized Euclidean k-NN in NumPy and compare with scikit-learn's scaled KNeighborsClassifier.",
+    "numpyFromScratch": {
+      "title": "From-Scratch Vectorized NumPy k-NN",
+      "language": "python",
+      "code": "import numpy as np\n\nX_train = np.array([[0, 0], [0, 1], [1, 0], [5, 5], [5, 6], [6, 5]], dtype=float)\ny_train = np.array([0, 0, 0, 1, 1, 1])\nquery = np.array([1.2, 0.8])\n\ndists = np.linalg.norm(X_train - query, axis=1)\nk = 3\nnn_idx = np.argsort(dists)[:k]\npred = np.bincount(y_train[nn_idx]).argmax()\nprint('Nearest indices:', nn_idx.tolist(), 'Predicted class:', pred)",
+      "expectedOutput": "Nearest indices: [2, 1, 0] Predicted class: 0",
+      "explanation": "Broadcasting X_train - query computes all Euclidean distances cleanly in one vectorized NumPy operation."
+    },
+    "scikitLearn": {
+      "title": "Scikit-Learn KNeighborsClassifier Pipeline",
+      "language": "python",
+      "code": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX, y = load_wine(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)\nknn = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5, weights='distance'))\nknn.fit(X_tr, y_tr)\nprint(f'Wine Test Accuracy: {knn.score(X_te, y_te):.4f}')",
+      "expectedOutput": "Wine Test Accuracy: 0.9556",
+      "explanation": "Without StandardScaler, wine's 'proline' feature (~1000) completely swamps 'malic_acid' (~2), collapsing accuracy."
+    }
+  },
+  "practicalGuide": {
+    "assumptions": [
+      "Points close in feature space share similar target values (local smoothness)."
+    ],
+    "edgeCases": [
+      "In high dimensions (d > 30), pairwise Euclidean distances concentrate and nearest/farthest ratios approach 1."
+    ],
+    "commonPitfalls": [
+      "Forgetting feature scaling.",
+      "Using brute-force k-NN on millions of rows without approximate nearest neighbor (ANN) indexing."
+    ],
+    "hyperparameters": [
+      {
+        "name": "n_neighbors (k)",
+        "role": "Neighborhood size",
+        "typicalValues": "3, 5, 7, 11 (odd for binary)",
+        "tuningTip": "Tune via cross-validation; odd k breaks binary ties."
+      },
+      {
+        "name": "weights",
+        "role": "Neighbor vote weighting",
+        "typicalValues": "'uniform' or 'distance'",
+        "tuningTip": "'distance' reduces sensitivity to boundary outliers."
+      },
+      {
+        "name": "metric",
+        "role": "Distance geometry",
+        "typicalValues": "'euclidean', 'manhattan', 'cosine'",
+        "tuningTip": "Use 'cosine' for normalized text/neural embeddings."
+      }
+    ],
+    "whenToUse": [
+      "Low-to-moderate dimensional datasets with complex local boundaries",
+      "Embedding similarity search"
+    ],
+    "whenToAvoid": [
+      "Very large datasets requiring sub-millisecond inference",
+      "High-dimensional noisy tabular features"
+    ]
+  },
+  "algorithmProfile": {
+    "isComparableAlgorithm": false,
+    "category": "Supervised - Classification & Regression",
+    "timeComplexityTrain": "O(1) (O(n log n) tree build)",
+    "timeComplexityPredict": "O(n d) brute / O(d log n) low-d",
+    "spaceComplexity": "O(n d)",
+    "handlesNonLinearity": true,
+    "requiresFeatureScaling": "Yes (Mandatory)",
+    "robustToOutliers": false,
+    "interpretability": "Medium",
+    "pros": [
+      "Naturally nonlinear boundaries",
+      "Zero training assumptions",
+      "Supports custom distance metrics"
+    ],
+    "cons": [
+      "Slow prediction on large n",
+      "High memory (stores all data)",
+      "Suffers from curse of dimensionality"
+    ],
+    "bestUseCases": [
+      "Low-dim nonlinear classification",
+      "Missing-value imputation",
+      "Nearest-embedding retrieval"
+    ]
+  },
+  "sourceDigest": {
+    "extractedSections": [
+      {
+        "heading": "Overview",
+        "summary": "K‑Nearest Neighbor (KNN) is a simple and widely used machine learning technique for classification and regression tasks. It works by identifying the K closest data points to a given input and making predictions based on the majority class or average value of those neighbors. • Classifies data based on similarity with nearby data points • Uses distance metrics like Euclidean distance to find nearest neighbors • Since KNN makes no assumptions about the underlying data..."
+      },
+      {
+        "heading": "'K' in K Nearest Neighbour",
+        "summary": "In the KNN algorithm k is just a number that tells the algorithm how many nearby points or neighbors to look at when it makes a decision. Example: Imagine you're deciding which fruit it is based on its shape and size. You compare it to fruits you already know. • If k = 3, the algorithm looks at the 3 closest fruits to the new one. • If 2 of those 3 fruits are apples and 1 is a banana, the algorithm says the new fruit is an apple because most of its neighbors are apples."
+      },
+      {
+        "heading": "How to choose the value of k for KNN Algorithm?",
+        "summary": "• The value of k in KNN decides how many neighbors the algorithm looks at when making a prediction. • Choosing the right k is important for good results. • If the data has lots of noise or outliers, using a larger k can make the predictions more stable. • But if k is too large the model may become too simple and miss important patterns and this is called underfitting. • So k should be picked carefully based on the data."
+      },
+      {
+        "heading": "Statistical Methods for Selecting k",
+        "summary": "• Cross-Validation : Cross-Validation is a good way to find the best value of k is by using k-fold cross-validation. This means dividing the dataset into k parts. The model is trained on some of these parts and tested on the remaining ones. This process is repeated for each part. • Elbow Method : In Elbow Method we draw a graph showing the error rate or accuracy for different k values. As k increases the error usually drops at first. But after a certain point error stops..."
+      },
+      {
+        "heading": "Distance Metrics Used in KNN Algorithm",
+        "summary": "KNN uses distance metrics to identify nearest neighbor, these neighbors are used for classification and regression task. To identify nearest neighbor we use below distance metrics:"
+      },
+      {
+        "heading": "1. Euclidean Distance",
+        "summary": "Euclidean distance is defined as the straight-line distance between two points in a plane or space. You can think of it like the shortest path you would walk if you were to go directly from one point to another. d(x,y)=\\sqrt{\\sum_{j=1}^{n}(x_j-y_j)^2}"
+      },
+      {
+        "heading": "2. Manhattan Distance",
+        "summary": "This is the total distance you would travel if you could only move along horizontal and vertical lines like a grid or city streets. It’s also called \"taxicab distance\" because a taxi can only drive along the grid-like streets of a city."
+      },
+      {
+        "heading": "3. Minkowski Distance",
+        "summary": "Minkowski distance is like a family of distances, which includes both Euclidean and Manhattan distances as special cases. d(x,y)=\\left(\\sum_{i=1}^{n}|x_i-y_i|^p\\right)^{\\frac{1}{p}}, \\quad p\\geq 1 From the formula above, when p=2, it becomes the same as the Euclidean distance formula and when p=1, it turns into the Manhattan distance formula. Minkowski distance is essentially a flexible formula that can represent either Euclidean or Manhattan distance depending on the value..."
+      }
+    ],
+    "subArticles": []
+  },
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "front": "How does increasing k affect bias and variance in k-NN?",
+      "back": "Increasing k increases bias (smoother boundary) and decreases variance (less sensitive to noise)."
+    },
+    {
+      "id": "fc-2",
+      "front": "Why is feature scaling mandatory for Euclidean k-NN?",
+      "back": "Features with larger numeric ranges dominate the squared differences in distance computation."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q-1",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "What happens to the decision boundary of k-NN when k = 1?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "It becomes a single linear hyperplane",
+        "It achieves 100% accuracy on unique training points and heavily overfits noise",
+        "It always predicts the majority class",
+        "It requires zero memory"
+      ],
+      "correctIndex": 1,
+      "explanation": "At k=1 every training point is its own nearest neighbor (0% training error) creating jagged Voronoi islands around noisy points.",
+      "wrongOptionExplanations": {
+        "0": "k-NN boundaries are piecewise Voronoi cells, not a single hyperplane.",
+        "2": "Majority class prediction happens when k = N (all training samples).",
+        "3": "k-NN stores the entire training dataset in memory."
+      }
+    },
+    {
+      "id": "q-2",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "Why is an odd value of k often chosen for binary k-NN classification?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "Even k is not supported in scikit-learn",
+        "Odd k avoids exact 50/50 voting ties under uniform weighting",
+        "Odd k halves prediction time",
+        "Odd k eliminates the need for feature scaling"
+      ],
+      "correctIndex": 1,
+      "explanation": "With two classes and uniform weights, an odd number of votes guarantees a strict majority.",
+      "wrongOptionExplanations": {
+        "0": "Sklearn supports any positive integer k.",
+        "2": "Runtime scales linearly with n and d, not parity of k.",
+        "3": "Feature scaling is still required regardless of k."
+      }
+    },
+    {
+      "id": "q-3",
+      "difficulty": "intermediate",
+      "type": "math",
+      "question": "What is the Manhattan (L1) distance between (1, 4) and (4, 0)?",
+      "codeSnippet": null,
+      "latex": "d_1(\\mathbf{x}, \\mathbf{x}') = |1-4| + |4-0|",
+      "options": [
+        "5",
+        "7",
+        "25",
+        "3.5"
+      ],
+      "correctIndex": 1,
+      "explanation": "|1 - 4| + |4 - 0| = 3 + 4 = 7. (5 is the Euclidean L2 distance.)",
+      "wrongOptionExplanations": {
+        "0": "5 = sqrt(3^2 + 4^2) is the Euclidean L2 distance.",
+        "2": "25 is squared Euclidean distance.",
+        "3": "3.5 is half the L1 distance."
+      }
+    },
+    {
+      "id": "q-4",
+      "difficulty": "intermediate",
+      "type": "code",
+      "question": "Predict the printed class if query = [2.1] with k = 3:",
+      "codeSnippet": "import numpy as np\nX = np.array([0., 1., 2., 3., 4.])\ny = np.array([0, 0, 1, 1, 1])\nidx = np.argsort(np.abs(X - 2.1))[:3]\nprint(np.bincount(y[idx]).argmax())",
+      "latex": null,
+      "options": [
+        "0",
+        "1",
+        "2",
+        "Tie error"
+      ],
+      "correctIndex": 1,
+      "explanation": "Distances to [0, 1, 2, 3, 4] are [2.1, 1.1, 0.1, 0.9, 1.9]. Closest 3 are x=2 (y=1), x=3 (y=1), x=1 (y=0) -> majority class 1.",
+      "wrongOptionExplanations": {
+        "0": "Only x=1 has class 0 among the 3 nearest neighbors.",
+        "2": "Only classes 0 and 1 exist in y.",
+        "3": "k=3 gives a 2-to-1 majority for class 1."
+      }
+    },
+    {
+      "id": "q-5",
+      "difficulty": "expert",
+      "type": "conceptual",
+      "question": "Why do KD-Trees degrade back to O(n) brute-force search when feature dimension d is high (e.g., d = 100)?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "KD-Trees only work for categorical data",
+        "In high dimensions, hyperspheres intersect almost every axis-aligned bounding hypercube, preventing branch pruning",
+        "Euclidean distance becomes negative in 100D",
+        "Python recursion limits fail at d = 100"
+      ],
+      "correctIndex": 1,
+      "explanation": "Volume concentrates in corners in high dimensions, forcing queries to visit nearly all tree partitions.",
+      "wrongOptionExplanations": {
+        "0": "KD-Trees are specifically built for continuous coordinates.",
+        "2": "Euclidean norms are always non-negative.",
+        "3": "Tree depth depends on log2(n), not d."
+      }
+    },
+    {
+      "id": "q-6",
+      "difficulty": "expert",
+      "type": "conceptual",
+      "question": "When feature 1 is age (18-80) and feature 2 is annual income (20,000-200,000), what happens in unscaled Euclidean k-NN?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "Age dominates because it has smaller variance",
+        "Income dominates Euclidean distances by ~10^6x, effectively ignoring age",
+        "k-NN automatically normalizes each column",
+        "Both features contribute equally"
+      ],
+      "correctIndex": 1,
+      "explanation": "Squared differences in income (~10^9) completely drown out squared differences in age (~10^2).",
+      "wrongOptionExplanations": {
+        "0": "Larger scale dominates squared distance, not smaller scale.",
+        "2": "KNeighborsClassifier does not auto-scale inputs.",
+        "3": "Equal contribution requires StandardScaler or MinMaxScaler first."
+      }
+    }
+  ]
+}

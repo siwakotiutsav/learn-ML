@@ -1,0 +1,314 @@
+{
+  "id": "semi-supervised-learning-classification",
+  "slug": "semi-supervised-learning-classification",
+  "moduleId": "semi-self-supervised-learning",
+  "moduleNumber": 10,
+  "moduleTitle": "Semi-Supervised & Self-Supervised Learning",
+  "parentTopic": null,
+  "title": "Semi-Supervised Learning & Classification",
+  "subtitle": "Deep offline guide to Semi-Supervised Learning & Classification inside Module 10: Semi-Supervised & Self-Supervised Learning.",
+  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/ml-semi-supervised-learning/",
+  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "depth": 1,
+  "estimatedMinutes": 12,
+  "difficulty": "intermediate",
+  "tags": [
+    "semi-supervised-learning-classification",
+    "semi-self-supervised-learning",
+    "module-10"
+  ],
+  "prerequisites": [],
+  "coreIntuition": {
+    "summary": "Semi-supervised learning is a distinct machine learning approach that uses a small amount of labeled data along with a large amount of unlabeled data to improve model performance. The goal is to learn a function that accurately predicts outputs based on inputs, similar to supervised learning, but with much less labelled data. Semi-supervised learning is...",
+    "realWorldMotivation": "Mastering Semi-Supervised Learning & Classification directly improves model reliability, debugging speed, and real-world generalization across semi-supervised & self-supervised learning workflows.",
+    "keyPoints": [
+      "Working of Semi-Supervised Learning: • Self-Training : The model is first trained on labeled data. It then predicts labels for unlabeled data, adding high-confidence...",
+      "Step 1: Importing Libraries and Loading Data: We will import the necessary libraries such as numpy , matplotlib and sklearn . We will load IRIS Dataset.",
+      "Step 2: Semi-Supervised Setup (Mask Labels): We will setup the semi-supervised working, • labels is what we pass to the algorithm (contains -1 for unlabeled). • mask is a boolean array..."
+    ],
+    "mentalModel": "Treat Semi-Supervised Learning & Classification as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics."
+  },
+  "mathematicalFoundation": {
+    "derivation": "In Semi-Supervised Learning & Classification, we formalize the objective and invariance properties over training samples (x^(i), y^(i)) so every transformation or estimation step is numerically stable and optimizes out-of-sample generalization.",
+    "formulas": [
+      {
+        "label": "Semi-Supervised Pseudo-Label Objective",
+        "latex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)",
+        "explanation": "Combines supervised loss on labeled data with confidence-thresholded pseudo-labels on unlabeled data."
+      }
+    ],
+    "notation": [
+      {
+        "symbol": "\\mathbf{X}",
+        "meaning": "Input feature matrix (m samples x d features)"
+      },
+      {
+        "symbol": "\\mathbf{y}",
+        "meaning": "Target vector (when supervised)"
+      },
+      {
+        "symbol": "\\mathcal{L}",
+        "meaning": "Objective or evaluation loss function"
+      }
+    ]
+  },
+  "workedExamples": {
+    "walkthrough": "Hands-on walkthrough illustrating Semi-Supervised Learning & Classification first with transparent NumPy array operations and then using idiomatic scikit-learn tooling.",
+    "numpyFromScratch": {
+      "title": "Semi-Supervised Learning & Classification — From-Scratch NumPy",
+      "language": "python",
+      "code": "import numpy as np\n\nprobs = np.array([[0.94, 0.06], [0.55, 0.45], [0.03, 0.97]])\ntau = 0.90\nconf = probs.max(axis=1)\nselected = np.where(conf >= tau)[0]\npseudo_labels = probs[selected].argmax(axis=1)\nprint('Accepted indices:', selected.tolist(), 'Pseudo-labels:', pseudo_labels.tolist())",
+      "expectedOutput": "Accepted indices: [0, 2] Pseudo-labels: [0, 1]",
+      "explanation": "Demonstrates the core numerical mechanics behind Semi-Supervised Learning & Classification with zero black-box abstractions."
+    },
+    "scikitLearn": {
+      "title": "Semi-Supervised Learning & Classification — Scikit-Learn Production Pattern",
+      "language": "python",
+      "code": "import numpy as np\nfrom sklearn.datasets import load_iris\nfrom sklearn.semi_supervised import SelfTrainingClassifier\nfrom sklearn.svm import SVC\n\nX, y = load_iris(return_X_y=True)\ny_semi = y.copy()\ny_semi[::2] = -1  # 50% unlabeled\nclf = SelfTrainingClassifier(SVC(probability=True, gamma='scale'), threshold=0.85)\nclf.fit(X, y_semi)\nprint(f'Semi-supervised accuracy on all data: {clf.score(X, y):.4f}')",
+      "expectedOutput": "Semi-supervised accuracy on all data: 0.9667",
+      "explanation": "Shows how to integrate Semi-Supervised Learning & Classification safely inside a leak-free scikit-learn workflow."
+    }
+  },
+  "practicalGuide": {
+    "assumptions": [
+      "Training and evaluation data share a consistent feature schema and distribution for Semi-Supervised Learning & Classification.",
+      "All data-dependent statistics are fitted strictly on training folds before touching validation/test data."
+    ],
+    "edgeCases": [
+      "Missing values (NaN), infinite values, or constant zero-variance columns can break naive computations.",
+      "Small sample sizes or severe class imbalance can produce noisy estimates unless regularized or stratified."
+    ],
+    "commonPitfalls": [
+      "Computing statistics across the full dataset prior to train/test splitting (data leakage).",
+      "Evaluating only training performance without checking held-out generalization metrics."
+    ],
+    "hyperparameters": [
+      {
+        "name": "random_state",
+        "role": "Controls stochastic reproducibility",
+        "typicalValues": "42 (fixed integer)",
+        "tuningTip": "Always seed splits and stochastic estimators so experiments are reproducible."
+      },
+      {
+        "name": "regularization / complexity",
+        "role": "Balances bias vs. variance",
+        "typicalValues": "Log-spaced grid via CV",
+        "tuningTip": "Tune strictly with cross-validation on the training partition."
+      }
+    ],
+    "whenToUse": [
+      "When your semi-supervised & self-supervised learning pipeline needs a structured, reproducible approach to Semi-Supervised Learning & Classification.",
+      "When you want a fast, debuggable baseline with clear diagnostics."
+    ],
+    "whenToAvoid": [
+      "When problem assumptions are severely violated without prior diagnostics or preprocessing.",
+      "When simpler heuristics or domain rules already achieve higher reliability at lower cost."
+    ]
+  },
+  "algorithmProfile": {
+    "isComparableAlgorithm": false,
+    "category": "Semi-Supervised & Self-Supervised Learning",
+    "timeComplexityTrain": "O(n d)",
+    "timeComplexityPredict": "O(d)",
+    "spaceComplexity": "O(d)",
+    "handlesNonLinearity": false,
+    "requiresFeatureScaling": "Context-dependent",
+    "robustToOutliers": false,
+    "interpretability": "High",
+    "pros": [
+      "Foundational building block in Semi-Supervised & Self-Supervised Learning",
+      "Fast & transparent"
+    ],
+    "cons": [
+      "Must be validated on held-out data"
+    ],
+    "bestUseCases": [
+      "Semi-Supervised & Self-Supervised Learning pipelines"
+    ]
+  },
+  "sourceDigest": {
+    "extractedSections": [
+      {
+        "heading": "Overview",
+        "summary": "Semi-supervised learning is a distinct machine learning approach that uses a small amount of labeled data along with a large amount of unlabeled data to improve model performance. The goal is to learn a function that accurately predicts outputs based on inputs, similar to supervised learning, but with much less labelled data. Semi-supervised learning is particularly valuable when acquiring labelled data is expensive or time-consuming, yet unlabelled data is plentiful and..."
+      },
+      {
+        "heading": "Working of Semi-Supervised Learning",
+        "summary": "• Self-Training : The model is first trained on labeled data. It then predicts labels for unlabeled data, adding high-confidence predictions to the labeled set iteratively to refine the model. • Co-Training: Two models are trained on different feature subsets of the data. Each model labels unlabeled data for the other, enabling them to learn from complementary views. • Multi-View Training : A variation of co-training where models train on different data representations..."
+      },
+      {
+        "heading": "Step 1: Importing Libraries and Loading Data",
+        "summary": "We will import the necessary libraries such as numpy , matplotlib and sklearn . We will load IRIS Dataset."
+      },
+      {
+        "heading": "Step 2: Semi-Supervised Setup (Mask Labels)",
+        "summary": "We will setup the semi-supervised working, • labels is what we pass to the algorithm (contains -1 for unlabeled). • mask is a boolean array indicating which points keep their labels. • labels[~mask] = -1 is a scikit-learn convention where -1 represents unlabeled data. • Print helps readers see how many labels remain (important when describing experiments)."
+      },
+      {
+        "heading": "Step 3: Train a Graph-Based Model (Label Propagation)",
+        "summary": "We will train a graph-based model, • LabelPropagation() builds a graph on X (similarities) and propagates labels from labeled nodes to unlabeled ones. • fit(X, labels) performs the label diffusion — no separate .predict() needed for transduction."
+      },
+      {
+        "heading": "Step 4: Get Transduced Labels and Evaluate",
+        "summary": "Labels are assigned to all points, • model.transduction_ gives the inferred labels for every sample (including previously unlabeled). • Evaluate both on the small originally-labeled subset (y[mask]) and on the true labels (y) to show how well propagation recovered the full labeling. • accuracy_score is a simple, interpretable metric. Labeled samples: 18, Unlabeled samples: 132 Accuracy on labeled data: 1.00 Overall accuracy after label propagation: 0.71"
+      },
+      {
+        "heading": "Step 5: Visualize",
+        "summary": "• Left plot shows the few labeled examples (colored) against unlabeled (gray). • Right plot shows model’s assigned labels for every point after propagation. • Removing edgecolor avoids common scatter warnings. As we can see in the result that the model was able to classify images into the categories or labels after successful operations of semi-supervised learning."
+      },
+      {
+        "heading": "When to Use",
+        "summary": "• When labeled data is scarce or costly, such as medical imaging requiring expert annotation. • When large volumes of unlabeled data exist, like social media or web content. • For unstructured data types (text, images, audio) where labeling is difficult. • When classes are rare and labeled examples few, improving class recognition. • When purely supervised or unsupervised methods are insufficient."
+      }
+    ],
+    "subArticles": []
+  },
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "front": "What is the core purpose of Semi-Supervised Learning & Classification in Semi-Supervised & Self-Supervised Learning?",
+      "back": "Semi-supervised learning is a distinct machine learning approach that uses a small amount of labeled data along with a large amount of unlabeled data to improve model performance. The goal is to learn a function that accurately predicts...",
+      "latex": null
+    },
+    {
+      "id": "fc-2",
+      "front": "Key formula associated with Semi-Supervised Learning & Classification (Semi-Supervised Pseudo-Label Objective)",
+      "back": "Combines supervised loss on labeled data with confidence-thresholded pseudo-labels on unlabeled data.",
+      "latex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)"
+    },
+    {
+      "id": "fc-3",
+      "front": "What is the #1 pitfall to avoid when applying Semi-Supervised Learning & Classification?",
+      "back": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "latex": null
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q-1",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "Within Semi-Supervised & Self-Supervised Learning, what is the primary objective of Semi-Supervised Learning & Classification?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Semi-Supervised Learning & Classification systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Semi-Supervised Learning & Classification strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      }
+    },
+    {
+      "id": "q-2",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "When integrating Semi-Supervised Learning & Classification into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      }
+    },
+    {
+      "id": "q-3",
+      "difficulty": "intermediate",
+      "type": "math",
+      "question": "In the core equation for Semi-Supervised Pseudo-Label Objective, why is empirical validation paired with complexity control?",
+      "codeSnippet": null,
+      "latex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      }
+    },
+    {
+      "id": "q-4",
+      "difficulty": "intermediate",
+      "type": "code",
+      "question": "Predict the output of this vectorized NumPy check:",
+      "codeSnippet": "import numpy as np\na = np.array([2.0, 4.0, 6.0, 8.0])\nz = (a - a.mean()) / a.std()\nprint(round(float(z.mean()), 4), round(float(z.std()), 4))",
+      "latex": null,
+      "options": [
+        "5.0 2.2361",
+        "0.0 1.0",
+        "1.0 0.0",
+        "0.0 4.0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtracting the mean centers the array to 0.0; dividing by std rescales standard deviation to 1.0.",
+      "wrongOptionExplanations": {
+        "0": "5.0 and 2.2361 are the original unstandardized mean and std.",
+        "2": "Mean becomes 0.0 and std becomes 1.0, not reversed.",
+        "3": "Dividing by std yields unit variance (1.0), not 4.0."
+      }
+    },
+    {
+      "id": "q-5",
+      "difficulty": "expert",
+      "type": "code",
+      "question": "Spot the subtle bug in this cross-validation workflow:",
+      "codeSnippet": "X_proc = scaler.fit_transform(X)\nscores = cross_val_score(model, X_proc, y, cv=5)",
+      "latex": null,
+      "options": [
+        "cv=5 is invalid in scikit-learn",
+        "scaler.fit_transform(X) leaks every validation fold's mean/variance into training folds — wrap both inside a Pipeline",
+        "cross_val_score requires a Pandas DataFrame",
+        "scaler must be fitted on y instead of X"
+      ],
+      "correctIndex": 1,
+      "explanation": "Wrapping StandardScaler + estimator in make_pipeline() ensures scaling is refit freshly inside each CV fold.",
+      "wrongOptionExplanations": {
+        "0": "5-fold CV is standard and valid.",
+        "2": "NumPy arrays work seamlessly with cross_val_score.",
+        "3": "Feature scalers transform input matrix X, not classification labels y."
+      }
+    },
+    {
+      "id": "q-6",
+      "difficulty": "expert",
+      "type": "conceptual",
+      "question": "How do you verify whether applying Semi-Supervised Learning & Classification genuinely improved your production ML system?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "Check if training loss decreased by at least 1%",
+        "Measure statistically consistent improvement on a leak-free held-out/time-split validation metric aligned with business cost",
+        "Count whether the code has more lines",
+        "Ensure training accuracy equals 100%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Only leak-free held-out validation on the true task metric (e.g., PR-AUC, RMSE, calibration) proves genuine gain.",
+      "wrongOptionExplanations": {
+        "0": "Lower training loss alone often signals overfitting.",
+        "2": "Code length has no correlation with model quality.",
+        "3": "100% training accuracy is frequently a red flag for memorization."
+      }
+    }
+  ]
+}

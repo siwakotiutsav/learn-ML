@@ -1,0 +1,320 @@
+{
+  "id": "gaussian-naive-bayes",
+  "slug": "gaussian-naive-bayes",
+  "moduleId": "supervised-learning",
+  "moduleNumber": 6,
+  "moduleTitle": "Supervised Learning",
+  "parentTopic": "Naïve Bayes Classifier",
+  "title": "Gaussian Naive Bayes",
+  "subtitle": "Fast generative probabilistic classification applying Bayes' theorem with conditional feature independence.",
+  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/gaussian-naive-bayes/",
+  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "depth": 2,
+  "estimatedMinutes": 14,
+  "difficulty": "beginner",
+  "tags": [
+    "gaussian-naive-bayes",
+    "supervised-learning",
+    "naive-bayes",
+    "bayes-theorem",
+    "generative",
+    "laplace-smoothing",
+    "nlp"
+  ],
+  "prerequisites": [
+    "bayes-theorem",
+    "conditional-probability"
+  ],
+  "coreIntuition": {
+    "summary": "Gaussian Naive Bayes: Naïve Bayes predicts the class with highest posterior probability P(y|x) by multiplying the class prior P(y) by the product of individual feature likelihoods P(x_j|y).",
+    "realWorldMotivation": "Industry classic for ultra-fast spam filtering, document/sentiment categorization, and real-time streaming classification with tiny memory.",
+    "keyPoints": [
+      "Gaussian NB assumes continuous features follow class-conditional normal distributions.",
+      "Multinomial NB models word counts / TF-IDF frequencies; Bernoulli NB models binary feature presence.",
+      "Laplace/Lidstone smoothing prevents zero probabilities for unseen words."
+    ],
+    "mentalModel": "Each feature casts an independent log-likelihood vote for each class, added on top of the prior baseline odds."
+  },
+  "mathematicalFoundation": {
+    "derivation": "Applying Bayes' theorem P(y|x) proportional to P(y) P(x|y) and assuming conditional independence P(x_1..x_d|y) = prod_j P(x_j|y), we maximize the sum of log-probabilities to prevent floating-point underflow.",
+    "formulas": [
+      {
+        "label": "MAP Decision Rule (Log Space)",
+        "latex": "\\hat{y} = \\arg\\max_{c} \\left[\\log P(y=c) + \\sum_{j=1}^{d} \\log P(x_j \\mid y=c)\\right]",
+        "explanation": "Summing log-probabilities prevents numerical underflow when multiplying hundreds of small likelihoods."
+      },
+      {
+        "label": "Gaussian Likelihood",
+        "latex": "P(x_j \\mid y=c) = \\frac{1}{\\sqrt{2\\pi \\sigma_{c,j}^2}} \\exp\\left(-\\frac{(x_j - \\mu_{c,j})^2}{2\\sigma_{c,j}^2}\\right)",
+        "explanation": "Used by GaussianNB for continuous real-valued features."
+      },
+      {
+        "label": "Laplace / Lidstone Smoothing (Multinomial)",
+        "latex": "P(w_j \\mid c) = \\frac{\\text{count}(w_j, c) + \\alpha}{\\sum_{k=1}^{V} \\text{count}(w_k, c) + \\alpha V}",
+        "explanation": "Adds pseudocount alpha > 0 so unseen vocabulary tokens never zero out the entire posterior."
+      }
+    ],
+    "notation": [
+      {
+        "symbol": "\\alpha",
+        "meaning": "Smoothing pseudocount (alpha=1 is Laplace smoothing)"
+      },
+      {
+        "symbol": "V",
+        "meaning": "Vocabulary size (number of features)"
+      }
+    ]
+  },
+  "workedExamples": {
+    "walkthrough": "Implement Gaussian Naïve Bayes from scratch in NumPy and MultinomialNB text classification in scikit-learn.",
+    "numpyFromScratch": {
+      "title": "From-Scratch NumPy Gaussian Naïve Bayes",
+      "language": "python",
+      "code": "import numpy as np\n\nX = np.array([[1.0, 2.0], [1.2, 1.8], [0.9, 2.1], [5.0, 5.2], [5.3, 4.9], [4.8, 5.1]])\ny = np.array([0, 0, 0, 1, 1, 1])\nclasses = np.unique(y)\nparams = {}\nfor c in classes:\n    Xc = X[y == c]\n    params[c] = (len(Xc)/len(y), Xc.mean(axis=0), Xc.var(axis=0) + 1e-9)\n\nq = np.array([4.9, 5.0])\nlog_post = []\nfor c in classes:\n    prior, mu, var = params[c]\n    ll = -0.5 * np.sum(np.log(2*np.pi*var) + ((q - mu)**2)/var)\n    log_post.append(np.log(prior) + ll)\nprint('Predicted class:', classes[np.argmax(log_post)])",
+      "expectedOutput": "Predicted class: 1",
+      "explanation": "Adding var_smoothing (1e-9) prevents division by zero on zero-variance features."
+    },
+    "scikitLearn": {
+      "title": "Scikit-Learn MultinomialNB for Text",
+      "language": "python",
+      "code": "from sklearn.feature_extraction.text import CountVectorizer\nfrom sklearn.naive_bayes import MultinomialNB\nfrom sklearn.pipeline import make_pipeline\n\ndocs = ['win free prize now', 'claim cash bonus', 'project meeting tomorrow', 'review quarterly report']\nlabels = [1, 1, 0, 0]\nclf = make_pipeline(CountVectorizer(), MultinomialNB(alpha=1.0))\nclf.fit(docs, labels)\nprint('Spam pred:', clf.predict(['free cash prize'])[0], 'Work pred:', clf.predict(['tomorrow report'])[0])",
+      "expectedOutput": "Spam pred: 1 Work pred: 0",
+      "explanation": "MultinomialNB with Laplace smoothing alpha=1.0 handles unseen words cleanly in a single O(n d) pass."
+    }
+  },
+  "practicalGuide": {
+    "assumptions": [
+      "Features are conditionally independent given the class label."
+    ],
+    "edgeCases": [
+      "Zero-frequency features without smoothing multiply the entire posterior to 0."
+    ],
+    "commonPitfalls": [
+      "Using GaussianNB on sparse bag-of-words counts instead of MultinomialNB/ComplementNB.",
+      "Treating raw Naïve Bayes posteriors as calibrated probabilities when features are correlated."
+    ],
+    "hyperparameters": [
+      {
+        "name": "alpha",
+        "role": "Additive smoothing (Multinomial/Bernoulli)",
+        "typicalValues": "0.1, 0.5, 1.0",
+        "tuningTip": "Smaller alpha works better on very large vocabularies."
+      },
+      {
+        "name": "var_smoothing",
+        "role": "Variance floor in GaussianNB",
+        "typicalValues": "1e-9",
+        "tuningTip": "Increase slightly if features have near-zero variance."
+      }
+    ],
+    "whenToUse": [
+      "High-dimensional sparse text classification",
+      "Ultra-fast online/streaming training with small data"
+    ],
+    "whenToAvoid": [
+      "When calibrated probabilities are critical and features are strongly correlated"
+    ]
+  },
+  "algorithmProfile": {
+    "isComparableAlgorithm": false,
+    "category": "Supervised - Classification",
+    "timeComplexityTrain": "O(n d)",
+    "timeComplexityPredict": "O(c d)",
+    "spaceComplexity": "O(c d)",
+    "handlesNonLinearity": true,
+    "requiresFeatureScaling": "No",
+    "robustToOutliers": false,
+    "interpretability": "High",
+    "pros": [
+      "Single-pass O(n d) training",
+      "Excels on high-dim sparse text",
+      "Works well with small datasets"
+    ],
+    "cons": [
+      "Strong independence assumption",
+      "Overconfident uncalibrated probabilities"
+    ],
+    "bestUseCases": [
+      "Spam filtering",
+      "News/document categorization",
+      "Fast real-time baselines"
+    ]
+  },
+  "sourceDigest": {
+    "extractedSections": [
+      {
+        "heading": "Overview",
+        "summary": "Gaussian Naive Bayes is a type of Naive Bayes method working on continuous attributes and the data features that follows Gaussian distribution throughout the dataset. This “naive” assumption simplifies calculations and makes the model fast and efficient. • It is widely used because it performs well even with small datasets and is easy to implement and interpret. • Works well with continuous numerical features • Fast, simple, and effective for classification problems •..."
+      },
+      {
+        "heading": "Mathematics",
+        "summary": "Gaussian Naive Bayes assumes that the likelihood (P( x_i|y )) follows the Gaussian Distribution for each x_i within y_k . Therefore, P(x_i|y) = \\frac{1}{\\sigma \\sqrt{2\\pi}} e^{-\\frac{(x - \\mu)^2}{2\\sigma^2}} • x_i is the feature value, • \\mu is the mean of the feature values for a given class y_k , • \\sigma is the standard deviation of the feature values for that class, • \\pi is a constant (approximately 3.14159), • e is the base of the natural logarithm. To classify each..."
+      },
+      {
+        "heading": "Why Gaussian Naive Bayes Works Well for Continuous Data?",
+        "summary": "Gaussian Naive Bayes is effective for continuous data because it assumes each feature follows a Gaussian (normal) distribution. When this assumption holds true the algorithm performs well. For example, in tasks like medical diagnosis or predicting house prices, where features such as age, income or measurements follow a normal distribution, Gaussian Naive Bayes can make accurate predictions."
+      },
+      {
+        "heading": "Practical Example",
+        "summary": "To understand how Gaussian Naive Bayes works here's a simple binary classification problem using one feature: petal length. We want to classify a new sample with petal length = 1.6 cm ."
+      },
+      {
+        "heading": "1. Separate by Class",
+        "summary": "• Class 0: [1.4, 1.3, 1.5] • Class 1: [4.5, 4.7, 4.6]"
+      },
+      {
+        "heading": "2. Calculate Mean and Variance",
+        "summary": "• \\mu_0 = \\frac{1.4 + 1.3 + 1.5}{3} = 1.4 • \\sigma_0^2 = \\frac{(1.4 - 1.4)^2 + (1.3 - 1.4)^2 + (1.5 - 1.4)^2}{3} = 0.0067 • \\mu_1 = \\frac{4.5 + 4.7 + 4.6}{3} = 4.6 • \\sigma_1^2 = \\frac{(4.5 - 4.6)^2 + (4.7 - 4.6)^2 + (4.6 - 4.6)^2}{3} = 0.0067"
+      },
+      {
+        "heading": "3. Gaussian Likelihood",
+        "summary": "P(x|\\mu, \\sigma^2) = \\frac{1}{\\sqrt{2\\pi\\sigma^2}} \\cdot e^{-\\frac{(x - \\mu)^2}{2\\sigma^2}} • P(1.6 | C=0) \\approx \\frac{1}{\\sqrt{2\\pi \\cdot 0.0067}} \\cdot e^{-\\frac{(1.6 - 1.4)^2}{2 \\cdot 0.0067}} \\approx 0.247 • P(1.6 | C=1) \\approx \\frac{1}{\\sqrt{2\\pi \\cdot 0.0067}} \\cdot e^{-\\frac{(1.6 - 4.6)^2}{2 \\cdot 0.0067}} \\approx 0"
+      },
+      {
+        "heading": "4. Multiply by Class Priors",
+        "summary": "• P(C=0|x) \\propto 0.247 \\cdot 0.5 = 0.1235 • P(C=1|x) \\propto 0 \\cdot 0.5 = 0"
+      }
+    ],
+    "subArticles": []
+  },
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "front": "Why do we compute Naïve Bayes in log-space?",
+      "back": "Multiplying hundreds of small probabilities underflows float64 to 0; summing log-probabilities stays numerically stable."
+    },
+    {
+      "id": "fc-2",
+      "front": "What problem does Laplace smoothing solve?",
+      "back": "The zero-frequency problem: an unseen word in test data would otherwise make P(w|c)=0 and wipe out the entire posterior."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q-1",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "What is the 'naïve' assumption in Naïve Bayes?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "All classes have equal prior probability",
+        "All features are conditionally independent given the class label",
+        "All features follow a uniform distribution",
+        "The dataset has no missing values"
+      ],
+      "correctIndex": 1,
+      "explanation": "Naïve Bayes factors P(x_1..x_d | y) = prod P(x_j | y), assuming conditional independence given y.",
+      "wrongOptionExplanations": {
+        "0": "Class priors P(y) are estimated from observed class frequencies.",
+        "2": "Distributions can be Gaussian, Multinomial, or Bernoulli.",
+        "3": "The name refers strictly to the conditional independence assumption."
+      }
+    },
+    {
+      "id": "q-2",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "Which Naïve Bayes variant is best suited for TF-IDF / word-count text classification?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "GaussianNB",
+        "MultinomialNB",
+        "LinearRegression",
+        "DBSCAN"
+      ],
+      "correctIndex": 1,
+      "explanation": "MultinomialNB models discrete event counts / term frequencies naturally.",
+      "wrongOptionExplanations": {
+        "0": "GaussianNB assumes continuous bell-shaped features, poor for sparse word counts.",
+        "2": "LinearRegression is for continuous targets.",
+        "3": "DBSCAN is unsupervised clustering."
+      }
+    },
+    {
+      "id": "q-3",
+      "difficulty": "intermediate",
+      "type": "math",
+      "question": "In MultinomialNB with alpha=1, V=1000 words, and class c having 500 total words where word 'quantum' appeared 0 times, what is P('quantum'|c)?",
+      "codeSnippet": null,
+      "latex": "\\frac{0 + 1}{500 + 1 \\cdot 1000} = \\frac{1}{1500}",
+      "options": [
+        "0.0",
+        "1 / 1500",
+        "1 / 500",
+        "1 / 1000"
+      ],
+      "correctIndex": 1,
+      "explanation": "(0 + 1) / (500 + 1 * 1000) = 1 / 1500.",
+      "wrongOptionExplanations": {
+        "0": "Laplace smoothing prevents zero probability.",
+        "2": "Denominator must include alpha * V = 1000 so probabilities sum to 1.",
+        "3": "Denominator must also include the 500 observed word tokens."
+      }
+    },
+    {
+      "id": "q-4",
+      "difficulty": "intermediate",
+      "type": "code",
+      "question": "Predict the result of this log-posterior comparison:",
+      "codeSnippet": "import numpy as np\ns0 = np.log(0.5) + np.log(0.4) + np.log(0.5)\ns1 = np.log(0.5) + np.log(0.2) + np.log(0.8)\nprint('Class', int(s1 > s0))",
+      "latex": null,
+      "options": [
+        "Class 0",
+        "Class 1",
+        "Equal tie",
+        "Underflow to 0"
+      ],
+      "correctIndex": 0,
+      "explanation": "log(0.5) + log(0.4) + log(0.5) = log(0.10) vs log(0.5) + log(0.2) + log(0.8) = log(0.08). Class 0 wins!",
+      "wrongOptionExplanations": {
+        "1": "0.5 * 0.2 * 0.8 = 0.08 < 0.10.",
+        "2": "0.10 != 0.08.",
+        "3": "Log-space addition completely prevents underflow."
+      }
+    },
+    {
+      "id": "q-5",
+      "difficulty": "expert",
+      "type": "conceptual",
+      "question": "Why can Naïve Bayes still achieve strong classification accuracy even when features are strongly correlated?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "Correlation cancels out in Gaussian distributions",
+        "Classification only needs the argmax class ranking to be right, even if posterior probabilities are distorted toward 0/1",
+        "Sklearn automatically decorrelates features via PCA",
+        "Laplace smoothing removes feature correlation"
+      ],
+      "correctIndex": 1,
+      "explanation": "Double-counting correlated evidence pushes probabilities toward extremes, yet often preserves which class has the highest score.",
+      "wrongOptionExplanations": {
+        "0": "Correlation does not cancel in GaussianNB.",
+        "2": "Naïve Bayes does not run PCA internally.",
+        "3": "Laplace smoothing only adjusts count floors."
+      }
+    },
+    {
+      "id": "q-6",
+      "difficulty": "expert",
+      "type": "conceptual",
+      "question": "What is the key difference between MultinomialNB and BernoulliNB for text?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "BernoulliNB ignores word absence",
+        "BernoulliNB explicitly penalizes absent vocabulary words via (1 - P(w|c)) and ignores word frequency > 1",
+        "MultinomialNB only works on binary features",
+        "BernoulliNB cannot use Laplace smoothing"
+      ],
+      "correctIndex": 1,
+      "explanation": "BernoulliNB uses binary indicators (present/absent) and includes (1 - p) factors for every absent word.",
+      "wrongOptionExplanations": {
+        "0": "MultinomialNB ignores absent words; BernoulliNB explicitly models them.",
+        "2": "MultinomialNB models integer counts/frequencies.",
+        "3": "Both support alpha smoothing."
+      }
+    }
+  ]
+}

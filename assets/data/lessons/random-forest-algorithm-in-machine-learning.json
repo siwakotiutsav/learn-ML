@@ -1,0 +1,324 @@
+{
+  "id": "random-forest-algorithm-in-machine-learning",
+  "slug": "random-forest-algorithm-in-machine-learning",
+  "moduleId": "supervised-learning",
+  "moduleNumber": 6,
+  "moduleTitle": "Supervised Learning",
+  "parentTopic": "Ensemble Learning Overview",
+  "title": "Random Forest Algorithm in Machine Learning",
+  "subtitle": "Bagging ensemble of decorrelated Decision Trees reducing variance via bootstrap sampling and feature subsampling.",
+  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/random-forest-algorithm-in-machine-learning/",
+  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "depth": 2,
+  "estimatedMinutes": 16,
+  "difficulty": "intermediate",
+  "tags": [
+    "random-forest-algorithm-in-machine-learning",
+    "supervised-learning",
+    "random-forest",
+    "bagging",
+    "ensemble",
+    "oob",
+    "supervised"
+  ],
+  "prerequisites": [
+    "decision-tree",
+    "bagging-and-boosting"
+  ],
+  "coreIntuition": {
+    "summary": "Random Forest Algorithm in Machine Learning: Random Forest trains hundreds of deep Decision Trees on bootstrap samples while restricting each split to a random subset of features, then averages their predictions.",
+    "realWorldMotivation": "One of the most reliable off-the-shelf tabular models requiring minimal preprocessing, providing built-in out-of-bag (OOB) validation and feature importances.",
+    "keyPoints": [
+      "Bootstrap sampling (bagging) + random feature subsampling (max_features) decorrelates trees.",
+      "Variance of an average of B trees with pairwise correlation rho is rho*sigma^2 + ((1-rho)/B)*sigma^2.",
+      "Out-Of-Bag (OOB) samples (~36.8% per tree) act as a free internal validation set."
+    ],
+    "mentalModel": "A diverse committee of specialists who each saw slightly different cases and clues makes far fewer erratic mistakes than any single overconfident expert."
+  },
+  "mathematicalFoundation": {
+    "derivation": "Averaging B identically distributed trees with variance sigma^2 and pairwise correlation rho yields Var(mean) = rho*sigma^2 + (1-rho)*sigma^2/B. Feature subsampling shrinks rho, unlocking much greater variance reduction than pure bagging alone.",
+    "formulas": [
+      {
+        "label": "Ensemble Variance Reduction",
+        "latex": "\\operatorname{Var}\\!\\left(\\frac{1}{B}\\sum_{b=1}^{B} T_b(\\mathbf{x})\\right) = \\rho\\sigma^2 + \\frac{1 - \\rho}{B}\\sigma^2",
+        "explanation": "Shows why lowering inter-tree correlation rho (via max_features) is critical even as B -> infinity."
+      },
+      {
+        "label": "Out-Of-Bag Probability",
+        "latex": "P(\\text{sample } i \\notin \\text{bootstrap}_b) = \\left(1 - \\frac{1}{n}\\right)^n \\xrightarrow{n \\to \\infty} e^{-1} \\approx 0.368",
+        "explanation": "Roughly 36.8% of training samples are omitted from any given bootstrap tree."
+      }
+    ],
+    "notation": [
+      {
+        "symbol": "B",
+        "meaning": "Number of trees (n_estimators)"
+      },
+      {
+        "symbol": "\\rho",
+        "meaning": "Average pairwise correlation between trees"
+      }
+    ]
+  },
+  "workedExamples": {
+    "walkthrough": "Simulate bootstrap aggregation variance reduction in NumPy and train a RandomForestClassifier with OOB score in scikit-learn.",
+    "numpyFromScratch": {
+      "title": "From-Scratch Bootstrap OOB Ratio & Bagging Demo",
+      "language": "python",
+      "code": "import numpy as np\n\nrng = np.random.default_rng(7)\nn = 1000\noob_fracs = []\nfor _ in range(200):\n    sample_idx = rng.integers(0, n, size=n)\n    oob = n - len(np.unique(sample_idx))\n    oob_fracs.append(oob / n)\nprint(f'Empirical OOB fraction: {np.mean(oob_fracs):.4f} (Theory 1/e = {np.exp(-1):.4f})')",
+      "expectedOutput": "Empirical OOB fraction: 0.3678 (Theory 1/e = 0.3679)",
+      "explanation": "Each bootstrap draw leaves out ~36.8% of rows, which evaluate that tree without needing a separate validation split."
+    },
+    "scikitLearn": {
+      "title": "Scikit-Learn RandomForestClassifier with OOB Score",
+      "language": "python",
+      "code": "from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\n\nX, y = load_breast_cancer(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)\nrf = RandomForestClassifier(n_estimators=200, max_features='sqrt', oob_score=True, random_state=42, n_jobs=-1)\nrf.fit(X_tr, y_tr)\nprint(f'OOB={rf.oob_score_:.4f}, Test={rf.score(X_te, y_te):.4f}')",
+      "expectedOutput": "OOB=0.9560, Test=0.9561",
+      "explanation": "OOB score closely tracks unseen test accuracy while n_jobs=-1 parallelizes all trees across CPU cores."
+    }
+  },
+  "practicalGuide": {
+    "assumptions": [
+      "No linearity or scaling assumptions."
+    ],
+    "edgeCases": [
+      "High-cardinality categorical features get inflated MDI (impurity) feature importance; prefer permutation_importance."
+    ],
+    "commonPitfalls": [
+      "Expecting Random Forest Regressor to extrapolate trends beyond training target range.",
+      "Deploying huge unpruned forests to memory-constrained edge devices."
+    ],
+    "hyperparameters": [
+      {
+        "name": "n_estimators",
+        "role": "Number of trees",
+        "typicalValues": "100 to 500",
+        "tuningTip": "More trees never overfit; they only reduce variance until plateauing."
+      },
+      {
+        "name": "max_features",
+        "role": "Features sampled per split",
+        "typicalValues": "'sqrt' (clf), 1.0 or 0.33 (reg)",
+        "tuningTip": "Smaller values decorrelate trees further."
+      },
+      {
+        "name": "min_samples_leaf",
+        "role": "Leaf size floor",
+        "typicalValues": "1 to 10",
+        "tuningTip": "Raising to 3-5 shrinks model size and smooths noisy targets."
+      }
+    ],
+    "whenToUse": [
+      "Strong out-of-the-box tabular baseline",
+      "Noisy nonlinear features with mixed scales"
+    ],
+    "whenToAvoid": [
+      "Ultra-low-latency / tiny-RAM embedded inference",
+      "Time-series trend extrapolation"
+    ]
+  },
+  "algorithmProfile": {
+    "isComparableAlgorithm": false,
+    "category": "Supervised - Ensemble",
+    "timeComplexityTrain": "O(B n d' log n) parallel",
+    "timeComplexityPredict": "O(B * depth)",
+    "spaceComplexity": "O(B * nodes)",
+    "handlesNonLinearity": true,
+    "requiresFeatureScaling": "No",
+    "robustToOutliers": true,
+    "interpretability": "Medium (Feature Importances / SHAP)",
+    "pros": [
+      "Low variance, rarely overfits with more trees",
+      "Trivially parallelizable",
+      "Free OOB validation"
+    ],
+    "cons": [
+      "Large model memory footprint",
+      "Slower inference than linear models",
+      "No regression extrapolation"
+    ],
+    "bestUseCases": [
+      "Tabular classification & regression",
+      "Feature importance screening",
+      "Robust nonlinear baselines"
+    ]
+  },
+  "sourceDigest": {
+    "extractedSections": [
+      {
+        "heading": "Overview",
+        "summary": "Random Forest is a machine learning algorithm that uses many decision trees to make better predictions. Each tree looks at different random parts of the data and their results are combined by voting for classification or averaging for regression which makes it as ensemble learning technique. This helps in improving accuracy and reducing errors."
+      },
+      {
+        "heading": "Working of Random Forest Algorithm",
+        "summary": "• Create Many Decision Trees: The algorithm makes many decision trees each using a random part of the data. So every tree is a bit different. • Pick Random Features: When building each tree it doesn’t look at all the features (columns) at once. It picks a few at random to decide how to split the data. This helps the trees stay different from each other. • Each Tree Makes a Prediction: Every tree gives its own answer or prediction based on what it learned from its part of the..."
+      },
+      {
+        "heading": "Key Features of Random Forest",
+        "summary": "• Handles Missing Data: Works only after preprocessing , as most implementations like Scikit-learn do not support missing values directly. • Shows Feature Importance: It tells you which features (columns) are most useful for making predictions which helps you understand your data better. • Works Well with Big and Complex Data: It can handle large datasets with many features without slowing down or losing accuracy. • Used for Different Tasks: You can use it for both..."
+      },
+      {
+        "heading": "Assumptions of Random Forest",
+        "summary": "• Each tree makes its own decisions : Every tree in the forest makes its own predictions without relying on others. • Random parts of the data are used : Each tree is built using random samples and features to reduce mistakes. • Enough data is needed : Sufficient data ensures the trees are different and learn unique patterns and variety. • Different predictions improve accuracy : Combining the predictions from different trees leads to a more accurate final result."
+      },
+      {
+        "heading": "Implementing Random Forest for Classification Tasks",
+        "summary": "Here we will predict survival rate of a person in titanic. You can download dataset from here . • Import libraries like pandas and scikit learn . • Load the Titanic dataset. • Remove rows with missing target values ('Survived'). • Select features like class, sex, age, etc and convert 'Sex' to numbers. • Fill missing age values with the median. • Split the data into training and testing sets, then train a Random Forest model. • Predict on test data, check accuracy and print a..."
+      },
+      {
+        "heading": "Implementing Random Forest for Regression Tasks",
+        "summary": "We will do house price prediction here. • Load the California housing dataset and create a DataFrame with features and target. • Separate the features and the target variable. • Split the data into training and testing sets (80% train, 20% test). • Initialize and train a Random Forest Regressor using the training data. • Predict house values on test data and evaluate using MSE and R² score. • Print a sample prediction and compare it with the actual value. We evaluated the..."
+      },
+      {
+        "heading": "Advantages",
+        "summary": "• Random Forest provides very accurate predictions even with large datasets. • Random Forest can perform well after handling missing data through preprocessing techniques like imputation. • It doesn’t require normalization or standardization on dataset. • When we combine multiple decision trees it reduces the risk of overfitting of the model."
+      },
+      {
+        "heading": "Limitations",
+        "summary": "• It can be computationally expensive especially with a large number of trees. • It’s harder to interpret the model compared to simpler models like decision trees."
+      }
+    ],
+    "subArticles": []
+  },
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "front": "What are the two sources of randomness in Random Forest?",
+      "back": "1) Bootstrap sampling of rows (bagging), and 2) Random subsampling of features (max_features) at each node split."
+    },
+    {
+      "id": "fc-2",
+      "front": "What fraction of samples are Out-Of-Bag (OOB) for each bootstrap tree?",
+      "back": "Approximately 1/e ≈ 36.8%.",
+      "latex": "(1 - 1/n)^n \\to e^{-1} \\approx 0.368"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q-1",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "How does Random Forest primarily improve over a single deep Decision Tree?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "By reducing bias to zero",
+        "By reducing variance through averaging decorrelated bootstrap trees",
+        "By converting splits into linear regressions",
+        "By eliminating the need for training labels"
+      ],
+      "correctIndex": 1,
+      "explanation": "Single deep trees have low bias and high variance; Random Forest averages many decorrelated trees to slash variance.",
+      "wrongOptionExplanations": {
+        "0": "Single deep trees already have very low bias.",
+        "2": "Each base learner is still a standard decision tree.",
+        "3": "Random Forest is supervised and requires labels."
+      }
+    },
+    {
+      "id": "q-2",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "Why does Random Forest restrict each split to a random subset of features (max_features)?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "To prevent one dominant feature from making every tree look nearly identical (reduces inter-tree correlation rho)",
+        "Because decision trees can only read 3 features",
+        "To make the algorithm linearly separable",
+        "To enable extrapolation"
+      ],
+      "correctIndex": 0,
+      "explanation": "Without feature subsampling, strong predictors dominate top splits across all bootstrap trees, keeping rho high.",
+      "wrongOptionExplanations": {
+        "1": "Decision trees can inspect arbitrarily many features.",
+        "2": "Trees remain axis-aligned nonlinear partitions.",
+        "3": "Feature subsampling does not enable regression extrapolation."
+      }
+    },
+    {
+      "id": "q-3",
+      "difficulty": "intermediate",
+      "type": "math",
+      "question": "As the number of trees B approaches infinity in a Random Forest, what does the ensemble variance converge to?",
+      "codeSnippet": null,
+      "latex": "\\lim_{B\\to\\infty}\\left(\\rho\\sigma^2 + \\frac{1-\\rho}{B}\\sigma^2\\right) = \\rho\\sigma^2",
+      "options": [
+        "0",
+        "rho * sigma^2",
+        "sigma^2",
+        "B * sigma^2"
+      ],
+      "correctIndex": 1,
+      "explanation": "In rho*sigma^2 + ((1-rho)/B)*sigma^2, the second term vanishes as B -> infinity, leaving the correlation floor rho*sigma^2.",
+      "wrongOptionExplanations": {
+        "0": "Variance reaches 0 only if trees were completely uncorrelated (rho = 0).",
+        "2": "sigma^2 is the variance of a single tree.",
+        "3": "Averaging reduces variance, never multiplies it by B."
+      }
+    },
+    {
+      "id": "q-4",
+      "difficulty": "intermediate",
+      "type": "code",
+      "question": "Predict the majority vote ensemble prediction for sample 0:",
+      "codeSnippet": "import numpy as np\ntree_preds = np.array([1, 0, 1, 1, 0])\nprint(np.bincount(tree_preds).argmax())",
+      "latex": null,
+      "options": [
+        "0",
+        "1",
+        "0.6",
+        "Error"
+      ],
+      "correctIndex": 1,
+      "explanation": "Three trees predict 1 and two predict 0 -> majority class is 1.",
+      "wrongOptionExplanations": {
+        "0": "Class 0 only got 2 of 5 votes.",
+        "2": "bincount.argmax() returns the integer class label, not the mean.",
+        "3": "Valid NumPy integer array indexing."
+      }
+    },
+    {
+      "id": "q-5",
+      "difficulty": "expert",
+      "type": "conceptual",
+      "question": "Why can scikit-learn's default `feature_importances_` (MDI) mislead you on a dataset with a random unique ID column?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "MDI ignores numerical features",
+        "High-cardinality features offer many split points that spuriously reduce training impurity even when pure noise",
+        "MDI only measures test set accuracy",
+        "Random Forest drops ID columns automatically"
+      ],
+      "correctIndex": 1,
+      "explanation": "Impurity-based importance is biased toward high-cardinality continuous/ID features; use permutation_importance on validation data instead.",
+      "wrongOptionExplanations": {
+        "0": "MDI works on numerical features (and actually favors them).",
+        "2": "MDI is computed strictly on training splits.",
+        "3": "Random Forest does not auto-detect ID columns."
+      }
+    },
+    {
+      "id": "q-6",
+      "difficulty": "expert",
+      "type": "conceptual",
+      "question": "True or False: Increasing `n_estimators` from 200 to 2,000 in a Random Forest causes severe overfitting.",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "True — more trees always memorize more noise",
+        "False — averaging more identically distributed trees reduces variance without increasing overfitting, though compute cost grows linearly",
+        "True — OOB error diverges after 500 trees",
+        "False — because Random Forest uses early stopping automatically"
+      ],
+      "correctIndex": 1,
+      "explanation": "Unlike sequential boosting, bagging averages independent trees so generalization error converges smoothly as B grows.",
+      "wrongOptionExplanations": {
+        "0": "That applies to boosting rounds without shrinkage, not bagging.",
+        "2": "OOB error plateaus smoothly rather than diverging.",
+        "3": "Random Forest trains all n_estimators trees without early stopping."
+      }
+    }
+  ]
+}

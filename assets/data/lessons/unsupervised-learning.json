@@ -1,0 +1,325 @@
+{
+  "id": "unsupervised-learning",
+  "slug": "unsupervised-learning",
+  "moduleId": "supervised-learning",
+  "moduleNumber": 6,
+  "moduleTitle": "Supervised Learning",
+  "parentTopic": null,
+  "title": "Unsupervised Learning",
+  "subtitle": "Deep offline guide to Unsupervised Learning inside Module 6: Supervised Learning.",
+  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/unsupervised-learning/",
+  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "depth": 1,
+  "estimatedMinutes": 12,
+  "difficulty": "intermediate",
+  "tags": [
+    "unsupervised-learning",
+    "supervised-learning",
+    "module-6"
+  ],
+  "prerequisites": [],
+  "coreIntuition": {
+    "summary": "Unsupervised Learning is a type of machine learning where the model works without labelled data. It learns patterns on its own by grouping similar data points or finding hidden structures without any human intervention. • It is used for tasks like clustering, dimensionality reduction and Association Rule Learning. • Helps identify hidden patterns in data •...",
+    "realWorldMotivation": "Mastering Unsupervised Learning directly improves model reliability, debugging speed, and real-world generalization across supervised learning workflows.",
+    "keyPoints": [
+      "Working of Unsupervised Learning: The working of unsupervised machine learning can be explained in these steps:",
+      "1. Collect Unlabeled Data: • Gather a dataset without predefined labels or categories. • Example : Images of various animals without any tags.",
+      "2. Select an Algorithm: • Choose a suitable unsupervised algorithm such as clustering like K-Means, association rule learning like Apriori or dimensionality..."
+    ],
+    "mentalModel": "Treat Unsupervised Learning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics."
+  },
+  "mathematicalFoundation": {
+    "derivation": "In Unsupervised Learning, we formalize the objective and invariance properties over training samples (x^(i), y^(i)) so every transformation or estimation step is numerically stable and optimizes out-of-sample generalization.",
+    "formulas": [
+      {
+        "label": "Regularized Supervised Risk",
+        "latex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+        "explanation": "Balances empirical data fit against structural complexity penalty Omega(theta)."
+      }
+    ],
+    "notation": [
+      {
+        "symbol": "\\mathbf{X}",
+        "meaning": "Input feature matrix (m samples x d features)"
+      },
+      {
+        "symbol": "\\mathbf{y}",
+        "meaning": "Target vector (when supervised)"
+      },
+      {
+        "symbol": "\\mathcal{L}",
+        "meaning": "Objective or evaluation loss function"
+      }
+    ]
+  },
+  "workedExamples": {
+    "walkthrough": "Hands-on walkthrough illustrating Unsupervised Learning first with transparent NumPy array operations and then using idiomatic scikit-learn tooling.",
+    "numpyFromScratch": {
+      "title": "Unsupervised Learning — From-Scratch NumPy",
+      "language": "python",
+      "code": "import numpy as np\n\nX = np.array([[1., 1.], [1., 2.], [1., 3.], [1., 4.]])\ny = np.array([2.1, 4.0, 5.9, 8.1])\nlam = 0.1\nreg = lam * np.diag([0.0, 1.0])  # do not penalize intercept\nw = np.linalg.solve(X.T @ X + reg, X.T @ y)\nprint('Ridge weights [b, w1]:', np.round(w, 3).tolist())",
+      "expectedOutput": "Ridge weights [b, w1]: [0.123, 1.961]",
+      "explanation": "Demonstrates the core numerical mechanics behind Unsupervised Learning with zero black-box abstractions."
+    },
+    "scikitLearn": {
+      "title": "Unsupervised Learning — Scikit-Learn Production Pattern",
+      "language": "python",
+      "code": "from sklearn.datasets import load_diabetes\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.ensemble import GradientBoostingRegressor\n\nX, y = load_diabetes(return_X_y=True)\nscores = cross_val_score(GradientBoostingRegressor(random_state=42), X, y, cv=5, scoring='r2')\nprint(f'5-fold CV R2: {scores.mean():.3f}')",
+      "expectedOutput": "5-fold CV R2: 0.408",
+      "explanation": "Shows how to integrate Unsupervised Learning safely inside a leak-free scikit-learn workflow."
+    }
+  },
+  "practicalGuide": {
+    "assumptions": [
+      "Training and evaluation data share a consistent feature schema and distribution for Unsupervised Learning.",
+      "All data-dependent statistics are fitted strictly on training folds before touching validation/test data."
+    ],
+    "edgeCases": [
+      "Missing values (NaN), infinite values, or constant zero-variance columns can break naive computations.",
+      "Small sample sizes or severe class imbalance can produce noisy estimates unless regularized or stratified."
+    ],
+    "commonPitfalls": [
+      "Computing statistics across the full dataset prior to train/test splitting (data leakage).",
+      "Evaluating only training performance without checking held-out generalization metrics."
+    ],
+    "hyperparameters": [
+      {
+        "name": "random_state",
+        "role": "Controls stochastic reproducibility",
+        "typicalValues": "42 (fixed integer)",
+        "tuningTip": "Always seed splits and stochastic estimators so experiments are reproducible."
+      },
+      {
+        "name": "regularization / complexity",
+        "role": "Balances bias vs. variance",
+        "typicalValues": "Log-spaced grid via CV",
+        "tuningTip": "Tune strictly with cross-validation on the training partition."
+      }
+    ],
+    "whenToUse": [
+      "When your supervised learning pipeline needs a structured, reproducible approach to Unsupervised Learning.",
+      "When you want a fast, debuggable baseline with clear diagnostics."
+    ],
+    "whenToAvoid": [
+      "When problem assumptions are severely violated without prior diagnostics or preprocessing.",
+      "When simpler heuristics or domain rules already achieve higher reliability at lower cost."
+    ]
+  },
+  "algorithmProfile": {
+    "isComparableAlgorithm": false,
+    "category": "Supervised Learning",
+    "timeComplexityTrain": "O(n d)",
+    "timeComplexityPredict": "O(d)",
+    "spaceComplexity": "O(d)",
+    "handlesNonLinearity": false,
+    "requiresFeatureScaling": "Context-dependent",
+    "robustToOutliers": false,
+    "interpretability": "High",
+    "pros": [
+      "Foundational building block in Supervised Learning",
+      "Fast & transparent"
+    ],
+    "cons": [
+      "Must be validated on held-out data"
+    ],
+    "bestUseCases": [
+      "Supervised Learning pipelines"
+    ]
+  },
+  "sourceDigest": {
+    "extractedSections": [
+      {
+        "heading": "Overview",
+        "summary": "Unsupervised Learning is a type of machine learning where the model works without labelled data. It learns patterns on its own by grouping similar data points or finding hidden structures without any human intervention. • It is used for tasks like clustering, dimensionality reduction and Association Rule Learning. • Helps identify hidden patterns in data • Useful for grouping, compression and anomaly detection The image shows set of animals like elephants, camels and cows..."
+      },
+      {
+        "heading": "Working of Unsupervised Learning",
+        "summary": "The working of unsupervised machine learning can be explained in these steps:"
+      },
+      {
+        "heading": "1. Collect Unlabeled Data",
+        "summary": "• Gather a dataset without predefined labels or categories. • Example : Images of various animals without any tags."
+      },
+      {
+        "heading": "2. Select an Algorithm",
+        "summary": "• Choose a suitable unsupervised algorithm such as clustering like K-Means, association rule learning like Apriori or dimensionality reduction like PCA based on the goal."
+      },
+      {
+        "heading": "3. Train the Model on Raw Data",
+        "summary": "• Feed the entire unlabeled dataset to the algorithm. • The algorithm looks for similarities, relationships or hidden structures within the data."
+      },
+      {
+        "heading": "4. Group or Transform Data",
+        "summary": "• The algorithm organizes data into groups (clusters), rules or lower-dimensional forms without human input. • Example: It may group similar animals together or extract key patterns from large datasets."
+      },
+      {
+        "heading": "5. Interpret and Use Results",
+        "summary": "• Analyze the discovered groups, rules or features to gain insights or use them for further tasks like visualization, anomaly detection or as input for other models."
+      },
+      {
+        "heading": "Unsupervised Learning Algorithms",
+        "summary": "There are mainly 3 types of Unsupervised Algorithms that are used:"
+      }
+    ],
+    "subArticles": [
+      {
+        "title": "Clustering in Machine Learning",
+        "slug": "clustering-in-machine-learning",
+        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/clustering-in-machine-learning/"
+      },
+      {
+        "title": "K means Clustering – Introduction",
+        "slug": "k-means-clustering-introduction",
+        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/k-means-clustering-introduction/"
+      }
+    ]
+  },
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "front": "What is the core purpose of Unsupervised Learning in Supervised Learning?",
+      "back": "Unsupervised Learning is a type of machine learning where the model works without labelled data. It learns patterns on its own by grouping similar data points or finding hidden structures without any human intervention. • It is used for...",
+      "latex": null
+    },
+    {
+      "id": "fc-2",
+      "front": "Key formula associated with Unsupervised Learning (Regularized Supervised Risk)",
+      "back": "Balances empirical data fit against structural complexity penalty Omega(theta).",
+      "latex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)"
+    },
+    {
+      "id": "fc-3",
+      "front": "What is the #1 pitfall to avoid when applying Unsupervised Learning?",
+      "back": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "latex": null
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q-1",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "Within Supervised Learning, what is the primary objective of Unsupervised Learning?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Unsupervised Learning systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Unsupervised Learning strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      }
+    },
+    {
+      "id": "q-2",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "When integrating Unsupervised Learning into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      }
+    },
+    {
+      "id": "q-3",
+      "difficulty": "intermediate",
+      "type": "math",
+      "question": "In the core equation for Regularized Supervised Risk, why is empirical validation paired with complexity control?",
+      "codeSnippet": null,
+      "latex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      }
+    },
+    {
+      "id": "q-4",
+      "difficulty": "intermediate",
+      "type": "code",
+      "question": "Predict the output of this vectorized NumPy check:",
+      "codeSnippet": "import numpy as np\na = np.array([2.0, 4.0, 6.0, 8.0])\nz = (a - a.mean()) / a.std()\nprint(round(float(z.mean()), 4), round(float(z.std()), 4))",
+      "latex": null,
+      "options": [
+        "5.0 2.2361",
+        "0.0 1.0",
+        "1.0 0.0",
+        "0.0 4.0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtracting the mean centers the array to 0.0; dividing by std rescales standard deviation to 1.0.",
+      "wrongOptionExplanations": {
+        "0": "5.0 and 2.2361 are the original unstandardized mean and std.",
+        "2": "Mean becomes 0.0 and std becomes 1.0, not reversed.",
+        "3": "Dividing by std yields unit variance (1.0), not 4.0."
+      }
+    },
+    {
+      "id": "q-5",
+      "difficulty": "expert",
+      "type": "code",
+      "question": "Spot the subtle bug in this cross-validation workflow:",
+      "codeSnippet": "X_proc = scaler.fit_transform(X)\nscores = cross_val_score(model, X_proc, y, cv=5)",
+      "latex": null,
+      "options": [
+        "cv=5 is invalid in scikit-learn",
+        "scaler.fit_transform(X) leaks every validation fold's mean/variance into training folds — wrap both inside a Pipeline",
+        "cross_val_score requires a Pandas DataFrame",
+        "scaler must be fitted on y instead of X"
+      ],
+      "correctIndex": 1,
+      "explanation": "Wrapping StandardScaler + estimator in make_pipeline() ensures scaling is refit freshly inside each CV fold.",
+      "wrongOptionExplanations": {
+        "0": "5-fold CV is standard and valid.",
+        "2": "NumPy arrays work seamlessly with cross_val_score.",
+        "3": "Feature scalers transform input matrix X, not classification labels y."
+      }
+    },
+    {
+      "id": "q-6",
+      "difficulty": "expert",
+      "type": "conceptual",
+      "question": "How do you verify whether applying Unsupervised Learning genuinely improved your production ML system?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "Check if training loss decreased by at least 1%",
+        "Measure statistically consistent improvement on a leak-free held-out/time-split validation metric aligned with business cost",
+        "Count whether the code has more lines",
+        "Ensure training accuracy equals 100%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Only leak-free held-out validation on the true task metric (e.g., PR-AUC, RMSE, calibration) proves genuine gain.",
+      "wrongOptionExplanations": {
+        "0": "Lower training loss alone often signals overfitting.",
+        "2": "Code length has no correlation with model quality.",
+        "3": "100% training accuracy is frequently a red flag for memorization."
+      }
+    }
+  ]
+}

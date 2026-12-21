@@ -1,0 +1,331 @@
+{
+  "id": "decision-tree-in-machine-learning",
+  "slug": "decision-tree-in-machine-learning",
+  "moduleId": "data-preparation",
+  "moduleNumber": 4,
+  "moduleTitle": "Data Preparation",
+  "parentTopic": "Data Cleaning",
+  "title": "Decision Tree in Machine Learning",
+  "subtitle": "Recursive axis-aligned partitioning optimizing impurity reduction (Gini or Entropy/Information Gain).",
+  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/decision-tree-introduction-example/",
+  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "depth": 2,
+  "estimatedMinutes": 16,
+  "difficulty": "beginner",
+  "tags": [
+    "decision-tree-in-machine-learning",
+    "data-preparation",
+    "decision-tree",
+    "cart",
+    "id3",
+    "gini",
+    "entropy",
+    "supervised"
+  ],
+  "prerequisites": [
+    "basic-probability",
+    "classification-regression-overview"
+  ],
+  "coreIntuition": {
+    "summary": "Decision Tree in Machine Learning: A Decision Tree recursively splits feature space into pure rectangular regions by asking greedy if-then threshold questions that maximize purity gain.",
+    "realWorldMotivation": "Forms the interpretable backbone of clinical decision rules, loan underwriting, and the weak learners powering Random Forests and Gradient Boosted Trees.",
+    "keyPoints": [
+      "Classification splits minimize weighted Gini impurity or Shannon Entropy (Information Gain).",
+      "Regression splits minimize weighted variance (MSE) inside child leaves.",
+      "Invariant to monotonic feature scaling — no standardization needed."
+    ],
+    "mentalModel": "Like playing '20 Questions' where every question is chosen to eliminate as much uncertainty about the answer as possible."
+  },
+  "mathematicalFoundation": {
+    "derivation": "At node t with class proportions p_k, CART evaluates every feature j and threshold s to maximize Delta I = I(t) - (n_L/n)I(t_L) - (n_R/n)I(t_R), recursing until stopping criteria (max_depth, min_samples_leaf, or pure node) are reached.",
+    "formulas": [
+      {
+        "label": "Gini Impurity",
+        "latex": "G(t) = 1 - \\sum_{k=1}^{K} p_k^2",
+        "explanation": "Probability that two randomly chosen samples from node t have different classes; 0 when pure."
+      },
+      {
+        "label": "Shannon Entropy",
+        "latex": "H(t) = -\\sum_{k=1}^{K} p_k \\log_2(p_k)",
+        "explanation": "Expected information (in bits) needed to identify the class of a sample in node t."
+      },
+      {
+        "label": "Information Gain",
+        "latex": "\\text{IG}(t, j, s) = H(t) - \\frac{n_L}{n}H(t_L) - \\frac{n_R}{n}H(t_R)",
+        "explanation": "Reduction in uncertainty achieved by splitting node t on feature j at threshold s."
+      }
+    ],
+    "notation": [
+      {
+        "symbol": "p_k",
+        "meaning": "Proportion of class k samples inside node t"
+      },
+      {
+        "symbol": "n_L, n_R",
+        "meaning": "Sample counts in left and right child nodes"
+      }
+    ]
+  },
+  "workedExamples": {
+    "walkthrough": "Compute Gini impurity and best split from scratch in NumPy, then fit a pruned DecisionTreeClassifier in scikit-learn.",
+    "numpyFromScratch": {
+      "title": "From-Scratch NumPy Gini Best-Split Finder",
+      "language": "python",
+      "code": "import numpy as np\n\ndef gini(y):\n    _, counts = np.unique(y, return_counts=True)\n    probs = counts / len(y)\n    return 1.0 - np.sum(probs ** 2)\n\nX = np.array([1.2, 2.0, 2.8, 5.1, 6.0, 7.2])\ny = np.array([0, 0, 0, 1, 1, 1])\nparent_g = gini(y)\nbest_gain, best_t = -1.0, None\nfor t in (X[:-1] + X[1:]) / 2:\n    left, right = y[X <= t], y[X > t]\n    w_g = (len(left)*gini(left) + len(right)*gini(right)) / len(y)\n    if parent_g - w_g > best_gain:\n        best_gain, best_t = parent_g - w_g, t\nprint(f'Best threshold={best_t:.2f}, Gini gain={best_gain:.3f}')",
+      "expectedOutput": "Best threshold=3.95, Gini gain=0.500",
+      "explanation": "Splitting at 3.95 produces two 100% pure children (Gini=0), yielding the maximum possible binary gain of 0.500."
+    },
+    "scikitLearn": {
+      "title": "Scikit-Learn Pruned DecisionTreeClassifier",
+      "language": "python",
+      "code": "from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\n\nX, y = load_iris(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)\ntree = DecisionTreeClassifier(criterion='gini', max_depth=3, min_samples_leaf=3, random_state=42)\ntree.fit(X_tr, y_tr)\nprint(f'Train={tree.score(X_tr, y_tr):.3f}, Test={tree.score(X_te, y_te):.3f}, Leaves={tree.get_n_leaves()}')",
+      "expectedOutput": "Train=0.964, Test=0.921, Leaves=4",
+      "explanation": "Controlling max_depth and min_samples_leaf prevents the tree from memorizing noise."
+    }
+  },
+  "practicalGuide": {
+    "assumptions": [
+      "No distributional or linearity assumptions on features.",
+      "Assumes axis-aligned hyper-rectangles can approximate the decision surface."
+    ],
+    "edgeCases": [
+      "Unpruned trees memorize training data (100% train accuracy, high test variance).",
+      "Regression trees cannot extrapolate beyond the min/max target values seen in training."
+    ],
+    "commonPitfalls": [
+      "Diagonal boundaries require deep staircase approximations.",
+      "Small perturbations in training data can completely change the root split (high variance)."
+    ],
+    "hyperparameters": [
+      {
+        "name": "max_depth",
+        "role": "Limits tree height",
+        "typicalValues": "3 to 10",
+        "tuningTip": "Primary regularizer against overfitting."
+      },
+      {
+        "name": "min_samples_leaf",
+        "role": "Minimum samples per leaf",
+        "typicalValues": "2 to 20",
+        "tuningTip": "Smooths predictions and stops tiny outlier leaves."
+      },
+      {
+        "name": "ccp_alpha",
+        "role": "Cost-complexity pruning penalty",
+        "typicalValues": "0.0 to 0.05",
+        "tuningTip": "Use cost_complexity_pruning_path() for optimal post-pruning."
+      }
+    ],
+    "whenToUse": [
+      "Need transparent human-auditable rules",
+      "Mixed nonlinear tabular features without scaling"
+    ],
+    "whenToAvoid": [
+      "Need smooth extrapolation or top predictive accuracy (use Random Forest / Gradient Boosting instead)"
+    ]
+  },
+  "algorithmProfile": {
+    "isComparableAlgorithm": false,
+    "category": "Supervised - Classification & Regression",
+    "timeComplexityTrain": "O(n d log n)",
+    "timeComplexityPredict": "O(depth)",
+    "spaceComplexity": "O(nodes)",
+    "handlesNonLinearity": true,
+    "requiresFeatureScaling": "No",
+    "robustToOutliers": true,
+    "interpretability": "High",
+    "pros": [
+      "No feature scaling needed",
+      "Captures nonlinear interactions",
+      "Highly interpretable rules"
+    ],
+    "cons": [
+      "High variance / overfits easily",
+      "Axis-aligned staircase boundaries",
+      "No extrapolation in regression"
+    ],
+    "bestUseCases": [
+      "Auditable business rules",
+      "Clinical triage",
+      "Base learners for ensembles"
+    ]
+  },
+  "sourceDigest": {
+    "extractedSections": [
+      {
+        "heading": "Overview",
+        "summary": "A decision tree is a supervised learning algorithm used for both classification and regression tasks. It has a hierarchical tree structure which consists of a root node, branches, internal nodes and leaf nodes. It works like a flowchart that helps in making step-by-step decisions, where: • Internal nodes represent attribute tests • Branches represent attribute values • Leaf nodes represent final decisions or predictions. Decision trees are widely used due to their..."
+      },
+      {
+        "heading": "How Does a Decision Tree Work",
+        "summary": "A decision tree splits the dataset based on feature values to create pure subsets ideally all items in a group belong to the same class. Each leaf node represents the final output, which can be a class label (in classification) or a continuous value (in regression). Let’s understand this with an example. Let’s consider a decision tree for predicting whether a customer will buy a product based on age, income and previous purchases: Here's how the decision tree works: First..."
+      },
+      {
+        "heading": "Tree 1: Customer Demographics",
+        "summary": "• If Yes, Proceed to the next question. • If No, \"No Purchase\" • Yes: \"Purchase\" • No: \"No Purchase\""
+      },
+      {
+        "heading": "Tree 2: Previous Purchases",
+        "summary": "• Yes: \"Purchase\" • No: \"No Purchase\" Once we have predictions from both trees, we can combine the results to make a final prediction. If Tree 1 predicts \"Purchase\" and Tree 2 predicts \"No Purchase\", the final prediction might be \"Purchase\" or \"No Purchase\" depending on the weight or confidence assigned to each tree. This can be decided based on the problem context."
+      },
+      {
+        "heading": "1. Information Gain",
+        "summary": "Information Gain tells us how useful a question (or feature) is for splitting data into groups. It measures how much the uncertainty decreases after the split. A good question will create clearer groups and the feature with the highest Information Gain is chosen to make the decision. For Example: Suppose a dataset contains information about people who bought a product (Yes) or did not buy it (No). Splitting the dataset based on age into Young and Old groups helps separate..."
+      },
+      {
+        "heading": "Decision Tree Construction using Information Gain",
+        "summary": "• Start by placing the entire training dataset at the root node. • Calculate Information Gain for each attribute and select the attribute with the highest value to split the data. • Divide the dataset into smaller subsets based on the selected attribute. • Repeat the splitting process for each subset until a stopping condition is reached. • If all instances in a node belong to the same class (Yes or No), assign that class as the node's label. • If no attributes are left to..."
+      },
+      {
+        "heading": "2. Gini Index",
+        "summary": "Gini Index measures the impurity of a dataset by calculating the probability of incorrectly classifying a randomly selected instance. It helps decision trees choose the best feature for splitting the data. • A Gini Index of 0 indicates a pure dataset where all instances belong to the same class. • A higher Gini Index indicates a mixture of different classes and greater impurity. • A split with a lower Gini Index is generally preferred because it creates purer groups. For..."
+      },
+      {
+        "heading": "3. Mean Squared Error(MSE)",
+        "summary": "Mean Squared Error (MSE) is a splitting criterion used in Decision Tree Regression. It measures the average squared difference between actual and predicted values. The decision tree selects the split that produces the lowest MSE, resulting in more accurate predictions. MSE = \\frac{1}{n} \\sum_{i=1}^{n} (y_i - \\hat{y}_i)^2 • is the actual target value. • \\(\\hat{y}_i\\) is the predicted target value. • {n} s the number of samples. Consider a dataset containing house sizes and..."
+      }
+    ],
+    "subArticles": []
+  },
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "front": "What is the maximum Gini impurity for a balanced binary node (50/50)?",
+      "back": "G = 1 - (0.5^2 + 0.5^2) = 0.5.",
+      "latex": "G = 1 - (0.5^2 + 0.5^2) = 0.5"
+    },
+    {
+      "id": "fc-2",
+      "front": "Do Decision Trees require StandardScaler?",
+      "back": "No — splits depend only on feature ordering (rank), so monotonic transformations leave splits unchanged."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q-1",
+      "difficulty": "beginner",
+      "type": "math",
+      "question": "What is the Gini impurity of a leaf containing 100% Class A samples?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "0.0",
+        "0.5",
+        "1.0",
+        "log2(1)"
+      ],
+      "correctIndex": 0,
+      "explanation": "1 - 1^2 = 0.0, representing complete purity.",
+      "wrongOptionExplanations": {
+        "1": "0.5 is the maximum impurity for a 50/50 binary split.",
+        "2": "Gini impurity is strictly < 1 for any finite K classes.",
+        "3": "log2(1) = 0 is the entropy expression, though numerically 0, Gini uses 1 - sum(p_k^2)."
+      }
+    },
+    {
+      "id": "q-2",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "Why don't Decision Trees require feature standardization?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "They automatically compute z-scores inside fit()",
+        "Splits rely only on relative rank ordering of each feature",
+        "Gini impurity divides by feature variance",
+        "Trees only work on binary features"
+      ],
+      "correctIndex": 1,
+      "explanation": "Any strictly increasing transformation preserves sorted order and yields identical split partitions.",
+      "wrongOptionExplanations": {
+        "0": "Trees never z-score inputs.",
+        "2": "Gini uses class proportions, not feature variance.",
+        "3": "Trees handle continuous numerical features via threshold splits."
+      }
+    },
+    {
+      "id": "q-3",
+      "difficulty": "intermediate",
+      "type": "conceptual",
+      "question": "What happens when a Decision Tree Regressor is asked to predict at x = 100 when training data only covered x in [0, 10]?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "It linearly extrapolates the trend",
+        "It outputs the constant mean of the rightmost leaf from x in [0, 10]",
+        "It raises a ValueError",
+        "It returns 0.0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tree leaves store constant averages; inputs beyond the training range fall into the extreme leaf and cannot extrapolate.",
+      "wrongOptionExplanations": {
+        "0": "Only linear/parametric models extrapolate linear trends.",
+        "2": "Sklearn predicts without error using the extreme leaf.",
+        "3": "It returns the leaf mean, not zero."
+      }
+    },
+    {
+      "id": "q-4",
+      "difficulty": "intermediate",
+      "type": "code",
+      "question": "Predict the Gini impurity printed by this snippet:",
+      "codeSnippet": "import numpy as np\ny = np.array([0, 0, 0, 1])\np = np.bincount(y) / len(y)\nprint(f'{1.0 - np.sum(p**2):.3f}')",
+      "latex": null,
+      "options": [
+        "0.000",
+        "0.375",
+        "0.500",
+        "0.625"
+      ],
+      "correctIndex": 1,
+      "explanation": "p = [3/4, 1/4] = [0.75, 0.25]. Gini = 1 - (0.5625 + 0.0625) = 0.375.",
+      "wrongOptionExplanations": {
+        "0": "Node is mixed (3 zeros, 1 one), so not pure.",
+        "2": "0.500 requires an equal 2/2 split.",
+        "3": "0.625 is sum(p^2), not 1 - sum(p^2)."
+      }
+    },
+    {
+      "id": "q-5",
+      "difficulty": "expert",
+      "type": "conceptual",
+      "question": "Why can greedy top-down tree induction miss the globally optimal decision tree?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "Gini impurity is non-differentiable",
+        "Optimal tree construction is NP-complete, and locally best splits may block better joint multi-step splits (e.g., XOR)",
+        "CART only supports binary classification",
+        "Pruning always removes the root split"
+      ],
+      "correctIndex": 1,
+      "explanation": "Greedy splitting picks the single best immediate feature (like failing on pure XOR where each individual feature has zero marginal gain).",
+      "wrongOptionExplanations": {
+        "0": "CART doesn't use gradient descent anyway.",
+        "2": "CART supports multiclass classification and regression.",
+        "3": "Cost-complexity pruning only removes weak subtrees."
+      }
+    },
+    {
+      "id": "q-6",
+      "difficulty": "expert",
+      "type": "code",
+      "question": "In scikit-learn, which hyperparameter performs post-pruning via weakest-link cost-complexity?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "max_features",
+        "ccp_alpha",
+        "splitter='random'",
+        "min_weight_fraction_leaf"
+      ],
+      "correctIndex": 1,
+      "explanation": "ccp_alpha > 0 prunes subtrees whose impurity improvement per leaf does not exceed alpha.",
+      "wrongOptionExplanations": {
+        "0": "max_features subsamples features per split (pre-regularization).",
+        "2": "splitter chooses split search strategy, not pruning.",
+        "3": "min_weight_fraction_leaf is a pre-pruning stopping rule."
+      }
+    }
+  ]
+}

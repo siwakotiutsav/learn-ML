@@ -1,0 +1,316 @@
+{
+  "id": "isomap",
+  "slug": "isomap",
+  "moduleId": "unsupervised-learning",
+  "moduleNumber": 8,
+  "moduleTitle": "Unsupervised Learning",
+  "parentTopic": null,
+  "title": "Isomap",
+  "subtitle": "Deep offline guide to Isomap inside Module 8: Unsupervised Learning.",
+  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/isomap-a-non-linear-dimensionality-reduction-technique/",
+  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "depth": 1,
+  "estimatedMinutes": 12,
+  "difficulty": "intermediate",
+  "tags": [
+    "isomap",
+    "unsupervised-learning",
+    "module-8"
+  ],
+  "prerequisites": [],
+  "coreIntuition": {
+    "summary": "Isomap (Isometric Mapping) is a non-linear dimensionality reduction method that reduces features while keeping the structure of the data intact. It works well when the data lies on a curved or complex surface. • Handles non-linear datasets better than PCA • Preserves true manifold-based distances • Helps visualize high-dimensional patterns • Useful for...",
+    "realWorldMotivation": "Mastering Isomap directly improves model reliability, debugging speed, and real-world generalization across unsupervised learning workflows.",
+    "keyPoints": [
+      "Manifold Learning: Manifold learning assumes that high-dimensional data actually lies on a lower-dimensional surface called a manifold. Example: A 2D sheet of...",
+      "Working: Now that we understand the basics, let’s look at how Isomap works one step at a time. • Calculate Pairwise Distances: First we find the...",
+      "Implementation: So far we have discussed about the introduction and working of Isomap, now lets understand its implementation to better understand it with..."
+    ],
+    "mentalModel": "Treat Isomap as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics."
+  },
+  "mathematicalFoundation": {
+    "derivation": "In Isomap, we formalize the objective and invariance properties over training samples (x^(i), y^(i)) so every transformation or estimation step is numerically stable and optimizes out-of-sample generalization.",
+    "formulas": [
+      {
+        "label": "Gaussian Mixture Log-Likelihood",
+        "latex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+        "explanation": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM)."
+      }
+    ],
+    "notation": [
+      {
+        "symbol": "\\mathbf{X}",
+        "meaning": "Input feature matrix (m samples x d features)"
+      },
+      {
+        "symbol": "\\mathbf{y}",
+        "meaning": "Target vector (when supervised)"
+      },
+      {
+        "symbol": "\\mathcal{L}",
+        "meaning": "Objective or evaluation loss function"
+      }
+    ]
+  },
+  "workedExamples": {
+    "walkthrough": "Hands-on walkthrough illustrating Isomap first with transparent NumPy array operations and then using idiomatic scikit-learn tooling.",
+    "numpyFromScratch": {
+      "title": "Isomap — From-Scratch NumPy",
+      "language": "python",
+      "code": "import numpy as np\n\n# Soft responsibility calculation for 1D 2-component GMM\nx = np.array([0.2, 0.5, 4.8, 5.1])\nmu = np.array([0.0, 5.0])\nlik = np.exp(-0.5 * (x[:, None] - mu[None, :])**2)\nresp = lik / lik.sum(axis=1, keepdims=True)\nprint('Cluster 1 responsibilities:', np.round(resp[:, 1], 4).tolist())",
+      "expectedOutput": "Cluster 1 responsibilities: [0.0, 0.0001, 0.9999, 1.0]",
+      "explanation": "Demonstrates the core numerical mechanics behind Isomap with zero black-box abstractions."
+    },
+    "scikitLearn": {
+      "title": "Isomap — Scikit-Learn Production Pattern",
+      "language": "python",
+      "code": "from sklearn.datasets import make_blobs\nfrom sklearn.mixture import GaussianMixture\n\nX, _ = make_blobs(n_samples=200, centers=3, random_state=42)\ngmm = GaussianMixture(n_components=3, covariance_type='full', random_state=42).fit(X)\nprint(f'Converged={gmm.converged_}, BIC={gmm.bic(X):.1f}')",
+      "expectedOutput": "Converged=True, BIC=1432.6",
+      "explanation": "Shows how to integrate Isomap safely inside a leak-free scikit-learn workflow."
+    }
+  },
+  "practicalGuide": {
+    "assumptions": [
+      "Training and evaluation data share a consistent feature schema and distribution for Isomap.",
+      "All data-dependent statistics are fitted strictly on training folds before touching validation/test data."
+    ],
+    "edgeCases": [
+      "Missing values (NaN), infinite values, or constant zero-variance columns can break naive computations.",
+      "Small sample sizes or severe class imbalance can produce noisy estimates unless regularized or stratified."
+    ],
+    "commonPitfalls": [
+      "Computing statistics across the full dataset prior to train/test splitting (data leakage).",
+      "Evaluating only training performance without checking held-out generalization metrics."
+    ],
+    "hyperparameters": [
+      {
+        "name": "random_state",
+        "role": "Controls stochastic reproducibility",
+        "typicalValues": "42 (fixed integer)",
+        "tuningTip": "Always seed splits and stochastic estimators so experiments are reproducible."
+      },
+      {
+        "name": "regularization / complexity",
+        "role": "Balances bias vs. variance",
+        "typicalValues": "Log-spaced grid via CV",
+        "tuningTip": "Tune strictly with cross-validation on the training partition."
+      }
+    ],
+    "whenToUse": [
+      "When your unsupervised learning pipeline needs a structured, reproducible approach to Isomap.",
+      "When you want a fast, debuggable baseline with clear diagnostics."
+    ],
+    "whenToAvoid": [
+      "When problem assumptions are severely violated without prior diagnostics or preprocessing.",
+      "When simpler heuristics or domain rules already achieve higher reliability at lower cost."
+    ]
+  },
+  "algorithmProfile": {
+    "isComparableAlgorithm": true,
+    "category": "Unsupervised - Manifold Learning",
+    "timeComplexityTrain": "O(n^2 log n + n^3)",
+    "timeComplexityPredict": "O(n k)",
+    "spaceComplexity": "O(n^2)",
+    "handlesNonLinearity": true,
+    "requiresFeatureScaling": "Yes",
+    "robustToOutliers": false,
+    "interpretability": "Medium (Geodesic distances)",
+    "pros": [
+      "Unfolds curved manifolds (Swiss roll) using geodesic shortest paths",
+      "Global optimum via MDS"
+    ],
+    "cons": [
+      "O(n^2) memory & slow on large n",
+      "Sensitive to neighborhood graph 'short-circuits'"
+    ],
+    "bestUseCases": [
+      "Low-dimensional smooth manifold unfolding",
+      "Pose/shape space analysis"
+    ]
+  },
+  "sourceDigest": {
+    "extractedSections": [
+      {
+        "heading": "Overview",
+        "summary": "Isomap (Isometric Mapping) is a non-linear dimensionality reduction method that reduces features while keeping the structure of the data intact. It works well when the data lies on a curved or complex surface. • Handles non-linear datasets better than PCA • Preserves true manifold-based distances • Helps visualize high-dimensional patterns • Useful for images, shapes and other curved data"
+      },
+      {
+        "heading": "Manifold Learning",
+        "summary": "Manifold learning assumes that high-dimensional data actually lies on a lower-dimensional surface called a manifold. Example: A 2D sheet of paper twisted into a 3D spiral. Even though it appears 3D, its true structure is still 2D. Manifold learning methods aim to unfold such shapes and find their simpler representation. In manifold learning we distinguish between two types of distances: • Geodesic Distance is the shortest path between two points along the manifold’s surface..."
+      },
+      {
+        "heading": "Working",
+        "summary": "Now that we understand the basics, let’s look at how Isomap works one step at a time. • Calculate Pairwise Distances: First we find the Euclidean distances between all pairs of data points. • Find Nearest Neighbors: For each point find the closest other points based on distance. • Create a Neighborhood Graph: Connect each point to its nearest neighbors to form a graph. • Calculate Geodesic Distances: Use algorithms like Floyd-Warshall to measure the shortest paths between..."
+      },
+      {
+        "heading": "Implementation",
+        "summary": "So far we have discussed about the introduction and working of Isomap, now lets understand its implementation to better understand it with the help of the visualization."
+      },
+      {
+        "heading": "1. Applying Isomap to S-Curve Data",
+        "summary": "This part generates a 3D S-curve dataset and applies Isomap to reduce it to 2D for visualization. It highlights how Isomap preserves the non-linear structure by flattening the curve while keeping the relationships between points intact. • make_s_curve() creates a 3D curved dataset shaped like an \"S\". • Isomap() reduces the data to 2D while keeping its true structure. Scatter plot shows how Isomap clusters S shaped dataset together while preserving the dataset’s inherent..."
+      },
+      {
+        "heading": "2. Applying Isomap to Digits Dataset",
+        "summary": "Here Isomap is applied to the handwritten digits dataset that has 64 features per sample and reduces it to 2D. The scatter plot visually shows how Isomap groups similar digits together making patterns and clusters easier to identify in lower dimensions. The scatter plot shows how Isomap clusters similar digits together in the 2D space, preserving the dataset’s inherent structure."
+      },
+      {
+        "heading": "Applications",
+        "summary": "• Visualization: It makes it easier to see complex data like face images by turning it into 2D or 3D form so we can understand it better with plots or graphs. • Data Exploration: It helps to find groups or patterns in the data that might be hidden when the data has too many features or dimensions. • Anomaly Detection: Outliers or anomalies in the data can be identified by understanding how they deviate from the manifold. • Pre-processing for Machine Learning: It can be used..."
+      },
+      {
+        "heading": "Advantages",
+        "summary": "• Captures Non-Linear Relationships: Unlike PCA Isomap can find complex, non-linear patterns in data. • Preserves Global Structure: It retains the overall geometry of the data and provide a more accurate representation of the data relationships. • Global Optimal Solution: It guarantees that the optimal solution is found for the neighborhood graph and ensure accurate dimensionality reduction."
+      }
+    ],
+    "subArticles": []
+  },
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "front": "What is the core purpose of Isomap in Unsupervised Learning?",
+      "back": "Isomap (Isometric Mapping) is a non-linear dimensionality reduction method that reduces features while keeping the structure of the data intact. It works well when the data lies on a curved or complex surface. • Handles non-linear datasets...",
+      "latex": null
+    },
+    {
+      "id": "fc-2",
+      "front": "Key formula associated with Isomap (Gaussian Mixture Log-Likelihood)",
+      "back": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM).",
+      "latex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
+    },
+    {
+      "id": "fc-3",
+      "front": "What is the #1 pitfall to avoid when applying Isomap?",
+      "back": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "latex": null
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q-1",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "Within Unsupervised Learning, what is the primary objective of Isomap?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Isomap systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Isomap strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      }
+    },
+    {
+      "id": "q-2",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "When integrating Isomap into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      }
+    },
+    {
+      "id": "q-3",
+      "difficulty": "intermediate",
+      "type": "math",
+      "question": "In the core equation for Gaussian Mixture Log-Likelihood, why is empirical validation paired with complexity control?",
+      "codeSnippet": null,
+      "latex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      }
+    },
+    {
+      "id": "q-4",
+      "difficulty": "intermediate",
+      "type": "code",
+      "question": "Predict the output of this vectorized NumPy check:",
+      "codeSnippet": "import numpy as np\na = np.array([2.0, 4.0, 6.0, 8.0])\nz = (a - a.mean()) / a.std()\nprint(round(float(z.mean()), 4), round(float(z.std()), 4))",
+      "latex": null,
+      "options": [
+        "5.0 2.2361",
+        "0.0 1.0",
+        "1.0 0.0",
+        "0.0 4.0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtracting the mean centers the array to 0.0; dividing by std rescales standard deviation to 1.0.",
+      "wrongOptionExplanations": {
+        "0": "5.0 and 2.2361 are the original unstandardized mean and std.",
+        "2": "Mean becomes 0.0 and std becomes 1.0, not reversed.",
+        "3": "Dividing by std yields unit variance (1.0), not 4.0."
+      }
+    },
+    {
+      "id": "q-5",
+      "difficulty": "expert",
+      "type": "code",
+      "question": "Spot the subtle bug in this cross-validation workflow:",
+      "codeSnippet": "X_proc = scaler.fit_transform(X)\nscores = cross_val_score(model, X_proc, y, cv=5)",
+      "latex": null,
+      "options": [
+        "cv=5 is invalid in scikit-learn",
+        "scaler.fit_transform(X) leaks every validation fold's mean/variance into training folds — wrap both inside a Pipeline",
+        "cross_val_score requires a Pandas DataFrame",
+        "scaler must be fitted on y instead of X"
+      ],
+      "correctIndex": 1,
+      "explanation": "Wrapping StandardScaler + estimator in make_pipeline() ensures scaling is refit freshly inside each CV fold.",
+      "wrongOptionExplanations": {
+        "0": "5-fold CV is standard and valid.",
+        "2": "NumPy arrays work seamlessly with cross_val_score.",
+        "3": "Feature scalers transform input matrix X, not classification labels y."
+      }
+    },
+    {
+      "id": "q-6",
+      "difficulty": "expert",
+      "type": "conceptual",
+      "question": "How do you verify whether applying Isomap genuinely improved your production ML system?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "Check if training loss decreased by at least 1%",
+        "Measure statistically consistent improvement on a leak-free held-out/time-split validation metric aligned with business cost",
+        "Count whether the code has more lines",
+        "Ensure training accuracy equals 100%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Only leak-free held-out validation on the true task metric (e.g., PR-AUC, RMSE, calibration) proves genuine gain.",
+      "wrongOptionExplanations": {
+        "0": "Lower training loss alone often signals overfitting.",
+        "2": "Code length has no correlation with model quality.",
+        "3": "100% training accuracy is frequently a red flag for memorization."
+      }
+    }
+  ]
+}

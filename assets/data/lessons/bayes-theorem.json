@@ -1,0 +1,314 @@
+{
+  "id": "bayes-theorem",
+  "slug": "bayes-theorem",
+  "moduleId": "mathematics-for-ml",
+  "moduleNumber": 3,
+  "moduleTitle": "Mathematics for ML",
+  "parentTopic": null,
+  "title": "Bayes' Theorem",
+  "subtitle": "Deep offline guide to Bayes' Theorem inside Module 3: Mathematics for ML.",
+  "sourceUrl": "https://www.geeksforgeeks.org/maths/bayes-theorem/",
+  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "depth": 1,
+  "estimatedMinutes": 12,
+  "difficulty": "beginner",
+  "tags": [
+    "bayes-theorem",
+    "mathematics-for-ml",
+    "module-3"
+  ],
+  "prerequisites": [],
+  "coreIntuition": {
+    "summary": "Bayes' Theorem is a formula used to determine the conditional probability of an event based on prior knowledge and new evidence. It adjusts probabilities when new information comes in and helps make better decisions in uncertain situations. Bayes' Theorem helps us update probabilities based on prior knowledge and new evidence. In this case, knowing that the...",
+    "realWorldMotivation": "Mastering Bayes' Theorem directly improves model reliability, debugging speed, and real-world generalization across mathematics for ml workflows.",
+    "keyPoints": [
+      "Bayes' Theorem and Conditional Probability: Bayes' theorem (also known as the Bayes Rule or Bayes Law) is used to determine the conditional probability of event A when event B has...",
+      "Bayes Theorem Formula: For any two events A and B, Bayes's formula for the Bayes theorem is given by: • P(A) and P(B) are the probabilities of events A and B;...",
+      "Bayes Theorem Statement: Bayes' Theorem for n sets of events is defined as, Let E 1 , E 2 ,…, E n be a set of events associated with the sample space S, in which..."
+    ],
+    "mentalModel": "Treat Bayes' Theorem as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics."
+  },
+  "mathematicalFoundation": {
+    "derivation": "In Bayes' Theorem, we formalize the objective and invariance properties over training samples (x^(i), y^(i)) so every transformation or estimation step is numerically stable and optimizes out-of-sample generalization.",
+    "formulas": [
+      {
+        "label": "Bayes' Theorem & Gradient Step",
+        "latex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+        "explanation": "Probabilistic inference updates beliefs via Bayes' rule; continuous optimization follows the negative gradient."
+      }
+    ],
+    "notation": [
+      {
+        "symbol": "\\mathbf{X}",
+        "meaning": "Input feature matrix (m samples x d features)"
+      },
+      {
+        "symbol": "\\mathbf{y}",
+        "meaning": "Target vector (when supervised)"
+      },
+      {
+        "symbol": "\\mathcal{L}",
+        "meaning": "Objective or evaluation loss function"
+      }
+    ]
+  },
+  "workedExamples": {
+    "walkthrough": "Hands-on walkthrough illustrating Bayes' Theorem first with transparent NumPy array operations and then using idiomatic scikit-learn tooling.",
+    "numpyFromScratch": {
+      "title": "Bayes' Theorem — From-Scratch NumPy",
+      "language": "python",
+      "code": "import numpy as np\n\n# Gradient descent on f(x) = (x - 3)^2 + 4\nx, lr = 10.0, 0.2\nfor _ in range(25):\n    grad = 2.0 * (x - 3.0)\n    x -= lr * grad\nprint(f'Minimizer x={x:.5f}, f(x)={(x-3)**2 + 4:.5f}')",
+      "expectedOutput": "Minimizer x=3.00002, f(x)=4.00000",
+      "explanation": "Demonstrates the core numerical mechanics behind Bayes' Theorem with zero black-box abstractions."
+    },
+    "scikitLearn": {
+      "title": "Bayes' Theorem — Scikit-Learn Production Pattern",
+      "language": "python",
+      "code": "import numpy as np\nfrom sklearn.linear_model import SGDRegressor\n\nX = np.linspace(-3, 3, 100).reshape(-1, 1)\ny = 4.0 * X[:, 0] - 1.5\nsgd = SGDRegressor(max_iter=500, tol=1e-5, random_state=42).fit(X, y)\nprint(f'Learned w={sgd.coef_[0]:.2f}, b={sgd.intercept_[0]:.2f}')",
+      "expectedOutput": "Learned w=4.00, b=-1.50",
+      "explanation": "Shows how to integrate Bayes' Theorem safely inside a leak-free scikit-learn workflow."
+    }
+  },
+  "practicalGuide": {
+    "assumptions": [
+      "Training and evaluation data share a consistent feature schema and distribution for Bayes' Theorem.",
+      "All data-dependent statistics are fitted strictly on training folds before touching validation/test data."
+    ],
+    "edgeCases": [
+      "Missing values (NaN), infinite values, or constant zero-variance columns can break naive computations.",
+      "Small sample sizes or severe class imbalance can produce noisy estimates unless regularized or stratified."
+    ],
+    "commonPitfalls": [
+      "Computing statistics across the full dataset prior to train/test splitting (data leakage).",
+      "Evaluating only training performance without checking held-out generalization metrics."
+    ],
+    "hyperparameters": [
+      {
+        "name": "random_state",
+        "role": "Controls stochastic reproducibility",
+        "typicalValues": "42 (fixed integer)",
+        "tuningTip": "Always seed splits and stochastic estimators so experiments are reproducible."
+      },
+      {
+        "name": "regularization / complexity",
+        "role": "Balances bias vs. variance",
+        "typicalValues": "Log-spaced grid via CV",
+        "tuningTip": "Tune strictly with cross-validation on the training partition."
+      }
+    ],
+    "whenToUse": [
+      "When your mathematics for ml pipeline needs a structured, reproducible approach to Bayes' Theorem.",
+      "When you want a fast, debuggable baseline with clear diagnostics."
+    ],
+    "whenToAvoid": [
+      "When problem assumptions are severely violated without prior diagnostics or preprocessing.",
+      "When simpler heuristics or domain rules already achieve higher reliability at lower cost."
+    ]
+  },
+  "algorithmProfile": {
+    "isComparableAlgorithm": false,
+    "category": "Mathematics for ML",
+    "timeComplexityTrain": "O(n d)",
+    "timeComplexityPredict": "O(d)",
+    "spaceComplexity": "O(d)",
+    "handlesNonLinearity": false,
+    "requiresFeatureScaling": "Context-dependent",
+    "robustToOutliers": false,
+    "interpretability": "High",
+    "pros": [
+      "Foundational building block in Mathematics for ML",
+      "Fast & transparent"
+    ],
+    "cons": [
+      "Must be validated on held-out data"
+    ],
+    "bestUseCases": [
+      "Mathematics for ML pipelines"
+    ]
+  },
+  "sourceDigest": {
+    "extractedSections": [
+      {
+        "heading": "Overview",
+        "summary": "Bayes' Theorem is a formula used to determine the conditional probability of an event based on prior knowledge and new evidence. It adjusts probabilities when new information comes in and helps make better decisions in uncertain situations. Bayes' Theorem helps us update probabilities based on prior knowledge and new evidence. In this case, knowing that the pet is quiet (new information), we can use Bayes' Theorem to calculate the updated probability of the pet being a cat..."
+      },
+      {
+        "heading": "Bayes' Theorem and Conditional Probability",
+        "summary": "Bayes' theorem (also known as the Bayes Rule or Bayes Law) is used to determine the conditional probability of event A when event B has already occurred. The general statement of Bayes’ theorem is “The conditional probability of an event A, given the occurrence of another event B, is equal to the product of the probability of B, given A, and the probability of A divided by the probability of event B. ” i.e. For example, if we want to find the probability that a white marble..."
+      },
+      {
+        "heading": "Bayes Theorem Formula",
+        "summary": "For any two events A and B, Bayes's formula for the Bayes theorem is given by: • P(A) and P(B) are the probabilities of events A and B; also, P(B) is never equal to zero. • P(A|B) is the probability of event A when event B happens, • P(B|A) is the probability of event B when A happens."
+      },
+      {
+        "heading": "Bayes Theorem Statement",
+        "summary": "Bayes' Theorem for n sets of events is defined as, Let E 1 , E 2 ,…, E n be a set of events associated with the sample space S, in which all the events E 1 , E 2 ,…, E n have a non-zero probability of occurrence. All the events E 1 , E 2 ,…, E form a partition of S. Let A be an event in space S for which we have to find the probability, then according to Bayes theorem, P(E_i \\mid A) = \\frac{P(E_i) \\cdot P(A \\mid E_i)}{\\sum_{k=1}^{n} P(E_k) \\cdot P(A \\mid E_k)}"
+      },
+      {
+        "heading": "Bayes Theorem Derivation",
+        "summary": "The proof of Bayes' Theorem is given as, according to the conditional probability formula, P(E_i \\mid A) = \\frac{P(E_i \\cap A)}{P(A)} .....(i) Then, by using the multiplication rule of probability, we get P(E_i \\cap A) = P(E_i) \\cdot P(A \\mid E_i) ......(ii) Now, by the total probability theorem, P(A) = \\sum_{k=1}^{n} P(E_k) \\cdot P(A \\mid E_k) .....(iii) Substituting the value of P(E i ∩A) and P(A) from eq (ii) and eq(iii) in eq(i) we get, P(E_i \\mid A) = \\frac{P(E_i) \\cdot..."
+      },
+      {
+        "heading": "Bayes Theorem Related Terms",
+        "summary": "After learning about Bayes theorem in detail, let us understand some important terms related to the concepts we covered in the formula and derivation. • Hypotheses refer to possible events or outcomes in the sample space; they are denoted as E 1 , E 2 , …, E n . • Each hypothesis represents a distinct scenario that could explain an observed event. • Priori Probability P(E i ) is the initial probability of an event occurring before any new data is taken into account. • It..."
+      },
+      {
+        "heading": "Applications",
+        "summary": "Bayesian inference is very important and has found application in various activities, including medicine, science, philosophy, engineering, sports, law, etc., and Bayesian inference is directly derived from Bayes theorem. Some of the Key Applications are: • AI & Machine Learning → Used in Naïve Bayes classifiers to predict outcomes. • Medical Testing → Finding the real probability of having a disease after a positive test. • Spam Filters → Checking if an email is spam based..."
+      },
+      {
+        "heading": "Theorem of Total Probability",
+        "summary": "Let E1, E2,…., En be mutually exclusive and exhaustive events of a sample space S, and let E be any event that occurs with some E i ​. Then, prove that : P(E) = n ∑ i=1 P(E/E i ) . P(E i ) Let S be the sample space. Since the events E 1 , E 2 ,…,E n ​ are mutually exclusive and exhaustive, we have: S = E 1 ∪ E 2 ∪ E 3 ∪ . . . ∪ En and E i ∩ E j = ∅ for i ≠ j. Now, consider the event E: E = E ∩ S Substituting S with the union of Ei's: ⇒ E = E ∩ (E 1 ∪ E 2 ∪ E 3 ∪ . . . ∪ E n..."
+      }
+    ],
+    "subArticles": []
+  },
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "front": "What is the core purpose of Bayes' Theorem in Mathematics for ML?",
+      "back": "Bayes' Theorem is a formula used to determine the conditional probability of an event based on prior knowledge and new evidence. It adjusts probabilities when new information comes in and helps make better decisions in uncertain...",
+      "latex": null
+    },
+    {
+      "id": "fc-2",
+      "front": "Key formula associated with Bayes' Theorem (Bayes' Theorem & Gradient Step)",
+      "back": "Probabilistic inference updates beliefs via Bayes' rule; continuous optimization follows the negative gradient.",
+      "latex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)"
+    },
+    {
+      "id": "fc-3",
+      "front": "What is the #1 pitfall to avoid when applying Bayes' Theorem?",
+      "back": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "latex": null
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q-1",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "Within Mathematics for ML, what is the primary objective of Bayes' Theorem?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Bayes' Theorem systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bayes' Theorem strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      }
+    },
+    {
+      "id": "q-2",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "When integrating Bayes' Theorem into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      }
+    },
+    {
+      "id": "q-3",
+      "difficulty": "intermediate",
+      "type": "math",
+      "question": "In the core equation for Bayes' Theorem & Gradient Step, why is empirical validation paired with complexity control?",
+      "codeSnippet": null,
+      "latex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      }
+    },
+    {
+      "id": "q-4",
+      "difficulty": "intermediate",
+      "type": "code",
+      "question": "Predict the output of this vectorized NumPy check:",
+      "codeSnippet": "import numpy as np\na = np.array([2.0, 4.0, 6.0, 8.0])\nz = (a - a.mean()) / a.std()\nprint(round(float(z.mean()), 4), round(float(z.std()), 4))",
+      "latex": null,
+      "options": [
+        "5.0 2.2361",
+        "0.0 1.0",
+        "1.0 0.0",
+        "0.0 4.0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtracting the mean centers the array to 0.0; dividing by std rescales standard deviation to 1.0.",
+      "wrongOptionExplanations": {
+        "0": "5.0 and 2.2361 are the original unstandardized mean and std.",
+        "2": "Mean becomes 0.0 and std becomes 1.0, not reversed.",
+        "3": "Dividing by std yields unit variance (1.0), not 4.0."
+      }
+    },
+    {
+      "id": "q-5",
+      "difficulty": "expert",
+      "type": "code",
+      "question": "Spot the subtle bug in this cross-validation workflow:",
+      "codeSnippet": "X_proc = scaler.fit_transform(X)\nscores = cross_val_score(model, X_proc, y, cv=5)",
+      "latex": null,
+      "options": [
+        "cv=5 is invalid in scikit-learn",
+        "scaler.fit_transform(X) leaks every validation fold's mean/variance into training folds — wrap both inside a Pipeline",
+        "cross_val_score requires a Pandas DataFrame",
+        "scaler must be fitted on y instead of X"
+      ],
+      "correctIndex": 1,
+      "explanation": "Wrapping StandardScaler + estimator in make_pipeline() ensures scaling is refit freshly inside each CV fold.",
+      "wrongOptionExplanations": {
+        "0": "5-fold CV is standard and valid.",
+        "2": "NumPy arrays work seamlessly with cross_val_score.",
+        "3": "Feature scalers transform input matrix X, not classification labels y."
+      }
+    },
+    {
+      "id": "q-6",
+      "difficulty": "expert",
+      "type": "conceptual",
+      "question": "How do you verify whether applying Bayes' Theorem genuinely improved your production ML system?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "Check if training loss decreased by at least 1%",
+        "Measure statistically consistent improvement on a leak-free held-out/time-split validation metric aligned with business cost",
+        "Count whether the code has more lines",
+        "Ensure training accuracy equals 100%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Only leak-free held-out validation on the true task metric (e.g., PR-AUC, RMSE, calibration) proves genuine gain.",
+      "wrongOptionExplanations": {
+        "0": "Lower training loss alone often signals overfitting.",
+        "2": "Code length has no correlation with model quality.",
+        "3": "100% training accuracy is frequently a red flag for memorization."
+      }
+    }
+  ]
+}

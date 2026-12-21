@@ -1,0 +1,314 @@
+{
+  "id": "machine-learning-projects",
+  "slug": "machine-learning-projects",
+  "moduleId": "projects-practice",
+  "moduleNumber": 13,
+  "moduleTitle": "Projects & Practice",
+  "parentTopic": null,
+  "title": "Machine Learning Projects",
+  "subtitle": "Deep offline guide to Machine Learning Projects inside Module 13: Projects & Practice.",
+  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/machine-learning-projects/",
+  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "depth": 1,
+  "estimatedMinutes": 12,
+  "difficulty": "intermediate",
+  "tags": [
+    "machine-learning-projects",
+    "projects-practice",
+    "module-13"
+  ],
+  "prerequisites": [],
+  "coreIntuition": {
+    "summary": "Machine Learning projects provide practical experience in applying algorithms to real-world problems using datasets, models, and Python libraries. This articles includes 100+ Machine Learning projects with source code, covering beginner to advanced topics.",
+    "realWorldMotivation": "Mastering Machine Learning Projects directly improves model reliability, debugging speed, and real-world generalization across projects & practice workflows.",
+    "keyPoints": [
+      "Beginners Project: Once you’ve learned the basics of machine learning, it’s important to try out some practical projects to strengthen your skills. This...",
+      "1. Text and Image Processing: Machine Learning can understand text and images. From detecting spam emails to recognizing handwritten digits or even colouring old...",
+      "2. Social Media and Sentiment Analysis: People express their opinions on social media every day. Machine Learning can study these posts to understand whether people feel positive,..."
+    ],
+    "mentalModel": "Treat Machine Learning Projects as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics."
+  },
+  "mathematicalFoundation": {
+    "derivation": "In Machine Learning Projects, we formalize the objective and invariance properties over training samples (x^(i), y^(i)) so every transformation or estimation step is numerically stable and optimizes out-of-sample generalization.",
+    "formulas": [
+      {
+        "label": "End-to-End Cross-Validated Generalization Error",
+        "latex": "\\widehat{\\text{Err}}_{\\text{CV}} = \\frac{1}{K}\\sum_{k=1}^{K} \\mathcal{L}\\big(\\hat{f}^{(-k)}(\\mathbf{X}_k),\\, \\mathbf{y}_k\\big)",
+        "explanation": "Estimates out-of-sample production performance while ensuring all preprocessing lives strictly inside each fold."
+      }
+    ],
+    "notation": [
+      {
+        "symbol": "\\mathbf{X}",
+        "meaning": "Input feature matrix (m samples x d features)"
+      },
+      {
+        "symbol": "\\mathbf{y}",
+        "meaning": "Target vector (when supervised)"
+      },
+      {
+        "symbol": "\\mathcal{L}",
+        "meaning": "Objective or evaluation loss function"
+      }
+    ]
+  },
+  "workedExamples": {
+    "walkthrough": "Hands-on walkthrough illustrating Machine Learning Projects first with transparent NumPy array operations and then using idiomatic scikit-learn tooling.",
+    "numpyFromScratch": {
+      "title": "Machine Learning Projects — From-Scratch NumPy",
+      "language": "python",
+      "code": "import numpy as np\n\n# Interview classic: numerically stable softmax\ndef stable_softmax(logits):\n    shifted = logits - np.max(logits, axis=-1, keepdims=True)\n    exps = np.exp(shifted)\n    return exps / np.sum(exps, axis=-1, keepdims=True)\n\nprint(np.round(stable_softmax(np.array([1000.0, 1001.0, 999.0])), 4))",
+      "expectedOutput": "[0.2447 0.6652 0.0900]",
+      "explanation": "Demonstrates the core numerical mechanics behind Machine Learning Projects with zero black-box abstractions."
+    },
+    "scikitLearn": {
+      "title": "Machine Learning Projects — Scikit-Learn Production Pattern",
+      "language": "python",
+      "code": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import GridSearchCV\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.ensemble import RandomForestClassifier\n\nX, y = load_wine(return_X_y=True)\npipe = Pipeline([('scaler', StandardScaler()), ('clf', RandomForestClassifier(random_state=42))])\ngs = GridSearchCV(pipe, {'clf__max_depth': [3, 6]}, cv=3).fit(X, y)\nprint(f'Best params: {gs.best_params_}, CV Acc: {gs.best_score_:.4f}')",
+      "expectedOutput": "Best params: {'clf__max_depth': 6}, CV Acc: 0.9663",
+      "explanation": "Shows how to integrate Machine Learning Projects safely inside a leak-free scikit-learn workflow."
+    }
+  },
+  "practicalGuide": {
+    "assumptions": [
+      "Training and evaluation data share a consistent feature schema and distribution for Machine Learning Projects.",
+      "All data-dependent statistics are fitted strictly on training folds before touching validation/test data."
+    ],
+    "edgeCases": [
+      "Missing values (NaN), infinite values, or constant zero-variance columns can break naive computations.",
+      "Small sample sizes or severe class imbalance can produce noisy estimates unless regularized or stratified."
+    ],
+    "commonPitfalls": [
+      "Computing statistics across the full dataset prior to train/test splitting (data leakage).",
+      "Evaluating only training performance without checking held-out generalization metrics."
+    ],
+    "hyperparameters": [
+      {
+        "name": "random_state",
+        "role": "Controls stochastic reproducibility",
+        "typicalValues": "42 (fixed integer)",
+        "tuningTip": "Always seed splits and stochastic estimators so experiments are reproducible."
+      },
+      {
+        "name": "regularization / complexity",
+        "role": "Balances bias vs. variance",
+        "typicalValues": "Log-spaced grid via CV",
+        "tuningTip": "Tune strictly with cross-validation on the training partition."
+      }
+    ],
+    "whenToUse": [
+      "When your projects & practice pipeline needs a structured, reproducible approach to Machine Learning Projects.",
+      "When you want a fast, debuggable baseline with clear diagnostics."
+    ],
+    "whenToAvoid": [
+      "When problem assumptions are severely violated without prior diagnostics or preprocessing.",
+      "When simpler heuristics or domain rules already achieve higher reliability at lower cost."
+    ]
+  },
+  "algorithmProfile": {
+    "isComparableAlgorithm": false,
+    "category": "Projects & Practice",
+    "timeComplexityTrain": "O(n d)",
+    "timeComplexityPredict": "O(d)",
+    "spaceComplexity": "O(d)",
+    "handlesNonLinearity": false,
+    "requiresFeatureScaling": "Context-dependent",
+    "robustToOutliers": false,
+    "interpretability": "High",
+    "pros": [
+      "Foundational building block in Projects & Practice",
+      "Fast & transparent"
+    ],
+    "cons": [
+      "Must be validated on held-out data"
+    ],
+    "bestUseCases": [
+      "Projects & Practice pipelines"
+    ]
+  },
+  "sourceDigest": {
+    "extractedSections": [
+      {
+        "heading": "Overview",
+        "summary": "Machine Learning projects provide practical experience in applying algorithms to real-world problems using datasets, models, and Python libraries. This articles includes 100+ Machine Learning projects with source code, covering beginner to advanced topics."
+      },
+      {
+        "heading": "Beginners Project",
+        "summary": "Once you’ve learned the basics of machine learning, it’s important to try out some practical projects to strengthen your skills. This section includes fun and simple machine learning projects for beginners that you can quickly pick up to build a strong foundation."
+      },
+      {
+        "heading": "1. Text and Image Processing",
+        "summary": "Machine Learning can understand text and images. From detecting spam emails to recognizing handwritten digits or even colouring old black-and-white photos, these projects show how ML works with everyday data. • Detecting Spam Emails • SMS Spam Detection • Classification of Text Documents • Classify Handwritten Digits • OCR of Handwritten digits • Recognizing HandWritten Digits • Identifying handwritten digits using Logistic Regression • Cartooning an Image • Count number of..."
+      },
+      {
+        "heading": "2. Social Media and Sentiment Analysis",
+        "summary": "People express their opinions on social media every day. Machine Learning can study these posts to understand whether people feel positive, negative or neutral about a topic. • Twitter Sentiment Analysis • Facebook Sentiment Analysis"
+      },
+      {
+        "heading": "3. Finance and Economics",
+        "summary": "The financial world deals with huge amounts of data every day. Machine Learning can be used to detect fraud, predict stock and cryptocurrency prices and even estimate housing values. These projects show how ML can help make smarter financial decisions. • Credit Card Fraud Detection • Dogecoin Price Prediction • Zillow Home Value (Zestimate) Prediction • Bitcoin Price Prediction • Online Payment Fraud Detection • Stock Price Prediction • Stock Price Prediction Project using..."
+      },
+      {
+        "heading": "4. Retail and Commerce",
+        "summary": "Shops and businesses want to know what customers like, how much they will spend and how to improve sales. Machine Learning can help by forecasting sales, analyzing product prices, grouping customers and even studying online reviews. • Sales Forecast Prediction • Customer Churn Analysis Prediction • Inventory Demand Forecasting • Customer Segmentation • Analyzing selling price of used cars • Box Office Revenue Prediction • Flipkart Reviews Sentiment Analysis • Click-Through..."
+      },
+      {
+        "heading": "5. Healthcare",
+        "summary": "Machine Learning is helping doctors and researchers predict diseases earlier and more accurately. These projects focus on health problems like heart disease, cancer, Parkinson’s and autism, showing how data can be used to save lives. • Disease Prediction • Heart Disease Prediction Using Logistic Regression • Prediction of Wine type • Parkinson’s Disease Prediction • Breast Cancer Wisconsin Diagnosis using Logistic Regression • Cancer cell classification • Breast Cancer..."
+      },
+      {
+        "heading": "6. Food and Sports",
+        "summary": "Machine Learning is being used in many everyday areas like food quality testing and sports analysis. It can predict wine quality, estimate calories burned, forecast insurance costs and even predict cricket match scores, helping people make better decisions in daily life. • Wine Quality Prediction • IPL Score Prediction Using Deep Learning • Calories Burnt Prediction using Machine Learning"
+      }
+    ],
+    "subArticles": []
+  },
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "front": "What is the core purpose of Machine Learning Projects in Projects & Practice?",
+      "back": "Machine Learning projects provide practical experience in applying algorithms to real-world problems using datasets, models, and Python libraries. This articles includes 100+ Machine Learning projects with source code, covering beginner to...",
+      "latex": null
+    },
+    {
+      "id": "fc-2",
+      "front": "Key formula associated with Machine Learning Projects (End-to-End Cross-Validated Generalization Error)",
+      "back": "Estimates out-of-sample production performance while ensuring all preprocessing lives strictly inside each fold.",
+      "latex": "\\widehat{\\text{Err}}_{\\text{CV}} = \\frac{1}{K}\\sum_{k=1}^{K} \\mathcal{L}\\big(\\hat{f}^{(-k)}(\\mathbf{X}_k),\\, \\mathbf{y}_k\\big)"
+    },
+    {
+      "id": "fc-3",
+      "front": "What is the #1 pitfall to avoid when applying Machine Learning Projects?",
+      "back": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "latex": null
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q-1",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "Within Projects & Practice, what is the primary objective of Machine Learning Projects?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Machine Learning Projects systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Machine Learning Projects strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      }
+    },
+    {
+      "id": "q-2",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "When integrating Machine Learning Projects into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      }
+    },
+    {
+      "id": "q-3",
+      "difficulty": "intermediate",
+      "type": "math",
+      "question": "In the core equation for End-to-End Cross-Validated Generalization Error, why is empirical validation paired with complexity control?",
+      "codeSnippet": null,
+      "latex": "\\widehat{\\text{Err}}_{\\text{CV}} = \\frac{1}{K}\\sum_{k=1}^{K} \\mathcal{L}\\big(\\hat{f}^{(-k)}(\\mathbf{X}_k),\\, \\mathbf{y}_k\\big)",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      }
+    },
+    {
+      "id": "q-4",
+      "difficulty": "intermediate",
+      "type": "code",
+      "question": "Predict the output of this vectorized NumPy check:",
+      "codeSnippet": "import numpy as np\na = np.array([2.0, 4.0, 6.0, 8.0])\nz = (a - a.mean()) / a.std()\nprint(round(float(z.mean()), 4), round(float(z.std()), 4))",
+      "latex": null,
+      "options": [
+        "5.0 2.2361",
+        "0.0 1.0",
+        "1.0 0.0",
+        "0.0 4.0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtracting the mean centers the array to 0.0; dividing by std rescales standard deviation to 1.0.",
+      "wrongOptionExplanations": {
+        "0": "5.0 and 2.2361 are the original unstandardized mean and std.",
+        "2": "Mean becomes 0.0 and std becomes 1.0, not reversed.",
+        "3": "Dividing by std yields unit variance (1.0), not 4.0."
+      }
+    },
+    {
+      "id": "q-5",
+      "difficulty": "expert",
+      "type": "code",
+      "question": "Spot the subtle bug in this cross-validation workflow:",
+      "codeSnippet": "X_proc = scaler.fit_transform(X)\nscores = cross_val_score(model, X_proc, y, cv=5)",
+      "latex": null,
+      "options": [
+        "cv=5 is invalid in scikit-learn",
+        "scaler.fit_transform(X) leaks every validation fold's mean/variance into training folds — wrap both inside a Pipeline",
+        "cross_val_score requires a Pandas DataFrame",
+        "scaler must be fitted on y instead of X"
+      ],
+      "correctIndex": 1,
+      "explanation": "Wrapping StandardScaler + estimator in make_pipeline() ensures scaling is refit freshly inside each CV fold.",
+      "wrongOptionExplanations": {
+        "0": "5-fold CV is standard and valid.",
+        "2": "NumPy arrays work seamlessly with cross_val_score.",
+        "3": "Feature scalers transform input matrix X, not classification labels y."
+      }
+    },
+    {
+      "id": "q-6",
+      "difficulty": "expert",
+      "type": "conceptual",
+      "question": "How do you verify whether applying Machine Learning Projects genuinely improved your production ML system?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "Check if training loss decreased by at least 1%",
+        "Measure statistically consistent improvement on a leak-free held-out/time-split validation metric aligned with business cost",
+        "Count whether the code has more lines",
+        "Ensure training accuracy equals 100%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Only leak-free held-out validation on the true task metric (e.g., PR-AUC, RMSE, calibration) proves genuine gain.",
+      "wrongOptionExplanations": {
+        "0": "Lower training loss alone often signals overfitting.",
+        "2": "Code length has no correlation with model quality.",
+        "3": "100% training accuracy is frequently a red flag for memorization."
+      }
+    }
+  ]
+}

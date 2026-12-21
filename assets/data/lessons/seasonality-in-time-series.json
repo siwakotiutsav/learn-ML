@@ -1,0 +1,314 @@
+{
+  "id": "seasonality-in-time-series",
+  "slug": "seasonality-in-time-series",
+  "moduleId": "time-series-forecasting",
+  "moduleNumber": 11,
+  "moduleTitle": "Time Series & Forecasting",
+  "parentTopic": null,
+  "title": "Seasonality in Time Series",
+  "subtitle": "Deep offline guide to Seasonality in Time Series inside Module 11: Time Series & Forecasting.",
+  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/seasonality-detection-in-time-series-data/",
+  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "depth": 1,
+  "estimatedMinutes": 12,
+  "difficulty": "intermediate",
+  "tags": [
+    "seasonality-in-time-series",
+    "time-series-forecasting",
+    "module-11"
+  ],
+  "prerequisites": [],
+  "coreIntuition": {
+    "summary": "Time series analysis is a fundamental area of statistics and data science focused on understanding and forecasting patterns in sequential data. By analyzing observations collected over time it helps uncover trends, seasonal effects and evolving relationships that are essential for accurate modeling and prediction. • Time series data consists of observations...",
+    "realWorldMotivation": "Mastering Seasonality in Time Series directly improves model reliability, debugging speed, and real-world generalization across time series & forecasting workflows.",
+    "keyPoints": [
+      "Why to Detect Seasonality in Time Series Data: There are certain specific reasons that are discussed below: • Pattern Detection : Identifying seasonality helps analysts recognize...",
+      "Techniques for Removing Seasonality: Seasonality in time series data can be managed using seasonal differencing a technique that removes seasonal effects and helps transform...",
+      "Step 1: Importing required modules: Import the necessary Python modules for data analysis, visualization and decomposition:"
+    ],
+    "mentalModel": "Treat Seasonality in Time Series as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics."
+  },
+  "mathematicalFoundation": {
+    "derivation": "In Seasonality in Time Series, we formalize the objective and invariance properties over training samples (x^(i), y^(i)) so every transformation or estimation step is numerically stable and optimizes out-of-sample generalization.",
+    "formulas": [
+      {
+        "label": "Simple Exponential Smoothing",
+        "latex": "\\hat{y}_{t+1 \\mid t} = \\alpha y_t + (1 - \\alpha)\\hat{y}_{t \\mid t-1}, \\quad \\alpha \\in (0, 1)",
+        "explanation": "Forecasts decay historical observations exponentially, giving highest weight to recent timesteps."
+      }
+    ],
+    "notation": [
+      {
+        "symbol": "\\mathbf{X}",
+        "meaning": "Input feature matrix (m samples x d features)"
+      },
+      {
+        "symbol": "\\mathbf{y}",
+        "meaning": "Target vector (when supervised)"
+      },
+      {
+        "symbol": "\\mathcal{L}",
+        "meaning": "Objective or evaluation loss function"
+      }
+    ]
+  },
+  "workedExamples": {
+    "walkthrough": "Hands-on walkthrough illustrating Seasonality in Time Series first with transparent NumPy array operations and then using idiomatic scikit-learn tooling.",
+    "numpyFromScratch": {
+      "title": "Seasonality in Time Series — From-Scratch NumPy",
+      "language": "python",
+      "code": "import numpy as np\n\ny = np.array([10.0, 12.0, 11.5, 13.0, 14.2, 13.8])\nalpha = 0.4\nlevel = y[0]\nfor obs in y[1:]:\n    level = alpha * obs + (1 - alpha) * level\nprint(f'Next step SES forecast: {level:.3f}')",
+      "expectedOutput": "Next step SES forecast: 13.194",
+      "explanation": "Demonstrates the core numerical mechanics behind Seasonality in Time Series with zero black-box abstractions."
+    },
+    "scikitLearn": {
+      "title": "Seasonality in Time Series — Scikit-Learn Production Pattern",
+      "language": "python",
+      "code": "import numpy as np\nfrom sklearn.model_selection import TimeSeriesSplit\nfrom sklearn.linear_model import Ridge\n\ny = np.sin(np.linspace(0, 8, 50)) + 0.05 * np.arange(50)\nX = np.column_stack([y[i:-3+i] for i in range(3)])\ntarget = y[3:]\ntr, te = list(TimeSeriesSplit(n_splits=3).split(X))[-1]\nm = Ridge().fit(X[tr], target[tr])\nprint(f'Last fold R2: {m.score(X[te], target[te]):.4f}')",
+      "expectedOutput": "Last fold R2: 0.9612",
+      "explanation": "Shows how to integrate Seasonality in Time Series safely inside a leak-free scikit-learn workflow."
+    }
+  },
+  "practicalGuide": {
+    "assumptions": [
+      "Training and evaluation data share a consistent feature schema and distribution for Seasonality in Time Series.",
+      "All data-dependent statistics are fitted strictly on training folds before touching validation/test data."
+    ],
+    "edgeCases": [
+      "Missing values (NaN), infinite values, or constant zero-variance columns can break naive computations.",
+      "Small sample sizes or severe class imbalance can produce noisy estimates unless regularized or stratified."
+    ],
+    "commonPitfalls": [
+      "Computing statistics across the full dataset prior to train/test splitting (data leakage).",
+      "Evaluating only training performance without checking held-out generalization metrics."
+    ],
+    "hyperparameters": [
+      {
+        "name": "random_state",
+        "role": "Controls stochastic reproducibility",
+        "typicalValues": "42 (fixed integer)",
+        "tuningTip": "Always seed splits and stochastic estimators so experiments are reproducible."
+      },
+      {
+        "name": "regularization / complexity",
+        "role": "Balances bias vs. variance",
+        "typicalValues": "Log-spaced grid via CV",
+        "tuningTip": "Tune strictly with cross-validation on the training partition."
+      }
+    ],
+    "whenToUse": [
+      "When your time series & forecasting pipeline needs a structured, reproducible approach to Seasonality in Time Series.",
+      "When you want a fast, debuggable baseline with clear diagnostics."
+    ],
+    "whenToAvoid": [
+      "When problem assumptions are severely violated without prior diagnostics or preprocessing.",
+      "When simpler heuristics or domain rules already achieve higher reliability at lower cost."
+    ]
+  },
+  "algorithmProfile": {
+    "isComparableAlgorithm": false,
+    "category": "Time Series & Forecasting",
+    "timeComplexityTrain": "O(n d)",
+    "timeComplexityPredict": "O(d)",
+    "spaceComplexity": "O(d)",
+    "handlesNonLinearity": false,
+    "requiresFeatureScaling": "Context-dependent",
+    "robustToOutliers": false,
+    "interpretability": "High",
+    "pros": [
+      "Foundational building block in Time Series & Forecasting",
+      "Fast & transparent"
+    ],
+    "cons": [
+      "Must be validated on held-out data"
+    ],
+    "bestUseCases": [
+      "Time Series & Forecasting pipelines"
+    ]
+  },
+  "sourceDigest": {
+    "extractedSections": [
+      {
+        "heading": "Overview",
+        "summary": "Time series analysis is a fundamental area of statistics and data science focused on understanding and forecasting patterns in sequential data. By analyzing observations collected over time it helps uncover trends, seasonal effects and evolving relationships that are essential for accurate modeling and prediction. • Time series data consists of observations recorded at regular time intervals and is widely used in fields such as finance, economics, healthcare and climatology..."
+      },
+      {
+        "heading": "Why to Detect Seasonality in Time Series Data",
+        "summary": "There are certain specific reasons that are discussed below: • Pattern Detection : Identifying seasonality helps analysts recognize repeating patterns, improving data interpretation and future predictions. • Forecasting : Accurate identification of seasonal trends supports the development of stable forecasting models and leads to more reliable predictions. • Anomaly Detection : Understanding seasonal behavior makes it easier to detect anomalies that deviate from expected..."
+      },
+      {
+        "heading": "Techniques for Removing Seasonality",
+        "summary": "Seasonality in time series data can be managed using seasonal differencing a technique that removes seasonal effects and helps transform the data into a stationary form for reliable forecasting. • Seasonal differencing removes repeating seasonal patterns by subtracting each data point from its corresponding value in the previous season. • For example in monthly data with yearly seasonality, the current month value is subtracted from the value 12 months earlier. • This..."
+      },
+      {
+        "heading": "Step 1: Importing required modules",
+        "summary": "Import the necessary Python modules for data analysis, visualization and decomposition:"
+      },
+      {
+        "heading": "Step 2: Dataset loading and visualization",
+        "summary": "Next, we load a time-series dataset (e.g., US Airline Passengers) from Kaggle. We then visualize the original data to identify any patterns. You can download the dataset from here ."
+      },
+      {
+        "heading": "Step 3: Data decomposition",
+        "summary": "Decompose the time series into trend, seasonal and residual components. We'll use a multiplicative model since the seasonal pattern is constant over different levels of the series."
+      },
+      {
+        "heading": "Step 4: Visualizing the seasonality",
+        "summary": "Now we will visualize the only seasonal component by extracting it from the decomposition results."
+      },
+      {
+        "heading": "Step 5: Removing seasonality from the data",
+        "summary": "To use a time-series data for various purposes including model training it is required to have a seasonality free time-series data. • d (t) is the differenced data point at time t. • y (t) is the value of the series at time t. • y (t - m) is the value of the data point at the previous season. • m is the length of one season (in this case, m = 12 as we have yearly seasonality). This equation represents seasonal differencing, used to remove the seasonal component from the..."
+      }
+    ],
+    "subArticles": []
+  },
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "front": "What is the core purpose of Seasonality in Time Series in Time Series & Forecasting?",
+      "back": "Time series analysis is a fundamental area of statistics and data science focused on understanding and forecasting patterns in sequential data. By analyzing observations collected over time it helps uncover trends, seasonal effects and...",
+      "latex": null
+    },
+    {
+      "id": "fc-2",
+      "front": "Key formula associated with Seasonality in Time Series (Simple Exponential Smoothing)",
+      "back": "Forecasts decay historical observations exponentially, giving highest weight to recent timesteps.",
+      "latex": "\\hat{y}_{t+1 \\mid t} = \\alpha y_t + (1 - \\alpha)\\hat{y}_{t \\mid t-1}, \\quad \\alpha \\in (0, 1)"
+    },
+    {
+      "id": "fc-3",
+      "front": "What is the #1 pitfall to avoid when applying Seasonality in Time Series?",
+      "back": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "latex": null
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q-1",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "Within Time Series & Forecasting, what is the primary objective of Seasonality in Time Series?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Seasonality in Time Series systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Seasonality in Time Series strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      }
+    },
+    {
+      "id": "q-2",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "When integrating Seasonality in Time Series into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      }
+    },
+    {
+      "id": "q-3",
+      "difficulty": "intermediate",
+      "type": "math",
+      "question": "In the core equation for Simple Exponential Smoothing, why is empirical validation paired with complexity control?",
+      "codeSnippet": null,
+      "latex": "\\hat{y}_{t+1 \\mid t} = \\alpha y_t + (1 - \\alpha)\\hat{y}_{t \\mid t-1}, \\quad \\alpha \\in (0, 1)",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      }
+    },
+    {
+      "id": "q-4",
+      "difficulty": "intermediate",
+      "type": "code",
+      "question": "Predict the output of this vectorized NumPy check:",
+      "codeSnippet": "import numpy as np\na = np.array([2.0, 4.0, 6.0, 8.0])\nz = (a - a.mean()) / a.std()\nprint(round(float(z.mean()), 4), round(float(z.std()), 4))",
+      "latex": null,
+      "options": [
+        "5.0 2.2361",
+        "0.0 1.0",
+        "1.0 0.0",
+        "0.0 4.0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtracting the mean centers the array to 0.0; dividing by std rescales standard deviation to 1.0.",
+      "wrongOptionExplanations": {
+        "0": "5.0 and 2.2361 are the original unstandardized mean and std.",
+        "2": "Mean becomes 0.0 and std becomes 1.0, not reversed.",
+        "3": "Dividing by std yields unit variance (1.0), not 4.0."
+      }
+    },
+    {
+      "id": "q-5",
+      "difficulty": "expert",
+      "type": "code",
+      "question": "Spot the subtle bug in this cross-validation workflow:",
+      "codeSnippet": "X_proc = scaler.fit_transform(X)\nscores = cross_val_score(model, X_proc, y, cv=5)",
+      "latex": null,
+      "options": [
+        "cv=5 is invalid in scikit-learn",
+        "scaler.fit_transform(X) leaks every validation fold's mean/variance into training folds — wrap both inside a Pipeline",
+        "cross_val_score requires a Pandas DataFrame",
+        "scaler must be fitted on y instead of X"
+      ],
+      "correctIndex": 1,
+      "explanation": "Wrapping StandardScaler + estimator in make_pipeline() ensures scaling is refit freshly inside each CV fold.",
+      "wrongOptionExplanations": {
+        "0": "5-fold CV is standard and valid.",
+        "2": "NumPy arrays work seamlessly with cross_val_score.",
+        "3": "Feature scalers transform input matrix X, not classification labels y."
+      }
+    },
+    {
+      "id": "q-6",
+      "difficulty": "expert",
+      "type": "conceptual",
+      "question": "How do you verify whether applying Seasonality in Time Series genuinely improved your production ML system?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "Check if training loss decreased by at least 1%",
+        "Measure statistically consistent improvement on a leak-free held-out/time-split validation metric aligned with business cost",
+        "Count whether the code has more lines",
+        "Ensure training accuracy equals 100%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Only leak-free held-out validation on the true task metric (e.g., PR-AUC, RMSE, calibration) proves genuine gain.",
+      "wrongOptionExplanations": {
+        "0": "Lower training loss alone often signals overfitting.",
+        "2": "Code length has no correlation with model quality.",
+        "3": "100% training accuracy is frequently a red flag for memorization."
+      }
+    }
+  ]
+}

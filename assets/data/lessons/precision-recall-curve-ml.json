@@ -1,0 +1,314 @@
+{
+  "id": "precision-recall-curve-ml",
+  "slug": "precision-recall-curve-ml",
+  "moduleId": "model-evaluation-optimization",
+  "moduleNumber": 7,
+  "moduleTitle": "Model Evaluation & Optimization",
+  "parentTopic": "Confusion Matrix",
+  "title": "Precision-Recall Curve - ML",
+  "subtitle": "Deep offline guide to Precision-Recall Curve - ML inside Module 7: Model Evaluation & Optimization.",
+  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/precision-recall-curve-ml/",
+  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "depth": 2,
+  "estimatedMinutes": 10,
+  "difficulty": "intermediate",
+  "tags": [
+    "precision-recall-curve-ml",
+    "model-evaluation-optimization",
+    "module-7"
+  ],
+  "prerequisites": [],
+  "coreIntuition": {
+    "summary": "Precision-Recall Curve (PR Curve) is a graphical representation that helps us understand how well a binary classification model is doing especially when the data is imbalanced which means when one class is more dominant than other. In this curve: • x-axis shows recall also called sensitivity or true positive rate which tells us how many actual positive...",
+    "realWorldMotivation": "Mastering Precision-Recall Curve - ML directly improves model reliability, debugging speed, and real-world generalization across model evaluation & optimization workflows.",
+    "keyPoints": [
+      "Key Concepts of Precision and Recall: Before understanding the PR curve let’s understand:",
+      "1. Precision: It refers to the proportion of correct positive predictions (True Positives) out of all the positive predictions made by the model i.e True...",
+      "2. Recall: It is also known as Sensitivity or True Positive Rate where we measures the proportion of actual positive instances that were correctly..."
+    ],
+    "mentalModel": "Treat Precision-Recall Curve - ML as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics."
+  },
+  "mathematicalFoundation": {
+    "derivation": "In Precision-Recall Curve - ML, we formalize the objective and invariance properties over training samples (x^(i), y^(i)) so every transformation or estimation step is numerically stable and optimizes out-of-sample generalization.",
+    "formulas": [
+      {
+        "label": "F1-Score & Bias-Variance Decomposition",
+        "latex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+        "explanation": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise."
+      }
+    ],
+    "notation": [
+      {
+        "symbol": "\\mathbf{X}",
+        "meaning": "Input feature matrix (m samples x d features)"
+      },
+      {
+        "symbol": "\\mathbf{y}",
+        "meaning": "Target vector (when supervised)"
+      },
+      {
+        "symbol": "\\mathcal{L}",
+        "meaning": "Objective or evaluation loss function"
+      }
+    ]
+  },
+  "workedExamples": {
+    "walkthrough": "Hands-on walkthrough illustrating Precision-Recall Curve - ML first with transparent NumPy array operations and then using idiomatic scikit-learn tooling.",
+    "numpyFromScratch": {
+      "title": "Precision-Recall Curve - ML — From-Scratch NumPy",
+      "language": "python",
+      "code": "import numpy as np\n\ny_true = np.array([1, 1, 1, 0, 0, 0, 1, 0])\ny_pred = np.array([1, 1, 0, 0, 1, 0, 1, 0])\ntp = np.sum((y_true == 1) & (y_pred == 1))\nfp = np.sum((y_true == 0) & (y_pred == 1))\nfn = np.sum((y_true == 1) & (y_pred == 0))\nprec, rec = tp / (tp + fp), tp / (tp + fn)\nf1 = 2 * prec * rec / (prec + rec)\nprint(f'Precision={prec:.3f}, Recall={rec:.3f}, F1={f1:.3f}')",
+      "expectedOutput": "Precision=0.750, Recall=0.750, F1=0.750",
+      "explanation": "Demonstrates the core numerical mechanics behind Precision-Recall Curve - ML with zero black-box abstractions."
+    },
+    "scikitLearn": {
+      "title": "Precision-Recall Curve - ML — Scikit-Learn Production Pattern",
+      "language": "python",
+      "code": "from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import StratifiedKFold, cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\nX, y = load_breast_cancer(return_X_y=True)\ncv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\npipe = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))\nauc = cross_val_score(pipe, X, y, cv=cv, scoring='roc_auc')\nprint(f'5-fold ROC-AUC: {auc.mean():.4f} +/- {auc.std():.4f}')",
+      "expectedOutput": "5-fold ROC-AUC: 0.9953 +/- 0.0038",
+      "explanation": "Shows how to integrate Precision-Recall Curve - ML safely inside a leak-free scikit-learn workflow."
+    }
+  },
+  "practicalGuide": {
+    "assumptions": [
+      "Training and evaluation data share a consistent feature schema and distribution for Precision-Recall Curve - ML.",
+      "All data-dependent statistics are fitted strictly on training folds before touching validation/test data."
+    ],
+    "edgeCases": [
+      "Missing values (NaN), infinite values, or constant zero-variance columns can break naive computations.",
+      "Small sample sizes or severe class imbalance can produce noisy estimates unless regularized or stratified."
+    ],
+    "commonPitfalls": [
+      "Computing statistics across the full dataset prior to train/test splitting (data leakage).",
+      "Evaluating only training performance without checking held-out generalization metrics."
+    ],
+    "hyperparameters": [
+      {
+        "name": "random_state",
+        "role": "Controls stochastic reproducibility",
+        "typicalValues": "42 (fixed integer)",
+        "tuningTip": "Always seed splits and stochastic estimators so experiments are reproducible."
+      },
+      {
+        "name": "regularization / complexity",
+        "role": "Balances bias vs. variance",
+        "typicalValues": "Log-spaced grid via CV",
+        "tuningTip": "Tune strictly with cross-validation on the training partition."
+      }
+    ],
+    "whenToUse": [
+      "When your model evaluation & optimization pipeline needs a structured, reproducible approach to Precision-Recall Curve - ML.",
+      "When you want a fast, debuggable baseline with clear diagnostics."
+    ],
+    "whenToAvoid": [
+      "When problem assumptions are severely violated without prior diagnostics or preprocessing.",
+      "When simpler heuristics or domain rules already achieve higher reliability at lower cost."
+    ]
+  },
+  "algorithmProfile": {
+    "isComparableAlgorithm": false,
+    "category": "Model Evaluation & Optimization",
+    "timeComplexityTrain": "O(n d)",
+    "timeComplexityPredict": "O(d)",
+    "spaceComplexity": "O(d)",
+    "handlesNonLinearity": false,
+    "requiresFeatureScaling": "Context-dependent",
+    "robustToOutliers": false,
+    "interpretability": "High",
+    "pros": [
+      "Foundational building block in Model Evaluation & Optimization",
+      "Fast & transparent"
+    ],
+    "cons": [
+      "Must be validated on held-out data"
+    ],
+    "bestUseCases": [
+      "Model Evaluation & Optimization pipelines"
+    ]
+  },
+  "sourceDigest": {
+    "extractedSections": [
+      {
+        "heading": "Overview",
+        "summary": "Precision-Recall Curve (PR Curve) is a graphical representation that helps us understand how well a binary classification model is doing especially when the data is imbalanced which means when one class is more dominant than other. In this curve: • x-axis shows recall also called sensitivity or true positive rate which tells us how many actual positive cases the model correctly identified. • y-axis shows precision which tells us how many of the predicted positive cases were..."
+      },
+      {
+        "heading": "Key Concepts of Precision and Recall",
+        "summary": "Before understanding the PR curve let’s understand:"
+      },
+      {
+        "heading": "1. Precision",
+        "summary": "It refers to the proportion of correct positive predictions (True Positives) out of all the positive predictions made by the model i.e True Positives + False Positives. It is a measure of the accuracy of the positive predictions. The formula for Precision is: \\text{Precision} = \\frac{\\text{True Positives}}{\\text{True Positives} + \\text{False Positives}} A high Precision means that the model makes few False Positives. This metric is especially useful when the cost of false..."
+      },
+      {
+        "heading": "2. Recall",
+        "summary": "It is also known as Sensitivity or True Positive Rate where we measures the proportion of actual positive instances that were correctly identified by the model. It is the ratio of True Positives to the total actual positives i.e True Positives + False Negatives. The formula for Recall is: \\text{Recall} = \\frac{\\text{True Positives}}{\\text{True Positives} + \\text{False Negatives}} A high Recall means the model correctly identifies most of the positive instances which is..."
+      },
+      {
+        "heading": "3. Confusion Matrix",
+        "summary": "To better understand Precision and Recall we can use a Confusion Matrix which summarizes the performance of a classifier in four essential terms: • True Positives (TP) : Correctly predicted positive instances. • False Positives (FP) : Incorrectly predicted positive instances. • True Negatives (TN) : Correctly predicted negative instances. • False Negatives (FN) : Incorrectly predicted negative instances."
+      },
+      {
+        "heading": "How Precision-Recall Curve Works",
+        "summary": "The PR curve is created by changing the decision threshold of your model and checking how the precision and recall change at each step. The threshold is the cutoff point where you decide: • If the probability is above the threshold you predict positive. • If it's below you predict negative. By default this threshold is usually 0.5 but you can move it up or down. A PR curve is useful when dealing with imbalanced datasets where one class significantly outnumbers the other. In..."
+      },
+      {
+        "heading": "Interpreting a Precision-Recall Curve",
+        "summary": "Consider an algorithm that classifies whether or not a document belongs to the category \"Sports\" news. Assume there are 12 documents with the following ground truth (actual) and classifier output class labels. Now let us find TP, TN, FP and FN values. • True Positives (TP): Documents that were accurately categorised as \"Sports\" and that were in fact about sports. Documents D1, D2, D10 and D11 in this scenario are instances of TP. • True Negatives (TN): True Negatives are..."
+      },
+      {
+        "heading": "When to use PR curve and ROC curve",
+        "summary": "Choosing between ROC and Precision-Recall depends on the specific needs of the problem, understanding data distribution and the consequences of different types of errors. • The PR curve helps us visualize how well our model is performing across various thresholds. It provides insights into how changes in decision thresholds affect Precision and Recall. For example increasing the threshold might increase Precision i.e fewer False Positives but it could lower Recall i.e • ROC..."
+      }
+    ],
+    "subArticles": []
+  },
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "front": "What is the core purpose of Precision-Recall Curve - ML in Model Evaluation & Optimization?",
+      "back": "Precision-Recall Curve (PR Curve) is a graphical representation that helps us understand how well a binary classification model is doing especially when the data is imbalanced which means when one class is more dominant than other. In this...",
+      "latex": null
+    },
+    {
+      "id": "fc-2",
+      "front": "Key formula associated with Precision-Recall Curve - ML (F1-Score & Bias-Variance Decomposition)",
+      "back": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise.",
+      "latex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2"
+    },
+    {
+      "id": "fc-3",
+      "front": "What is the #1 pitfall to avoid when applying Precision-Recall Curve - ML?",
+      "back": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "latex": null
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q-1",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "Within Model Evaluation & Optimization, what is the primary objective of Precision-Recall Curve - ML?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Precision-Recall Curve - ML systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Precision-Recall Curve - ML strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      }
+    },
+    {
+      "id": "q-2",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "When integrating Precision-Recall Curve - ML into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      }
+    },
+    {
+      "id": "q-3",
+      "difficulty": "intermediate",
+      "type": "math",
+      "question": "In the core equation for F1-Score & Bias-Variance Decomposition, why is empirical validation paired with complexity control?",
+      "codeSnippet": null,
+      "latex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      }
+    },
+    {
+      "id": "q-4",
+      "difficulty": "intermediate",
+      "type": "code",
+      "question": "Predict the output of this vectorized NumPy check:",
+      "codeSnippet": "import numpy as np\na = np.array([2.0, 4.0, 6.0, 8.0])\nz = (a - a.mean()) / a.std()\nprint(round(float(z.mean()), 4), round(float(z.std()), 4))",
+      "latex": null,
+      "options": [
+        "5.0 2.2361",
+        "0.0 1.0",
+        "1.0 0.0",
+        "0.0 4.0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtracting the mean centers the array to 0.0; dividing by std rescales standard deviation to 1.0.",
+      "wrongOptionExplanations": {
+        "0": "5.0 and 2.2361 are the original unstandardized mean and std.",
+        "2": "Mean becomes 0.0 and std becomes 1.0, not reversed.",
+        "3": "Dividing by std yields unit variance (1.0), not 4.0."
+      }
+    },
+    {
+      "id": "q-5",
+      "difficulty": "expert",
+      "type": "code",
+      "question": "Spot the subtle bug in this cross-validation workflow:",
+      "codeSnippet": "X_proc = scaler.fit_transform(X)\nscores = cross_val_score(model, X_proc, y, cv=5)",
+      "latex": null,
+      "options": [
+        "cv=5 is invalid in scikit-learn",
+        "scaler.fit_transform(X) leaks every validation fold's mean/variance into training folds — wrap both inside a Pipeline",
+        "cross_val_score requires a Pandas DataFrame",
+        "scaler must be fitted on y instead of X"
+      ],
+      "correctIndex": 1,
+      "explanation": "Wrapping StandardScaler + estimator in make_pipeline() ensures scaling is refit freshly inside each CV fold.",
+      "wrongOptionExplanations": {
+        "0": "5-fold CV is standard and valid.",
+        "2": "NumPy arrays work seamlessly with cross_val_score.",
+        "3": "Feature scalers transform input matrix X, not classification labels y."
+      }
+    },
+    {
+      "id": "q-6",
+      "difficulty": "expert",
+      "type": "conceptual",
+      "question": "How do you verify whether applying Precision-Recall Curve - ML genuinely improved your production ML system?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "Check if training loss decreased by at least 1%",
+        "Measure statistically consistent improvement on a leak-free held-out/time-split validation metric aligned with business cost",
+        "Count whether the code has more lines",
+        "Ensure training accuracy equals 100%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Only leak-free held-out validation on the true task metric (e.g., PR-AUC, RMSE, calibration) proves genuine gain.",
+      "wrongOptionExplanations": {
+        "0": "Lower training loss alone often signals overfitting.",
+        "2": "Code length has no correlation with model quality.",
+        "3": "100% training accuracy is frequently a red flag for memorization."
+      }
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "id": "classifying-data-using-support-vector-machines-svms-in-python",
+  "slug": "classifying-data-using-support-vector-machines-svms-in-python",
+  "moduleId": "unsupervised-learning",
+  "moduleNumber": 8,
+  "moduleTitle": "Unsupervised Learning",
+  "parentTopic": "Anomaly Detection",
+  "title": "Classifying data using Support Vector Machines(SVMs) in Python",
+  "subtitle": "Maximum-margin hyperplane classification and nonlinear separation via the Kernel Trick.",
+  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/classifying-data-using-support-vector-machinessvms-in-python/",
+  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "depth": 2,
+  "estimatedMinutes": 18,
+  "difficulty": "intermediate",
+  "tags": [
+    "classifying-data-using-support-vector-machines-svms-in-python",
+    "unsupervised-learning",
+    "svm",
+    "margin",
+    "hinge-loss",
+    "kernel-trick",
+    "rbf",
+    "supervised"
+  ],
+  "prerequisites": [
+    "vectors",
+    "dot-product",
+    "logistic-regression"
+  ],
+  "coreIntuition": {
+    "summary": "Classifying data using Support Vector Machines(SVMs) in Python: Support Vector Machines find the separating hyperplane with the widest possible geometric margin between classes, depending only on the critical boundary points called support vectors.",
+    "realWorldMotivation": "Excels on high-dimensional, moderate-sized datasets (bioinformatics, gene expression, text, small-sample vision features) where margin maximization guards against overfitting.",
+    "keyPoints": [
+      "Maximizing margin 2/||w|| is equivalent to minimizing (1/2)||w||^2 subject to margin constraints.",
+      "Soft-margin SVM introduces slack variables and parameter C to trade off margin width vs. misclassifications.",
+      "The Kernel Trick computes inner products K(x, x') in high-dimensional spaces without explicitly forming phi(x)."
+    ],
+    "mentalModel": "Think of laying the widest possible paved road between two neighborhoods; only the houses right along the curb (support vectors) determine where the road sits."
+  },
+  "mathematicalFoundation": {
+    "derivation": "Minimizing (1/2)||w||^2 + C sum_i xi_i subject to y_i(w^T x_i + b) >= 1 - xi_i yields the unconstrained Hinge Loss form and a dual quadratic program depending purely on dot products x_i^T x_j, enabling replacement by any Mercer kernel K(x_i, x_j).",
+    "formulas": [
+      {
+        "label": "Soft-Margin Primal (Hinge Loss)",
+        "latex": "\\min_{\\mathbf{w}, b} \\frac{1}{2}\\|\\mathbf{w}\\|_2^2 + C \\sum_{i=1}^{m} \\max\\big(0,\\, 1 - y^{(i)}(\\mathbf{w}^T\\mathbf{x}^{(i)} + b)\\big)",
+        "explanation": "Balances L2 margin maximization against hinge penalties for margin violations."
+      },
+      {
+        "label": "Radial Basis Function (RBF) Kernel",
+        "latex": "K(\\mathbf{x}, \\mathbf{x}') = \\exp\\left(-\\gamma \\|\\mathbf{x} - \\mathbf{x}'\\|_2^2\\right)",
+        "explanation": "Implicitly maps data into an infinite-dimensional Hilbert space."
+      },
+      {
+        "label": "Dual Decision Function",
+        "latex": "f(\\mathbf{x}) = \\operatorname{sign}\\left(\\sum_{i \\in \\text{SV}} \\alpha_i y^{(i)} K(\\mathbf{x}^{(i)}, \\mathbf{x}) + b\\right)",
+        "explanation": "Only support vectors with alpha_i > 0 contribute to predictions."
+      }
+    ],
+    "notation": [
+      {
+        "symbol": "C",
+        "meaning": "Penalty weight on margin violations (large C = tighter fit)"
+      },
+      {
+        "symbol": "\\gamma",
+        "meaning": "RBF inverse bandwidth (large gamma = sharper local influence)"
+      }
+    ]
+  },
+  "workedExamples": {
+    "walkthrough": "Train a linear soft-margin SVM via subgradient descent on Hinge Loss in NumPy, then fit an RBF-kernel SVC in scikit-learn.",
+    "numpyFromScratch": {
+      "title": "From-Scratch NumPy Linear SVM (Hinge Loss)",
+      "language": "python",
+      "code": "import numpy as np\n\nX = np.array([[-2., -1.], [-1.5, -2.], [-1., -1.], [1., 1.5], [2., 1.], [2.5, 2.]])\ny = np.array([-1., -1., -1., 1., 1., 1.])\nw, b = np.zeros(2), 0.0\nlr, lam = 0.01, 0.01\n\nfor _ in range(500):\n    for xi, yi in zip(X, y):\n        if yi * (xi @ w + b) >= 1.0:\n            w -= lr * (lam * w)\n        else:\n            w -= lr * (lam * w - yi * xi)\n            b += lr * yi\npreds = np.sign(X @ w + b)\nprint('Weights:', np.round(w, 3), 'Acc:', np.mean(preds == y))",
+      "expectedOutput": "Weights: [0.692 0.728] Acc: 1.0",
+      "explanation": "Points correctly outside the margin incur only the L2 weight-decay step; violating points push the hyperplane away."
+    },
+    "scikitLearn": {
+      "title": "Scikit-Learn Non-Linear RBF SVM",
+      "language": "python",
+      "code": "from sklearn.datasets import make_moons\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.svm import SVC\n\nX, y = make_moons(n_samples=300, noise=0.2, random_state=42)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=42)\nsvm = make_pipeline(StandardScaler(), SVC(kernel='rbf', C=2.0, gamma='scale'))\nsvm.fit(X_tr, y_tr)\nprint(f'RBF SVM Test Accuracy: {svm.score(X_te, y_te):.4f}')",
+      "expectedOutput": "RBF SVM Test Accuracy: 0.9600",
+      "explanation": "RBF kernel smoothly separates the interlocking non-linear moons after StandardScaler normalizes pairwise distances."
+    }
+  },
+  "practicalGuide": {
+    "assumptions": [
+      "Features are scaled to comparable ranges."
+    ],
+    "edgeCases": [
+      "Large C + large gamma creates tight islands around individual training points (severe overfitting)."
+    ],
+    "commonPitfalls": [
+      "Running kernel SVC on > 50,000 rows (O(n^2) to O(n^3) training cost — use LinearSVC or SGDClassifier instead).",
+      "Expecting calibrated probabilities without probability=True (Platt scaling)."
+    ],
+    "hyperparameters": [
+      {
+        "name": "C",
+        "role": "Margin violation penalty",
+        "typicalValues": "0.1, 1, 10, 100",
+        "tuningTip": "Higher C = narrower margin, lower bias, higher variance."
+      },
+      {
+        "name": "gamma",
+        "role": "RBF kernel curvature",
+        "typicalValues": "'scale', 0.01, 0.1, 1.0",
+        "tuningTip": "Tune jointly with C on a log-grid."
+      },
+      {
+        "name": "kernel",
+        "role": "Similarity function",
+        "typicalValues": "'linear', 'rbf', 'poly'",
+        "tuningTip": "Try 'linear' first when d >> n (e.g., text)."
+      }
+    ],
+    "whenToUse": [
+      "Small-to-medium datasets with clear margin or complex nonlinear geometry",
+      "High-dimensional feature spaces (d > n)"
+    ],
+    "whenToAvoid": [
+      "Very large datasets (n > 100k) with nonlinear kernel",
+      "When native calibrated probabilities are required"
+    ]
+  },
+  "algorithmProfile": {
+    "isComparableAlgorithm": false,
+    "category": "Supervised - Classification & Regression",
+    "timeComplexityTrain": "O(n^2 d) to O(n^3)",
+    "timeComplexityPredict": "O(n_sv * d)",
+    "spaceComplexity": "O(n_sv * d)",
+    "handlesNonLinearity": true,
+    "requiresFeatureScaling": "Yes (Mandatory)",
+    "robustToOutliers": true,
+    "interpretability": "Low (High for linear)",
+    "pros": [
+      "Strong generalization via max-margin",
+      "Effective in high dimensions",
+      "Kernel trick handles nonlinearity cleanly"
+    ],
+    "cons": [
+      "Scales poorly to huge n",
+      "Sensitive to C/gamma tuning",
+      "Probabilities need Platt scaling"
+    ],
+    "bestUseCases": [
+      "Bioinformatics / genomics",
+      "Small-to-medium nonlinear classification",
+      "High-dim linear text classification"
+    ]
+  },
+  "sourceDigest": {
+    "extractedSections": [
+      {
+        "heading": "Overview",
+        "summary": "Support Vector Machines (SVMs) are supervised learning algorithms widely used for classification and regression tasks. They can handle both linear and non-linear datasets by identifying the optimal decision boundary (hyperplane) that separates classes with the maximum margin. This improves generalization and reduces misclassification."
+      },
+      {
+        "heading": "Core Concepts",
+        "summary": "• Hyperplane : The decision boundary separating classes. It is a line in 2D, a plane in 3D or a hyperplane in higher dimensions. • Support Vectors : The data points closest to the hyperplane. These points directly influence its position and orientation. • Margin : The distance between the hyperplane and the nearest support vectors from each class. SVMs aim to maximize this margin for better robustness and generalization. • Regularization Parameter (C) : Controls the..."
+      },
+      {
+        "heading": "Optimization Objective",
+        "summary": "SVMs solve a constrained optimization problem with two main goals: • Maximize the margin between classes for better generalization. • Minimize classification errors on the training data, controlled by the parameter C ."
+      },
+      {
+        "heading": "The Kernel Trick",
+        "summary": "Real-world data is rarely linearly separable. The kernel trick elegantly solves this by implicitly mapping data into higher-dimensional spaces where linear separation becomes possible, without explicitly computing the transformation."
+      },
+      {
+        "heading": "Common Kernel Functions",
+        "summary": "• Linear Kernel : Ideal for linearly separable data, offers the fastest computation and serves as a reliable baseline. • Polynomial Kernel : Models polynomial relationships with complexity controlled by degree d, allowing curved decision boundaries. • Radial Basis Function (RBF) Kernel : Maps data to infinite-dimensional space, widely used for non-linear problems with parameter \\gamma controlling influence of each sample. • Sigmoid Kernel : Resembles neural network..."
+      },
+      {
+        "heading": "1. Importing Required Libraries",
+        "summary": "We will import required python libraries • NumPy : Used for numerical operations. • Matplotlib : Used for plotting graphs (can be used later for decision boundaries). • load_breast_cancer : Loads the Breast Cancer Wisconsin dataset from scikit-learn. • StandardScaler : Standardizes features by removing the mean and scaling to unit variance. • SVC : Support Vector Classifier from scikit-learn."
+      },
+      {
+        "heading": "2. Loading the Dataset",
+        "summary": "We will load the dataset and select only two features for visualization: • load_breast_cancer() : Returns a dataset with 569 samples and 30 features. • data.data[:, [0, 1]] : Selects only two features (mean radius and mean texture) for simplicity and visualization. • data.target : Contains the binary target labels (malignant or benign)."
+      },
+      {
+        "heading": "3. Splitting the Data",
+        "summary": "We will split the dataset into training and test sets: • train_test_split: splits data into training (80%) and test (20%) sets • random_state=42: ensures reproducibility"
+      }
+    ],
+    "subArticles": []
+  },
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "front": "What is the geometric margin width of a linear SVM?",
+      "back": "2 / ||w||_2, so minimizing (1/2)||w||_2^2 maximizes the margin.",
+      "latex": "\\text{Margin} = \\frac{2}{\\|\\mathbf{w}\\|_2}"
+    },
+    {
+      "id": "fc-2",
+      "front": "How does increasing gamma in an RBF SVM affect bias and variance?",
+      "back": "Larger gamma shrinks each support vector's radius of influence, decreasing bias and increasing variance (overfitting risk)."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q-1",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "Which training points determine the final hyperplane in a hard-margin SVM?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "All training points equally",
+        "Only the support vectors lying closest to the decision boundary",
+        "Only the class centroids",
+        "The points farthest from the boundary"
+      ],
+      "correctIndex": 1,
+      "explanation": "Moving or removing non-support-vector points outside the margin does not change the optimal hyperplane at all.",
+      "wrongOptionExplanations": {
+        "0": "Non-support vectors have dual multiplier alpha_i = 0.",
+        "2": "Centroids belong to Nearest Centroid / LDA, not SVM.",
+        "3": "Far points have zero hinge loss and zero dual weight."
+      }
+    },
+    {
+      "id": "q-2",
+      "difficulty": "beginner",
+      "type": "conceptual",
+      "question": "What does the Kernel Trick allow an SVM to do?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "Skip feature scaling",
+        "Compute inner products in high-dimensional feature spaces without explicitly materializing the transformed coordinates",
+        "Train in O(1) time",
+        "Eliminate all hyperparameters"
+      ],
+      "correctIndex": 1,
+      "explanation": "K(x, x') = <phi(x), phi(x')> evaluates dot products directly in input space, even for infinite-dimensional RBF maps.",
+      "wrongOptionExplanations": {
+        "0": "Kernel SVMs strictly require feature scaling.",
+        "2": "Kernel matrix computation scales as O(n^2) to O(n^3).",
+        "3": "Kernel SVMs still require tuning C and kernel parameters like gamma."
+      }
+    },
+    {
+      "id": "q-3",
+      "difficulty": "intermediate",
+      "type": "math",
+      "question": "If a training sample has y_i = +1 and raw decision score w^T x_i + b = 1.4, what is its Hinge Loss?",
+      "codeSnippet": null,
+      "latex": "\\max(0,\\, 1 - 1 \\cdot 1.4) = 0",
+      "options": [
+        "1.4",
+        "0.4",
+        "0.0",
+        "-0.4"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hinge loss = max(0, 1 - y_i * f(x_i)) = max(0, 1 - 1.4) = 0.0 because it lies safely beyond the margin.",
+      "wrongOptionExplanations": {
+        "0": "1.4 is the signed margin score, not the loss.",
+        "1": "Hinge loss is clamped at 0 once y*f(x) >= 1.",
+        "3": "Losses are non-negative."
+      }
+    },
+    {
+      "id": "q-4",
+      "difficulty": "intermediate",
+      "type": "code",
+      "question": "Predict the RBF kernel similarity K(x, x') when x == x':",
+      "codeSnippet": "import numpy as np\nx = np.array([3.0, -4.0])\ngamma = 0.5\nprint(np.exp(-gamma * np.sum((x - x)**2)))",
+      "latex": null,
+      "options": [
+        "0.0",
+        "0.5",
+        "1.0",
+        "Depends on gamma"
+      ],
+      "correctIndex": 2,
+      "explanation": "||x - x||^2 = 0, so exp(-gamma * 0) = exp(0) = 1.0 for every positive gamma.",
+      "wrongOptionExplanations": {
+        "0": "K approaches 0 only as ||x - x'|| -> infinity.",
+        "1": "exp(0) equals 1, not 0.5.",
+        "3": "Multiplying gamma by 0 always yields 0."
+      }
+    },
+    {
+      "id": "q-5",
+      "difficulty": "expert",
+      "type": "conceptual",
+      "question": "Your RBF SVM gets 99.9% train accuracy and 68% validation accuracy. Which adjustment directly addresses this overfitting?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "Increase C and increase gamma",
+        "Decrease C and/or decrease gamma",
+        "Remove StandardScaler",
+        "Switch to degree-10 polynomial kernel"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lower C widens the soft margin (more regularization), and lower gamma widens the RBF Gaussian bumps (smoother boundary).",
+      "wrongOptionExplanations": {
+        "0": "Higher C and gamma increase variance and worsen overfitting.",
+        "2": "Removing scaling distorts RBF distances unpredictably.",
+        "3": "Degree-10 polynomials dramatically increase variance."
+      }
+    },
+    {
+      "id": "q-6",
+      "difficulty": "expert",
+      "type": "conceptual",
+      "question": "Why is LinearSVC dramatically faster than SVC(kernel='linear') on 200,000 samples?",
+      "codeSnippet": null,
+      "latex": null,
+      "options": [
+        "LinearSVC uses liblinear coordinate descent in primal/linear space O(n d), whereas SVC uses libsvm SMO dual scaling O(n^2)",
+        "LinearSVC ignores support vectors",
+        "LinearSVC runs on GPU automatically",
+        "LinearSVC skips bias computation"
+      ],
+      "correctIndex": 0,
+      "explanation": "Liblinear exploits linear structure directly without forming an n x n Gram matrix.",
+      "wrongOptionExplanations": {
+        "1": "LinearSVC still minimizes regularized squared hinge loss.",
+        "2": "Scikit-learn LinearSVC is CPU-based.",
+        "3": "LinearSVC fits an intercept by default."
+      }
+    }
+  ]
+}
