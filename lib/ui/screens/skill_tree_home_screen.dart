@@ -3,13 +3,20 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../models/sitemap.dart';
+import '../../models/user_progress.dart';
 import '../../state/app_controller.dart';
+import '../theme.dart';
 import '../widgets/ml_mascot.dart';
 import '../widgets/tactile_button.dart';
 
-/// Duolingo-style Winding Skill-Tree Home Screen grouping all 13 ML Modules
-/// into colorful unit banners with Guidebook buttons and circular 3D lesson
-/// nodes along a smooth S-curve path. Zero paywalls, zero hearts/lives!
+/// Game-Map Winding Skill-Tree Home Screen featuring:
+///  - Compact "Continue where you left off" banner when an unfinished lesson exists
+///  - "Practice Weak Concepts" quick-drill pill & SM-2 Review shortcut
+///  - Vibrant Duolingo-inspired Unit Banners cycling Emerald, Sky Blue, Purple,
+///    Warm Amber, and Teal — each with a compact Guidebook pill button
+///  - Curving left-to-right 3D circular lesson nodes with pulsing START bubble,
+///    in-progress resume ring, and gold/crowned completed states
+///  - Automatically restores/scrolls to your last active module!
 class SkillTreeHomeScreen extends StatefulWidget {
   const SkillTreeHomeScreen({
     super.key,
@@ -32,14 +39,7 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
     with SingleTickerProviderStateMixin {
   late AnimationController _pulseCtrl;
   int _selectedModuleFilter = 0; // 0 = All 13 units, 1..13 = focus unit
-
-  static const List<Color> _unitPalette = [
-    Color(0xFF10B981), // Emerald Green
-    Color(0xFF0EA5E9), // Sky Blue
-    Color(0xFFF59E0B), // Amber / Gold
-    Color(0xFF8B5CF6), // Purple
-    Color(0xFFF43F5E), // Coral
-  ];
+  final Map<int, GlobalKey> _unitHeaderKeys = {};
 
   @override
   void initState() {
@@ -48,6 +48,25 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
       vsync: this,
       duration: const Duration(milliseconds: 1400),
     )..repeat(reverse: true);
+
+    for (var i = 1; i <= 13; i++) {
+      _unitHeaderKeys[i] = GlobalKey();
+    }
+
+    // Smoothly scroll to the last active module if > 1
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final lastMod = widget.controller.lastActiveModuleNumber;
+      if (lastMod > 1) {
+        final ctx = _unitHeaderKeys[lastMod]?.currentContext;
+        if (ctx != null) {
+          Scrollable.ensureVisible(
+            ctx,
+            duration: const Duration(milliseconds: 450),
+            curve: Curves.easeOutCubic,
+          );
+        }
+      }
+    });
   }
 
   @override
@@ -56,9 +75,6 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
     super.dispose();
   }
 
-  Color _colorForUnit(int moduleNumber) =>
-      _unitPalette[(moduleNumber - 1) % _unitPalette.length];
-
   void _showLessonActionPopover(
     BuildContext context, {
     required TopicNode node,
@@ -66,15 +82,17 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
     required Color unitColor,
   }) {
     widget.controller.sound.playTap();
+    widget.controller.setLastActiveModule(module.moduleNumber);
     final mastery = widget.controller.masteryForLesson(node.slug);
     final isMastered = mastery >= 70.0;
+    final activeSession = widget.controller.activeSessionFor(node.slug);
 
     showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
       backgroundColor: Theme.of(context).cardTheme.color,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
       ),
       builder: (ctx) {
         final theme = Theme.of(ctx);
@@ -87,9 +105,9 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
               children: [
                 Row(
                   children: [
-                    MlMascot(
+                    MLMascot(
                       mood: isMastered ? MascotMood.happy : MascotMood.idle,
-                      size: 56,
+                      size: 58,
                       animate: false,
                     ),
                     const SizedBox(width: 14),
@@ -101,7 +119,7 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
                             'UNIT ${module.moduleNumber} • ${module.title.toUpperCase()}',
                             style: TextStyle(
                               fontSize: 11,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w900,
                               letterSpacing: 0.7,
                               color: unitColor,
                             ),
@@ -110,13 +128,15 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
                           Text(
                             node.title,
                             style: theme.textTheme.titleLarge
-                                ?.copyWith(fontWeight: FontWeight.w800),
+                                ?.copyWith(fontWeight: FontWeight.w900),
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            isMastered
-                                ? 'Crowned Mastery (${mastery.round()}%) • Replay for bonus XP'
-                                : 'Mastery ${mastery.round()}% • 6 interactive mini-games',
+                            activeSession != null
+                                ? 'In Progress: Step ${activeSession.currentIndex + 1} of ${activeSession.totalSteps} • +${activeSession.sessionXp} XP'
+                                : isMastered
+                                    ? 'Crowned Mastery (${mastery.round()}%) • Replay for bonus XP'
+                                    : 'Mastery ${mastery.round()}% • Bite-sized teach + checks',
                             style: theme.textTheme.bodySmall,
                           ),
                         ],
@@ -137,7 +157,13 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
                     children: [
                       const Icon(Icons.play_arrow_rounded, size: 22),
                       const SizedBox(width: 6),
-                      Text(isMastered ? 'PRACTICE +25 XP' : 'START LESSON +60 XP'),
+                      Text(
+                        activeSession != null
+                            ? 'RESUME AT STEP ${activeSession.currentIndex + 1}'
+                            : isMastered
+                                ? 'PRACTICE +25 XP'
+                                : 'START LESSON +60 XP',
+                      ),
                     ],
                   ),
                 ),
@@ -145,7 +171,7 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
                 TactileButton(
                   expand: true,
                   color: theme.brightness == Brightness.dark
-                      ? const Color(0xFF1F2B47)
+                      ? const Color(0xFF1E2D4A)
                       : const Color(0xFFE2E8F0),
                   foregroundColor: theme.colorScheme.onSurface,
                   onPressed: () {
@@ -175,6 +201,7 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
     Color unitColor,
   ) {
     widget.controller.sound.playTap();
+    widget.controller.setLastActiveModule(module.moduleNumber);
     final nodes = module.allLessonNodes;
     showModalBottomSheet<void>(
       context: context,
@@ -182,7 +209,7 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
       showDragHandle: true,
       backgroundColor: Theme.of(context).cardTheme.color,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
       ),
       builder: (ctx) {
         final theme = Theme.of(ctx);
@@ -212,13 +239,10 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
                     Text(
                       module.title,
                       style: theme.textTheme.titleLarge
-                          ?.copyWith(fontWeight: FontWeight.w800),
+                          ?.copyWith(fontWeight: FontWeight.w900),
                     ),
                     const SizedBox(height: 4),
-                    Text(
-                      module.description,
-                      style: theme.textTheme.bodySmall,
-                    ),
+                    Text(module.description, style: theme.textTheme.bodySmall),
                   ],
                 ),
               ),
@@ -234,8 +258,8 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
                     final m = widget.controller.masteryForLesson(n.slug);
                     return ListTile(
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        side: BorderSide(color: theme.dividerColor),
+                        borderRadius: BorderRadius.circular(16),
+                        side: BorderSide(color: theme.dividerColor, width: 1.4),
                       ),
                       leading: CircleAvatar(
                         backgroundColor: unitColor.withValues(alpha: 0.16),
@@ -282,10 +306,11 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
             .where((m) => m.moduleNumber == _selectedModuleFilter)
             .toList();
     final activeSlug = dash.nextBestLesson?.slug;
+    final resumeSession = widget.controller.mostRecentActiveSession;
 
     return CustomScrollView(
       slivers: [
-        // Adaptive Quick-Action Strip + Unit Filter Pills
+        // Top Hub: Continue Banner + Quick Pills + Unit Jump Chips
         SliverToBoxAdapter(
           child: Center(
             child: ConstrainedBox(
@@ -295,19 +320,28 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // Hero Welcome + Mascot + Quick Adaptive Actions
+                    // Compact "Continue where you left off" banner when an unfinished lesson exists!
+                    if (resumeSession != null) ...[
+                      _ContinueWhereYouLeftOffBanner(
+                        session: resumeSession,
+                        onResume: () {
+                          widget.controller.sound.playTap();
+                          widget.onPlayLesson(resumeSession.lessonId);
+                        },
+                      ),
+                      const SizedBox(height: 12),
+                    ],
+
+                    // Warm Game-Map Hero Card
                     Card(
                       child: Padding(
-                        padding: const EdgeInsets.all(16),
+                        padding: const EdgeInsets.all(18),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Row(
                               children: [
-                                const MlMascot(
-                                  mood: MascotMood.idle,
-                                  size: 64,
-                                ),
+                                const MLMascot(mood: MascotMood.idle, size: 68),
                                 const SizedBox(width: 14),
                                 Expanded(
                                   child: Column(
@@ -319,12 +353,11 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
                                         style: theme.textTheme.titleLarge
                                             ?.copyWith(
                                           fontWeight: FontWeight.w900,
-                                          letterSpacing: -0.3,
                                         ),
                                       ),
                                       const SizedBox(height: 3),
                                       Text(
-                                        '13 Units • ${dash.totalLessons} Offline Lessons • All Unlocked • No Lives Limit',
+                                        'Learn ML like a new language • 13 Units • ${dash.totalLessons} Lessons • No Lives Limit',
                                         style: theme.textTheme.bodySmall,
                                       ),
                                     ],
@@ -339,8 +372,9 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
                               children: [
                                 if (dash.nextBestLesson != null)
                                   TactileButton(
-                                    height: 42,
-                                    color: const Color(0xFF10B981),
+                                    height: 44,
+                                    color: AppTheme.primaryEmerald,
+                                    shadowColor: AppTheme.primaryEmeraldShadow,
                                     onPressed: () {
                                       widget.controller.sound.playTap();
                                       widget.onPlayLesson(
@@ -350,15 +384,35 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
                                     child: const Row(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        Icon(Icons.play_arrow_rounded, size: 19),
+                                        Icon(Icons.play_arrow_rounded, size: 20),
                                         SizedBox(width: 4),
                                         Text('Continue Path'),
                                       ],
                                     ),
                                   ),
+                                if (dash.weakestTopicDrill != null)
+                                  TactileButton(
+                                    height: 44,
+                                    color: AppTheme.accentPurple,
+                                    onPressed: () {
+                                      widget.controller.sound.playTap();
+                                      widget.onPlayLesson(
+                                        dash.weakestTopicDrill!.slug,
+                                      );
+                                    },
+                                    child: const Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(Icons.fitness_center_rounded,
+                                            size: 18),
+                                        SizedBox(width: 6),
+                                        Text('Practice Weak Concepts'),
+                                      ],
+                                    ),
+                                  ),
                                 TactileButton(
-                                  height: 42,
-                                  color: const Color(0xFF0EA5E9),
+                                  height: 44,
+                                  color: AppTheme.accentSky,
                                   onPressed: () {
                                     widget.controller.sound.playTap();
                                     widget.onOpenReview();
@@ -377,26 +431,6 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
                                     ],
                                   ),
                                 ),
-                                if (dash.weakestTopicDrill != null)
-                                  TactileButton(
-                                    height: 42,
-                                    color: const Color(0xFFF43F5E),
-                                    onPressed: () {
-                                      widget.controller.sound.playTap();
-                                      widget.onPlayLesson(
-                                        dash.weakestTopicDrill!.slug,
-                                      );
-                                    },
-                                    child: const Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Icon(Icons.track_changes_rounded,
-                                            size: 18),
-                                        SizedBox(width: 5),
-                                        Text('Weakest Drill'),
-                                      ],
-                                    ),
-                                  ),
                               ],
                             ),
                           ],
@@ -405,9 +439,9 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
                     ),
                     const SizedBox(height: 12),
 
-                    // Unit Jump Chips (All 13 Modules)
+                    // Unit Filter Pills
                     SizedBox(
-                      height: 38,
+                      height: 40,
                       child: ListView.separated(
                         scrollDirection: Axis.horizontal,
                         itemCount: allModules.length + 1,
@@ -424,13 +458,15 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
                             );
                           }
                           final mod = allModules[idx - 1];
-                          final col = _colorForUnit(mod.moduleNumber);
+                          final col = AppTheme.unitColorFor(mod.moduleNumber);
                           return ChoiceChip(
                             label: Text('U${mod.moduleNumber}: ${mod.title}'),
                             selected: _selectedModuleFilter == mod.moduleNumber,
                             selectedColor: col.withValues(alpha: 0.25),
                             onSelected: (_) {
                               widget.controller.sound.playTap();
+                              widget.controller
+                                  .setLastActiveModule(mod.moduleNumber);
                               setState(
                                 () => _selectedModuleFilter = mod.moduleNumber,
                               );
@@ -450,13 +486,14 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
         for (final mod in visibleModules) ...[
           SliverToBoxAdapter(
             child: _UnitHeaderBanner(
+              key: _unitHeaderKeys[mod.moduleNumber],
               module: mod,
-              color: _colorForUnit(mod.moduleNumber),
+              color: AppTheme.unitColorFor(mod.moduleNumber),
               masteryPercent: _unitMastery(mod),
               onGuidebook: () => _showUnitGuidebookPicker(
                 context,
                 mod,
-                _colorForUnit(mod.moduleNumber),
+                AppTheme.unitColorFor(mod.moduleNumber),
               ),
             ),
           ),
@@ -465,12 +502,14 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
               (context, nodeIdx) {
                 final nodes = mod.allLessonNodes;
                 final node = nodes[nodeIdx];
-                final unitColor = _colorForUnit(mod.moduleNumber);
+                final unitColor = AppTheme.unitColorFor(mod.moduleNumber);
                 final mastery = widget.controller.masteryForLesson(node.slug);
-                final isActive = node.slug == activeSlug;
+                final inProgressSession =
+                    widget.controller.activeSessionFor(node.slug);
+                final isActive =
+                    node.slug == activeSlug || inProgressSession != null;
                 final isMastered = mastery >= 70.0;
-                // Winding S-curve offset (-78px .. +78px)
-                final sinOffset = math.sin(nodeIdx * 0.92) * 78.0;
+                final sinOffset = math.sin(nodeIdx * 0.92) * 80.0;
                 final showMascotBeside = nodeIdx == 1 || isActive;
 
                 return Center(
@@ -478,21 +517,20 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
                     constraints: const BoxConstraints(maxWidth: 520),
                     child: Padding(
                       padding: EdgeInsets.only(
-                        top: isActive ? 28 : 14,
-                        bottom: nodeIdx == nodes.length - 1 ? 26 : 12,
+                        top: isActive ? 30 : 14,
+                        bottom: nodeIdx == nodes.length - 1 ? 28 : 12,
                       ),
                       child: SizedBox(
-                        height: isActive ? 144 : 126,
+                        height: isActive ? 148 : 128,
                         child: Stack(
                           alignment: Alignment.center,
                           clipBehavior: Clip.none,
                           children: [
-                            // Mascot companion peeking along the path
                             if (showMascotBeside)
                               Positioned(
-                                left: sinOffset >= 0 ? 34 : null,
-                                right: sinOffset < 0 ? 34 : null,
-                                child: MlMascot(
+                                left: sinOffset >= 0 ? 32 : null,
+                                right: sinOffset < 0 ? 32 : null,
+                                child: MLMascot(
                                   mood: isMastered
                                       ? MascotMood.happy
                                       : MascotMood.idle,
@@ -500,8 +538,6 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
                                   animate: isActive,
                                 ),
                               ),
-
-                            // Winding Circular 3D Lesson Node
                             Transform.translate(
                               offset: Offset(sinOffset, 0),
                               child: Column(
@@ -512,6 +548,7 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
                                     unitColor: unitColor,
                                     mastery: mastery,
                                     isActive: isActive,
+                                    isResumable: inProgressSession != null,
                                     isMastered: isMastered,
                                     pulseAnimation: _pulseCtrl,
                                     onTap: () => _showLessonActionPopover(
@@ -523,7 +560,7 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
                                   ),
                                   const SizedBox(height: 6),
                                   SizedBox(
-                                    width: 170,
+                                    width: 174,
                                     child: Text(
                                       node.title,
                                       maxLines: 2,
@@ -532,8 +569,8 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
                                       style: theme.textTheme.labelMedium
                                           ?.copyWith(
                                         fontWeight: isActive
-                                            ? FontWeight.w800
-                                            : FontWeight.w600,
+                                            ? FontWeight.w900
+                                            : FontWeight.w700,
                                         height: 1.2,
                                       ),
                                     ),
@@ -568,8 +605,79 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
   }
 }
 
+class _ContinueWhereYouLeftOffBanner extends StatelessWidget {
+  const _ContinueWhereYouLeftOffBanner({
+    required this.session,
+    required this.onResume,
+  });
+
+  final ActiveLessonSession session;
+  final VoidCallback onResume;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final stepNum = (session.currentIndex + 1).clamp(1, session.totalSteps);
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppTheme.primaryEmerald.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(
+          color: AppTheme.primaryEmerald.withValues(alpha: 0.55),
+          width: 2,
+        ),
+      ),
+      child: Row(
+        children: [
+          const MLMascot(mood: MascotMood.happy, size: 52, animate: false),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'CONTINUE WHERE YOU LEFT OFF',
+                  style: TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 0.8,
+                    color: AppTheme.primaryEmerald,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  session.lessonTitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w900),
+                ),
+                Text(
+                  'Unit ${session.moduleNumber} • Step $stepNum of ${session.totalSteps} • +${session.sessionXp} XP',
+                  style: theme.textTheme.bodySmall,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 10),
+          TactileButton(
+            height: 42,
+            color: AppTheme.primaryEmerald,
+            shadowColor: AppTheme.primaryEmeraldShadow,
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            onPressed: onResume,
+            child: const Text('RESUME', style: TextStyle(fontSize: 13)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _UnitHeaderBanner extends StatelessWidget {
   const _UnitHeaderBanner({
+    super.key,
     required this.module,
     required this.color,
     required this.masteryPercent,
@@ -588,15 +696,15 @@ class _UnitHeaderBanner extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 700),
         child: Container(
-          margin: const EdgeInsets.fromLTRB(16, 16, 16, 10),
-          padding: const EdgeInsets.all(16),
+          margin: const EdgeInsets.fromLTRB(16, 18, 16, 10),
+          padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
             color: color,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(22),
             boxShadow: [
               BoxShadow(
                 color: darker,
-                offset: const Offset(0, 5),
+                offset: const Offset(0, 5.5),
                 blurRadius: 0,
               ),
             ],
@@ -610,7 +718,7 @@ class _UnitHeaderBanner extends StatelessWidget {
                     Text(
                       'UNIT ${module.moduleNumber} • ${module.allLessonNodes.length} LESSONS • ${masteryPercent.round()}%',
                       style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.9),
+                        color: Colors.white.withValues(alpha: 0.92),
                         fontSize: 11,
                         fontWeight: FontWeight.w900,
                         letterSpacing: 0.8,
@@ -621,7 +729,7 @@ class _UnitHeaderBanner extends StatelessWidget {
                       module.title,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 19,
+                        fontSize: 19.5,
                         fontWeight: FontWeight.w900,
                         letterSpacing: -0.3,
                       ),
@@ -644,7 +752,8 @@ class _UnitHeaderBanner extends StatelessWidget {
                 height: 42,
                 color: darker,
                 shadowColor: TactileButton.darken(darker, 0.12),
-                borderColor: Colors.white.withValues(alpha: 0.35),
+                borderColor: Colors.white.withValues(alpha: 0.4),
+                borderRadius: 14,
                 padding: const EdgeInsets.symmetric(horizontal: 14),
                 onPressed: onGuidebook,
                 child: const Row(
@@ -670,6 +779,7 @@ class _WindingLessonNode extends StatefulWidget {
     required this.unitColor,
     required this.mastery,
     required this.isActive,
+    required this.isResumable,
     required this.isMastered,
     required this.pulseAnimation,
     required this.onTap,
@@ -679,6 +789,7 @@ class _WindingLessonNode extends StatefulWidget {
   final Color unitColor;
   final double mastery;
   final bool isActive;
+  final bool isResumable;
   final bool isMastered;
   final Animation<double> pulseAnimation;
   final VoidCallback onTap;
@@ -692,7 +803,7 @@ class _WindingLessonNodeState extends State<_WindingLessonNode> {
 
   @override
   Widget build(BuildContext context) {
-    final gold = const Color(0xFFF59E0B);
+    final gold = AppTheme.accentAmber;
     final baseColor = widget.isMastered ? gold : widget.unitColor;
     final ledgeColor = TactileButton.darken(baseColor, 0.2);
 
@@ -700,7 +811,6 @@ class _WindingLessonNodeState extends State<_WindingLessonNode> {
       alignment: Alignment.center,
       clipBehavior: Clip.none,
       children: [
-        // Floating bouncing "START" bubble above the active node
         if (widget.isActive)
           AnimatedBuilder(
             animation: widget.pulseAnimation,
@@ -712,18 +822,18 @@ class _WindingLessonNodeState extends State<_WindingLessonNode> {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
               decoration: BoxDecoration(
                 color: Theme.of(context).cardTheme.color,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: baseColor, width: 2),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: baseColor, width: 2.2),
                 boxShadow: [
                   BoxShadow(
-                    color: baseColor.withValues(alpha: 0.3),
+                    color: baseColor.withValues(alpha: 0.32),
                     blurRadius: 8,
                     offset: const Offset(0, 3),
                   ),
                 ],
               ),
               child: Text(
-                'START',
+                widget.isResumable ? 'RESUME' : 'START',
                 style: TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w900,
@@ -733,11 +843,9 @@ class _WindingLessonNodeState extends State<_WindingLessonNode> {
               ),
             ),
           ),
-
-        // Pulsing outer progress ring on active or started node
         SizedBox(
-          width: 78,
-          height: 78,
+          width: 80,
+          height: 80,
           child: AnimatedBuilder(
             animation: widget.pulseAnimation,
             builder: (_, _) {
@@ -746,9 +854,9 @@ class _WindingLessonNodeState extends State<_WindingLessonNode> {
                   : 0.65;
               return CircularProgressIndicator(
                 value: widget.isActive
-                    ? math.max(0.22, widget.mastery / 100.0)
+                    ? math.max(0.24, widget.mastery / 100.0)
                     : (widget.mastery / 100.0).clamp(0.0, 1.0),
-                strokeWidth: widget.isActive ? 5.0 : 3.5,
+                strokeWidth: widget.isActive ? 5.2 : 3.5,
                 backgroundColor: baseColor.withValues(alpha: 0.18),
                 valueColor: AlwaysStoppedAnimation(
                   baseColor.withValues(alpha: ringAlpha),
@@ -757,8 +865,6 @@ class _WindingLessonNodeState extends State<_WindingLessonNode> {
             },
           ),
         ),
-
-        // Tactile 3D circular button
         GestureDetector(
           onTapDown: (_) => setState(() => _pressed = true),
           onTapUp: (_) => setState(() => _pressed = false),
@@ -766,9 +872,9 @@ class _WindingLessonNodeState extends State<_WindingLessonNode> {
           onTap: widget.onTap,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 70),
-            width: 62,
-            height: 62,
-            transform: Matrix4.translationValues(0, _pressed ? 4 : 0, 0),
+            width: 64,
+            height: 64,
+            transform: Matrix4.translationValues(0, _pressed ? 4.5 : 0, 0),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: baseColor,
@@ -777,7 +883,7 @@ class _WindingLessonNodeState extends State<_WindingLessonNode> {
                   : [
                       BoxShadow(
                         color: ledgeColor,
-                        offset: const Offset(0, 5),
+                        offset: const Offset(0, 5.5),
                         blurRadius: 0,
                       ),
                     ],
@@ -789,12 +895,10 @@ class _WindingLessonNodeState extends State<_WindingLessonNode> {
                       ? Icons.star_rounded
                       : Icons.auto_awesome_rounded,
               color: Colors.white,
-              size: 30,
+              size: 31,
             ),
           ),
         ),
-
-        // Gold crown badge on mastered nodes
         if (widget.isMastered)
           Positioned(
             right: 2,

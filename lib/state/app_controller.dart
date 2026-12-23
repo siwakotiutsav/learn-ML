@@ -49,8 +49,24 @@ class AppController extends ChangeNotifier {
   int _dailyXpEarned = 0;
   int get dailyXpEarned => _dailyXpEarned;
 
-  String _githubPat = '';
-  String get githubPat => _githubPat;
+  int _lastActiveModuleNumber = 1;
+  int get lastActiveModuleNumber => _lastActiveModuleNumber;
+
+  bool _autoCheckUpdatesOnLaunch = false;
+  bool get autoCheckUpdatesOnLaunch => _autoCheckUpdatesOnLaunch;
+
+  Map<String, ActiveLessonSession> _activeSessions = {};
+  Map<String, ActiveLessonSession> get activeSessions => _activeSessions;
+
+  ActiveLessonSession? get mostRecentActiveSession {
+    if (_activeSessions.isEmpty) return null;
+    final list = _activeSessions.values.toList()
+      ..sort((a, b) => b.lastUpdated.compareTo(a.lastUpdated));
+    return list.first;
+  }
+
+  ActiveLessonSession? activeSessionFor(String lessonSlug) =>
+      _activeSessions[lessonSlug];
 
   double get dailyGoalProgress =>
       _dailyXpGoal <= 0 ? 1.0 : (_dailyXpEarned / _dailyXpGoal).clamp(0.0, 1.0);
@@ -97,7 +113,9 @@ class AppController extends ChangeNotifier {
 
     _totalXp = int.tryParse(settings['total_xp'] ?? '') ?? 0;
     _dailyXpGoal = int.tryParse(settings['daily_xp_goal'] ?? '') ?? 100;
-    _githubPat = settings['github_pat'] ?? '';
+    _lastActiveModuleNumber =
+        int.tryParse(settings['last_active_module'] ?? '') ?? 1;
+    _autoCheckUpdatesOnLaunch = settings['auto_check_updates'] == 'true';
 
     final todayKey = RecommendationEngine.formatDayKey(DateTime.now());
     if (settings['daily_xp_date'] == todayKey) {
@@ -113,6 +131,7 @@ class AppController extends ChangeNotifier {
     _allCards = await database.getAllSm2Cards();
     _notesBySlug = await database.getAllNotes();
     _studyDays = await database.getAllStudyDays();
+    _activeSessions = await database.getAllActiveSessions();
 
     _recomputeLiveMasteryAndDashboard();
   }
@@ -189,12 +208,36 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Stores an optional GitHub Personal Access Token strictly in local SQLite
-  /// (excluded from JSON backups) for manual private-repo update checks.
-  Future<void> setGithubPat(String token) async {
-    _githubPat = token.trim();
-    await database.setSetting('github_pat', _githubPat);
-    notifyListeners();
+  Future<void> setLastActiveModule(int moduleNumber) async {
+    if (moduleNumber < 1 || moduleNumber > 13) return;
+    _lastActiveModuleNumber = moduleNumber;
+    if (_disposed) return;
+    await database.setSetting('last_active_module', '$moduleNumber');
+    _safeNotify();
+  }
+
+  Future<void> setAutoCheckUpdatesOnLaunch(bool enabled) async {
+    _autoCheckUpdatesOnLaunch = enabled;
+    if (_disposed) return;
+    await database.setSetting('auto_check_updates', enabled ? 'true' : 'false');
+    _safeNotify();
+  }
+
+  Future<void> saveActiveLessonSession(ActiveLessonSession session) async {
+    _activeSessions[session.lessonId] = session;
+    _lastActiveModuleNumber = session.moduleNumber;
+    _safeNotify();
+    if (_disposed) return;
+    await database.upsertActiveSession(session);
+    if (_disposed) return;
+    await database.setSetting('last_active_module', '${session.moduleNumber}');
+  }
+
+  Future<void> clearActiveLessonSession(String lessonId) async {
+    _activeSessions.remove(lessonId);
+    if (_disposed) return;
+    await database.deleteActiveSession(lessonId);
+    _safeNotify();
   }
 
   /// Persists earned XP into SQLite (total + today's daily goal progress).
@@ -461,8 +504,15 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool _disposed = false;
+
+  void _safeNotify() {
+    if (!_disposed) notifyListeners();
+  }
+
   @override
   void dispose() {
+    _disposed = true;
     sound.dispose();
     super.dispose();
   }

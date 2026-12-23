@@ -264,3 +264,75 @@ class StudyDayRecord {
     );
   }
 }
+
+/// Persisted mid-lesson checkpoint saved to SQLite on every step and on app
+/// backgrounding so learners never lose their place.
+class ActiveLessonSession {
+  const ActiveLessonSession({
+    required this.moduleId,
+    required this.moduleNumber,
+    required this.lessonId,
+    required this.lessonTitle,
+    required this.phase, // 'teach' or 'quiz'
+    required this.currentIndex,
+    required this.totalSteps,
+    required this.missedQueue,
+    required this.sessionXp,
+    required this.correctCount,
+    required this.combo,
+    required this.lastUpdated,
+  });
+
+  final String moduleId;
+  final int moduleNumber;
+  final String lessonId;
+  final String lessonTitle;
+  final String phase;
+  final int currentIndex;
+  final int totalSteps;
+  final List<String> missedQueue;
+  final int sessionXp;
+  final int correctCount;
+  final int combo;
+  final DateTime lastUpdated;
+
+  Map<String, dynamic> toMap() {
+    return {
+      'lesson_id': lessonId,
+      'module_id': moduleId,
+      'module_number': moduleNumber,
+      'lesson_title': lessonTitle,
+      'phase': phase,
+      'current_index': currentIndex,
+      'total_steps': totalSteps,
+      'missed_queue': missedQueue.join(','),
+      'session_xp': sessionXp,
+      'correct_count': correctCount,
+      'combo': combo,
+      'last_updated': lastUpdated.toUtc().toIso8601String(),
+    };
+  }
+
+  factory ActiveLessonSession.fromMap(Map<String, dynamic> map) {
+    final rawMissed = (map['missed_queue'] as String?) ?? '';
+    final missed = rawMissed
+        .split(',')
+        .map((e) => e.trim())
+        .where((e) => e.isNotEmpty)
+        .toList();
+    return ActiveLessonSession(
+      lessonId: map['lesson_id'] as String,
+      moduleId: (map['module_id'] as String?) ?? '',
+      moduleNumber: (map['module_number'] as num?)?.toInt() ?? 1,
+      lessonTitle: (map['lesson_title'] as String?) ?? '',
+      phase: (map['phase'] as String?) ?? 'teach',
+      currentIndex: (map['current_index'] as num?)?.toInt() ?? 0,
+      totalSteps: (map['total_steps'] as num?)?.toInt() ?? 1,
+      missedQueue: missed,
+      sessionXp: (map['session_xp'] as num?)?.toInt() ?? 0,
+      correctCount: (map['correct_count'] as num?)?.toInt() ?? 0,
+      combo: (map['combo'] as num?)?.toInt() ?? 0,
+      lastUpdated: DateTime.parse(map['last_updated'] as String).toUtc(),
+    );
+  }
+}

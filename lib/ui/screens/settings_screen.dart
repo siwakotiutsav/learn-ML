@@ -25,26 +25,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
   String? _statusMessage;
   bool _statusIsError = false;
 
-  // Manual GitHub Releases Update Checker state (zero automatic calls!)
-  late TextEditingController _patController;
-  bool _obscurePat = true;
+  // Zero-Token GitHub Releases Update Checker state (public releases repo)
   bool _checkingUpdates = false;
   UpdateCheckResult? _updateResult;
   bool _downloadingUpdate = false;
   double _downloadProgress = 0.0;
   String? _downloadStatusText;
-
-  @override
-  void initState() {
-    super.initState();
-    _patController = TextEditingController(text: widget.controller.githubPat);
-  }
-
-  @override
-  void dispose() {
-    _patController.dispose();
-    super.dispose();
-  }
 
   void _setStatus(String msg, {bool isError = false}) {
     setState(() {
@@ -60,14 +46,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _downloadStatusText = null;
     });
 
-    final token = _patController.text.trim();
-    if (token != widget.controller.githubPat) {
-      await widget.controller.setGithubPat(token);
-    }
-
-    final result = await UpdateService.checkForUpdates(
-      githubPat: token.isEmpty ? null : token,
-    );
+    final result = await UpdateService.checkForUpdates();
 
     if (!mounted) return;
     setState(() {
@@ -96,10 +75,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     });
 
     try {
-      final token = _patController.text.trim();
       final savedPath = await UpdateService.downloadReleaseAsset(
         asset: asset,
-        githubPat: token.isEmpty ? null : token,
         onProgress: (frac, received, total) {
           if (!mounted) return;
           final recMb = (received / (1024 * 1024)).toStringAsFixed(1);
@@ -108,7 +85,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
               : '?';
           setState(() {
             _downloadProgress = frac;
-            _downloadStatusText = 'Downloading ${asset.name} ($recMb / $totMb MB)';
+            _downloadStatusText =
+                'Downloading ${asset.name} ($recMb / $totMb MB)';
           });
         },
       );
@@ -245,7 +223,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       builder: (ctx) => AlertDialog(
         title: const Text('Reset All Local Progress?'),
         content: const Text(
-          'This clears local SQLite progress, quiz history, SM-2 schedules, and personal notes. Export a backup first if you want to keep a copy.',
+          'This clears local SQLite progress, quiz history, SM-2 schedules, active checkpoints, and personal notes. Export a backup first if you want to keep a copy.',
         ),
         actions: [
           TextButton(
@@ -289,13 +267,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
               // Privacy & 100% Offline Guarantee
               Card(
-                color: AppTheme.accentEmerald.withValues(alpha: 0.1),
+                color: AppTheme.accentEmerald.withValues(alpha: 0.12),
                 child: Padding(
                   padding: const EdgeInsets.all(16),
                   child: Row(
                     children: [
-                      const Icon(Icons.shield_outlined,
-                          size: 28, color: AppTheme.accentEmerald),
+                      const Icon(
+                        Icons.shield_outlined,
+                        size: 28,
+                        color: AppTheme.accentEmerald,
+                      ),
                       const SizedBox(width: 14),
                       Expanded(
                         child: Column(
@@ -310,7 +291,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              'All ${stats.totalLeafLessons} lessons, LaTeX formulas, mini-games, SM-2 schedules, and notes live locally in SQLite. Zero automatic background network calls.',
+                              'All ${stats.totalLeafLessons} lessons, LaTeX formulas, mini-games, mid-lesson checkpoints, SM-2 schedules, and notes live locally in SQLite.',
                               style: theme.textTheme.bodySmall,
                             ),
                           ],
@@ -332,10 +313,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             ? Icons.dark_mode_rounded
                             : Icons.light_mode_rounded,
                       ),
-                      title: const Text('Dark Mode',
-                          style: TextStyle(fontWeight: FontWeight.w700)),
+                      title: const Text(
+                        'Dark Mode',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
                       subtitle: const Text(
-                        'Distraction-free obsidian slate theme (saved locally in SQLite)',
+                        'Rich deep-navy dark mode (saved locally in SQLite)',
                       ),
                       value: isDark,
                       onChanged: (v) => widget.controller
@@ -348,8 +331,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             ? Icons.volume_up_rounded
                             : Icons.volume_off_rounded,
                       ),
-                      title: const Text('Sound Effects',
-                          style: TextStyle(fontWeight: FontWeight.w700)),
+                      title: const Text(
+                        'Sound Effects',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
                       subtitle: const Text(
                         'Synthesized offline UI chimes, clicks, and celebration fanfare',
                       ),
@@ -399,7 +384,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               const SizedBox(height: 16),
 
-              // Manual App Updates (GitHub Releases — ONLY fetches when tapped!)
+              // Zero-Token Public App Updates
               _buildAppUpdatesCard(theme),
               const SizedBox(height: 16),
 
@@ -412,8 +397,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     children: [
                       Row(
                         children: [
-                          Icon(Icons.verified_user_outlined,
-                              color: theme.colorScheme.secondary),
+                          Icon(
+                            Icons.verified_user_outlined,
+                            color: theme.colorScheme.secondary,
+                          ),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
@@ -426,8 +413,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        'Move your mastery scores, quiz history, SM-2 review intervals, and personal notes between Windows PC, Android tablet, and Android phone without creating an account.',
-                        style: theme.textTheme.bodySmall?.copyWith(height: 1.45),
+                        'Move your mastery scores, quiz history, mid-lesson checkpoints, SM-2 review intervals, and personal notes between Windows PC, Android tablet, and Android phone without creating an account.',
+                        style:
+                            theme.textTheme.bodySmall?.copyWith(height: 1.45),
                       ),
                       const SizedBox(height: 16),
                       Wrap(
@@ -466,7 +454,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                     ? AppTheme.accentRose
                                     : AppTheme.accentEmerald)
                                 .withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                           child: SelectableText(
                             _statusMessage!,
@@ -493,9 +481,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Offline Bundle Info',
-                          style: theme.textTheme.titleSmall
-                              ?.copyWith(fontWeight: FontWeight.w700)),
+                      Text(
+                        'Offline Bundle Info',
+                        style: theme.textTheme.titleSmall
+                            ?.copyWith(fontWeight: FontWeight.w700),
+                      ),
                       const SizedBox(height: 6),
                       Text(
                         'App Version: v${UpdateService.currentVersion}\n'
@@ -536,8 +526,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
           children: [
             Row(
               children: [
-                Icon(Icons.system_update_alt_rounded,
-                    color: theme.colorScheme.secondary),
+                Icon(
+                  Icons.system_update_alt_rounded,
+                  color: theme.colorScheme.secondary,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -566,17 +558,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: 6),
             Text(
-              'Manual check against GitHub Releases (${UpdateService.repoOwner}/${UpdateService.repoName}). Never runs in the background.',
+              'Checks public releases at ${UpdateService.repoOwner}/${UpdateService.repoName} anonymously — zero tokens or sign-in required.',
               style: theme.textTheme.bodySmall?.copyWith(height: 1.45),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 10),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              dense: true,
+              title: const Text(
+                'Check for updates on launch (when online)',
+                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
+              ),
+              subtitle: const Text(
+                'Off by default (manual). Never affects offline study.',
+                style: TextStyle(fontSize: 12),
+              ),
+              value: widget.controller.autoCheckUpdatesOnLaunch,
+              onChanged: (v) =>
+                  widget.controller.setAutoCheckUpdatesOnLaunch(v),
+            ),
+            const SizedBox(height: 10),
             Wrap(
               spacing: 10,
               runSpacing: 10,
               children: [
                 FilledButton.icon(
-                  onPressed:
-                      _checkingUpdates || _downloadingUpdate ? null : _checkForUpdates,
+                  onPressed: _checkingUpdates || _downloadingUpdate
+                      ? null
+                      : _checkForUpdates,
                   icon: _checkingUpdates
                       ? const SizedBox(
                           width: 16,
@@ -608,68 +617,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ],
             ),
 
-            // Optional PAT field for private repository access
-            const SizedBox(height: 14),
-            ExpansionTile(
-              tilePadding: EdgeInsets.zero,
-              childrenPadding: const EdgeInsets.only(top: 6, bottom: 4),
-              dense: true,
-              title: Text(
-                'Private Repo Access Token (Optional GitHub PAT)',
-                style: theme.textTheme.bodySmall
-                    ?.copyWith(fontWeight: FontWeight.w700),
-              ),
-              subtitle: Text(
-                widget.controller.githubPat.isEmpty
-                    ? 'Stored locally only (excluded from JSON backups)'
-                    : 'Token saved locally (excluded from JSON backups)',
-                style: theme.textTheme.bodySmall?.copyWith(fontSize: 11),
-              ),
-              children: [
-                TextField(
-                  controller: _patController,
-                  obscureText: _obscurePat,
-                  onSubmitted: (v) => widget.controller.setGithubPat(v),
-                  decoration: InputDecoration(
-                    isDense: true,
-                    hintText: 'github_pat_... or ghp_...',
-                    suffixIcon: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        IconButton(
-                          tooltip: _obscurePat ? 'Show token' : 'Hide token',
-                          icon: Icon(
-                            _obscurePat
-                                ? Icons.visibility_outlined
-                                : Icons.visibility_off_outlined,
-                            size: 18,
-                          ),
-                          onPressed: () =>
-                              setState(() => _obscurePat = !_obscurePat),
-                        ),
-                        IconButton(
-                          tooltip: 'Save token locally',
-                          icon: const Icon(Icons.save_outlined, size: 18),
-                          onPressed: () async {
-                            await widget.controller
-                                .setGithubPat(_patController.text);
-                            if (!mounted) return;
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text(
-                                  'GitHub PAT saved locally in SQLite (excluded from backups).',
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-
             // Update check result banner
             if (res != null) ...[
               const SizedBox(height: 12),
@@ -683,7 +630,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               ? AppTheme.accentCyan
                               : AppTheme.accentAmber)
                       .withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

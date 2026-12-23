@@ -13,7 +13,7 @@ class DatabaseService {
   DatabaseService({Database? overrideDb}) : _db = overrideDb;
 
   static const String _dbName = 'ml_mastery_v1.db';
-  static const int _dbVersion = 1;
+  static const int _dbVersion = 2;
 
   Database? _db;
   static bool _ffiInitialized = false;
@@ -35,6 +35,7 @@ class DatabaseService {
       options: OpenDatabaseOptions(
         version: _dbVersion,
         onCreate: _onCreate,
+        onUpgrade: _onUpgrade,
       ),
     );
     return DatabaseService(overrideDb: db);
@@ -54,6 +55,7 @@ class DatabaseService {
         options: OpenDatabaseOptions(
           version: _dbVersion,
           onCreate: _onCreate,
+          onUpgrade: _onUpgrade,
         ),
       );
     } else {
@@ -63,6 +65,7 @@ class DatabaseService {
         dbPath,
         version: _dbVersion,
         onCreate: _onCreate,
+        onUpgrade: _onUpgrade,
       );
     }
     return _db!;
@@ -140,6 +143,37 @@ class DatabaseService {
       CREATE TABLE app_settings (
         key TEXT PRIMARY KEY,
         value TEXT NOT NULL
+      )
+    ''');
+
+    await _createActiveSessionsTable(db);
+  }
+
+  static Future<void> _onUpgrade(
+    Database db,
+    int oldVersion,
+    int newVersion,
+  ) async {
+    if (oldVersion < 2) {
+      await _createActiveSessionsTable(db);
+    }
+  }
+
+  static Future<void> _createActiveSessionsTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS active_lesson_sessions (
+        lesson_id TEXT PRIMARY KEY,
+        module_id TEXT NOT NULL,
+        module_number INTEGER NOT NULL DEFAULT 1,
+        lesson_title TEXT NOT NULL,
+        phase TEXT NOT NULL,
+        current_index INTEGER NOT NULL DEFAULT 0,
+        total_steps INTEGER NOT NULL DEFAULT 1,
+        missed_queue TEXT NOT NULL DEFAULT '',
+        session_xp INTEGER NOT NULL DEFAULT 0,
+        correct_count INTEGER NOT NULL DEFAULT 0,
+        combo INTEGER NOT NULL DEFAULT 0,
+        last_updated TEXT NOT NULL
       )
     ''');
   }
@@ -299,6 +333,38 @@ class DatabaseService {
     );
   }
 
+  // ---- Active Lesson Sessions (Mid-Lesson Checkpointing) ----
+
+  Future<Map<String, ActiveLessonSession>> getAllActiveSessions() async {
+    final db = await database;
+    final rows = await db.query(
+      'active_lesson_sessions',
+      orderBy: 'last_updated DESC',
+    );
+    return {
+      for (final row in rows)
+        row['lesson_id'] as String: ActiveLessonSession.fromMap(row),
+    };
+  }
+
+  Future<void> upsertActiveSession(ActiveLessonSession session) async {
+    final db = await database;
+    await db.insert(
+      'active_lesson_sessions',
+      session.toMap(),
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<void> deleteActiveSession(String lessonId) async {
+    final db = await database;
+    await db.delete(
+      'active_lesson_sessions',
+      where: 'lesson_id = ?',
+      whereArgs: [lessonId],
+    );
+  }
+
   // ---- Full Export / Atomic Import ----
 
   Future<Map<String, dynamic>> exportPayload() async {
@@ -308,7 +374,10 @@ class DatabaseService {
     final cards = await db.query('sm2_cards', orderBy: 'card_id ASC');
     final notes = await db.query('lesson_notes', orderBy: 'lesson_slug ASC');
     final days = await db.query('study_days', orderBy: 'day_key ASC');
-    // Exclude local-only secrets (such as an optional GitHub PAT) from portable JSON backups
+    final sessions = await db.query(
+      'active_lesson_sessions',
+      orderBy: 'lesson_id ASC',
+    );
     final settings = await db.query(
       'app_settings',
       where: "key != 'github_pat'",
@@ -321,6 +390,7 @@ class DatabaseService {
       'sm2Cards': cards,
       'lessonNotes': notes,
       'studyDays': days,
+      'activeSessions': sessions,
       'settings': settings,
     };
   }
@@ -333,6 +403,7 @@ class DatabaseService {
       await txn.delete('sm2_cards');
       await txn.delete('lesson_notes');
       await txn.delete('study_days');
+      await txn.delete('active_lesson_sessions');
       await txn.delete('app_settings');
 
       Future<void> insertRows(String table, String key) async {
@@ -354,6 +425,7 @@ class DatabaseService {
       await insertRows('sm2_cards', 'sm2Cards');
       await insertRows('lesson_notes', 'lessonNotes');
       await insertRows('study_days', 'studyDays');
+      await insertRows('active_lesson_sessions', 'activeSessions');
       await insertRows('app_settings', 'settings');
     });
   }
@@ -366,6 +438,7 @@ class DatabaseService {
       await txn.delete('sm2_cards');
       await txn.delete('lesson_notes');
       await txn.delete('study_days');
+      await txn.delete('active_lesson_sessions');
     });
   }
 

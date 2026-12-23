@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../services/update_service.dart';
 import '../state/app_controller.dart';
 import 'screens/algorithm_comparison_screen.dart';
 import 'screens/curriculum_screen.dart';
@@ -11,9 +12,9 @@ import 'screens/skill_tree_home_screen.dart';
 import 'widgets/curriculum_sidebar.dart';
 import 'widgets/duolingo_top_bar.dart';
 
-/// Responsive v2.0.0 application shell uniting:
+/// Responsive v3.0.0 application shell uniting:
 ///  - Sticky DuolingoTopBar (Streak Flame, Total XP, Daily Goal Ring, Mute)
-///  - Winding Skill-Tree Home Screen across all 13 freely unlocked ML Units
+///  - Game-Map Winding Skill-Tree Home Screen across all 13 freely unlocked ML Units
 ///  - Android Phones (< 720dp): Touch-friendly Bottom NavigationBar
 ///  - Tablets & Windows Desktop (>= 720dp): Split-view with collapsible
 ///    Curriculum Sidebar and instant offline full-text search.
@@ -30,6 +31,34 @@ class _AppShellState extends State<AppShell> {
   int _tabIndex = 0; // 0: Path, 1: Guidebook, 2: Review, 3: Compare, 4: Settings
   String? _activeLessonSlug;
   bool _sidebarVisible = true;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _maybeCheckUpdatesOnLaunch();
+    });
+  }
+
+  Future<void> _maybeCheckUpdatesOnLaunch() async {
+    if (!widget.controller.autoCheckUpdatesOnLaunch) return;
+    final res = await UpdateService.checkForUpdates();
+    if (!mounted) return;
+    if (res.status == UpdateStatus.updateAvailable && res.latestTag != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('ML Mastery ${res.latestTag} is available!'),
+          duration: const Duration(seconds: 6),
+          action: SnackBarAction(
+            label: 'Update',
+            onPressed: () {
+              if (mounted) setState(() => _tabIndex = 4);
+            },
+          ),
+        ),
+      );
+    }
+  }
 
   void _openGuidebookLesson(String slug) {
     setState(() {

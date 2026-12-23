@@ -11,7 +11,7 @@ import 'package:url_launcher/url_launcher.dart';
 enum UpdateStatus {
   upToDate,
   updateAvailable,
-  authRequired,
+  noReleaseYet,
   offline,
   error,
 }
@@ -21,20 +21,17 @@ class ReleaseAssetInfo {
     required this.name,
     required this.sizeBytes,
     required this.browserDownloadUrl,
-    required this.apiUrl,
   });
 
   final String name;
   final int sizeBytes;
   final String browserDownloadUrl;
-  final String apiUrl;
 
   factory ReleaseAssetInfo.fromJson(Map<String, dynamic> json) {
     return ReleaseAssetInfo(
       name: (json['name'] as String?) ?? '',
       sizeBytes: (json['size'] as num?)?.toInt() ?? 0,
       browserDownloadUrl: (json['browser_download_url'] as String?) ?? '',
-      apiUrl: (json['url'] as String?) ?? '',
     );
   }
 }
@@ -57,19 +54,20 @@ class UpdateCheckResult {
   final ReleaseAssetInfo? matchingAsset;
 }
 
-/// Strictly manual GitHub Releases update checker for `siwakotiutsav/learn-ML`.
-/// Never runs automatically or in the background — only executes when the user
-/// explicitly taps "Check for Updates" or "Update / Download" in Settings.
+/// Zero-token GitHub Releases update checker pointing at the public
+/// releases-only repository `siwakotiutsav/ml-mastery-releases`.
+/// Runs manually when tapped (or optionally on launch if explicitly enabled in
+/// Settings; defaults to off/manual).
 class UpdateService {
   const UpdateService._();
 
-  static const String currentVersion = '2.1.0';
+  static const String currentVersion = '3.0.0';
   static const String repoOwner = 'siwakotiutsav';
-  static const String repoName = 'learn-ML';
+  static const String repoName = 'ml-mastery-releases';
   static const String latestReleaseEndpoint =
       'https://api.github.com/repos/$repoOwner/$repoName/releases/latest';
 
-  /// Parses SemVer tags such as `v2.1.0`, `2.1.0+4`, `v2.2.0-rc1` into [major, minor, patch].
+  /// Parses SemVer tags such as `v3.0.0`, `3.0.0+5`, `v3.1.0-rc1` into [major, minor, patch].
   static List<int> parseSemVer(String raw) {
     final cleaned = raw.trim().replaceFirst(RegExp(r'^[vV]'), '');
     final core = cleaned.split(RegExp(r'[+-]')).first;
@@ -97,7 +95,8 @@ class UpdateService {
     if (kIsWeb) return 'ml-mastery-android-universal.apk';
     if (Platform.isAndroid) return 'ml-mastery-android-universal.apk';
     if (Platform.isWindows) {
-      final arch = (Platform.environment['PROCESSOR_ARCHITECTURE'] ?? '').toUpperCase();
+      final arch =
+          (Platform.environment['PROCESSOR_ARCHITECTURE'] ?? '').toUpperCase();
       final isArm64 = arch.contains('ARM64') ||
           Platform.version.toLowerCase().contains('arm64');
       return isArm64
@@ -107,9 +106,8 @@ class UpdateService {
     return 'ml-mastery-android-universal.apk';
   }
 
-  /// Checks GitHub Releases manually when triggered by the user.
+  /// Checks public GitHub Releases anonymously with zero tokens.
   static Future<UpdateCheckResult> checkForUpdates({
-    String? githubPat,
     String installedVersion = currentVersion,
     http.Client? client,
   }) async {
@@ -119,28 +117,33 @@ class UpdateService {
       final headers = <String, String>{
         'Accept': 'application/vnd.github+json',
         'User-Agent': 'ML-Mastery/$installedVersion',
-        if (githubPat != null && githubPat.trim().isNotEmpty)
-          'Authorization': 'Bearer ${githubPat.trim()}',
       };
 
       final response = await httpClient
           .get(Uri.parse(latestReleaseEndpoint), headers: headers)
           .timeout(const Duration(seconds: 15));
 
-      if (response.statusCode == 401 || response.statusCode == 403 || response.statusCode == 404) {
-        final hasToken = githubPat != null && githubPat.trim().isNotEmpty;
-        return UpdateCheckResult(
-          status: UpdateStatus.authRequired,
-          message: hasToken
-              ? 'GitHub returned HTTP ${response.statusCode}. Verify your Personal Access Token has "repo" (or Contents read) access to $repoOwner/$repoName.'
-              : 'Private repository ($repoOwner/$repoName) requires a GitHub Personal Access Token (PAT) to check releases. Add your token below and tap Check for Updates again.',
+      if (response.statusCode == 404) {
+        return const UpdateCheckResult(
+          status: UpdateStatus.noReleaseYet,
+          message:
+              'No public release is published yet on $repoOwner/$repoName. Check back soon!',
+        );
+      }
+
+      if (response.statusCode == 403) {
+        return const UpdateCheckResult(
+          status: UpdateStatus.error,
+          message:
+              'GitHub API rate limit reached (HTTP 403). Please wait a few minutes and try again.',
         );
       }
 
       if (response.statusCode != 200) {
         return UpdateCheckResult(
           status: UpdateStatus.error,
-          message: 'GitHub API returned HTTP ${response.statusCode}. Please try again later.',
+          message:
+              'GitHub API returned HTTP ${response.statusCode}. Please try again later.',
         );
       }
 
@@ -181,12 +184,14 @@ class UpdateService {
     } on SocketException {
       return const UpdateCheckResult(
         status: UpdateStatus.offline,
-        message: 'No internet connection detected. Connect online to check for updates.',
+        message:
+            'No internet connection detected. Connect online to check for updates.',
       );
     } on http.ClientException {
       return const UpdateCheckResult(
         status: UpdateStatus.offline,
-        message: 'Could not reach GitHub. Check your internet connection and retry.',
+        message:
+            'Could not reach GitHub. Check your internet connection and retry.',
       );
     } catch (e) {
       return UpdateCheckResult(
@@ -198,29 +203,20 @@ class UpdateService {
     }
   }
 
-  /// Downloads a release asset with live progress reporting (supports both
-  /// public and private PAT-authenticated GitHub releases).
+  /// Downloads a public release asset directly from its `browser_download_url`
+  /// with live progress reporting (zero tokens required).
   static Future<String> downloadReleaseAsset({
     required ReleaseAssetInfo asset,
-    String? githubPat,
     required void Function(double progress, int received, int total) onProgress,
   }) async {
     final client = http.Client();
     try {
-      final hasPat = githubPat != null && githubPat.trim().isNotEmpty;
-      final downloadUri = Uri.parse(
-        hasPat && asset.apiUrl.isNotEmpty
-            ? asset.apiUrl
-            : asset.browserDownloadUrl,
-      );
+      final downloadUri = Uri.parse(asset.browserDownloadUrl);
       final req = http.Request('GET', downloadUri);
       req.headers['User-Agent'] = 'ML-Mastery/$currentVersion';
-      if (hasPat) {
-        req.headers['Authorization'] = 'Bearer ${githubPat.trim()}';
-        req.headers['Accept'] = 'application/octet-stream';
-      }
 
-      final streamed = await client.send(req).timeout(const Duration(seconds: 30));
+      final streamed =
+          await client.send(req).timeout(const Duration(seconds: 30));
       if (streamed.statusCode != 200) {
         throw HttpException(
           'Download failed with HTTP ${streamed.statusCode}',

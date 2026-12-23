@@ -112,7 +112,7 @@ jobs:
           path: dist/windows-arm64/ml-mastery-windows-arm64.zip
 
   release:
-    name: Publish Tag Release
+    name: Publish Tag Release to Public Releases Repo
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [build-android-apk, build-windows-x64, build-windows-arm64]
     runs-on: ubuntu-latest
@@ -126,9 +126,23 @@ jobs:
           cd release-artifacts
           sha256sum ml-mastery-android-universal.apk ml-mastery-windows-arm64.zip ml-mastery-windows-x64.zip > SHA256SUMS.txt
           ls -lh
-      - uses: softprops/action-gh-release@v2
+      - name: Publish binaries to siwakotiutsav/ml-mastery-releases
+        uses: softprops/action-gh-release@v2
         with:
-          generate_release_notes: true
+          repository: siwakotiutsav/ml-mastery-releases
+          token: ${{ secrets.RELEASE_REPO_TOKEN }}
+          tag_name: ${{ github.ref_name }}
+          name: ML Mastery ${{ github.ref_name }}
+          generate_release_notes: false
+          body: |
+            ## ML Mastery ${{ github.ref_name }}
+
+            Direct offline installers for **Android (phones & tablets)** and **Windows (ARM64 & x64)**:
+
+            - **Android (Universal APK):** `ml-mastery-android-universal.apk`
+            - **Windows ARM64 (Portable ZIP):** `ml-mastery-windows-arm64.zip`
+            - **Windows x64 (Portable ZIP):** `ml-mastery-windows-x64.zip`
+            - **Checksums:** `SHA256SUMS.txt`
           files: |
             release-artifacts/ml-mastery-android-universal.apk
             release-artifacts/ml-mastery-windows-arm64.zip

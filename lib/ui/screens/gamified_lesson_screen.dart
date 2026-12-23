@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../engine/exercise_generator.dart';
 import '../../models/lesson.dart';
+import '../../models/user_progress.dart';
 import '../../state/app_controller.dart';
 import '../theme.dart';
 import '../widgets/code_block_viewer.dart';
@@ -12,39 +13,46 @@ import '../widgets/lesson_celebration_view.dart';
 import '../widgets/ml_mascot.dart';
 import '../widgets/tactile_button.dart';
 
-/// True Duolingo-style "Teach Inside the Quiz" interleaved lesson runner:
-///   Micro-Teach 1 (1 concept, plain English + MLMascot) -> Quick Check 1
-///   Micro-Teach 2 (Core formula + LaTeX)                -> Quick Check 2
-///   Micro-Teach 3 (Tiny Python snippet)                 -> Quick Check 3
-///   Final Mini-Quiz (3-4 mixed questions tying the lesson together)
-///
-/// Includes a "Skip Teach Cards" toggle for already-known lessons, a "Cheat
-/// Sheet" book icon in the top bar to peek back without losing progress,
-/// gleaming progress bar, shake on mistake, sliding green/red drawer, sounds,
-/// haptics, and Confetti Celebration!
+/// Duolingo-style "Teach Inside the Quiz" interleaved lesson runner with:
+///  - Interleaved Micro-Teach bubbles -> immediate playful checks -> Final Mini-Quiz
+///  - Mistake Review Loop: any missed question is re-queued at the end until nailed!
+///  - Mid-lesson SQLite Checkpointing on EVERY step + app backgrounding (`WidgetsBindingObserver`)
+///  - Auto-resume at exact step with `"Resumed at Step X of Y"` chip + `"Restart Lesson"` menu
+///  - Quick `"Cheat Sheet"` book icon + `"Skip Teach"` toggle + sounds, haptics & confetti!
 class GamifiedLessonScreen extends StatefulWidget {
   const GamifiedLessonScreen({
     super.key,
     required this.controller,
     required this.lesson,
     required this.onOpenGuidebook,
+    this.forceRestart = false,
   });
 
   final AppController controller;
   final Lesson lesson;
   final VoidCallback onOpenGuidebook;
+  final bool forceRestart;
 
   @override
   State<GamifiedLessonScreen> createState() => _GamifiedLessonScreenState();
 }
 
 class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   late List<LearnCard> _allTeachCards;
   late List<LessonStep> _steps;
+  late Map<String, InteractiveExercise> _exercisesById;
 
   int _stepIndex = 0;
   bool _skipTeachCards = false;
+  bool _checkpointSavedOnExit = false;
+  String? _resumedBannerText;
+
+  // Mistake Review Loop queue (exercise IDs missed during the lesson)
+  final List<String> _missedQueue = [];
+  bool _inMistakeReview = false;
+  int _mistakeReviewTotal = 0;
+  int _mistakeReviewDone = 0;
 
   int _practiceTotal = 0;
   int _correctCount = 0;
@@ -72,24 +80,134 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+
     _allTeachCards = ExerciseGenerator.buildLearnCards(widget.lesson);
     _steps = ExerciseGenerator.buildInterleavedSteps(widget.lesson);
+    _exercisesById = {
+      for (final s in _steps)
+        if (s.exercise != null) s.exercise!.id: s.exercise!,
+    };
     _practiceTotal =
         _steps.where((s) => s.kind == LessonStepKind.practice).length;
+
     _shakeCtrl = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 420),
     );
+
+    _restoreOrStartFresh();
+  }
+
+  void _restoreOrStartFresh() {
+    final saved = widget.forceRestart
+        ? null
+        : widget.controller.activeSessionFor(widget.lesson.slug);
+    if (saved != null && saved.currentIndex > 0) {
+      _xpEarned = saved.sessionXp;
+      _correctCount = saved.correctCount;
+      _combo = saved.combo;
+      _missedQueue
+        ..clear()
+        ..addAll(saved.missedQueue.where(_exercisesById.containsKey));
+
+      if (saved.currentIndex >= _steps.length && _missedQueue.isNotEmpty) {
+        _stepIndex = _steps.length;
+        _inMistakeReview = true;
+        _mistakeReviewTotal = _missedQueue.length;
+        _mistakeReviewDone = 0;
+        _resumedBannerText = 'Resumed Mistake Review (${_missedQueue.length} left)';
+      } else {
+        _stepIndex = saved.currentIndex.clamp(0, _steps.length - 1);
+        _inMistakeReview = false;
+        _resumedBannerText =
+            'Resumed at Step ${_stepIndex + 1} of ${_steps.length}';
+      }
+    } else {
+      _stepIndex = 0;
+      _inMistakeReview = false;
+      _missedQueue.clear();
+      _resumedBannerText = null;
+      _xpEarned = 0;
+      _correctCount = 0;
+      _combo = 0;
+    }
+
     _prepareCurrentStep();
+    // Record last active module immediately
+    widget.controller.setLastActiveModule(widget.lesson.moduleNumber);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (!_completed &&
+        (state == AppLifecycleState.paused ||
+            state == AppLifecycleState.inactive ||
+            state == AppLifecycleState.detached)) {
+      _persistCheckpoint();
+    }
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _shakeCtrl.dispose();
     super.dispose();
   }
 
-  LessonStep get _currentStep => _steps[_stepIndex];
+  LessonStep? get _activeMainStep =>
+      (!_inMistakeReview && _stepIndex < _steps.length)
+          ? _steps[_stepIndex]
+          : null;
+
+  InteractiveExercise? get _activeExercise {
+    if (_inMistakeReview) {
+      if (_missedQueue.isEmpty) return null;
+      return _exercisesById[_missedQueue.first];
+    }
+    return _activeMainStep?.exercise;
+  }
+
+  bool get _isTeachStep =>
+      !_inMistakeReview && _activeMainStep?.kind == LessonStepKind.teach;
+
+  Future<void> _persistCheckpoint() async {
+    if (_completed) return;
+    final phase = _isTeachStep ? 'teach' : 'quiz';
+    final session = ActiveLessonSession(
+      moduleId: widget.lesson.moduleId,
+      moduleNumber: widget.lesson.moduleNumber,
+      lessonId: widget.lesson.slug,
+      lessonTitle: widget.lesson.title,
+      phase: phase,
+      currentIndex: _inMistakeReview ? _steps.length : _stepIndex,
+      totalSteps: _steps.length,
+      missedQueue: List<String>.from(_missedQueue),
+      sessionXp: _xpEarned,
+      correctCount: _correctCount,
+      combo: _combo,
+      lastUpdated: DateTime.now().toUtc(),
+    );
+    await widget.controller.saveActiveLessonSession(session);
+  }
+
+  Future<void> _restartLesson() async {
+    widget.controller.sound.playTap();
+    await widget.controller.clearActiveLessonSession(widget.lesson.slug);
+    if (!mounted) return;
+    setState(() {
+      _stepIndex = 0;
+      _inMistakeReview = false;
+      _missedQueue.clear();
+      _mistakeReviewTotal = 0;
+      _mistakeReviewDone = 0;
+      _xpEarned = 0;
+      _correctCount = 0;
+      _combo = 0;
+      _resumedBannerText = null;
+      _prepareCurrentStep();
+    });
+  }
 
   void _prepareCurrentStep() {
     _checked = false;
@@ -103,13 +221,10 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
     _matchedRightValues.clear();
     _matchMistakes = 0;
 
-    if (_stepIndex < _steps.length &&
-        _steps[_stepIndex].kind == LessonStepKind.practice) {
-      final ex = _steps[_stepIndex].exercise!;
-      if (ex.type == ExerciseType.matchPairs) {
-        _shuffledRight = ex.pairs.map((p) => p.right).toList()
-          ..shuffle(math.Random(ex.id.hashCode));
-      }
+    final ex = _activeExercise;
+    if (ex != null && ex.type == ExerciseType.matchPairs) {
+      _shuffledRight = ex.pairs.map((p) => p.right).toList()
+        ..shuffle(math.Random(ex.id.hashCode));
     }
   }
 
@@ -117,15 +232,14 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
     widget.controller.sound.playTap();
     setState(() {
       _skipTeachCards = !_skipTeachCards;
-      if (_skipTeachCards &&
-          _stepIndex < _steps.length &&
-          _steps[_stepIndex].kind == LessonStepKind.teach) {
-        _advanceToNextAllowedIndex(fromIndex: _stepIndex + 1);
+      if (_skipTeachCards && _isTeachStep) {
+        _advanceIndexInternal(fromIndex: _stepIndex + 1);
       }
     });
+    _persistCheckpoint();
   }
 
-  void _advanceToNextAllowedIndex({required int fromIndex}) {
+  void _advanceIndexInternal({required int fromIndex}) {
     var next = fromIndex;
     while (next < _steps.length &&
         _skipTeachCards &&
@@ -134,6 +248,14 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
     }
     if (next < _steps.length) {
       _stepIndex = next;
+      _resumedBannerText = null;
+      _prepareCurrentStep();
+    } else if (_missedQueue.isNotEmpty) {
+      _stepIndex = _steps.length;
+      _inMistakeReview = true;
+      _mistakeReviewTotal = _missedQueue.length;
+      _mistakeReviewDone = 0;
+      _resumedBannerText = null;
       _prepareCurrentStep();
     } else {
       _finishLesson();
@@ -143,12 +265,11 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
   void _advanceFromTeachCard() {
     widget.controller.sound.playTap();
     setState(() {
-      _advanceToNextAllowedIndex(fromIndex: _stepIndex + 1);
+      _advanceIndexInternal(fromIndex: _stepIndex + 1);
     });
+    _persistCheckpoint();
   }
 
-  /// Opens the "Cheat Sheet" bottom sheet so the learner can peek back at all
-  /// bite-sized concept cards anytime during a quiz without losing progress.
   void _showCheatSheet() {
     widget.controller.sound.playTap();
     showModalBottomSheet<void>(
@@ -186,7 +307,7 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                                 ?.copyWith(fontWeight: FontWeight.w900),
                           ),
                           Text(
-                            '${widget.lesson.title} • Quiz progress preserved',
+                            '${widget.lesson.title} • Progress safely saved',
                             style: theme.textTheme.bodySmall,
                           ),
                         ],
@@ -219,8 +340,8 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
   }
 
   bool get _canSubmitCurrent {
-    if (_checked || _currentStep.kind != LessonStepKind.practice) return false;
-    final ex = _currentStep.exercise!;
+    final ex = _activeExercise;
+    if (_checked || ex == null) return false;
     switch (ex.type) {
       case ExerciseType.multipleChoice:
       case ExerciseType.fillInBlank:
@@ -235,12 +356,13 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
   }
 
   Future<void> _handleMatchRightTap(String rightText) async {
+    final ex = _activeExercise;
     if (_checked ||
+        ex == null ||
         _selectedLeftIdx == null ||
         _matchedRightValues.contains(rightText)) {
       return;
     }
-    final ex = _currentStep.exercise!;
     final leftIdx = _selectedLeftIdx!;
     final expectedRight = ex.pairs[leftIdx].right;
 
@@ -268,8 +390,8 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
   }
 
   Future<void> _checkCurrentExercise() async {
-    if (!_canSubmitCurrent) return;
-    final ex = _currentStep.exercise!;
+    final ex = _activeExercise;
+    if (!_canSubmitCurrent || ex == null) return;
     bool isCorrect = false;
     String feedback = ex.explanation;
 
@@ -310,25 +432,44 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
     required bool isCorrect,
     required String feedback,
   }) async {
-    final ex = _currentStep.exercise!;
+    final ex = _activeExercise!;
     int gainedXp = 0;
 
     if (isCorrect) {
-      _correctCount++;
+      if (!_inMistakeReview) {
+        _correctCount++;
+      } else {
+        // Mastered a previously missed question! Remove from mistake queue.
+        if (_missedQueue.isNotEmpty && _missedQueue.first == ex.id) {
+          _missedQueue.removeAt(0);
+          _mistakeReviewDone++;
+        }
+      }
       _combo++;
-      gainedXp = 10 + (_combo >= 3 ? 5 : 0);
+      gainedXp = _inMistakeReview ? 5 : (10 + (_combo >= 3 ? 5 : 0));
       _xpEarned += gainedXp;
       widget.controller.sound.playCorrect();
     } else {
       _combo = 0;
       widget.controller.sound.playWrong();
       _shakeCtrl.forward(from: 0);
+      // Queue for Mistake Review Loop at the end!
+      if (_inMistakeReview) {
+        // Move to back of mistake queue so user tries again
+        if (_missedQueue.isNotEmpty && _missedQueue.first == ex.id) {
+          _missedQueue.removeAt(0);
+          _missedQueue.add(ex.id);
+        }
+      } else if (!_missedQueue.contains(ex.id)) {
+        _missedQueue.add(ex.id);
+      }
     }
 
     setState(() {
       _checked = true;
       _lastWasCorrect = isCorrect;
       _feedbackText = feedback;
+      _resumedBannerText = null;
     });
 
     await widget.controller.recordExerciseOutcome(
@@ -342,14 +483,16 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
       selectedIndex: _selectedOptionIdx ?? 0,
       xpEarned: gainedXp,
     );
+    await _persistCheckpoint();
   }
 
   Future<void> _finishLesson() async {
     final acc = _practiceTotal == 0
         ? 100
-        : ((_correctCount / _practiceTotal) * 100).round();
+        : ((_correctCount / _practiceTotal) * 100).round().clamp(0, 100);
     final completionBonus = 25 + (acc >= 85 ? 15 : 0);
     _xpEarned += completionBonus;
+    await widget.controller.clearActiveLessonSession(widget.lesson.slug);
     await widget.controller
         .markLessonStudied(widget.lesson, bonusXp: completionBonus);
     widget.controller.sound.playCelebrate();
@@ -360,6 +503,16 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
 
   Future<void> _nextAfterPractice() async {
     widget.controller.sound.playTap();
+    if (_inMistakeReview) {
+      if (_missedQueue.isEmpty) {
+        await _finishLesson();
+      } else {
+        setState(() => _prepareCurrentStep());
+        await _persistCheckpoint();
+      }
+      return;
+    }
+
     var next = _stepIndex + 1;
     while (next < _steps.length &&
         _skipTeachCards &&
@@ -371,6 +524,16 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
         _stepIndex = next;
         _prepareCurrentStep();
       });
+      await _persistCheckpoint();
+    } else if (_missedQueue.isNotEmpty) {
+      setState(() {
+        _stepIndex = _steps.length;
+        _inMistakeReview = true;
+        _mistakeReviewTotal = _missedQueue.length;
+        _mistakeReviewDone = 0;
+        _prepareCurrentStep();
+      });
+      await _persistCheckpoint();
     } else {
       await _finishLesson();
     }
@@ -383,7 +546,7 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
     if (_completed) {
       final acc = _practiceTotal == 0
           ? 100
-          : ((_correctCount / _practiceTotal) * 100).round();
+          : ((_correctCount / _practiceTotal) * 100).round().clamp(0, 100);
       return Scaffold(
         body: SafeArea(
           child: LessonCelebrationView(
@@ -403,302 +566,394 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
       );
     }
 
-    final step = _currentStep;
-    final isTeach = step.kind == LessonStepKind.teach;
-    final progress = (_stepIndex + (_checked ? 1 : 0.4)) / _steps.length;
+    final totalWithMistakes = _steps.length + _mistakeReviewTotal;
+    final completedSoFar = _inMistakeReview
+        ? (_steps.length + _mistakeReviewDone + (_checked && _lastWasCorrect ? 1 : 0))
+        : (_stepIndex + (_checked ? 1 : 0.35));
+    final progress = totalWithMistakes <= 0
+        ? 1.0
+        : (completedSoFar / totalWithMistakes).clamp(0.05, 1.0);
     final soundOn = widget.controller.soundEnabled;
 
-    return Scaffold(
-      body: SafeArea(
-        child: Stack(
-          children: [
-            Column(
-              children: [
-                // Unified Top Bar: Close + Gleaming Progress + Skip Teach Toggle + Cheat Sheet + Mute
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(8, 10, 8, 6),
-                  child: Row(
-                    children: [
-                      IconButton(
-                        tooltip: 'Exit lesson',
-                        visualDensity: VisualDensity.compact,
-                        onPressed: () => Navigator.of(context).pop(),
-                        icon: const Icon(Icons.close_rounded, size: 24),
-                      ),
-                      const SizedBox(width: 2),
-                      Expanded(
-                        child: _GleamingProgressBar(
-                          progress: progress,
-                          colors: isTeach
-                              ? const [Color(0xFF6366F1), Color(0xFF38BDF8)]
-                              : const [Color(0xFF10B981), Color(0xFF58CC02)],
+    return PopScope(
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop && !_completed && !_checkpointSavedOnExit) {
+          _persistCheckpoint();
+        }
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: Stack(
+            children: [
+              Column(
+                children: [
+                  // Unified Top Bar: Close + Progress + Skip Teach + Cheat Sheet + Restart Menu + Mute
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 10, 8, 6),
+                    child: Row(
+                      children: [
+                        IconButton(
+                          tooltip: 'Save & exit lesson',
+                          visualDensity: VisualDensity.compact,
+                          onPressed: () {
+                            _checkpointSavedOnExit = true;
+                            _persistCheckpoint();
+                            Navigator.of(context).pop();
+                          },
+                          icon: const Icon(Icons.close_rounded, size: 24),
                         ),
-                      ),
-                      const SizedBox(width: 6),
-                      if (!isTeach && _combo >= 2)
-                        Container(
-                          margin: const EdgeInsets.only(right: 4),
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 7, vertical: 3),
-                          decoration: BoxDecoration(
-                            color: AppTheme.accentAmber.withValues(alpha: 0.18),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Text(
-                            '${_combo}x',
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w900,
-                              fontSize: 12,
-                              color: AppTheme.accentAmber,
-                            ),
+                        const SizedBox(width: 2),
+                        Expanded(
+                          child: _GleamingProgressBar(
+                            progress: progress,
+                            colors: _inMistakeReview
+                                ? const [Color(0xFFF59E0B), Color(0xFFEF4444)]
+                                : _isTeachStep
+                                    ? const [Color(0xFF0EA5E9), Color(0xFF8B5CF6)]
+                                    : const [Color(0xFF22C55E), Color(0xFF14B8A6)],
                           ),
                         ),
-                      // Skip Teach Cards toggle
-                      Tooltip(
-                        message: _skipTeachCards
-                            ? 'Teach cards skipped (tap to show)'
-                            : 'Skip Teach Cards (already know this topic)',
-                        child: TextButton(
-                          onPressed: _toggleSkipTeachCards,
-                          style: TextButton.styleFrom(
+                        const SizedBox(width: 6),
+                        if (!_isTeachStep && _combo >= 2)
+                          Container(
+                            margin: const EdgeInsets.only(right: 4),
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 8, vertical: 5),
-                            minimumSize: Size.zero,
-                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                            backgroundColor: _skipTeachCards
-                                ? theme.colorScheme.secondary
-                                    .withValues(alpha: 0.18)
-                                : null,
-                          ),
-                          child: Text(
-                            _skipTeachCards ? 'Teach: Off' : 'Skip Teach',
-                            style: TextStyle(
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w800,
-                              color: _skipTeachCards
-                                  ? theme.colorScheme.secondary
-                                  : theme.colorScheme.onSurface
-                                      .withValues(alpha: 0.72),
+                                horizontal: 7, vertical: 3),
+                            decoration: BoxDecoration(
+                              color:
+                                  AppTheme.accentAmber.withValues(alpha: 0.18),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(
+                              '${_combo}x',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w900,
+                                fontSize: 12,
+                                color: AppTheme.accentAmber,
+                              ),
                             ),
                           ),
-                        ),
-                      ),
-                      // Cheat Sheet book icon button (peek anytime without losing progress)
-                      IconButton(
-                        tooltip: 'Cheat Sheet',
-                        visualDensity: VisualDensity.compact,
-                        onPressed: _showCheatSheet,
-                        icon: Icon(
-                          Icons.menu_book_rounded,
-                          size: 21,
-                          color: theme.colorScheme.secondary,
-                        ),
-                      ),
-                      IconButton(
-                        tooltip: soundOn ? 'Mute sounds' : 'Unmute sounds',
-                        visualDensity: VisualDensity.compact,
-                        onPressed: () {
-                          widget.controller.toggleSound();
-                          setState(() {});
-                        },
-                        icon: Icon(
-                          soundOn
-                              ? Icons.volume_up_rounded
-                              : Icons.volume_off_rounded,
-                          size: 20,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-                // Animated Interleaved Body (Micro-Teach OR Practice Check / Final Mini-Quiz)
-                Expanded(
-                  child: AnimatedBuilder(
-                    animation: _shakeCtrl,
-                    builder: (_, child) {
-                      final dx = math.sin(_shakeCtrl.value * math.pi * 6) *
-                          10.0 *
-                          (1.0 - _shakeCtrl.value);
-                      return Transform.translate(
-                        offset: Offset(dx, 0),
-                        child: child,
-                      );
-                    },
-                    child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 260),
-                      transitionBuilder: (child, anim) => SlideTransition(
-                        position: Tween<Offset>(
-                          begin: const Offset(0.12, 0),
-                          end: Offset.zero,
-                        ).animate(CurvedAnimation(
-                          parent: anim,
-                          curve: Curves.easeOutCubic,
-                        )),
-                        child: FadeTransition(opacity: anim, child: child),
-                      ),
-                      child: SingleChildScrollView(
-                        key: ValueKey('step_$_stepIndex'),
-                        padding: const EdgeInsets.fromLTRB(20, 8, 20, 175),
-                        child: Center(
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 700),
-                            child: isTeach
-                                ? _buildMicroTeachStep(theme, step)
-                                : _buildPracticeStep(theme, step),
+                        if (!_inMistakeReview)
+                          Tooltip(
+                            message: _skipTeachCards
+                                ? 'Teach cards skipped (tap to show)'
+                                : 'Skip Teach Cards',
+                            child: TextButton(
+                              onPressed: _toggleSkipTeachCards,
+                              style: TextButton.styleFrom(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 7, vertical: 4),
+                                minimumSize: Size.zero,
+                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                backgroundColor: _skipTeachCards
+                                    ? theme.colorScheme.secondary
+                                        .withValues(alpha: 0.18)
+                                    : null,
+                              ),
+                              child: Text(
+                                _skipTeachCards ? 'Teach: Off' : 'Skip Teach',
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w800,
+                                  color: _skipTeachCards
+                                      ? theme.colorScheme.secondary
+                                      : theme.colorScheme.onSurface
+                                          .withValues(alpha: 0.72),
+                                ),
+                              ),
+                            ),
+                          ),
+                        IconButton(
+                          tooltip: 'Cheat Sheet',
+                          visualDensity: VisualDensity.compact,
+                          onPressed: _showCheatSheet,
+                          icon: Icon(
+                            Icons.menu_book_rounded,
+                            size: 21,
+                            color: theme.colorScheme.secondary,
                           ),
                         ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-
-            // Bottom Primary CTA (for Micro-Teach OR unchecked Practice)
-            if (isTeach)
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: Container(
-                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 18),
-                  decoration: BoxDecoration(
-                    color: theme.scaffoldBackgroundColor,
-                    border: Border(top: BorderSide(color: theme.dividerColor)),
-                  ),
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 700),
-                      child: TactileButton(
-                        expand: true,
-                        color: const Color(0xFF0EA5E9),
-                        onPressed: _advanceFromTeachCard,
-                        child: const Text('GOT IT — TRY IT NOW →'),
-                      ),
-                    ),
-                  ),
-                ),
-              )
-            else if (!_checked && step.exercise!.type != ExerciseType.matchPairs)
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: Container(
-                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 18),
-                  decoration: BoxDecoration(
-                    color: theme.scaffoldBackgroundColor,
-                    border: Border(top: BorderSide(color: theme.dividerColor)),
-                  ),
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 700),
-                      child: TactileButton(
-                        expand: true,
-                        color: const Color(0xFF10B981),
-                        onPressed:
-                            _canSubmitCurrent ? _checkCurrentExercise : null,
-                        child: const Text('CHECK ANSWER'),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-
-            // Sliding Green / Red Bottom Feedback Drawer (Practice steps)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: AnimatedSlide(
-                duration: const Duration(milliseconds: 240),
-                curve: Curves.easeOutCubic,
-                offset: _checked ? Offset.zero : const Offset(0, 1.2),
-                child: IgnorePointer(
-                  ignoring: !_checked,
-                  child: Container(
-                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
-                    decoration: BoxDecoration(
-                      color: _lastWasCorrect
-                          ? (theme.brightness == Brightness.dark
-                              ? const Color(0xFF0D2E22)
-                              : const Color(0xFFD1FAE5))
-                          : (theme.brightness == Brightness.dark
-                              ? const Color(0xFF33141E)
-                              : const Color(0xFFFFE4E6)),
-                      border: Border(
-                        top: BorderSide(
-                          color: _lastWasCorrect
-                              ? AppTheme.accentEmerald
-                              : AppTheme.accentRose,
-                          width: 2.5,
-                        ),
-                      ),
-                    ),
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 700),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Row(
-                              children: [
-                                Icon(
-                                  _lastWasCorrect
-                                      ? Icons.check_circle_rounded
-                                      : Icons.cancel_rounded,
-                                  color: _lastWasCorrect
-                                      ? AppTheme.accentEmerald
-                                      : AppTheme.accentRose,
-                                  size: 26,
-                                ),
-                                const SizedBox(width: 8),
-                                Expanded(
-                                  child: Text(
-                                    _lastWasCorrect
-                                        ? (_combo >= 3
-                                            ? 'On fire! ${_combo}x Streak (+15 XP)'
-                                            : 'Nice! (+10 XP)')
-                                        : 'Good try — here is the trick:',
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontSize: 17,
-                                      fontWeight: FontWeight.w900,
-                                      color: _lastWasCorrect
-                                          ? AppTheme.accentEmerald
-                                          : AppTheme.accentRose,
-                                    ),
+                        PopupMenuButton<String>(
+                          tooltip: 'Lesson options',
+                          padding: EdgeInsets.zero,
+                          icon: const Icon(Icons.more_vert_rounded, size: 21),
+                          onSelected: (val) {
+                            if (val == 'restart') {
+                              _restartLesson();
+                            } else if (val == 'sound') {
+                              widget.controller.toggleSound();
+                              setState(() {});
+                            }
+                          },
+                          itemBuilder: (_) => [
+                            const PopupMenuItem(
+                              value: 'restart',
+                              child: Row(
+                                children: [
+                                  Icon(Icons.restart_alt_rounded, size: 19),
+                                  SizedBox(width: 8),
+                                  Text('Restart Lesson'),
+                                ],
+                              ),
+                            ),
+                            PopupMenuItem(
+                              value: 'sound',
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    soundOn
+                                        ? Icons.volume_off_rounded
+                                        : Icons.volume_up_rounded,
+                                    size: 19,
                                   ),
+                                  const SizedBox(width: 8),
+                                  Text(soundOn
+                                      ? 'Mute Sound Effects'
+                                      : 'Enable Sound Effects'),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // Subtle "Resumed at Step X of Y" chip when auto-resuming
+                  if (_resumedBannerText != null)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 0, 12, 6),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 5),
+                        decoration: BoxDecoration(
+                          color: AppTheme.accentSky.withValues(alpha: 0.16),
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(
+                            color: AppTheme.accentSky.withValues(alpha: 0.45),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.bookmark_added_rounded,
+                                size: 15, color: AppTheme.accentSky),
+                            const SizedBox(width: 6),
+                            Flexible(
+                              child: Text(
+                                _resumedBannerText!,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppTheme.accentSky,
                                 ),
-                              ],
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              _feedbackText,
-                              style: theme.textTheme.bodyMedium
-                                  ?.copyWith(height: 1.45),
-                            ),
-                            const SizedBox(height: 14),
-                            TactileButton(
-                              expand: true,
-                              color: _lastWasCorrect
-                                  ? AppTheme.accentEmerald
-                                  : AppTheme.accentRose,
-                              onPressed: _nextAfterPractice,
-                              child: const Text('CONTINUE'),
+                              ),
                             ),
                           ],
                         ),
                       ),
                     ),
+
+                  // Animated Interleaved Body
+                  Expanded(
+                    child: AnimatedBuilder(
+                      animation: _shakeCtrl,
+                      builder: (_, child) {
+                        final dx = math.sin(_shakeCtrl.value * math.pi * 6) *
+                            10.0 *
+                            (1.0 - _shakeCtrl.value);
+                        return Transform.translate(
+                          offset: Offset(dx, 0),
+                          child: child,
+                        );
+                      },
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 260),
+                        transitionBuilder: (child, anim) => SlideTransition(
+                          position: Tween<Offset>(
+                            begin: const Offset(0.12, 0),
+                            end: Offset.zero,
+                          ).animate(CurvedAnimation(
+                            parent: anim,
+                            curve: Curves.easeOutCubic,
+                          )),
+                          child: FadeTransition(opacity: anim, child: child),
+                        ),
+                        child: SingleChildScrollView(
+                          key: ValueKey(
+                            _inMistakeReview
+                                ? 'mistake_${_missedQueue.firstOrNull}_$_mistakeReviewDone'
+                                : 'step_$_stepIndex',
+                          ),
+                          padding: const EdgeInsets.fromLTRB(20, 8, 20, 175),
+                          child: Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 700),
+                              child: _isTeachStep
+                                  ? _buildMicroTeachStep(
+                                      theme, _activeMainStep!)
+                                  : _buildPracticeStep(theme),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+
+              // Bottom CTA for Micro-Teach OR unchecked Practice
+              if (_isTeachStep)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: Container(
+                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 18),
+                    decoration: BoxDecoration(
+                      color: theme.scaffoldBackgroundColor,
+                      border: Border(top: BorderSide(color: theme.dividerColor)),
+                    ),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 700),
+                        child: TactileButton(
+                          expand: true,
+                          color: AppTheme.accentSky,
+                          onPressed: _advanceFromTeachCard,
+                          child: const Text('GOT IT — TRY IT NOW →'),
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+              else if (!_checked &&
+                  _activeExercise != null &&
+                  _activeExercise!.type != ExerciseType.matchPairs)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: Container(
+                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 18),
+                    decoration: BoxDecoration(
+                      color: theme.scaffoldBackgroundColor,
+                      border: Border(top: BorderSide(color: theme.dividerColor)),
+                    ),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 700),
+                        child: TactileButton(
+                          expand: true,
+                          color: AppTheme.primaryEmerald,
+                          shadowColor: AppTheme.primaryEmeraldShadow,
+                          onPressed:
+                              _canSubmitCurrent ? _checkCurrentExercise : null,
+                          child: const Text('CHECK ANSWER'),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
+              // Sliding Green / Coral-Red Bottom Feedback Drawer
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: AnimatedSlide(
+                  duration: const Duration(milliseconds: 240),
+                  curve: Curves.easeOutCubic,
+                  offset: _checked ? Offset.zero : const Offset(0, 1.2),
+                  child: IgnorePointer(
+                    ignoring: !_checked,
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+                      decoration: BoxDecoration(
+                        color: _lastWasCorrect
+                            ? (theme.brightness == Brightness.dark
+                                ? const Color(0xFF0E2F1F)
+                                : const Color(0xFFDCFCE7))
+                            : (theme.brightness == Brightness.dark
+                                ? const Color(0xFF341418)
+                                : const Color(0xFFFEE2E2)),
+                        border: Border(
+                          top: BorderSide(
+                            color: _lastWasCorrect
+                                ? AppTheme.primaryEmerald
+                                : AppTheme.accentRose,
+                            width: 2.5,
+                          ),
+                        ),
+                      ),
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 700),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Row(
+                                children: [
+                                  Icon(
+                                    _lastWasCorrect
+                                        ? Icons.check_circle_rounded
+                                        : Icons.cancel_rounded,
+                                    color: _lastWasCorrect
+                                        ? AppTheme.primaryEmerald
+                                        : AppTheme.accentRose,
+                                    size: 26,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      _lastWasCorrect
+                                          ? (_inMistakeReview
+                                              ? 'Nailed that retry! (+5 XP)'
+                                              : _combo >= 3
+                                                  ? 'On fire! ${_combo}x Streak (+15 XP)'
+                                                  : 'Awesome! (+10 XP)')
+                                          : 'No worries — we will retry this at the end!',
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontSize: 16.5,
+                                        fontWeight: FontWeight.w900,
+                                        color: _lastWasCorrect
+                                            ? AppTheme.primaryEmerald
+                                            : AppTheme.accentRose,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                _feedbackText,
+                                style: theme.textTheme.bodyMedium
+                                    ?.copyWith(height: 1.45),
+                              ),
+                              const SizedBox(height: 14),
+                              TactileButton(
+                                expand: true,
+                                color: _lastWasCorrect
+                                    ? AppTheme.primaryEmerald
+                                    : AppTheme.accentRose,
+                                onPressed: _nextAfterPractice,
+                                child: const Text('CONTINUE'),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -716,8 +971,8 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                 padding:
                     const EdgeInsets.symmetric(horizontal: 11, vertical: 4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF38BDF8).withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(10),
+                  color: AppTheme.accentSky.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
                   'MICRO-TEACH  •  ${step.stageLabel}',
@@ -727,7 +982,7 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                     fontSize: 11,
                     fontWeight: FontWeight.w900,
                     letterSpacing: 0.6,
-                    color: Color(0xFF38BDF8),
+                    color: AppTheme.accentSky,
                   ),
                 ),
               ),
@@ -735,7 +990,6 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
           ],
         ),
         const SizedBox(height: 14),
-        // Friendly Mascot speech intro
         Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -743,13 +997,13 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
             const SizedBox(width: 12),
             Expanded(
               child: Container(
-                padding: const EdgeInsets.all(13),
+                padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
                   color: theme.cardTheme.color,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                    color: const Color(0xFF38BDF8).withValues(alpha: 0.45),
-                    width: 1.5,
+                    color: AppTheme.accentSky.withValues(alpha: 0.5),
+                    width: 1.8,
                   ),
                 ),
                 child: Text(
@@ -784,10 +1038,18 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
     };
   }
 
-  Widget _buildPracticeStep(ThemeData theme, LessonStep step) {
-    final ex = step.exercise!;
-    final badgeColor =
-        step.isFinalMiniQuiz ? AppTheme.accentAmber : theme.colorScheme.primary;
+  Widget _buildPracticeStep(ThemeData theme) {
+    final ex = _activeExercise;
+    if (ex == null) return const SizedBox.shrink();
+
+    final stageLabel = _inMistakeReview
+        ? 'MISTAKE REVIEW  •  ${_missedQueue.length} LEFT'
+        : (_activeMainStep?.stageLabel ?? 'PRACTICE');
+    final badgeColor = _inMistakeReview
+        ? AppTheme.accentRose
+        : (_activeMainStep?.isFinalMiniQuiz == true
+            ? AppTheme.accentAmber
+            : AppTheme.accentPurple);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -800,10 +1062,10 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: badgeColor.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  '${step.stageLabel}  •  ${ex.type.badgeLabel}',
+                  '$stageLabel  •  ${ex.type.badgeLabel}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -823,7 +1085,9 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
           children: [
             MLMascot(
               mood: !_checked
-                  ? MascotMood.idle
+                  ? (_inMistakeReview
+                      ? MascotMood.encouraging
+                      : MascotMood.idle)
                   : _lastWasCorrect
                       ? MascotMood.happy
                       : MascotMood.encouraging,
@@ -835,15 +1099,37 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
                   color: theme.cardTheme.color,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: theme.dividerColor, width: 1.5),
-                ),
-                child: Text(
-                  ex.prompt,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    height: 1.35,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: _inMistakeReview
+                        ? AppTheme.accentAmber.withValues(alpha: 0.6)
+                        : theme.dividerColor,
+                    width: 1.8,
                   ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (_inMistakeReview) ...[
+                      const Text(
+                        "LET'S NAIL THIS PREVIOUS MISTAKE!",
+                        style: TextStyle(
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 0.7,
+                          color: AppTheme.accentAmber,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                    ],
+                    Text(
+                      ex.prompt,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        height: 1.35,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -905,13 +1191,13 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                 CircleAvatar(
                   radius: 13,
                   backgroundColor:
-                      theme.colorScheme.primary.withValues(alpha: 0.16),
+                      AppTheme.accentSky.withValues(alpha: 0.16),
                   child: Text(
                     String.fromCharCode(65 + i),
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w900,
-                      color: theme.colorScheme.primary,
+                      color: AppTheme.accentSky,
                     ),
                   ),
                 ),
@@ -939,7 +1225,7 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Card(
-          color: theme.colorScheme.secondary.withValues(alpha: 0.08),
+          color: AppTheme.accentSky.withValues(alpha: 0.08),
           child: Padding(
             padding: const EdgeInsets.all(18),
             child: Text(
@@ -970,7 +1256,7 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                 child: const Column(
                   children: [
                     Icon(Icons.check_circle_outline_rounded,
-                        size: 32, color: AppTheme.accentEmerald),
+                        size: 32, color: AppTheme.primaryEmerald),
                     SizedBox(height: 6),
                     Text('TRUE',
                         style: TextStyle(
@@ -1024,7 +1310,7 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: const Color(0xFF0A0F1D),
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(18),
             border: Border.all(color: const Color(0xFF253252), width: 1.5),
           ),
           child: Text(
@@ -1080,14 +1366,14 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             color: const Color(0xFF0A0F1D),
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(18),
             border: Border.all(
               color: _checked
                   ? (_lastWasCorrect
-                      ? AppTheme.accentEmerald
+                      ? AppTheme.primaryEmerald
                       : AppTheme.accentRose)
-                  : const Color(0xFF38BDF8).withValues(alpha: 0.45),
-              width: 1.8,
+                  : AppTheme.accentSky.withValues(alpha: 0.5),
+              width: 2,
             ),
           ),
           child: _chosenTokenIndices.isEmpty
@@ -1214,7 +1500,6 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
   }
 }
 
-/// Short, punchy, beginner-first Micro-Teach card (no walls of text).
 class _MicroTeachCardView extends StatelessWidget {
   const _MicroTeachCardView({required this.card, this.compact = false});
 
@@ -1225,10 +1510,10 @@ class _MicroTeachCardView extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final accent = switch (card.kind) {
-      LearnCardKind.intuition => AppTheme.accentEmerald,
-      LearnCardKind.keyIdeas => AppTheme.accentCyan,
-      LearnCardKind.formula => AppTheme.accentIndigo,
-      LearnCardKind.code => const Color(0xFF0EA5E9),
+      LearnCardKind.intuition => AppTheme.primaryEmerald,
+      LearnCardKind.keyIdeas => AppTheme.accentTeal,
+      LearnCardKind.formula => AppTheme.accentPurple,
+      LearnCardKind.code => AppTheme.accentSky,
       LearnCardKind.proTips => AppTheme.accentAmber,
     };
     final icon = switch (card.kind) {
@@ -1241,19 +1526,19 @@ class _MicroTeachCardView extends StatelessWidget {
 
     return Card(
       child: Padding(
-        padding: EdgeInsets.all(compact ? 15 : 18),
+        padding: EdgeInsets.all(compact ? 16 : 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.all(7),
+                  padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
                     color: accent.withValues(alpha: 0.16),
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Icon(icon, size: 18, color: accent),
+                  child: Icon(icon, size: 19, color: accent),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -1277,11 +1562,11 @@ class _MicroTeachCardView extends StatelessWidget {
               const SizedBox(height: 12),
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.all(12),
+                padding: const EdgeInsets.all(13),
                 decoration: BoxDecoration(
-                  color: accent.withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border(left: BorderSide(color: accent, width: 3.5)),
+                  color: accent.withValues(alpha: 0.11),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border(left: BorderSide(color: accent, width: 4)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1310,10 +1595,10 @@ class _MicroTeachCardView extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: AppTheme.accentIndigo.withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(12),
+                  color: AppTheme.accentPurple.withValues(alpha: 0.10),
+                  borderRadius: BorderRadius.circular(14),
                   border: Border.all(
-                    color: AppTheme.accentIndigo.withValues(alpha: 0.35),
+                    color: AppTheme.accentPurple.withValues(alpha: 0.35),
                   ),
                 ),
                 child: Center(
@@ -1356,10 +1641,10 @@ class _MicroTeachCardView extends StatelessWidget {
               const SizedBox(height: 8),
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.all(10),
+                padding: const EdgeInsets.all(11),
                 decoration: BoxDecoration(
                   color: AppTheme.accentRose.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
                   'Watch out: ${card.warningText!}',
@@ -1380,7 +1665,7 @@ class _MicroTeachCardView extends StatelessWidget {
 class _GleamingProgressBar extends StatelessWidget {
   const _GleamingProgressBar({
     required this.progress,
-    this.colors = const [Color(0xFF10B981), Color(0xFF58CC02)],
+    this.colors = const [Color(0xFF22C55E), Color(0xFF14B8A6)],
   });
 
   final double progress;
@@ -1389,13 +1674,13 @@ class _GleamingProgressBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final trackColor = Theme.of(context).brightness == Brightness.dark
-        ? const Color(0xFF1F2B47)
+        ? const Color(0xFF1E2D4A)
         : const Color(0xFFE2E8F0);
     return Container(
-      height: 15,
+      height: 16,
       decoration: BoxDecoration(
         color: trackColor,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(12),
       ),
       clipBehavior: Clip.antiAlias,
       child: LayoutBuilder(
@@ -1407,10 +1692,10 @@ class _GleamingProgressBar extends StatelessWidget {
                 duration: const Duration(milliseconds: 350),
                 curve: Curves.easeOutCubic,
                 width: targetW,
-                height: 15,
+                height: 16,
                 decoration: BoxDecoration(
                   gradient: LinearGradient(colors: colors),
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: Align(
                   alignment: Alignment.topCenter,
@@ -1419,7 +1704,7 @@ class _GleamingProgressBar extends StatelessWidget {
                     margin:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.35),
+                      color: Colors.white.withValues(alpha: 0.38),
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),

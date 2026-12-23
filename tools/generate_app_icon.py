@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 """
-Generates modern, high-contrast ML Mastery launcher icons for Android & Windows:
-  - Rounded dark navy/slate background (#0F172A) with subtle depth glow
-  - Bold vibrant emerald-green (#10B981) and electric-blue (#38BDF8) geometric
-    emblem combining a friendly robot/brain spark and connected neural nodes
-  - Crisp at 16px Windows taskbar up to 1024px high-DPI (2x supersampled)
+Generates joyful, Duolingo-inspired ML Mastery launcher icons (v3.0.0):
+  - Vibrant emerald-to-teal gradient rounded background (#22C55E -> #10B981 -> #0D9488)
+  - Crisp, friendly robot-owl / neural-spark face with large expressive eyes,
+    warm amber beak & glowing neural spark crest (no tiny text, bold at 16px-1024px)
+  - Outputs Android adaptive + legacy mipmap-* icons and multi-res Windows .ico
 """
 
 from __future__ import annotations
 
-import math
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -18,64 +17,79 @@ ANDROID_RES = ROOT / "android" / "app" / "src" / "main" / "res"
 WIN_ICO = ROOT / "windows" / "runner" / "resources" / "app_icon.ico"
 ICON_ASSETS = ROOT / "assets" / "icon"
 
-# Brand palette
-BG_NAVY = (15, 23, 42, 255)         # #0F172A dark slate/navy
-BG_DEEP = (9, 14, 28, 255)          # #090E1C deep edge
-EMERALD = (16, 185, 129, 255)       # #10B981 vibrant emerald
-EMERALD_DARK = (5, 150, 105, 255)   # #059669 3D shadow lip
-EMERALD_SOFT = (52, 211, 153, 255)  # #34D399 highlight
-BLUE = (56, 189, 248, 255)          # #38BDF8 electric blue
-BLUE_DEEP = (14, 165, 233, 255)     # #0EA5E9 sky blue
-VISOR = (11, 17, 33, 255)           # #0B1121 dark glass visor
-AMBER = (251, 191, 36, 255)         # #FBBF24 warm brain spark
-AMBER_DEEP = (245, 158, 11, 255)    # #F59E0B
+# Vibrant Duolingo-inspired v3.0.0 Palette
+EMERALD_TOP = (34, 197, 94)        # #22C55E
+EMERALD_MID = (16, 185, 129)       # #10B981
+TEAL_BOT = (13, 148, 136)          # #0D9488
+EMERALD_DEEP = (6, 95, 70, 255)    # #065F46
+FACE_CREAM = (248, 250, 252, 255)  # crisp bright face plate
+NAVY_EYE = (15, 23, 42, 255)       # #0F172A deep joyful pupil
+SKY_BLUE = (14, 165, 233, 255)     # #0EA5E9 electric sky accent
+SKY_LIGHT = (56, 189, 248, 255)    # #38BDF8 highlight
+AMBER = (245, 158, 11, 255)        # #F59E0B warm beak/crest
+GOLD = (251, 191, 36, 255)         # #FBBF24 bright spark
 WHITE = (255, 255, 255, 255)
 
 
-def draw_background(size: int, rounded: bool = True) -> Image.Image:
-    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    radius = int(size * 0.225) if rounded else 0
+def lerp(a: int, b: int, t: float) -> int:
+    return int(a + (b - a) * t)
 
-    if rounded:
-        d.rounded_rectangle([0, 0, size - 1, size - 1], radius=radius, fill=BG_DEEP)
-    else:
-        d.rectangle([0, 0, size - 1, size - 1], fill=BG_DEEP)
 
-    # Rich radial slate/emerald/electric-blue ambient glow
+def draw_emerald_teal_gradient(size: int, rounded: bool = True) -> Image.Image:
+    # Fast smooth vertical/diagonal gradient using 1xsize strip resized up
+    grad_strip = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    px = grad_strip.load()
+    for y in range(size):
+        ty = y / (size - 1)
+        if ty < 0.5:
+            t = ty * 2.0
+            r = lerp(EMERALD_TOP[0], EMERALD_MID[0], t)
+            g = lerp(EMERALD_TOP[1], EMERALD_MID[1], t)
+            b = lerp(EMERALD_TOP[2], EMERALD_MID[2], t)
+        else:
+            t = (ty - 0.5) * 2.0
+            r = lerp(EMERALD_MID[0], TEAL_BOT[0], t)
+            g = lerp(EMERALD_MID[1], TEAL_BOT[1], t)
+            b = lerp(EMERALD_MID[2], TEAL_BOT[2], t)
+        for x in range(size):
+            px[x, y] = (r, g, b, 255)
+
+    # Warm joyful top-center specular highlight glow
     glow = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(glow)
-    cx, cy = size * 0.5, size * 0.50
-    gd.ellipse([cx - size * 0.44, cy - size * 0.44, cx + size * 0.44, cy + size * 0.44], fill=BG_NAVY)
-    gd.ellipse([cx - size * 0.34, cy - size * 0.30, cx + size * 0.14, cy + size * 0.22], fill=(16, 185, 129, 75))
-    gd.ellipse([cx - size * 0.12, cy - size * 0.26, cx + size * 0.36, cy + size * 0.26], fill=(56, 189, 248, 85))
-    glow = glow.filter(ImageFilter.GaussianBlur(radius=int(size * 0.11)))
+    ImageDraw.Draw(glow).ellipse(
+        [size * 0.12, -size * 0.12, size * 0.88, size * 0.62],
+        fill=(167, 243, 208, 105),
+    )
+    glow = glow.filter(ImageFilter.GaussianBlur(radius=int(size * 0.12)))
+    grad_strip = Image.alpha_composite(grad_strip, glow)
 
-    if rounded:
-        mask = Image.new("L", (size, size), 0)
-        ImageDraw.Draw(mask).rounded_rectangle([0, 0, size - 1, size - 1], radius=radius, fill=255)
-        img = Image.composite(Image.alpha_composite(img, glow), Image.new("RGBA", (size, size), (0, 0, 0, 0)), mask)
-        rim = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-        ImageDraw.Draw(rim).rounded_rectangle(
-            [int(size * 0.016), int(size * 0.016), size - int(size * 0.016), size - int(size * 0.016)],
-            radius=int(radius * 0.94),
-            outline=(56, 189, 248, 72),
-            width=max(2, int(size * 0.010)),
-        )
-        img = Image.alpha_composite(img, rim)
-    else:
-        img = Image.alpha_composite(img, glow)
-    return img
+    if not rounded:
+        return grad_strip
+
+    radius = int(size * 0.23)
+    mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, size - 1, size - 1], radius=radius, fill=255)
+    out = Image.composite(grad_strip, Image.new("RGBA", (size, size), (0, 0, 0, 0)), mask)
+
+    # Subtle glossy inner rim
+    rim = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    ImageDraw.Draw(rim).rounded_rectangle(
+        [int(size * 0.015), int(size * 0.015), size - int(size * 0.015), size - int(size * 0.015)],
+        radius=int(radius * 0.94),
+        outline=(255, 255, 255, 65),
+        width=max(2, int(size * 0.010)),
+    )
+    return Image.alpha_composite(out, rim)
 
 
-def draw_spark_emblem(size: int, scale: float = 1.0) -> Image.Image:
+def draw_joyful_mascot_face(size: int, scale: float = 1.0) -> Image.Image:
     """
-    Friendly geometric robot-head + brain-spark crest + connected neural nodes
-    in vibrant emerald green (#10B981) and electric blue (#38BDF8).
+    Friendly, high-contrast robot-owl / neural spark face designed to be
+    instantly recognizable and joyful at every launcher size.
     """
     layer = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     cx = size * 0.5
-    cy = size * 0.53
+    cy = size * 0.54
     s = size * scale
 
     def pt(nx: float, ny: float) -> tuple[float, float]:
@@ -84,133 +98,99 @@ def draw_spark_emblem(size: int, scale: float = 1.0) -> Image.Image:
     def box(nx1: float, ny1: float, nx2: float, ny2: float) -> list[float]:
         return [cx + nx1 * s, cy + ny1 * s, cx + nx2 * s, cy + ny2 * s]
 
-    # Ambient drop shadow
+    # Soft grounding drop shadow
     shadow = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     ImageDraw.Draw(shadow).rounded_rectangle(
-        box(-0.29, -0.20, 0.29, 0.30),
-        radius=int(s * 0.17),
-        fill=(0, 0, 0, 140),
+        box(-0.33, -0.21, 0.33, 0.31),
+        radius=int(s * 0.22),
+        fill=(6, 78, 59, 130),
     )
     shadow = shadow.filter(ImageFilter.GaussianBlur(radius=int(s * 0.045)))
     layer = Image.alpha_composite(layer, shadow)
     d = ImageDraw.Draw(layer)
 
-    # Outer connected neural constellation orbiting the robot/brain head (crisp & bold)
-    outer_nodes = [
-        (-0.34, -0.23, BLUE),
-        (0.34, -0.23, EMERALD_SOFT),
-        (-0.37, 0.14, EMERALD_SOFT),
-        (0.37, 0.14, BLUE),
-    ]
-    edge_w = max(3, int(s * 0.024))
-    # Subtle neural lines connecting outer nodes into the robot head
-    for nx, ny, col in outer_nodes:
-        d.line([pt(nx, ny), pt(nx * 0.55, ny * 0.55)], fill=(56, 189, 248, 175), width=edge_w)
-    # Connect top-left to bottom-left and top-right to bottom-right for network silhouette
-    d.line([pt(-0.34, -0.23), pt(-0.37, 0.14)], fill=(16, 185, 129, 130), width=max(2, int(s * 0.018)))
-    d.line([pt(0.34, -0.23), pt(0.37, 0.14)], fill=(56, 189, 248, 130), width=max(2, int(s * 0.018)))
-
-    # Glowing neural nodes
-    node_glow = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    ng = ImageDraw.Draw(node_glow)
-    for nx, ny, col in outer_nodes:
-        ng.ellipse(box(nx - 0.075, ny - 0.075, nx + 0.075, ny + 0.075), fill=(col[0], col[1], col[2], 145))
-    node_glow = node_glow.filter(ImageFilter.GaussianBlur(radius=int(s * 0.022)))
-    layer = Image.alpha_composite(layer, node_glow)
-    d = ImageDraw.Draw(layer)
-    for nx, ny, col in outer_nodes:
-        d.ellipse(box(nx - 0.052, ny - 0.052, nx + 0.052, ny + 0.052), fill=col)
-        d.ellipse(box(nx - 0.022, ny - 0.022, nx + 0.022, ny + 0.022), fill=WHITE)
-
-    # Top Brain-Spark Antenna (4-point diamond neural spark star + glowing stem)
-    d.line([pt(0.0, -0.34), pt(0.0, -0.20)], fill=EMERALD_DARK, width=max(4, int(s * 0.036)))
+    # Glowing neural-spark antenna on top
+    d.line([pt(0.0, -0.36), pt(0.0, -0.20)], fill=EMERALD_DEEP, width=max(4, int(s * 0.040)))
     spark_glow = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    ImageDraw.Draw(spark_glow).ellipse(box(-0.12, -0.47, 0.12, -0.23), fill=(251, 191, 36, 155))
-    spark_glow = spark_glow.filter(ImageFilter.GaussianBlur(radius=int(s * 0.03)))
+    ImageDraw.Draw(spark_glow).ellipse(box(-0.14, -0.49, 0.14, -0.23), fill=(254, 240, 138, 170))
+    spark_glow = spark_glow.filter(ImageFilter.GaussianBlur(radius=int(s * 0.032)))
     layer = Image.alpha_composite(layer, spark_glow)
     d = ImageDraw.Draw(layer)
 
-    # 4-point radiant brain spark star
-    sy = -0.36
-    spark_pts = [
-        pt(0.0, sy - 0.105),
-        pt(0.030, sy - 0.030),
-        pt(0.105, sy),
-        pt(0.030, sy + 0.030),
-        pt(0.0, sy + 0.105),
-        pt(-0.030, sy + 0.030),
-        pt(-0.105, sy),
-        pt(-0.030, sy - 0.030),
+    # 4-point joyful golden neural spark star
+    sy = -0.365
+    spark = [
+        pt(0.0, sy - 0.115),
+        pt(0.034, sy - 0.034),
+        pt(0.115, sy),
+        pt(0.034, sy + 0.034),
+        pt(0.0, sy + 0.115),
+        pt(-0.034, sy + 0.034),
+        pt(-0.115, sy),
+        pt(-0.034, sy - 0.034),
     ]
-    d.polygon(spark_pts, fill=AMBER)
-    d.ellipse(box(-0.028, sy - 0.028, 0.028, sy + 0.028), fill=WHITE)
+    d.polygon(spark, fill=GOLD)
+    d.ellipse(box(-0.032, sy - 0.032, 0.032, sy + 0.032), fill=WHITE)
 
-    # Friendly Robot-Owl Head Body (3D Emerald shell with electric-blue ear pods)
-    # Side ear pods
-    d.rounded_rectangle(box(-0.315, -0.075, -0.235, 0.085), radius=int(s * 0.035), fill=BLUE_DEEP)
-    d.rounded_rectangle(box(0.235, -0.075, 0.315, 0.085), radius=int(s * 0.035), fill=BLUE_DEEP)
+    # Playful sky-blue side neural ear nodes (connected to head)
+    d.rounded_rectangle(box(-0.37, -0.07, -0.27, 0.09), radius=int(s * 0.045), fill=SKY_BLUE)
+    d.rounded_rectangle(box(0.27, -0.07, 0.37, 0.09), radius=int(s * 0.045), fill=SKY_BLUE)
+    d.ellipse(box(-0.345, -0.015, -0.295, 0.035), fill=WHITE)
+    d.ellipse(box(0.295, -0.015, 0.345, 0.035), fill=WHITE)
 
-    # Subtle owl-bot ear tufts
-    d.polygon([pt(-0.22, -0.14), pt(-0.245, -0.275), pt(-0.095, -0.205)], fill=EMERALD)
-    d.polygon([pt(0.22, -0.14), pt(0.245, -0.275), pt(0.095, -0.205)], fill=EMERALD)
+    # Owl ear tufts (crisp white outer crest)
+    d.polygon([pt(-0.27, -0.14), pt(-0.30, -0.30), pt(-0.11, -0.22)], fill=FACE_CREAM)
+    d.polygon([pt(0.27, -0.14), pt(0.30, -0.30), pt(0.11, -0.22)], fill=FACE_CREAM)
+    # Inner teal ear accents
+    d.polygon([pt(-0.24, -0.16), pt(-0.255, -0.255), pt(-0.145, -0.205)], fill=SKY_LIGHT)
+    d.polygon([pt(0.24, -0.16), pt(0.255, -0.255), pt(0.145, -0.205)], fill=SKY_LIGHT)
 
-    # Rounded head with 3D lower bevel
-    head_r = int(s * 0.17)
-    d.rounded_rectangle(box(-0.265, -0.195, 0.265, 0.295), radius=head_r, fill=EMERALD_DARK)
-    d.rounded_rectangle(box(-0.265, -0.225, 0.265, 0.255), radius=head_r, fill=EMERALD)
+    # Rounded friendly robot-owl face shell with subtle bottom bevel
+    head_r = int(s * 0.21)
+    d.rounded_rectangle(box(-0.315, -0.205, 0.315, 0.295), radius=head_r, fill=(203, 213, 225, 255))
+    d.rounded_rectangle(box(-0.315, -0.235, 0.315, 0.255), radius=head_r, fill=FACE_CREAM)
 
-    # Sleek Dark Visor housing bright electric-blue eyes
-    visor_r = int(s * 0.105)
-    d.rounded_rectangle(box(-0.215, -0.135, 0.215, 0.095), radius=visor_r, fill=VISOR)
-    visor_rim = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    ImageDraw.Draw(visor_rim).rounded_rectangle(
-        box(-0.215, -0.135, 0.215, 0.095),
-        radius=visor_r,
-        outline=(56, 189, 248, 165),
-        width=max(2, int(s * 0.015)),
-    )
-    layer = Image.alpha_composite(layer, visor_rim)
+    # Sleek navy spectacle visor framing big joyful owl eyes
+    visor_r = int(s * 0.13)
+    d.rounded_rectangle(box(-0.265, -0.155, 0.265, 0.105), radius=visor_r, fill=NAVY_EYE)
 
-    # Eye glow
-    eye_glow = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    eg = ImageDraw.Draw(eye_glow)
-    eg.ellipse(box(-0.165, -0.095, -0.025, 0.045), fill=(56, 189, 248, 180))
-    eg.ellipse(box(0.025, -0.095, 0.165, 0.045), fill=(56, 189, 248, 180))
-    eye_glow = eye_glow.filter(ImageFilter.GaussianBlur(radius=int(s * 0.024)))
-    layer = Image.alpha_composite(layer, eye_glow)
-    d = ImageDraw.Draw(layer)
+    # Big luminous sky-blue owl rings + friendly dark pupils + big joyful white catchlights
+    d.ellipse(box(-0.215, -0.115, -0.035, 0.065), fill=SKY_LIGHT)
+    d.ellipse(box(0.035, -0.115, 0.215, 0.065), fill=SKY_LIGHT)
 
-    # Friendly large electric-blue eyes + bright highlights
-    d.ellipse(box(-0.150, -0.082, -0.040, 0.028), fill=BLUE)
-    d.ellipse(box(0.040, -0.082, 0.150, 0.028), fill=BLUE)
-    d.ellipse(box(-0.130, -0.068, -0.092, -0.030), fill=WHITE)
-    d.ellipse(box(0.060, -0.068, 0.098, -0.030), fill=WHITE)
+    # Expressive pupils
+    d.ellipse(box(-0.180, -0.082, -0.070, 0.028), fill=NAVY_EYE)
+    d.ellipse(box(0.070, -0.082, 0.180, 0.028), fill=NAVY_EYE)
 
-    # Friendly warm golden smile/beak + chest neural triad
-    d.polygon([pt(-0.040, 0.048), pt(0.040, 0.048), pt(0.0, 0.106)], fill=AMBER)
+    # Big bright joyful eye sparkles
+    d.ellipse(box(-0.165, -0.074, -0.115, -0.024), fill=WHITE)
+    d.ellipse(box(0.085, -0.074, 0.135, -0.024), fill=WHITE)
+    d.ellipse(box(-0.105, -0.005, -0.079, 0.021), fill=WHITE)
+    d.ellipse(box(0.145, -0.005, 0.171, 0.021), fill=WHITE)
 
-    # Crisp 3-node connected neural spark on chin/chest
-    c1, c2, c3 = pt(-0.105, 0.175), pt(0.0, 0.145), pt(0.105, 0.175)
-    d.line([c1, c2], fill=WHITE, width=max(3, int(s * 0.018)))
-    d.line([c2, c3], fill=WHITE, width=max(3, int(s * 0.018)))
-    d.line([c1, c3], fill=(209, 250, 229, 190), width=max(2, int(s * 0.013)))
-    nr = s * 0.027
+    # Warm amber rounded owl beak
+    d.polygon([pt(-0.056, 0.052), pt(0.056, 0.052), pt(0.0, 0.138)], fill=AMBER)
+    d.polygon([pt(-0.044, 0.052), pt(0.044, 0.052), pt(0.0, 0.106)], fill=GOLD)
+
+    # Cute emerald 3-node neural smile emblem on chin
+    c1, c2, c3 = pt(-0.115, 0.180), pt(0.0, 0.205), pt(0.115, 0.180)
+    d.line([c1, c2], fill=(16, 185, 129, 255), width=max(4, int(s * 0.024)))
+    d.line([c2, c3], fill=(16, 185, 129, 255), width=max(4, int(s * 0.024)))
+    nr = s * 0.028
     for nx, ny in [c1, c2, c3]:
-        d.ellipse([nx - nr, ny - nr, nx + nr, ny + nr], fill=WHITE)
+        d.ellipse([nx - nr, ny - nr, nx + nr, ny + nr], fill=(16, 185, 129, 255))
 
     return layer
 
 
 def build_master_icons() -> tuple[Image.Image, Image.Image]:
-    hi = 2048
-    bg_rounded = draw_background(hi, rounded=True)
-    emblem_full = draw_spark_emblem(hi, scale=0.96)
-    full_master = Image.alpha_composite(bg_rounded, emblem_full).resize(
-        (1024, 1024), Image.Resampling.LANCZOS
-    )
-    emblem_adaptive = draw_spark_emblem(hi, scale=0.68).resize(
-        (1024, 1024), Image.Resampling.LANCZOS
-    )
+    hi = 1024  # crisp 1024px supersampled for fast high quality generation
+    bg_rounded = draw_emerald_teal_gradient(hi, rounded=True)
+    emblem_full = draw_joyful_mascot_face(hi, scale=0.95)
+    full_master = Image.alpha_composite(bg_rounded, emblem_full)
+
+    # Adaptive icon foreground centered in safe 68% inner zone
+    emblem_adaptive = draw_joyful_mascot_face(hi, scale=0.68)
     return full_master, emblem_adaptive
 
 
@@ -259,7 +239,7 @@ def main() -> None:
     (values_dir / "colors.xml").write_text(
         '<?xml version="1.0" encoding="utf-8"?>\n'
         '<resources>\n'
-        '    <color name="ic_launcher_background">#0F172A</color>\n'
+        '    <color name="ic_launcher_background">#10B981</color>\n'
         '</resources>\n',
         encoding="utf-8",
     )
@@ -270,7 +250,7 @@ def main() -> None:
         format="ICO",
         sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)],
     )
-    print(f"Generated redesigned ML Mastery icons & Windows ICO ({WIN_ICO.stat().st_size:,} bytes)")
+    print(f"Generated joyful emerald-to-teal v3.0.0 icons & Windows ICO ({WIN_ICO.stat().st_size:,} bytes)")
 
 
 if __name__ == "__main__":

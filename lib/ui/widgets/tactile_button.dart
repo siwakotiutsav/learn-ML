@@ -8,13 +8,13 @@ class TactileButton extends StatefulWidget {
     super.key,
     required this.onPressed,
     required this.child,
-    this.color = const Color(0xFF58CC02),
+    this.color = const Color(0xFF22C55E),
     this.shadowColor,
     this.foregroundColor = Colors.white,
     this.borderColor,
-    this.height = 50,
-    this.borderRadius = 16,
-    this.ledgeHeight = 4.5,
+    this.height = 52,
+    this.borderRadius = 18,
+    this.ledgeHeight = 5.0,
     this.padding = const EdgeInsets.symmetric(horizontal: 20),
     this.expand = false,
   });
@@ -100,19 +100,24 @@ class _TactileButtonState extends State<TactileButton> {
             mainAxisSize: widget.expand ? MainAxisSize.max : MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              DefaultTextStyle.merge(
-                style: TextStyle(
-                  color: widget.foregroundColor,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 15,
-                  letterSpacing: 0.4,
-                ),
-                child: IconTheme(
-                  data: IconThemeData(
-                    color: widget.foregroundColor,
-                    size: 20,
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: DefaultTextStyle.merge(
+                    style: TextStyle(
+                      color: widget.foregroundColor,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 15,
+                      letterSpacing: 0.4,
+                    ),
+                    child: IconTheme(
+                      data: IconThemeData(
+                        color: widget.foregroundColor,
+                        size: 20,
+                      ),
+                      child: widget.child,
+                    ),
                   ),
-                  child: widget.child,
                 ),
               ),
             ],
@@ -163,14 +168,14 @@ class _TactileOptionCardState extends State<TactileOptionCard> {
         (isDark ? const Color(0xFF131B2E) : Colors.white);
 
     if (widget.correct) {
-      borderCol = const Color(0xFF10B981);
-      faceCol = const Color(0xFF10B981).withValues(alpha: isDark ? 0.22 : 0.14);
+      borderCol = const Color(0xFF22C55E);
+      faceCol = const Color(0xFF22C55E).withValues(alpha: isDark ? 0.22 : 0.14);
     } else if (widget.wrong) {
-      borderCol = const Color(0xFFF43F5E);
-      faceCol = const Color(0xFFF43F5E).withValues(alpha: isDark ? 0.22 : 0.14);
+      borderCol = const Color(0xFFEF4444);
+      faceCol = const Color(0xFFEF4444).withValues(alpha: isDark ? 0.22 : 0.14);
     } else if (widget.selected) {
-      borderCol = const Color(0xFF38BDF8);
-      faceCol = const Color(0xFF38BDF8).withValues(alpha: isDark ? 0.18 : 0.12);
+      borderCol = const Color(0xFF0EA5E9);
+      faceCol = const Color(0xFF0EA5E9).withValues(alpha: isDark ? 0.20 : 0.14);
     }
 
     final ledgeCol = widget.correct || widget.wrong || widget.selected
@@ -198,14 +203,14 @@ class _TactileOptionCardState extends State<TactileOptionCard> {
           transform: Matrix4.translationValues(0, offset, 0),
           decoration: BoxDecoration(
             color: faceCol,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: borderCol, width: 2),
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: borderCol, width: 2.2),
             boxShadow: _pressed
                 ? const []
                 : [
                     BoxShadow(
                       color: ledgeCol,
-                      offset: const Offset(0, 4),
+                      offset: const Offset(0, 4.5),
                       blurRadius: 0,
                     ),
                   ],
