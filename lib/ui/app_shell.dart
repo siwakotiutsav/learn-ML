@@ -3,16 +3,20 @@ import 'package:material_ui/material_ui.dart';
 import '../state/app_controller.dart';
 import 'screens/algorithm_comparison_screen.dart';
 import 'screens/curriculum_screen.dart';
-import 'screens/home_dashboard_screen.dart';
+import 'screens/gamified_lesson_screen.dart';
 import 'screens/lesson_detail_screen.dart';
 import 'screens/review_deck_screen.dart';
 import 'screens/settings_screen.dart';
+import 'screens/skill_tree_home_screen.dart';
 import 'widgets/curriculum_sidebar.dart';
+import 'widgets/duolingo_top_bar.dart';
 
-/// Responsive application shell adapting cleanly between:
-///  - Android Phones (< 720dp): Touch-friendly bottom NavigationBar
-///  - Tablets & Windows Desktop x64/ARM64 (>= 720dp): Split-view layout with
-///    NavigationRail + persistent, collapsible Curriculum Sidebar.
+/// Responsive v2.0.0 application shell uniting:
+///  - Sticky DuolingoTopBar (Streak Flame, Total XP, Daily Goal Ring, Mute)
+///  - Winding Skill-Tree Home Screen across all 13 freely unlocked ML Units
+///  - Android Phones (< 720dp): Touch-friendly Bottom NavigationBar
+///  - Tablets & Windows Desktop (>= 720dp): Split-view with collapsible
+///    Curriculum Sidebar and instant offline full-text search.
 class AppShell extends StatefulWidget {
   const AppShell({super.key, required this.controller});
 
@@ -23,32 +27,29 @@ class AppShell extends StatefulWidget {
 }
 
 class _AppShellState extends State<AppShell> {
-  int _tabIndex = 0; // 0: Home, 1: Learn, 2: Review, 3: Compare, 4: Settings
+  int _tabIndex = 0; // 0: Path, 1: Guidebook, 2: Review, 3: Compare, 4: Settings
   String? _activeLessonSlug;
-  int? _expandedModuleNum;
   bool _sidebarVisible = true;
 
-  void _openLesson(String slug) {
+  void _openGuidebookLesson(String slug) {
     setState(() {
       _activeLessonSlug = slug;
       _tabIndex = 1;
     });
   }
 
-  void _openModule(int moduleNumber) {
-    final mod = widget.controller.sitemap.modules
-        .where((m) => m.moduleNumber == moduleNumber)
-        .firstOrNull;
-    final firstSlug = mod?.allLessonNodes.firstOrNull?.slug;
-    setState(() {
-      _expandedModuleNum = moduleNumber;
-      _tabIndex = 1;
-      if (MediaQuery.sizeOf(context).width >= 720 && firstSlug != null) {
-        _activeLessonSlug = firstSlug;
-      } else {
-        _activeLessonSlug = null;
-      }
-    });
+  Future<void> _playInteractiveLesson(String slug) async {
+    final lesson = await widget.controller.repository.loadLesson(slug);
+    if (!mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => GamifiedLessonScreen(
+          controller: widget.controller,
+          lesson: lesson,
+          onOpenGuidebook: () => _openGuidebookLesson(slug),
+        ),
+      ),
+    );
   }
 
   @override
@@ -73,7 +74,10 @@ class _AppShellState extends State<AppShell> {
           children: [
             NavigationRail(
               selectedIndex: _tabIndex,
-              onDestinationSelected: (idx) => setState(() => _tabIndex = idx),
+              onDestinationSelected: (idx) {
+                widget.controller.sound.playTap();
+                setState(() => _tabIndex = idx);
+              },
               labelType: NavigationRailLabelType.all,
               leading: Padding(
                 padding: const EdgeInsets.only(top: 10, bottom: 12),
@@ -108,14 +112,14 @@ class _AppShellState extends State<AppShell> {
               ),
               destinations: [
                 const NavigationRailDestination(
-                  icon: Icon(Icons.dashboard_outlined),
-                  selectedIcon: Icon(Icons.dashboard_rounded),
-                  label: Text('Home'),
+                  icon: Icon(Icons.route_outlined),
+                  selectedIcon: Icon(Icons.route_rounded),
+                  label: Text('Path'),
                 ),
                 const NavigationRailDestination(
-                  icon: Icon(Icons.auto_stories_outlined),
-                  selectedIcon: Icon(Icons.auto_stories_rounded),
-                  label: Text('Learn'),
+                  icon: Icon(Icons.menu_book_outlined),
+                  selectedIcon: Icon(Icons.menu_book_rounded),
+                  label: Text('Guide'),
                 ),
                 NavigationRailDestination(
                   icon: Badge(
@@ -145,16 +149,26 @@ class _AppShellState extends State<AppShell> {
             const VerticalDivider(width: 1),
             if (showSidebar)
               SizedBox(
-                width: 300,
+                width: 292,
                 child: CurriculumSidebar(
                   controller: widget.controller,
                   selectedLessonSlug: _activeLessonSlug,
-                  onSelectLesson: _openLesson,
+                  onSelectLesson: _openGuidebookLesson,
                   onCollapse: () => setState(() => _sidebarVisible = false),
                 ),
               ),
             Expanded(
-              child: _buildMainWorkspace(isDesktopOrTablet: true),
+              child: Column(
+                children: [
+                  DuolingoTopBar(
+                    controller: widget.controller,
+                    title: _sectionTitle(),
+                  ),
+                  Expanded(
+                    child: _buildMainWorkspace(isDesktopOrTablet: true),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
@@ -164,37 +178,35 @@ class _AppShellState extends State<AppShell> {
 
   Widget _buildPhoneLayout(int dueCount) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          switch (_tabIndex) {
-            0 => 'ML Mastery',
-            1 => _activeLessonSlug != null ? 'Lesson' : 'Curriculum',
-            2 => 'SM-2 Review',
-            3 => 'Algorithm Matrix',
-            _ => 'Settings',
-          },
-          style: const TextStyle(fontWeight: FontWeight.w800),
+      body: SafeArea(
+        child: Column(
+          children: [
+            DuolingoTopBar(
+              controller: widget.controller,
+              title: _tabIndex == 0 ? 'ML Mastery' : _sectionTitle(),
+            ),
+            Expanded(
+              child: _buildMainWorkspace(isDesktopOrTablet: false),
+            ),
+          ],
         ),
       ),
-      body: _buildMainWorkspace(isDesktopOrTablet: false),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tabIndex,
-        onDestinationSelected: (idx) => setState(() {
-          _tabIndex = idx;
-          if (idx == 1 && _activeLessonSlug != null) {
-            // Keep active lesson open unless user taps back
-          }
-        }),
+        onDestinationSelected: (idx) {
+          widget.controller.sound.playTap();
+          setState(() => _tabIndex = idx);
+        },
         destinations: [
           const NavigationDestination(
-            icon: Icon(Icons.dashboard_outlined),
-            selectedIcon: Icon(Icons.dashboard_rounded),
-            label: 'Home',
+            icon: Icon(Icons.route_outlined),
+            selectedIcon: Icon(Icons.route_rounded),
+            label: 'Path',
           ),
           const NavigationDestination(
-            icon: Icon(Icons.auto_stories_outlined),
-            selectedIcon: Icon(Icons.auto_stories_rounded),
-            label: 'Learn',
+            icon: Icon(Icons.menu_book_outlined),
+            selectedIcon: Icon(Icons.menu_book_rounded),
+            label: 'Guide',
           ),
           NavigationDestination(
             icon: Badge(
@@ -223,21 +235,33 @@ class _AppShellState extends State<AppShell> {
     );
   }
 
+  String _sectionTitle() {
+    return switch (_tabIndex) {
+      0 => 'ML Mastery',
+      1 => _activeLessonSlug != null ? 'Guidebook' : 'Curriculum',
+      2 => 'SM-2 Review',
+      3 => 'Algorithm Matrix',
+      _ => 'Settings',
+    };
+  }
+
   Widget _buildMainWorkspace({required bool isDesktopOrTablet}) {
     switch (_tabIndex) {
       case 0:
-        return HomeDashboardScreen(
+        return SkillTreeHomeScreen(
           controller: widget.controller,
-          onOpenLesson: _openLesson,
+          onPlayLesson: _playInteractiveLesson,
+          onOpenGuidebookLesson: _openGuidebookLesson,
           onOpenReview: () => setState(() => _tabIndex = 2),
-          onOpenModule: _openModule,
         );
       case 1:
         if (_activeLessonSlug != null) {
           return LessonDetailScreen(
             controller: widget.controller,
             lessonSlug: _activeLessonSlug!,
-            onOpenLesson: _openLesson,
+            onOpenLesson: _openGuidebookLesson,
+            onPlayInteractiveLesson: () =>
+                _playInteractiveLesson(_activeLessonSlug!),
             onBack: isDesktopOrTablet
                 ? null
                 : () => setState(() => _activeLessonSlug = null),
@@ -245,18 +269,17 @@ class _AppShellState extends State<AppShell> {
         }
         return CurriculumScreen(
           controller: widget.controller,
-          initialExpandedModule: _expandedModuleNum,
-          onSelectLesson: _openLesson,
+          onSelectLesson: _openGuidebookLesson,
         );
       case 2:
         return ReviewDeckScreen(
           controller: widget.controller,
-          onOpenLesson: _openLesson,
+          onOpenLesson: _openGuidebookLesson,
         );
       case 3:
         return AlgorithmComparisonScreen(
           controller: widget.controller,
-          onOpenLesson: _openLesson,
+          onOpenLesson: _openGuidebookLesson,
         );
       default:
         return SettingsScreen(controller: widget.controller);

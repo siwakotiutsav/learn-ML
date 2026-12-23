@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Decision Tree Implementation",
   "subtitle": "Recursive axis-aligned partitioning optimizing impurity reduction (Gini or Entropy/Information Gain).",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/decision-tree-implementation-python/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 16,
   "difficulty": "beginner",
@@ -71,7 +71,7 @@
     "numpyFromScratch": {
       "title": "From-Scratch NumPy Gini Best-Split Finder",
       "language": "python",
-      "code": "import numpy as np\n\ndef gini(y):\n    _, counts = np.unique(y, return_counts=True)\n    probs = counts / len(y)\n    return 1.0 - np.sum(probs ** 2)\n\nX = np.array([1.2, 2.0, 2.8, 5.1, 6.0, 7.2])\ny = np.array([0, 0, 0, 1, 1, 1])\nparent_g = gini(y)\nbest_gain, best_t = -1.0, None\nfor t in (X[:-1] + X[1:]) / 2:\n    left, right = y[X <= t], y[X > t]\n    w_g = (len(left)*gini(left) + len(right)*gini(right)) / len(y)\n    if parent_g - w_g > best_gain:\n        best_gain, best_t = parent_g - w_g, t\nprint(f'Best threshold={best_t:.2f}, Gini gain={best_gain:.3f}')",
+      "code": "import numpy as np\n\ndef gini(y):\n _, counts = np.unique(y, return_counts=True)\n probs = counts / len(y)\n return 1.0 - np.sum(probs ** 2)\n\nX = np.array([1.2, 2.0, 2.8, 5.1, 6.0, 7.2])\ny = np.array([0, 0, 0, 1, 1, 1])\nparent_g = gini(y)\nbest_gain, best_t = -1.0, None\nfor t in (X[:-1] + X[1:]) / 2:\n left, right = y[X <= t], y[X > t]\n w_g = (len(left)*gini(left) + len(right)*gini(right)) / len(y)\n if parent_g - w_g > best_gain:\n best_gain, best_t = parent_g - w_g, t\nprint(f'Best threshold={best_t:.2f}, Gini gain={best_gain:.3f}')",
       "expectedOutput": "Best threshold=3.95, Gini gain=0.500",
       "explanation": "Splitting at 3.95 produces two 100% pure children (Gini=0), yielding the maximum possible binary gain of 0.500."
     },

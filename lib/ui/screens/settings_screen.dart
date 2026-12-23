@@ -220,20 +220,79 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               const SizedBox(height: 16),
 
-              // Appearance
+              // Appearance, Sound Effects & Daily XP Goal
               Card(
-                child: SwitchListTile(
-                  secondary: Icon(
-                    isDark ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
-                  ),
-                  title: const Text('Dark Mode',
-                      style: TextStyle(fontWeight: FontWeight.w700)),
-                  subtitle: const Text(
-                    'Distraction-free obsidian slate theme (saved locally in SQLite)',
-                  ),
-                  value: isDark,
-                  onChanged: (v) => widget.controller
-                      .setThemeMode(v ? ThemeMode.dark : ThemeMode.light),
+                child: Column(
+                  children: [
+                    SwitchListTile(
+                      secondary: Icon(
+                        isDark
+                            ? Icons.dark_mode_rounded
+                            : Icons.light_mode_rounded,
+                      ),
+                      title: const Text('Dark Mode',
+                          style: TextStyle(fontWeight: FontWeight.w700)),
+                      subtitle: const Text(
+                        'Distraction-free obsidian slate theme (saved locally in SQLite)',
+                      ),
+                      value: isDark,
+                      onChanged: (v) => widget.controller
+                          .setThemeMode(v ? ThemeMode.dark : ThemeMode.light),
+                    ),
+                    const Divider(height: 1),
+                    SwitchListTile(
+                      secondary: Icon(
+                        widget.controller.soundEnabled
+                            ? Icons.volume_up_rounded
+                            : Icons.volume_off_rounded,
+                      ),
+                      title: const Text('Sound Effects',
+                          style: TextStyle(fontWeight: FontWeight.w700)),
+                      subtitle: const Text(
+                        'Synthesized offline UI chimes, clicks, and celebration fanfare',
+                      ),
+                      value: widget.controller.soundEnabled,
+                      onChanged: (v) => widget.controller.setSoundEnabled(v),
+                    ),
+                    const Divider(height: 1),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.flag_rounded),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text(
+                                  'Daily XP Goal',
+                                  style: TextStyle(fontWeight: FontWeight.w700),
+                                ),
+                                Text(
+                                  'Today: ${widget.controller.dailyXpEarned} / ${widget.controller.dailyXpGoal} XP',
+                                  style: theme.textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
+                          ),
+                          Wrap(
+                            spacing: 6,
+                            children: [
+                              for (final goal in const [50, 100, 150, 200])
+                                ChoiceChip(
+                                  label: Text('$goal'),
+                                  selected:
+                                      widget.controller.dailyXpGoal == goal,
+                                  onSelected: (_) =>
+                                      widget.controller.setDailyXpGoal(goal),
+                                ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 16),
@@ -333,9 +392,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               ?.copyWith(fontWeight: FontWeight.w700)),
                       const SizedBox(height: 6),
                       Text(
-                        'App Version: v1.0.0\n'
-                        'Curriculum: ${stats.moduleCount} Modules • ${stats.depth1Topics} Topics • ${stats.depth2SubArticles} Nested Sub-Articles\n'
-                        'Active SM-2 Cards: ${widget.controller.allCards.length}',
+                        'App Version: v2.0.0\n'
+                        'Curriculum: ${stats.moduleCount} Units • ${stats.totalLeafLessons} Offline Lessons\n'
+                        'Total XP: ${widget.controller.totalXp} XP • Active SM-2 Cards: ${widget.controller.allCards.length}',
                         style: theme.textTheme.bodySmall?.copyWith(height: 1.5),
                       ),
                       const SizedBox(height: 12),

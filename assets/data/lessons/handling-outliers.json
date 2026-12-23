@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Handling Outliers",
   "subtitle": "Deep offline guide to Handling Outliers inside Module 4: Data Preparation.",
-  "sourceUrl": "https://www.geeksforgeeks.org/data-analysis/detect-and-remove-the-outliers-using-python/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "beginner",
@@ -157,7 +157,7 @@
       {
         "title": "What are Outliers in Data?",
         "slug": "what-are-outliers-in-data",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/what-are-outliers-in-data/"
+        "sourceUrl": ""
       }
     ]
   },

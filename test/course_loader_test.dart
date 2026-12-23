@@ -84,5 +84,37 @@ void main() {
           await File('android/app/src/main/AndroidManifest.xml').readAsString();
       expect(manifest.contains('android.permission.INTERNET'), isFalse);
     });
+
+    test('v2.0.0 rebrand removes all GeeksforGeeks/GfG/crawled strings from UI, assets, and README', () async {
+      final forbidden = RegExp(r'geeksforgeeks|\bgfg\b|\bcrawled\b', caseSensitive: false);
+      final filesToCheck = <File>[
+        File('README.md'),
+        File('assets/data/sitemap.json'),
+        ...Directory('assets/data/lessons')
+            .listSync()
+            .whereType<File>()
+            .where((f) => f.path.endsWith('.json')),
+        ...Directory('lib')
+            .listSync(recursive: true)
+            .whereType<File>()
+            .where((f) => f.path.endsWith('.dart')),
+      ];
+
+      for (final file in filesToCheck) {
+        final content = await file.readAsString();
+        expect(
+          forbidden.hasMatch(content),
+          isFalse,
+          reason: 'Forbidden reference found in ${file.path}',
+        );
+      }
+
+      // Verify all 4 offline synthesized WAV sounds exist
+      for (final name in const ['tap.wav', 'correct.wav', 'wrong.wav', 'celebrate.wav']) {
+        final f = File('assets/sounds/$name');
+        expect(f.existsSync(), isTrue, reason: 'Missing sound asset $name');
+        expect(f.lengthSync(), greaterThan(1000));
+      }
+    });
   });
 }

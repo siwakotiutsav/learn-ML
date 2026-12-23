@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Hierarchical & Agglomerative Clustering",
   "subtitle": "Deep offline guide to Hierarchical & Agglomerative Clustering inside Module 8: Unsupervised Learning.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/hierarchical-clustering/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "intermediate",
@@ -168,12 +168,12 @@
       {
         "title": "Agglomerative Clustering",
         "slug": "agglomerative-clustering",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/agglomerative-clustering/"
+        "sourceUrl": ""
       },
       {
         "title": "Difference Between Agglomerative clustering and Divisive clustering",
         "slug": "difference-between-agglomerative-clustering-and-divisive-clustering",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/difference-between-agglomerative-clustering-and-divisive-clustering/"
+        "sourceUrl": ""
       }
     ]
   },

@@ -6,7 +6,9 @@ import '../theme.dart';
 import '../widgets/code_block_viewer.dart';
 import '../widgets/latex_view.dart';
 import '../widgets/scratchpad_drawer.dart';
+import '../widgets/tactile_button.dart';
 import 'adaptive_quiz_screen.dart';
+import 'gamified_lesson_screen.dart';
 
 class LessonDetailScreen extends StatefulWidget {
   const LessonDetailScreen({
@@ -14,12 +16,14 @@ class LessonDetailScreen extends StatefulWidget {
     required this.controller,
     required this.lessonSlug,
     this.onOpenLesson,
+    this.onPlayInteractiveLesson,
     this.onBack,
   });
 
   final AppController controller;
   final String lessonSlug;
   final ValueChanged<String>? onOpenLesson;
+  final VoidCallback? onPlayInteractiveLesson;
   final VoidCallback? onBack;
 
   @override
@@ -500,7 +504,7 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
                 ),
               ),
 
-              // 5. Extracted Offline Course Digest (from crawled GeeksforGeeks article)
+              // 5. Deep Reference Notes
               if (lesson.extractedSections.isNotEmpty) ...[
                 const SizedBox(height: 18),
                 Card(
@@ -509,11 +513,11 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
                     leading: Icon(Icons.library_books_outlined,
                         color: theme.colorScheme.secondary),
                     title: const Text(
-                      'Offline Reference Digest (Crawled Course Notes)',
+                      'Deep Reference Notes',
                       style: TextStyle(fontWeight: FontWeight.w700),
                     ),
                     subtitle: Text(
-                      '${lesson.extractedSections.length} sections captured offline • Zero internet needed',
+                      '${lesson.extractedSections.length} structured study notes • 100% offline',
                       style: theme.textTheme.bodySmall,
                     ),
                     childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -598,8 +602,37 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
                               isRead ? 'Studied (Sync SM-2)' : 'Mark Studied',
                             ),
                           ),
-                          FilledButton.icon(
+                          TactileButton(
+                            height: 44,
+                            color: const Color(0xFF10B981),
                             onPressed: () async {
+                              widget.controller.sound.playTap();
+                              if (widget.onPlayInteractiveLesson != null) {
+                                widget.onPlayInteractiveLesson!();
+                              } else {
+                                await Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    builder: (_) => GamifiedLessonScreen(
+                                      controller: widget.controller,
+                                      lesson: lesson,
+                                      onOpenGuidebook: () {},
+                                    ),
+                                  ),
+                                );
+                              }
+                            },
+                            child: const Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.play_arrow_rounded, size: 20),
+                                SizedBox(width: 5),
+                                Text('Play Interactive Lesson'),
+                              ],
+                            ),
+                          ),
+                          FilledButton.tonalIcon(
+                            onPressed: () async {
+                              widget.controller.sound.playTap();
                               if (!isRead) {
                                 await widget.controller
                                     .markLessonStudied(lesson);
@@ -615,7 +648,7 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
                               );
                             },
                             icon: const Icon(Icons.quiz_rounded),
-                            label: const Text('Start Adaptive Quiz'),
+                            label: const Text('Classic Quiz'),
                           ),
                         ],
                       ),

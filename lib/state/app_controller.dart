@@ -9,17 +9,21 @@ import '../engine/sm2_scheduler.dart';
 import '../models/lesson.dart';
 import '../models/sitemap.dart';
 import '../models/user_progress.dart';
+import '../services/sound_service.dart';
 
 /// Central application controller uniting the offline asset repository,
-/// local SQLite store, SM-2 scheduler, mastery engine, and theme state.
+/// local SQLite store, SM-2 scheduler, mastery engine, XP/Daily Goal tracker,
+/// offline sound effects, and theme state.
 class AppController extends ChangeNotifier {
   AppController({
     required this.repository,
     required this.database,
-  });
+    SoundService? soundService,
+  }) : sound = soundService ?? SoundService();
 
   final CourseRepository repository;
   final DatabaseService database;
+  final SoundService sound;
 
   bool _isReady = false;
   bool get isReady => _isReady;
@@ -32,6 +36,21 @@ class AppController extends ChangeNotifier {
 
   ThemeMode _themeMode = ThemeMode.dark;
   ThemeMode get themeMode => _themeMode;
+
+  bool _soundEnabled = true;
+  bool get soundEnabled => _soundEnabled;
+
+  int _totalXp = 0;
+  int get totalXp => _totalXp;
+
+  int _dailyXpGoal = 100;
+  int get dailyXpGoal => _dailyXpGoal;
+
+  int _dailyXpEarned = 0;
+  int get dailyXpEarned => _dailyXpEarned;
+
+  double get dailyGoalProgress =>
+      _dailyXpGoal <= 0 ? 1.0 : (_dailyXpEarned / _dailyXpGoal).clamp(0.0, 1.0);
 
   Map<String, LessonProgress> _progressBySlug = {};
   Map<String, LessonProgress> get progressBySlug => _progressBySlug;
@@ -55,13 +74,8 @@ class AppController extends ChangeNotifier {
   Future<void> initialize() async {
     try {
       _sitemap = await repository.loadSitemap();
-      final settings = await database.getAllSettings();
-      _themeMode = settings['theme_mode'] == 'light'
-          ? ThemeMode.light
-          : ThemeMode.dark;
-
+      await _loadSettingsFromDb();
       await _reloadStateFromDb();
-      // Preload comparable algorithms and search index asynchronously in memory
       _comparableAlgorithms = await repository.getComparableAlgorithms();
       _isReady = true;
       _loadError = null;
@@ -69,6 +83,24 @@ class AppController extends ChangeNotifier {
       _loadError = e.toString();
     }
     notifyListeners();
+  }
+
+  Future<void> _loadSettingsFromDb() async {
+    final settings = await database.getAllSettings();
+    _themeMode =
+        settings['theme_mode'] == 'light' ? ThemeMode.light : ThemeMode.dark;
+    _soundEnabled = settings['sound_enabled'] != 'false';
+    sound.setEnabled(_soundEnabled);
+
+    _totalXp = int.tryParse(settings['total_xp'] ?? '') ?? 0;
+    _dailyXpGoal = int.tryParse(settings['daily_xp_goal'] ?? '') ?? 100;
+
+    final todayKey = RecommendationEngine.formatDayKey(DateTime.now());
+    if (settings['daily_xp_date'] == todayKey) {
+      _dailyXpEarned = int.tryParse(settings['daily_xp_earned'] ?? '') ?? 0;
+    } else {
+      _dailyXpEarned = 0;
+    }
   }
 
   Future<void> _reloadStateFromDb() async {
@@ -135,12 +167,47 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> setSoundEnabled(bool enabled) async {
+    _soundEnabled = enabled;
+    sound.setEnabled(enabled);
+    await database.setSetting('sound_enabled', enabled ? 'true' : 'false');
+    if (enabled) {
+      sound.playTap();
+    }
+    notifyListeners();
+  }
+
+  Future<void> toggleSound() => setSoundEnabled(!_soundEnabled);
+
+  Future<void> setDailyXpGoal(int goal) async {
+    _dailyXpGoal = goal.clamp(20, 500);
+    await database.setSetting('daily_xp_goal', '$_dailyXpGoal');
+    notifyListeners();
+  }
+
+  /// Persists earned XP into SQLite (total + today's daily goal progress).
+  Future<void> awardXp(int amount) async {
+    if (amount <= 0) return;
+    final todayKey = RecommendationEngine.formatDayKey(DateTime.now());
+    final settings = await database.getAllSettings();
+    final currentDayEarned = settings['daily_xp_date'] == todayKey
+        ? (int.tryParse(settings['daily_xp_earned'] ?? '') ?? 0)
+        : 0;
+
+    _totalXp += amount;
+    _dailyXpEarned = currentDayEarned + amount;
+
+    await database.setSetting('total_xp', '$_totalXp');
+    await database.setSetting('daily_xp_date', todayKey);
+    await database.setSetting('daily_xp_earned', '$_dailyXpEarned');
+    notifyListeners();
+  }
+
   /// Marks a lesson read and seeds its flashcards/formulas into the SM-2 deck.
-  Future<void> markLessonStudied(Lesson lesson) async {
+  Future<void> markLessonStudied(Lesson lesson, {int bonusXp = 0}) async {
     final now = DateTime.now().toUtc();
     final existing = _progressBySlug[lesson.slug];
 
-    // Seed SM-2 flashcards and key formulas for spaced repetition
     final cardsToSeed = <Sm2Card>[
       for (final fc in lesson.flashcards)
         Sm2Scheduler.createInitialCard(
@@ -192,47 +259,55 @@ class AppController extends ChangeNotifier {
     await database.incrementStudyDay(
       RecommendationEngine.formatDayKey(DateTime.now()),
     );
+    if (bonusXp > 0) {
+      await awardXp(bonusXp);
+    }
     await _reloadStateFromDb();
     notifyListeners();
   }
 
-  /// Records a quiz answer, updates SM-2 review card for that question, and
-  /// recalculates dynamic mastery.
-  Future<void> recordQuizAttempt({
+  /// Records an interactive exercise / quiz outcome, updates SM-2 schedule,
+  /// awards XP, and recalculates dynamic mastery.
+  Future<void> recordExerciseOutcome({
     required Lesson lesson,
-    required QuizQuestion question,
-    required int selectedIndex,
-    required ReviewRating confidenceRating,
+    required String exerciseId,
+    required String difficulty,
+    required String prompt,
+    required String correctAnswerSummary,
+    String? latex,
+    required bool isCorrect,
+    int selectedIndex = 0,
+    ReviewRating confidenceRating = ReviewRating.good,
+    int xpEarned = 0,
   }) async {
     final now = DateTime.now().toUtc();
-    final isCorrect = selectedIndex == question.correctIndex;
 
     final attempt = QuizAttempt(
       lessonSlug: lesson.slug,
-      questionId: question.id,
-      difficulty: question.difficulty.name,
+      questionId: exerciseId,
+      difficulty: difficulty,
       selectedIndex: selectedIndex,
       isCorrect: isCorrect,
-      confidenceQuality: isCorrect ? confidenceRating.quality : ReviewRating.again.quality,
+      confidenceQuality:
+          isCorrect ? confidenceRating.quality : ReviewRating.again.quality,
       attemptedAt: now,
     );
     await database.insertQuizAttempt(attempt);
 
-    // Update or create an SM-2 card for this quiz question
-    final cardId = '${lesson.slug}::quiz::${question.id}';
+    final cardId = '${lesson.slug}::quiz::$exerciseId';
     final existingCard = _allCards.where((c) => c.cardId == cardId).firstOrNull ??
         Sm2Scheduler.createInitialCard(
           cardId: cardId,
           lessonSlug: lesson.slug,
           cardType: 'quiz',
-          prompt: question.question,
-          answer:
-              '${question.options[question.correctIndex]}\n\n${question.explanation}',
-          latex: question.latex,
+          prompt: prompt,
+          answer: correctAnswerSummary,
+          latex: latex,
           now: now,
         );
     final effectiveRating = isCorrect ? confidenceRating : ReviewRating.again;
-    final updatedCard = Sm2Scheduler.schedule(existingCard, effectiveRating, now: now);
+    final updatedCard =
+        Sm2Scheduler.schedule(existingCard, effectiveRating, now: now);
     await database.upsertSm2Card(updatedCard);
 
     final attempts = await database.getQuizAttemptsForLesson(lesson.slug);
@@ -250,7 +325,8 @@ class AppController extends ChangeNotifier {
     final avgConf = attempts.isEmpty
         ? 0.5
         : attempts
-                .map((a) => ReviewRating.fromQuality(a.confidenceQuality).confidenceScore)
+                .map((a) =>
+                    ReviewRating.fromQuality(a.confidenceQuality).confidenceScore)
                 .reduce((a, b) => a + b) /
             attempts.length;
 
@@ -269,8 +345,34 @@ class AppController extends ChangeNotifier {
     await database.incrementStudyDay(
       RecommendationEngine.formatDayKey(DateTime.now()),
     );
+    if (xpEarned > 0) {
+      await awardXp(xpEarned);
+    }
     await _reloadStateFromDb();
     notifyListeners();
+  }
+
+  /// Compatibility helper for recording a standard [QuizQuestion] attempt.
+  Future<void> recordQuizAttempt({
+    required Lesson lesson,
+    required QuizQuestion question,
+    required int selectedIndex,
+    required ReviewRating confidenceRating,
+  }) async {
+    final isCorrect = selectedIndex == question.correctIndex;
+    await recordExerciseOutcome(
+      lesson: lesson,
+      exerciseId: question.id,
+      difficulty: question.difficulty.name,
+      prompt: question.question,
+      correctAnswerSummary:
+          '${question.options[question.correctIndex]}\n\n${question.explanation}',
+      latex: question.latex,
+      isCorrect: isCorrect,
+      selectedIndex: selectedIndex,
+      confidenceRating: confidenceRating,
+      xpEarned: isCorrect ? 10 : 0,
+    );
   }
 
   /// Applies an SM-2 review rating to a flashcard, formula, or quiz card.
@@ -306,12 +408,12 @@ class AppController extends ChangeNotifier {
     await database.incrementStudyDay(
       RecommendationEngine.formatDayKey(DateTime.now()),
     );
+    await awardXp(rating == ReviewRating.again ? 2 : 5);
     await _reloadStateFromDb();
     notifyListeners();
     return updated;
   }
 
-  /// Saves a per-lesson personal scratchpad note locally to SQLite.
   Future<void> saveLessonNote(String slug, String content) async {
     final note = LessonNote(
       lessonSlug: slug,
@@ -323,20 +425,15 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Exports all user progress, quizzes, SM-2 schedules, and notes into a
-  /// SHA-256 verified JSON string.
   Future<String> exportProgressJson() async {
     final payload = await database.exportPayload();
     return BackupService.encodeBackup(payload);
   }
 
-  /// Verifies SHA-256 checksum and atomically restores all SQLite state.
   Future<BackupBundle> importProgressJson(String rawJson) async {
     final bundle = BackupService.decodeAndVerify(rawJson);
     await database.importPayloadAtomically(bundle.payload);
-    final settings = await database.getAllSettings();
-    _themeMode =
-        settings['theme_mode'] == 'light' ? ThemeMode.light : ThemeMode.dark;
+    await _loadSettingsFromDb();
     await _reloadStateFromDb();
     notifyListeners();
     return bundle;
@@ -344,7 +441,17 @@ class AppController extends ChangeNotifier {
 
   Future<void> resetAllProgress() async {
     await database.resetAllProgress();
+    _totalXp = 0;
+    _dailyXpEarned = 0;
+    await database.setSetting('total_xp', '0');
+    await database.setSetting('daily_xp_earned', '0');
     await _reloadStateFromDb();
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    sound.dispose();
+    super.dispose();
   }
 }

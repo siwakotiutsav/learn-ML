@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Data Cleaning",
   "subtitle": "Deep offline guide to Data Cleaning inside Module 4: Data Preparation.",
-  "sourceUrl": "https://www.geeksforgeeks.org/data-analysis/data-cleaning-introduction/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "beginner",
@@ -165,12 +165,12 @@
       {
         "title": "K-Nearest Neighbor(KNN) Algorithm",
         "slug": "k-nearest-neighbor-knn-algorithm",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/k-nearest-neighbours/"
+        "sourceUrl": ""
       },
       {
         "title": "Decision Tree in Machine Learning",
         "slug": "decision-tree-in-machine-learning",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/decision-tree-introduction-example/"
+        "sourceUrl": ""
       }
     ]
   },

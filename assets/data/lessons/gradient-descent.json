@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Gradient Descent",
   "subtitle": "Deep offline guide to Gradient Descent inside Module 3: Mathematics for ML.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/gradient-descent-algorithm-and-its-variants/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "beginner",
@@ -57,7 +57,7 @@
     "numpyFromScratch": {
       "title": "Gradient Descent — From-Scratch NumPy",
       "language": "python",
-      "code": "import numpy as np\n\n# Gradient descent on f(x) = (x - 3)^2 + 4\nx, lr = 10.0, 0.2\nfor _ in range(25):\n    grad = 2.0 * (x - 3.0)\n    x -= lr * grad\nprint(f'Minimizer x={x:.5f}, f(x)={(x-3)**2 + 4:.5f}')",
+      "code": "import numpy as np\n\n# Gradient descent on f(x) = (x - 3)^2 + 4\nx, lr = 10.0, 0.2\nfor _ in range(25):\n grad = 2.0 * (x - 3.0)\n x -= lr * grad\nprint(f'Minimizer x={x:.5f}, f(x)={(x-3)**2 + 4:.5f}')",
       "expectedOutput": "Minimizer x=3.00002, f(x)=4.00000",
       "explanation": "Demonstrates the core numerical mechanics behind Gradient Descent with zero black-box abstractions."
     },

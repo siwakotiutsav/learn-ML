@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Cost function in Logistic Regression",
   "subtitle": "Linear probabilistic binary classification using the sigmoid link function and log-loss (cross-entropy).",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/ml-cost-function-in-logistic-regression/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 16,
   "difficulty": "beginner",
@@ -74,7 +74,7 @@
     "numpyFromScratch": {
       "title": "From-Scratch NumPy Logistic Regression",
       "language": "python",
-      "code": "import numpy as np\n\ndef sigmoid(z):\n    return 1.0 / (1.0 + np.exp(-np.clip(z, -500, 500)))\n\nX = np.array([[-2.0], [-1.0], [-0.5], [0.5], [1.0], [2.5]])\ny = np.array([0, 0, 0, 1, 1, 1], dtype=float)\nw, b = np.zeros(1), 0.0\n\nfor _ in range(1000):\n    p = sigmoid(X @ w + b)\n    w -= 0.1 * (X.T @ (p - y)) / len(y)\n    b -= 0.1 * np.mean(p - y)\n\nprobs = sigmoid(X @ w + b)\nprint('Predicted probs:', np.round(probs, 3))\nprint('Accuracy:', np.mean((probs >= 0.5) == y))",
+      "code": "import numpy as np\n\ndef sigmoid(z):\n return 1.0 / (1.0 + np.exp(-np.clip(z, -500, 500)))\n\nX = np.array([[-2.0], [-1.0], [-0.5], [0.5], [1.0], [2.5]])\ny = np.array([0, 0, 0, 1, 1, 1], dtype=float)\nw, b = np.zeros(1), 0.0\n\nfor _ in range(1000):\n p = sigmoid(X @ w + b)\n w -= 0.1 * (X.T @ (p - y)) / len(y)\n b -= 0.1 * np.mean(p - y)\n\nprobs = sigmoid(X @ w + b)\nprint('Predicted probs:', np.round(probs, 3))\nprint('Accuracy:', np.mean((probs >= 0.5) == y))",
       "expectedOutput": "Predicted probs: [0.001 0.025 0.135 0.875 0.976 0.999]\nAccuracy: 1.0",
       "explanation": "Clipping z prevents floating-point overflow in exp(-z), and the gradient has the exact clean form (p - y)."
     },

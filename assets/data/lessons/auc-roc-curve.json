@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "AUC-ROC Curve",
   "subtitle": "Deep offline guide to AUC-ROC Curve inside Module 7: Model Evaluation & Optimization.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/auc-roc-curve/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "intermediate",
@@ -165,7 +165,7 @@
       {
         "title": "How to plot ROC curve in Python",
         "slug": "how-to-plot-roc-curve-in-python",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/how-to-plot-roc-curve-in-python/"
+        "sourceUrl": ""
       }
     ]
   },

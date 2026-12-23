@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Outliers",
   "subtitle": "Deep offline guide to Outliers inside Module 4: Data Preparation.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/machine-learning-outlier/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "beginner",
@@ -161,12 +161,12 @@
       {
         "title": "Z score for Outlier Detection - Python",
         "slug": "z-score-for-outlier-detection-python",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/z-score-for-outlier-detection-python/"
+        "sourceUrl": ""
       },
       {
         "title": "Interquartile Range to Detect Outliers in Data",
         "slug": "interquartile-range-to-detect-outliers-in-data",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/interquartile-range-to-detect-outliers-in-data/"
+        "sourceUrl": ""
       }
     ]
   },

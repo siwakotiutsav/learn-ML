@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Random Forest Regression",
   "subtitle": "Bagging ensemble of decorrelated Decision Trees reducing variance via bootstrap sampling and feature subsampling.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/random-forest-regression-in-python/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 16,
   "difficulty": "intermediate",
@@ -65,7 +65,7 @@
     "numpyFromScratch": {
       "title": "From-Scratch Bootstrap OOB Ratio & Bagging Demo",
       "language": "python",
-      "code": "import numpy as np\n\nrng = np.random.default_rng(7)\nn = 1000\noob_fracs = []\nfor _ in range(200):\n    sample_idx = rng.integers(0, n, size=n)\n    oob = n - len(np.unique(sample_idx))\n    oob_fracs.append(oob / n)\nprint(f'Empirical OOB fraction: {np.mean(oob_fracs):.4f} (Theory 1/e = {np.exp(-1):.4f})')",
+      "code": "import numpy as np\n\nrng = np.random.default_rng(7)\nn = 1000\noob_fracs = []\nfor _ in range(200):\n sample_idx = rng.integers(0, n, size=n)\n oob = n - len(np.unique(sample_idx))\n oob_fracs.append(oob / n)\nprint(f'Empirical OOB fraction: {np.mean(oob_fracs):.4f} (Theory 1/e = {np.exp(-1):.4f})')",
       "expectedOutput": "Empirical OOB fraction: 0.3678 (Theory 1/e = 0.3679)",
       "explanation": "Each bootstrap draw leaves out ~36.8% of rows, which evaluate that tree without needing a separate validation split."
     },
@@ -182,7 +182,7 @@
       {
         "title": "OOB Errors for Random Forests in Scikit Learn",
         "slug": "oob-errors-for-random-forests-in-scikit-learn",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/oob-errors-for-random-forests-in-scikit-learn/"
+        "sourceUrl": ""
       }
     ]
   },

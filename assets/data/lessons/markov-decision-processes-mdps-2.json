@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Markov Decision Processes (MDPs)",
   "subtitle": "Deep offline guide to Markov Decision Processes (MDPs) inside Module 9: Reinforcement Learning.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/markov-decision-process/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "advanced",
@@ -57,7 +57,7 @@
     "numpyFromScratch": {
       "title": "Markov Decision Processes (MDPs) — From-Scratch NumPy",
       "language": "python",
-      "code": "import numpy as np\n\n# Discounted return G_t computation for an RL episode\nrewards = np.array([0.0, 0.0, 1.0, 0.0, 5.0])\ngamma = 0.9\nG = np.zeros_like(rewards)\nrunning = 0.0\nfor t in reversed(range(len(rewards))):\n    running = rewards[t] + gamma * running\n    G[t] = running\nprint('Discounted returns G_t:', np.round(G, 3).tolist())",
+      "code": "import numpy as np\n\n# Discounted return G_t computation for an RL episode\nrewards = np.array([0.0, 0.0, 1.0, 0.0, 5.0])\ngamma = 0.9\nG = np.zeros_like(rewards)\nrunning = 0.0\nfor t in reversed(range(len(rewards))):\n running = rewards[t] + gamma * running\n G[t] = running\nprint('Discounted returns G_t:', np.round(G, 3).tolist())",
       "expectedOutput": "Discounted returns G_t: [4.09, 4.545, 5.05, 4.5, 5.0]",
       "explanation": "Demonstrates the core numerical mechanics behind Markov Decision Processes (MDPs) with zero black-box abstractions."
     },

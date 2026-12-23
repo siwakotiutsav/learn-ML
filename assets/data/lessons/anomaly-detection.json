@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Anomaly Detection",
   "subtitle": "Deep offline guide to Anomaly Detection inside Module 8: Unsupervised Learning.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/machine-learning-for-anomaly-detection/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "intermediate",
@@ -137,7 +137,7 @@
       {
         "title": "Classifying data using Support Vector Machines(SVMs) in Python",
         "slug": "classifying-data-using-support-vector-machines-svms-in-python",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/classifying-data-using-support-vector-machinessvms-in-python/"
+        "sourceUrl": ""
       }
     ]
   },

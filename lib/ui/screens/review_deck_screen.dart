@@ -35,6 +35,11 @@ class _ReviewDeckScreenState extends State<ReviewDeckScreen> {
   }
 
   Future<void> _applyRating(Sm2Card card, ReviewRating rating) async {
+    if (rating == ReviewRating.again) {
+      widget.controller.sound.playWrong();
+    } else {
+      widget.controller.sound.playCorrect();
+    }
     final wasRequeued = _requeued.isNotEmpty && _requeued.first.cardId == card.cardId;
     if (wasRequeued) {
       _requeued.removeAt(0);
@@ -205,7 +210,10 @@ class _ReviewDeckScreenState extends State<ReviewDeckScreen> {
 
               if (!_revealed)
                 FilledButton.icon(
-                  onPressed: () => setState(() => _revealed = true),
+                  onPressed: () {
+                    widget.controller.sound.playTap();
+                    setState(() => _revealed = true);
+                  },
                   style: FilledButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 16),
                   ),

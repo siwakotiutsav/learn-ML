@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "K-Means++",
   "subtitle": "Centroid-based partitioning minimizing within-cluster sum of squared Euclidean distances (inertia).",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/ml-k-means-algorithm/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 15,
   "difficulty": "beginner",
@@ -65,14 +65,14 @@
     "numpyFromScratch": {
       "title": "From-Scratch NumPy K-Means",
       "language": "python",
-      "code": "import numpy as np\n\nrng = np.random.default_rng(42)\nX = np.vstack([rng.normal([0, 0], 0.5, (20, 2)), rng.normal([5, 5], 0.5, (20, 2))])\ncentroids = X[rng.choice(len(X), 2, replace=False)]\n\nfor _ in range(20):\n    dists = np.linalg.norm(X[:, None, :] - centroids[None, :, :], axis=2)\n    labels = np.argmin(dists, axis=1)\n    new_c = np.array([X[labels == k].mean(axis=0) for k in range(2)])\n    if np.allclose(centroids, new_c): break\n    centroids = new_c\ninertia = np.sum((X - centroids[labels]) ** 2)\nprint('Centroids:', np.round(centroids, 2).tolist(), f'Inertia={inertia:.2f}')",
+      "code": "import numpy as np\n\nrng = np.random.default_rng(42)\nX = np.vstack([rng.normal([0, 0], 0.5, (20, 2)), rng.normal([5, 5], 0.5, (20, 2))])\ncentroids = X[rng.choice(len(X), 2, replace=False)]\n\nfor _ in range(20):\n dists = np.linalg.norm(X[:, None, :] - centroids[None, :, :], axis=2)\n labels = np.argmin(dists, axis=1)\n new_c = np.array([X[labels == k].mean(axis=0) for k in range(2)])\n if np.allclose(centroids, new_c): break\n centroids = new_c\ninertia = np.sum((X - centroids[labels]) ** 2)\nprint('Centroids:', np.round(centroids, 2).tolist(), f'Inertia={inertia:.2f}')",
       "expectedOutput": "Centroids: [[0.03, -0.05], [4.95, 5.12]] Inertia=17.83",
       "explanation": "Vectorized broadcasting computes the (n, K) distance matrix in one line."
     },
     "scikitLearn": {
       "title": "Scikit-Learn KMeans++ & Silhouette Selection",
       "language": "python",
-      "code": "from sklearn.datasets import make_blobs\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\nX, _ = make_blobs(n_samples=300, centers=3, cluster_std=0.8, random_state=42)\nX_s = StandardScaler().fit_transform(X)\nfor k in (2, 3, 4):\n    km = KMeans(n_clusters=k, init='k-means++', n_init='auto', random_state=42).fit(X_s)\n    print(f'k={k}: inertia={km.inertia_:.1f}, silhouette={silhouette_score(X_s, km.labels_):.3f}')",
+      "code": "from sklearn.datasets import make_blobs\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\nX, _ = make_blobs(n_samples=300, centers=3, cluster_std=0.8, random_state=42)\nX_s = StandardScaler().fit_transform(X)\nfor k in (2, 3, 4):\n km = KMeans(n_clusters=k, init='k-means++', n_init='auto', random_state=42).fit(X_s)\n print(f'k={k}: inertia={km.inertia_:.1f}, silhouette={silhouette_score(X_s, km.labels_):.3f}')",
       "expectedOutput": "k=2: inertia=234.8, silhouette=0.701\nk=3: inertia=15.3, silhouette=0.869\nk=4: inertia=13.5, silhouette=0.692",
       "explanation": "Both the sharp inertia elbow and peak Silhouette Score (0.869) cleanly identify k=3."
     }

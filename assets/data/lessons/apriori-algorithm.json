@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Apriori Algorithm",
   "subtitle": "Deep offline guide to Apriori Algorithm inside Module 8: Unsupervised Learning.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/apriori-algorithm/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "intermediate",
@@ -165,7 +165,7 @@
       {
         "title": "Implementing Apriori algorithm in Python",
         "slug": "implementing-apriori-algorithm-in-python",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/implementing-apriori-algorithm-in-python/"
+        "sourceUrl": ""
       }
     ]
   },

@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "CI/CD in MLOps",
   "subtitle": "Deep offline guide to CI/CD in MLOps inside Module 12: Deployment & MLOps.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/continuous-integration-and-continuous-deployment-ci-cd-in-mlops/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "intermediate",
@@ -57,7 +57,7 @@
     "numpyFromScratch": {
       "title": "CI/CD in MLOps — From-Scratch NumPy",
       "language": "python",
-      "code": "import numpy as np\n\ntrain_dist = np.array([0.25, 0.35, 0.25, 0.15])\nprod_dist  = np.array([0.10, 0.25, 0.35, 0.30])\npsi = np.sum((prod_dist - train_dist) * np.log(prod_dist / train_dist))\nprint(f'PSI = {psi:.4f} (Drift alert: {psi > 0.25})')",
+      "code": "import numpy as np\n\ntrain_dist = np.array([0.25, 0.35, 0.25, 0.15])\nprod_dist = np.array([0.10, 0.25, 0.35, 0.30])\npsi = np.sum((prod_dist - train_dist) * np.log(prod_dist / train_dist))\nprint(f'PSI = {psi:.4f} (Drift alert: {psi > 0.25})')",
       "expectedOutput": "PSI = 0.3016 (Drift alert: True)",
       "explanation": "Demonstrates the core numerical mechanics behind CI/CD in MLOps with zero black-box abstractions."
     },

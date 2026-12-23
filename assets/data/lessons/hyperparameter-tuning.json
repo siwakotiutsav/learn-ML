@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Hyperparameter Tuning",
   "subtitle": "Deep offline guide to Hyperparameter Tuning inside Module 7: Model Evaluation & Optimization.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/hyperparameter-tuning/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "intermediate",
@@ -161,12 +161,12 @@
       {
         "title": "Performing Feature Selection with gridsearchcv in Sklearn",
         "slug": "performing-feature-selection-with-gridsearchcv-in-sklearn",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/performing-feature-selection-with-gridsearchcv-in-sklearn/"
+        "sourceUrl": ""
       },
       {
         "title": "How to Optimize Logistic Regression Performance",
         "slug": "how-to-optimize-logistic-regression-performance",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/how-to-optimize-logistic-regression-performance/"
+        "sourceUrl": ""
       }
     ]
   },

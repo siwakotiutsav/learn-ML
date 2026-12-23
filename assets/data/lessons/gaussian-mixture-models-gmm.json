@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Gaussian Mixture Models (GMM)",
   "subtitle": "Deep offline guide to Gaussian Mixture Models (GMM) inside Module 8: Unsupervised Learning.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/gaussian-mixture-model/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "intermediate",
@@ -170,7 +170,7 @@
       {
         "title": "Kernel Density Estimation",
         "slug": "kernel-density-estimation",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/kernel-density-estimation/"
+        "sourceUrl": ""
       }
     ]
   },

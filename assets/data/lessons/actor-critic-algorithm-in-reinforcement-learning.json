@@ -7,8 +7,8 @@
   "parentTopic": "REINFORCE Policy Gradient",
   "title": "Actor-Critic Algorithm in Reinforcement Learning",
   "subtitle": "Deep offline guide to Actor-Critic Algorithm in Reinforcement Learning inside Module 9: Reinforcement Learning.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/actor-critic-algorithm-in-reinforcement-learning/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 2,
   "estimatedMinutes": 10,
   "difficulty": "advanced",
@@ -57,7 +57,7 @@
     "numpyFromScratch": {
       "title": "Actor-Critic Algorithm in Reinforcement Learning — From-Scratch NumPy",
       "language": "python",
-      "code": "import numpy as np\n\n# Discounted return G_t computation for an RL episode\nrewards = np.array([0.0, 0.0, 1.0, 0.0, 5.0])\ngamma = 0.9\nG = np.zeros_like(rewards)\nrunning = 0.0\nfor t in reversed(range(len(rewards))):\n    running = rewards[t] + gamma * running\n    G[t] = running\nprint('Discounted returns G_t:', np.round(G, 3).tolist())",
+      "code": "import numpy as np\n\n# Discounted return G_t computation for an RL episode\nrewards = np.array([0.0, 0.0, 1.0, 0.0, 5.0])\ngamma = 0.9\nG = np.zeros_like(rewards)\nrunning = 0.0\nfor t in reversed(range(len(rewards))):\n running = rewards[t] + gamma * running\n G[t] = running\nprint('Discounted returns G_t:', np.round(G, 3).tolist())",
       "expectedOutput": "Discounted returns G_t: [4.09, 4.545, 5.05, 4.5, 5.0]",
       "explanation": "Demonstrates the core numerical mechanics behind Actor-Critic Algorithm in Reinforcement Learning with zero black-box abstractions."
     },

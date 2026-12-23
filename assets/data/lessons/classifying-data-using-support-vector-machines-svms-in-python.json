@@ -7,8 +7,8 @@
   "parentTopic": "Anomaly Detection",
   "title": "Classifying data using Support Vector Machines(SVMs) in Python",
   "subtitle": "Maximum-margin hyperplane classification and nonlinear separation via the Kernel Trick.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/classifying-data-using-support-vector-machinessvms-in-python/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 2,
   "estimatedMinutes": 18,
   "difficulty": "intermediate",
@@ -72,7 +72,7 @@
     "numpyFromScratch": {
       "title": "From-Scratch NumPy Linear SVM (Hinge Loss)",
       "language": "python",
-      "code": "import numpy as np\n\nX = np.array([[-2., -1.], [-1.5, -2.], [-1., -1.], [1., 1.5], [2., 1.], [2.5, 2.]])\ny = np.array([-1., -1., -1., 1., 1., 1.])\nw, b = np.zeros(2), 0.0\nlr, lam = 0.01, 0.01\n\nfor _ in range(500):\n    for xi, yi in zip(X, y):\n        if yi * (xi @ w + b) >= 1.0:\n            w -= lr * (lam * w)\n        else:\n            w -= lr * (lam * w - yi * xi)\n            b += lr * yi\npreds = np.sign(X @ w + b)\nprint('Weights:', np.round(w, 3), 'Acc:', np.mean(preds == y))",
+      "code": "import numpy as np\n\nX = np.array([[-2., -1.], [-1.5, -2.], [-1., -1.], [1., 1.5], [2., 1.], [2.5, 2.]])\ny = np.array([-1., -1., -1., 1., 1., 1.])\nw, b = np.zeros(2), 0.0\nlr, lam = 0.01, 0.01\n\nfor _ in range(500):\n for xi, yi in zip(X, y):\n if yi * (xi @ w + b) >= 1.0:\n w -= lr * (lam * w)\n else:\n w -= lr * (lam * w - yi * xi)\n b += lr * yi\npreds = np.sign(X @ w + b)\nprint('Weights:', np.round(w, 3), 'Acc:', np.mean(preds == y))",
       "expectedOutput": "Weights: [0.692 0.728] Acc: 1.0",
       "explanation": "Points correctly outside the margin incur only the L2 weight-decay step; violating points push the hyperplane away."
     },

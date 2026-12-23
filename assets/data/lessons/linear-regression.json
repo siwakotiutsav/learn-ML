@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Linear Regression",
   "subtitle": "Modeling continuous outcomes as a linear combination of input features via Ordinary Least Squares.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/ml-linear-regression/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 16,
   "difficulty": "beginner",
@@ -188,12 +188,12 @@
       {
         "title": "Univariate Linear Regression in Python",
         "slug": "univariate-linear-regression-in-python",
-        "sourceUrl": "https://www.geeksforgeeks.org/python/univariate-linear-regression-in-python/"
+        "sourceUrl": ""
       },
       {
         "title": "Multivariate Regression",
         "slug": "multivariate-regression",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/multivariate-regression/"
+        "sourceUrl": ""
       }
     ]
   },
@@ -306,7 +306,7 @@
       "difficulty": "expert",
       "type": "code",
       "question": "Spot the subtle bug in this Linear Regression gradient descent update:",
-      "codeSnippet": "preds = X @ w\nerror = preds - y\ngrad = (X.T @ error) / len(y)\nw = w + lr * grad  # <-- check this line",
+      "codeSnippet": "preds = X @ w\nerror = preds - y\ngrad = (X.T @ error) / len(y)\nw = w + lr * grad # <-- check this line",
       "latex": null,
       "options": [
         "Missing factor of 2 in the gradient",

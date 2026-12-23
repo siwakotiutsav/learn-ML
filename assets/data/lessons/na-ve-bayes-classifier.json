@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Naïve Bayes Classifier",
   "subtitle": "Fast generative probabilistic classification applying Bayes' theorem with conditional feature independence.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/naive-bayes-classifiers/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 14,
   "difficulty": "beginner",
@@ -70,7 +70,7 @@
     "numpyFromScratch": {
       "title": "From-Scratch NumPy Gaussian Naïve Bayes",
       "language": "python",
-      "code": "import numpy as np\n\nX = np.array([[1.0, 2.0], [1.2, 1.8], [0.9, 2.1], [5.0, 5.2], [5.3, 4.9], [4.8, 5.1]])\ny = np.array([0, 0, 0, 1, 1, 1])\nclasses = np.unique(y)\nparams = {}\nfor c in classes:\n    Xc = X[y == c]\n    params[c] = (len(Xc)/len(y), Xc.mean(axis=0), Xc.var(axis=0) + 1e-9)\n\nq = np.array([4.9, 5.0])\nlog_post = []\nfor c in classes:\n    prior, mu, var = params[c]\n    ll = -0.5 * np.sum(np.log(2*np.pi*var) + ((q - mu)**2)/var)\n    log_post.append(np.log(prior) + ll)\nprint('Predicted class:', classes[np.argmax(log_post)])",
+      "code": "import numpy as np\n\nX = np.array([[1.0, 2.0], [1.2, 1.8], [0.9, 2.1], [5.0, 5.2], [5.3, 4.9], [4.8, 5.1]])\ny = np.array([0, 0, 0, 1, 1, 1])\nclasses = np.unique(y)\nparams = {}\nfor c in classes:\n Xc = X[y == c]\n params[c] = (len(Xc)/len(y), Xc.mean(axis=0), Xc.var(axis=0) + 1e-9)\n\nq = np.array([4.9, 5.0])\nlog_post = []\nfor c in classes:\n prior, mu, var = params[c]\n ll = -0.5 * np.sum(np.log(2*np.pi*var) + ((q - mu)**2)/var)\n log_post.append(np.log(prior) + ll)\nprint('Predicted class:', classes[np.argmax(log_post)])",
       "expectedOutput": "Predicted class: 1",
       "explanation": "Adding var_smoothing (1e-9) prevents division by zero on zero-variance features."
     },
@@ -179,12 +179,12 @@
       {
         "title": "Gaussian Naive Bayes",
         "slug": "gaussian-naive-bayes",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/gaussian-naive-bayes/"
+        "sourceUrl": ""
       },
       {
         "title": "Multinomial Naive Bayes",
         "slug": "multinomial-naive-bayes",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/multinomial-naive-bayes/"
+        "sourceUrl": ""
       }
     ]
   },

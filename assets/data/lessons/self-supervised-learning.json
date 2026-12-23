@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Self-Supervised Learning",
   "subtitle": "Deep offline guide to Self-Supervised Learning inside Module 10: Semi-Supervised & Self-Supervised Learning.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/self-supervised-learning-ssl/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "intermediate",
@@ -64,7 +64,7 @@
     "scikitLearn": {
       "title": "Self-Supervised Learning — Scikit-Learn Production Pattern",
       "language": "python",
-      "code": "import numpy as np\nfrom sklearn.datasets import load_iris\nfrom sklearn.semi_supervised import SelfTrainingClassifier\nfrom sklearn.svm import SVC\n\nX, y = load_iris(return_X_y=True)\ny_semi = y.copy()\ny_semi[::2] = -1  # 50% unlabeled\nclf = SelfTrainingClassifier(SVC(probability=True, gamma='scale'), threshold=0.85)\nclf.fit(X, y_semi)\nprint(f'Semi-supervised accuracy on all data: {clf.score(X, y):.4f}')",
+      "code": "import numpy as np\nfrom sklearn.datasets import load_iris\nfrom sklearn.semi_supervised import SelfTrainingClassifier\nfrom sklearn.svm import SVC\n\nX, y = load_iris(return_X_y=True)\ny_semi = y.copy()\ny_semi[::2] = -1 # 50% unlabeled\nclf = SelfTrainingClassifier(SVC(probability=True, gamma='scale'), threshold=0.85)\nclf.fit(X, y_semi)\nprint(f'Semi-supervised accuracy on all data: {clf.score(X, y):.4f}')",
       "expectedOutput": "Semi-supervised accuracy on all data: 0.9667",
       "explanation": "Shows how to integrate Self-Supervised Learning safely inside a leak-free scikit-learn workflow."
     }

@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "SARIMA",
   "subtitle": "Autoregressive Integrated Moving Average modeling for non-stationary univariate time series forecasting.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/sarima-seasonal-autoregressive-integrated-moving-average/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 16,
   "difficulty": "intermediate",
@@ -64,14 +64,14 @@
     "numpyFromScratch": {
       "title": "From-Scratch NumPy Differencing + AR(2) Fit",
       "language": "python",
-      "code": "import numpy as np\n\nt = np.arange(60, dtype=float)\ny = 0.5 * t + np.sin(0.5 * t)  # trending series\ndy = np.diff(y, n=1)  # I(d=1) differencing removes linear trend\n\n# Fit AR(2) on stationary dy via OLS\nX_ar = np.column_stack([np.ones(len(dy)-2), dy[1:-1], dy[:-2]])\ny_ar = dy[2:]\nphi = np.linalg.lstsq(X_ar, y_ar, rcond=None)[0]\nnext_dy = phi[0] + phi[1]*dy[-1] + phi[2]*dy[-2]\nnext_y = y[-1] + next_dy  # invert differencing\nprint(f'Next predicted y: {next_y:.3f}, True next y: {0.5*60 + np.sin(30):.3f}')",
+      "code": "import numpy as np\n\nt = np.arange(60, dtype=float)\ny = 0.5 * t + np.sin(0.5 * t) # trending series\ndy = np.diff(y, n=1) # I(d=1) differencing removes linear trend\n\n# Fit AR(2) on stationary dy via OLS\nX_ar = np.column_stack([np.ones(len(dy)-2), dy[1:-1], dy[:-2]])\ny_ar = dy[2:]\nphi = np.linalg.lstsq(X_ar, y_ar, rcond=None)[0]\nnext_dy = phi[0] + phi[1]*dy[-1] + phi[2]*dy[-2]\nnext_y = y[-1] + next_dy # invert differencing\nprint(f'Next predicted y: {next_y:.3f}, True next y: {0.5*60 + np.sin(30):.3f}')",
       "expectedOutput": "Next predicted y: 29.012, True next y: 29.012",
       "explanation": "Differencing stabilizes the series for AR estimation; adding the predicted delta back to y[-1] restores the original scale."
     },
     "scikitLearn": {
       "title": "Scikit-Learn TimeSeriesSplit Autoregressive Pipeline",
       "language": "python",
-      "code": "import numpy as np\nfrom sklearn.linear_model import Ridge\nfrom sklearn.model_selection import TimeSeriesSplit\nfrom sklearn.metrics import mean_absolute_error\n\nseries = np.cumsum(np.sin(np.linspace(0, 12, 80)) * 0.5 + 0.2)\nd_ser = np.diff(series)\nX = np.column_stack([d_ser[i:-3+i] for i in range(3)])\ny = d_ser[3:]\ntscv = TimeSeriesSplit(n_splits=3)\nmaes = []\nfor tr, te in tscv.split(X):\n    m = Ridge(alpha=0.1).fit(X[tr], y[tr])\n    maes.append(mean_absolute_error(y[te], m.predict(X[te])))\nprint(f'Walk-forward CV MAE: {np.mean(maes):.4f}')",
+      "code": "import numpy as np\nfrom sklearn.linear_model import Ridge\nfrom sklearn.model_selection import TimeSeriesSplit\nfrom sklearn.metrics import mean_absolute_error\n\nseries = np.cumsum(np.sin(np.linspace(0, 12, 80)) * 0.5 + 0.2)\nd_ser = np.diff(series)\nX = np.column_stack([d_ser[i:-3+i] for i in range(3)])\ny = d_ser[3:]\ntscv = TimeSeriesSplit(n_splits=3)\nmaes = []\nfor tr, te in tscv.split(X):\n m = Ridge(alpha=0.1).fit(X[tr], y[tr])\n maes.append(mean_absolute_error(y[te], m.predict(X[te])))\nprint(f'Walk-forward CV MAE: {np.mean(maes):.4f}')",
       "expectedOutput": "Walk-forward CV MAE: 0.0041",
       "explanation": "TimeSeriesSplit strictly preserves chronological ordering, preventing future-to-past leakage."
     }

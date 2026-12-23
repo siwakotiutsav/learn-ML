@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Multiple Linear Regression",
   "subtitle": "Modeling continuous outcomes as a linear combination of input features via Ordinary Least Squares.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/ml-multiple-linear-regression-using-python/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 16,
   "difficulty": "beginner",
@@ -188,12 +188,12 @@
       {
         "title": "Multicollinearity in Regression Analysis",
         "slug": "multicollinearity-in-regression-analysis",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/multicollinearity-in-regression-analysis/"
+        "sourceUrl": ""
       },
       {
         "title": "Detecting Multicollinearity with VIF - Python",
         "slug": "detecting-multicollinearity-with-vif-python",
-        "sourceUrl": "https://www.geeksforgeeks.org/python/detecting-multicollinearity-with-vif-python/"
+        "sourceUrl": ""
       }
     ]
   },
@@ -306,7 +306,7 @@
       "difficulty": "expert",
       "type": "code",
       "question": "Spot the subtle bug in this Linear Regression gradient descent update:",
-      "codeSnippet": "preds = X @ w\nerror = preds - y\ngrad = (X.T @ error) / len(y)\nw = w + lr * grad  # <-- check this line",
+      "codeSnippet": "preds = X @ w\nerror = preds - y\ngrad = (X.T @ error) / len(y)\nw = w + lr * grad # <-- check this line",
       "latex": null,
       "options": [
         "Missing factor of 2 in the gradient",

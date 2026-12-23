@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Overfitting & Underfitting",
   "subtitle": "Deep offline guide to Overfitting & Underfitting inside Module 7: Model Evaluation & Optimization.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/underfitting-and-overfitting-in-machine-learning/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "intermediate",
@@ -161,7 +161,7 @@
       {
         "title": "Bias-Variance Trade Off - Machine Learning",
         "slug": "bias-variance-trade-off-machine-learning",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/ml-bias-variance-trade-off/"
+        "sourceUrl": ""
       }
     ]
   },

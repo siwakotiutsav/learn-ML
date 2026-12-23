@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Feature Selection",
   "subtitle": "Deep offline guide to Feature Selection inside Module 4: Data Preparation.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/feature-selection-techniques-in-machine-learning/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "beginner",
@@ -165,12 +165,12 @@
       {
         "title": "Feature Selection using Filter Methods",
         "slug": "feature-selection-using-filter-methods",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/feature-selection-filter-methods/"
+        "sourceUrl": ""
       },
       {
         "title": "Variance Threshold",
         "slug": "variance-threshold",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/variance-threshold/"
+        "sourceUrl": ""
       }
     ]
   },

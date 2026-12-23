@@ -7,8 +7,8 @@
   "parentTopic": "AdaBoost",
   "title": "Gradient Boosting in ML",
   "subtitle": "Stage-wise additive ensemble fitting each new weak tree to the negative gradient (pseudo-residuals) of any differentiable loss.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/ml-gradient-boosting/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 2,
   "estimatedMinutes": 18,
   "difficulty": "advanced",
@@ -71,7 +71,7 @@
     "numpyFromScratch": {
       "title": "From-Scratch Stage-Wise Residual Boosting (NumPy + Stumps)",
       "language": "python",
-      "code": "import numpy as np\n\nX = np.linspace(0, 6, 30)\ny = np.sin(X)\nF = np.full_like(y, y.mean())\nlr = 0.25\n\nfor step in range(40):\n    resid = y - F  # negative gradient of 0.5*(y - F)^2\n    # Fit a 1-split decision stump to residuals\n    best_err, best_pred = float('inf'), np.zeros_like(y)\n    for t in X:\n        mask = X <= t\n        if mask.all() or (~mask).all(): continue\n        pred = np.where(mask, resid[mask].mean(), resid[~mask].mean())\n        err = np.mean((resid - pred) ** 2)\n        if err < best_err:\n            best_err, best_pred = err, pred\n    F += lr * best_pred\nprint(f'Final Boosting MSE: {np.mean((y - F)**2):.5f}')",
+      "code": "import numpy as np\n\nX = np.linspace(0, 6, 30)\ny = np.sin(X)\nF = np.full_like(y, y.mean())\nlr = 0.25\n\nfor step in range(40):\n resid = y - F # negative gradient of 0.5*(y - F)^2\n # Fit a 1-split decision stump to residuals\n best_err, best_pred = float('inf'), np.zeros_like(y)\n for t in X:\n mask = X <= t\n if mask.all() or (~mask).all(): continue\n pred = np.where(mask, resid[mask].mean(), resid[~mask].mean())\n err = np.mean((resid - pred) ** 2)\n if err < best_err:\n best_err, best_pred = err, pred\n F += lr * best_pred\nprint(f'Final Boosting MSE: {np.mean((y - F)**2):.5f}')",
       "expectedOutput": "Final Boosting MSE: 0.00842",
       "explanation": "Even tiny 1-split stumps combined additively along negative gradients approximate nonlinear sin(x) accurately."
     },

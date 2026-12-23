@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "ML Coding Interview Questions",
   "subtitle": "Deep offline guide to ML Coding Interview Questions inside Module 13: Projects & Practice.",
-  "sourceUrl": "https://www.geeksforgeeks.org/data-science/data-science-coding-interview-questions/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "intermediate",
@@ -57,7 +57,7 @@
     "numpyFromScratch": {
       "title": "ML Coding Interview Questions — From-Scratch NumPy",
       "language": "python",
-      "code": "import numpy as np\n\n# Interview classic: numerically stable softmax\ndef stable_softmax(logits):\n    shifted = logits - np.max(logits, axis=-1, keepdims=True)\n    exps = np.exp(shifted)\n    return exps / np.sum(exps, axis=-1, keepdims=True)\n\nprint(np.round(stable_softmax(np.array([1000.0, 1001.0, 999.0])), 4))",
+      "code": "import numpy as np\n\n# Interview classic: numerically stable softmax\ndef stable_softmax(logits):\n shifted = logits - np.max(logits, axis=-1, keepdims=True)\n exps = np.exp(shifted)\n return exps / np.sum(exps, axis=-1, keepdims=True)\n\nprint(np.round(stable_softmax(np.array([1000.0, 1001.0, 999.0])), 4))",
       "expectedOutput": "[0.2447 0.6652 0.0900]",
       "explanation": "Demonstrates the core numerical mechanics behind ML Coding Interview Questions with zero black-box abstractions."
     },

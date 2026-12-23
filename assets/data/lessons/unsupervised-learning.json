@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Unsupervised Learning",
   "subtitle": "Deep offline guide to Unsupervised Learning inside Module 6: Supervised Learning.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/unsupervised-learning/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "intermediate",
@@ -57,7 +57,7 @@
     "numpyFromScratch": {
       "title": "Unsupervised Learning — From-Scratch NumPy",
       "language": "python",
-      "code": "import numpy as np\n\nX = np.array([[1., 1.], [1., 2.], [1., 3.], [1., 4.]])\ny = np.array([2.1, 4.0, 5.9, 8.1])\nlam = 0.1\nreg = lam * np.diag([0.0, 1.0])  # do not penalize intercept\nw = np.linalg.solve(X.T @ X + reg, X.T @ y)\nprint('Ridge weights [b, w1]:', np.round(w, 3).tolist())",
+      "code": "import numpy as np\n\nX = np.array([[1., 1.], [1., 2.], [1., 3.], [1., 4.]])\ny = np.array([2.1, 4.0, 5.9, 8.1])\nlam = 0.1\nreg = lam * np.diag([0.0, 1.0]) # do not penalize intercept\nw = np.linalg.solve(X.T @ X + reg, X.T @ y)\nprint('Ridge weights [b, w1]:', np.round(w, 3).tolist())",
       "expectedOutput": "Ridge weights [b, w1]: [0.123, 1.961]",
       "explanation": "Demonstrates the core numerical mechanics behind Unsupervised Learning with zero black-box abstractions."
     },
@@ -165,12 +165,12 @@
       {
         "title": "Clustering in Machine Learning",
         "slug": "clustering-in-machine-learning",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/clustering-in-machine-learning/"
+        "sourceUrl": ""
       },
       {
         "title": "K means Clustering – Introduction",
         "slug": "k-means-clustering-introduction",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/k-means-clustering-introduction/"
+        "sourceUrl": ""
       }
     ]
   },

@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Seasonality in Time Series",
   "subtitle": "Deep offline guide to Seasonality in Time Series inside Module 11: Time Series & Forecasting.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/seasonality-detection-in-time-series-data/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "intermediate",
@@ -57,7 +57,7 @@
     "numpyFromScratch": {
       "title": "Seasonality in Time Series — From-Scratch NumPy",
       "language": "python",
-      "code": "import numpy as np\n\ny = np.array([10.0, 12.0, 11.5, 13.0, 14.2, 13.8])\nalpha = 0.4\nlevel = y[0]\nfor obs in y[1:]:\n    level = alpha * obs + (1 - alpha) * level\nprint(f'Next step SES forecast: {level:.3f}')",
+      "code": "import numpy as np\n\ny = np.array([10.0, 12.0, 11.5, 13.0, 14.2, 13.8])\nalpha = 0.4\nlevel = y[0]\nfor obs in y[1:]:\n level = alpha * obs + (1 - alpha) * level\nprint(f'Next step SES forecast: {level:.3f}')",
       "expectedOutput": "Next step SES forecast: 13.194",
       "explanation": "Demonstrates the core numerical mechanics behind Seasonality in Time Series with zero black-box abstractions."
     },

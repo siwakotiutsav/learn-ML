@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Splitting Data (Train/Val/Test)",
   "subtitle": "Deep offline guide to Splitting Data (Train/Val/Test) inside Module 4: Data Preparation.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/splitting-data-for-machine-learning-models/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "beginner",
@@ -165,12 +165,12 @@
       {
         "title": "K- Fold Cross Validation in Machine Learning",
         "slug": "k-fold-cross-validation-in-machine-learning",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/k-fold-cross-validation-in-machine-learning/"
+        "sourceUrl": ""
       },
       {
         "title": "Time Series Analysis and Forecasting",
         "slug": "time-series-analysis-and-forecasting",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/time-series-analysis-and-forecasting/"
+        "sourceUrl": ""
       }
     ]
   },

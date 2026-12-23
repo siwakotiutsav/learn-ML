@@ -128,7 +128,7 @@ class CourseSitemap {
     return CourseSitemap(
       schemaVersion: (json['schemaVersion'] as num?)?.toInt() ?? 1,
       rootUrl: (json['rootUrl'] as String?) ?? '',
-      crawledAt: (json['crawledAt'] as String?) ?? '',
+      crawledAt: (json['generatedAt'] as String?) ?? (json['crawledAt'] as String?) ?? '',
       stats: SitemapStats.fromJson(
         (json['stats'] as Map<String, dynamic>?) ?? const {},
       ),

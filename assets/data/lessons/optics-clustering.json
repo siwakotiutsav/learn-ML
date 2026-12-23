@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "OPTICS Clustering",
   "subtitle": "Density-based spatial clustering discovering arbitrary-shaped clusters and explicitly flagging noise outliers.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/ml-optics-clustering/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 15,
   "difficulty": "intermediate",
@@ -60,7 +60,7 @@
     "numpyFromScratch": {
       "title": "From-Scratch NumPy DBSCAN Core-Expansion",
       "language": "python",
-      "code": "import numpy as np\n\nX = np.array([[0,0],[0.2,0.1],[0.1,0.2],[5,5],[5.1,5.2],[5.2,5.0],[20,20]], dtype=float)\neps, min_pts = 0.6, 2\nD = np.linalg.norm(X[:, None, :] - X[None, :, :], axis=2)\nlabels = np.full(len(X), -1)\ncid = 0\nfor i in range(len(X)):\n    if labels[i] != -1: continue\n    nbrs = np.where(D[i] <= eps)[0]\n    if len(nbrs) < min_pts: continue\n    queue = list(nbrs)\n    while queue:\n        p = queue.pop(0)\n        if labels[p] == -1:\n            labels[p] = cid\n            p_nbrs = np.where(D[p] <= eps)[0]\n            if len(p_nbrs) >= min_pts:\n                queue.extend(p_nbrs)\n    cid += 1\nprint('Labels (-1=noise):', labels.tolist())",
+      "code": "import numpy as np\n\nX = np.array([[0,0],[0.2,0.1],[0.1,0.2],[5,5],[5.1,5.2],[5.2,5.0],[20,20]], dtype=float)\neps, min_pts = 0.6, 2\nD = np.linalg.norm(X[:, None, :] - X[None, :, :], axis=2)\nlabels = np.full(len(X), -1)\ncid = 0\nfor i in range(len(X)):\n if labels[i] != -1: continue\n nbrs = np.where(D[i] <= eps)[0]\n if len(nbrs) < min_pts: continue\n queue = list(nbrs)\n while queue:\n p = queue.pop(0)\n if labels[p] == -1:\n labels[p] = cid\n p_nbrs = np.where(D[p] <= eps)[0]\n if len(p_nbrs) >= min_pts:\n queue.extend(p_nbrs)\n cid += 1\nprint('Labels (-1=noise):', labels.tolist())",
       "expectedOutput": "Labels (-1=noise): [0, 0, 0, 1, 1, 1, -1]",
       "explanation": "Two dense clusters receive IDs 0 and 1, while the isolated outlier [20, 20] is flagged as -1."
     },

@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Regularization (L1/L2/ElasticNet)",
   "subtitle": "Deep offline guide to Regularization (L1/L2/ElasticNet) inside Module 7: Model Evaluation & Optimization.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/regularization-in-machine-learning/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "intermediate",
@@ -157,12 +157,12 @@
       {
         "title": "What is Lasso Regression",
         "slug": "what-is-lasso-regression",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/what-is-lasso-regression/"
+        "sourceUrl": ""
       },
       {
         "title": "Ridge Regression",
         "slug": "ridge-regression",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/what-is-ridge-regression/"
+        "sourceUrl": ""
       }
     ]
   },

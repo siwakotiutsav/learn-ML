@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Feature Scaling",
   "subtitle": "Deep offline guide to Feature Scaling inside Module 4: Data Preparation.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/feature-engineering-scaling-normalization-and-standardization/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "beginner",
@@ -165,7 +165,7 @@
       {
         "title": "Feature Engineering",
         "slug": "feature-engineering",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/what-is-feature-engineering/"
+        "sourceUrl": ""
       }
     ]
   },

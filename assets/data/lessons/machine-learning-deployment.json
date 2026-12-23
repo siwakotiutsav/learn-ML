@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Machine learning deployment",
   "subtitle": "Deep offline guide to Machine learning deployment inside Module 12: Deployment & MLOps.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/machine-learning-deployment/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "intermediate",
@@ -57,7 +57,7 @@
     "numpyFromScratch": {
       "title": "Machine learning deployment — From-Scratch NumPy",
       "language": "python",
-      "code": "import numpy as np\n\ntrain_dist = np.array([0.25, 0.35, 0.25, 0.15])\nprod_dist  = np.array([0.10, 0.25, 0.35, 0.30])\npsi = np.sum((prod_dist - train_dist) * np.log(prod_dist / train_dist))\nprint(f'PSI = {psi:.4f} (Drift alert: {psi > 0.25})')",
+      "code": "import numpy as np\n\ntrain_dist = np.array([0.25, 0.35, 0.25, 0.15])\nprod_dist = np.array([0.10, 0.25, 0.35, 0.30])\npsi = np.sum((prod_dist - train_dist) * np.log(prod_dist / train_dist))\nprint(f'PSI = {psi:.4f} (Drift alert: {psi > 0.25})')",
       "expectedOutput": "PSI = 0.3016 (Drift alert: True)",
       "explanation": "Demonstrates the core numerical mechanics behind Machine learning deployment with zero black-box abstractions."
     },
@@ -163,14 +163,14 @@
     ],
     "subArticles": [
       {
-        "title": "Deploy your Machine Learning  model on Render",
+        "title": "Deploy your Machine Learning model on Render",
         "slug": "deploy-your-machine-learning-model-on-render",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/deploy-your-machine-learning-web-app-streamlit-on-heroku/"
+        "sourceUrl": ""
       },
       {
         "title": "Python - Create UIs for Prototyping Machine Learning Model with Gradio",
         "slug": "python-create-uis-for-prototyping-machine-learning-model-with-gradio",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/python-create-uis-for-prototyping-machine-learning-model-with-gradio/"
+        "sourceUrl": ""
       }
     ]
   },

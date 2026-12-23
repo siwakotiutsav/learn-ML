@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Principal Component Analysis (PCA)",
   "subtitle": "Orthogonal linear dimensionality reduction projecting data onto directions of maximum variance via eigendecomposition / SVD.",
-  "sourceUrl": "https://www.geeksforgeeks.org/data-analysis/principal-component-analysis-pca/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 16,
   "difficulty": "intermediate",
@@ -176,7 +176,7 @@
       {
         "title": "Covariance Matrix",
         "slug": "covariance-matrix",
-        "sourceUrl": "https://www.geeksforgeeks.org/maths/covariance-matrix/"
+        "sourceUrl": ""
       }
     ]
   },

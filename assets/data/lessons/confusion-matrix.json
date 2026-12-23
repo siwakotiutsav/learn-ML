@@ -7,8 +7,8 @@
   "parentTopic": null,
   "title": "Confusion Matrix",
   "subtitle": "Deep offline guide to Confusion Matrix inside Module 7: Model Evaluation & Optimization.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/confusion-matrix-machine-learning/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 1,
   "estimatedMinutes": 12,
   "difficulty": "intermediate",
@@ -165,12 +165,12 @@
       {
         "title": "Precision-Recall Curve - ML",
         "slug": "precision-recall-curve-ml",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/precision-recall-curve-ml/"
+        "sourceUrl": ""
       },
       {
         "title": "Multiclass classification using scikit-learn",
         "slug": "multiclass-classification-using-scikit-learn",
-        "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/multiclass-classification-using-scikit-learn/"
+        "sourceUrl": ""
       }
     ]
   },

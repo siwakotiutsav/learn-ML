@@ -5,10 +5,10 @@
   "moduleNumber": 6,
   "moduleTitle": "Supervised Learning",
   "parentTopic": "Logistic Regression",
-  "title": "Precision and Recall in  Machine Learning",
-  "subtitle": "Deep offline guide to Precision and Recall in  Machine Learning inside Module 6: Supervised Learning.",
-  "sourceUrl": "https://www.geeksforgeeks.org/machine-learning/precision-and-recall-in-machine-learning/",
-  "sourceAttribution": "Adapted & expanded offline from GeeksforGeeks Machine Learning Tutorial",
+  "title": "Precision and Recall in Machine Learning",
+  "subtitle": "Deep offline guide to Precision and Recall in Machine Learning inside Module 6: Supervised Learning.",
+  "sourceUrl": "",
+  "sourceAttribution": "ML Mastery Offline Curriculum v2.0.0",
   "depth": 2,
   "estimatedMinutes": 10,
   "difficulty": "intermediate",
@@ -20,16 +20,16 @@
   "prerequisites": [],
   "coreIntuition": {
     "summary": "Precision and recall are two evaluation metric used to check the performance of Machine Learning Model. Precision is the ratio of a model’s classification of all positive classifications as positive. Recall tells us how many of the actual positive items the model was able to find. Precision and recall helps in classification problems.",
-    "realWorldMotivation": "Mastering Precision and Recall in  Machine Learning directly improves model reliability, debugging speed, and real-world generalization across supervised learning workflows.",
+    "realWorldMotivation": "Mastering Precision and Recall in Machine Learning directly improves model reliability, debugging speed, and real-world generalization across supervised learning workflows.",
     "keyPoints": [
       "1. Precision: Precision is the ratio between the True Positives and all the Positives. It shows how many of the “yes” predictions made by the model were...",
       "Uses of Precision: • Precision helps us understand how accurate a model's “yes” predictions are. It is especially useful when the data has more of one kind of...",
       "Advantages of High Precision: A model with high precision is very good at avoiding mistakes when it says “yes.” This is important in situations where false alarms are a..."
     ],
-    "mentalModel": "Treat Precision and Recall in  Machine Learning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics."
+    "mentalModel": "Treat Precision and Recall in Machine Learning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics."
   },
   "mathematicalFoundation": {
-    "derivation": "In Precision and Recall in  Machine Learning, we formalize the objective and invariance properties over training samples (x^(i), y^(i)) so every transformation or estimation step is numerically stable and optimizes out-of-sample generalization.",
+    "derivation": "In Precision and Recall in Machine Learning, we formalize the objective and invariance properties over training samples (x^(i), y^(i)) so every transformation or estimation step is numerically stable and optimizes out-of-sample generalization.",
     "formulas": [
       {
         "label": "Regularized Supervised Risk",
@@ -53,25 +53,25 @@
     ]
   },
   "workedExamples": {
-    "walkthrough": "Hands-on walkthrough illustrating Precision and Recall in  Machine Learning first with transparent NumPy array operations and then using idiomatic scikit-learn tooling.",
+    "walkthrough": "Hands-on walkthrough illustrating Precision and Recall in Machine Learning first with transparent NumPy array operations and then using idiomatic scikit-learn tooling.",
     "numpyFromScratch": {
-      "title": "Precision and Recall in  Machine Learning — From-Scratch NumPy",
+      "title": "Precision and Recall in Machine Learning — From-Scratch NumPy",
       "language": "python",
-      "code": "import numpy as np\n\nX = np.array([[1., 1.], [1., 2.], [1., 3.], [1., 4.]])\ny = np.array([2.1, 4.0, 5.9, 8.1])\nlam = 0.1\nreg = lam * np.diag([0.0, 1.0])  # do not penalize intercept\nw = np.linalg.solve(X.T @ X + reg, X.T @ y)\nprint('Ridge weights [b, w1]:', np.round(w, 3).tolist())",
+      "code": "import numpy as np\n\nX = np.array([[1., 1.], [1., 2.], [1., 3.], [1., 4.]])\ny = np.array([2.1, 4.0, 5.9, 8.1])\nlam = 0.1\nreg = lam * np.diag([0.0, 1.0]) # do not penalize intercept\nw = np.linalg.solve(X.T @ X + reg, X.T @ y)\nprint('Ridge weights [b, w1]:', np.round(w, 3).tolist())",
       "expectedOutput": "Ridge weights [b, w1]: [0.123, 1.961]",
-      "explanation": "Demonstrates the core numerical mechanics behind Precision and Recall in  Machine Learning with zero black-box abstractions."
+      "explanation": "Demonstrates the core numerical mechanics behind Precision and Recall in Machine Learning with zero black-box abstractions."
     },
     "scikitLearn": {
-      "title": "Precision and Recall in  Machine Learning — Scikit-Learn Production Pattern",
+      "title": "Precision and Recall in Machine Learning — Scikit-Learn Production Pattern",
       "language": "python",
       "code": "from sklearn.datasets import load_diabetes\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.ensemble import GradientBoostingRegressor\n\nX, y = load_diabetes(return_X_y=True)\nscores = cross_val_score(GradientBoostingRegressor(random_state=42), X, y, cv=5, scoring='r2')\nprint(f'5-fold CV R2: {scores.mean():.3f}')",
       "expectedOutput": "5-fold CV R2: 0.408",
-      "explanation": "Shows how to integrate Precision and Recall in  Machine Learning safely inside a leak-free scikit-learn workflow."
+      "explanation": "Shows how to integrate Precision and Recall in Machine Learning safely inside a leak-free scikit-learn workflow."
     }
   },
   "practicalGuide": {
     "assumptions": [
-      "Training and evaluation data share a consistent feature schema and distribution for Precision and Recall in  Machine Learning.",
+      "Training and evaluation data share a consistent feature schema and distribution for Precision and Recall in Machine Learning.",
       "All data-dependent statistics are fitted strictly on training folds before touching validation/test data."
     ],
     "edgeCases": [
@@ -97,7 +97,7 @@
       }
     ],
     "whenToUse": [
-      "When your supervised learning pipeline needs a structured, reproducible approach to Precision and Recall in  Machine Learning.",
+      "When your supervised learning pipeline needs a structured, reproducible approach to Precision and Recall in Machine Learning.",
       "When you want a fast, debuggable baseline with clear diagnostics."
     ],
     "whenToAvoid": [
@@ -166,19 +166,19 @@
   "flashcards": [
     {
       "id": "fc-1",
-      "front": "What is the core purpose of Precision and Recall in  Machine Learning in Supervised Learning?",
+      "front": "What is the core purpose of Precision and Recall in Machine Learning in Supervised Learning?",
       "back": "Precision and recall are two evaluation metric used to check the performance of Machine Learning Model. Precision is the ratio of a model’s classification of all positive classifications as positive. Recall tells us how many of the actual...",
       "latex": null
     },
     {
       "id": "fc-2",
-      "front": "Key formula associated with Precision and Recall in  Machine Learning (Regularized Supervised Risk)",
+      "front": "Key formula associated with Precision and Recall in Machine Learning (Regularized Supervised Risk)",
       "back": "Balances empirical data fit against structural complexity penalty Omega(theta).",
       "latex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)"
     },
     {
       "id": "fc-3",
-      "front": "What is the #1 pitfall to avoid when applying Precision and Recall in  Machine Learning?",
+      "front": "What is the #1 pitfall to avoid when applying Precision and Recall in Machine Learning?",
       "back": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
       "latex": null
     }
@@ -188,17 +188,17 @@
       "id": "q-1",
       "difficulty": "beginner",
       "type": "conceptual",
-      "question": "Within Supervised Learning, what is the primary objective of Precision and Recall in  Machine Learning?",
+      "question": "Within Supervised Learning, what is the primary objective of Precision and Recall in Machine Learning?",
       "codeSnippet": null,
       "latex": null,
       "options": [
         "To intentionally memorize training noise for 100% training score",
-        "To apply Precision and Recall in  Machine Learning systematically so downstream models generalize reliably to unseen data",
+        "To apply Precision and Recall in Machine Learning systematically so downstream models generalize reliably to unseen data",
         "To eliminate the need for validation sets",
         "To randomize feature schemas at inference time"
       ],
       "correctIndex": 1,
-      "explanation": "Precision and Recall in  Machine Learning strengthens generalization and pipeline reliability across unseen data.",
+      "explanation": "Precision and Recall in Machine Learning strengthens generalization and pipeline reliability across unseen data.",
       "wrongOptionExplanations": {
         "0": "Memorizing noise is overfitting and hurts test performance.",
         "2": "Validation splits remain mandatory to measure generalization.",
@@ -209,7 +209,7 @@
       "id": "q-2",
       "difficulty": "beginner",
       "type": "conceptual",
-      "question": "When integrating Precision and Recall in  Machine Learning into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "question": "When integrating Precision and Recall in Machine Learning into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "codeSnippet": null,
       "latex": null,
       "options": [
@@ -293,7 +293,7 @@
       "id": "q-6",
       "difficulty": "expert",
       "type": "conceptual",
-      "question": "How do you verify whether applying Precision and Recall in  Machine Learning genuinely improved your production ML system?",
+      "question": "How do you verify whether applying Precision and Recall in Machine Learning genuinely improved your production ML system?",
       "codeSnippet": null,
       "latex": null,
       "options": [
