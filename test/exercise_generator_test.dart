@@ -39,6 +39,18 @@ void main() {
       expect(ttb.shuffledTokens.length, ttb.targetTokens.length);
     });
 
+    test('generates 3-5 bite-sized Learn cards with intuition, LaTeX, and Python for every lesson', () async {
+      final sitemap = await repo.loadSitemap();
+      for (final node in sitemap.allLessonNodes) {
+        final lesson = await repo.loadLesson(node.slug);
+        final cards = ExerciseGenerator.buildLearnCards(lesson);
+        expect(cards.length, inInclusiveRange(3, 5), reason: 'Learn cards for ${node.slug}');
+        expect(cards.first.kind, LearnCardKind.intuition);
+        expect(cards.any((c) => c.latex != null && c.latex!.isNotEmpty), isTrue);
+        expect(cards.any((c) => c.codeSnippet != null && c.codeSnippet!.isNotEmpty), isTrue);
+      }
+    });
+
     test('generates valid 6-step interactive sessions for every lesson in the curriculum', () async {
       final sitemap = await repo.loadSitemap();
       for (final node in sitemap.allLessonNodes) {

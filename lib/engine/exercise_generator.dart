@@ -25,6 +25,52 @@ class MatchPairItem {
   final String right;
 }
 
+enum LearnCardKind {
+  intuition,
+  keyIdeas,
+  formula,
+  code,
+  proTips;
+
+  String get badgeLabel => switch (this) {
+        LearnCardKind.intuition => 'INTUITION • WHY IT MATTERS',
+        LearnCardKind.keyIdeas => 'KEY IDEAS',
+        LearnCardKind.formula => 'CORE FORMULA',
+        LearnCardKind.code => 'PYTHON IN ACTION',
+        LearnCardKind.proTips => 'PRO TIPS & PITFALLS',
+      };
+}
+
+class LearnCard {
+  const LearnCard({
+    required this.kind,
+    required this.title,
+    required this.body,
+    this.highlightTitle,
+    this.highlightText,
+    this.bullets = const [],
+    this.latex,
+    this.latexLabel,
+    this.codeTitle,
+    this.codeSnippet,
+    this.codeOutput,
+    this.warningText,
+  });
+
+  final LearnCardKind kind;
+  final String title;
+  final String body;
+  final String? highlightTitle;
+  final String? highlightText;
+  final List<String> bullets;
+  final String? latex;
+  final String? latexLabel;
+  final String? codeTitle;
+  final String? codeSnippet;
+  final String? codeOutput;
+  final String? warningText;
+}
+
 class InteractiveExercise {
   const InteractiveExercise({
     required this.id,
@@ -73,11 +119,107 @@ class InteractiveExercise {
   final bool expectedTrue;
 }
 
-/// Generates a varied 6-exercise interactive Duolingo-style session from any
-/// bundled offline [Lesson] JSON, blending all 5 exercise types with graceful
-/// fallback to progressive multiple choice when structured tokens aren't present.
+/// Generates both Phase-1 bite-sized [LearnCard]s (3-5 visual teaching cards)
+/// and Phase-2 varied 6-exercise interactive Duolingo-style quizzes directly
+/// from any bundled offline [Lesson] JSON.
 class ExerciseGenerator {
   const ExerciseGenerator._();
+
+  /// Builds 4-5 short, scannable, visual teaching cards shown BEFORE the quiz
+  /// so every lesson teaches first, then practices.
+  static List<LearnCard> buildLearnCards(Lesson lesson) {
+    final cards = <LearnCard>[];
+
+    // Card 1: Core Intuition & Mental Model
+    cards.add(
+      LearnCard(
+        kind: LearnCardKind.intuition,
+        title: lesson.title,
+        body: _shorten(lesson.coreIntuition.summary, 240),
+        highlightTitle: 'Mental Model',
+        highlightText: _shorten(lesson.coreIntuition.mentalModel, 200),
+      ),
+    );
+
+    // Card 2: Key Ideas + Real-World Motivation
+    final keyBullets = lesson.coreIntuition.keyPoints
+        .take(3)
+        .map((p) => _shorten(p, 130))
+        .toList();
+    if (keyBullets.isNotEmpty || lesson.coreIntuition.realWorldMotivation.isNotEmpty) {
+      cards.add(
+        LearnCard(
+          kind: LearnCardKind.keyIdeas,
+          title: 'What Makes It Tick',
+          body: _shorten(lesson.coreIntuition.realWorldMotivation, 190),
+          bullets: keyBullets,
+        ),
+      );
+    }
+
+    // Card 3: Core Mathematical Formula (rendered offline with flutter_math_fork)
+    if (lesson.mathematicalFoundation.formulas.isNotEmpty) {
+      final f = lesson.mathematicalFoundation.formulas.first;
+      final notationBullets = lesson.mathematicalFoundation.notation
+          .take(3)
+          .map((n) => '${n.symbol.replaceAll(r'\mathbf{', '').replaceAll('}', '')}: ${n.meaning}')
+          .toList();
+      cards.add(
+        LearnCard(
+          kind: LearnCardKind.formula,
+          title: f.label,
+          body: _shorten(f.explanation, 200),
+          latex: f.latex,
+          latexLabel: f.label,
+          bullets: notationBullets,
+        ),
+      );
+    }
+
+    // Card 4: Compact Python / NumPy / Scikit-Learn Snippet
+    final preferredCode = lesson.workedExamples.scikitLearn.code.trim().isNotEmpty
+        ? lesson.workedExamples.scikitLearn
+        : lesson.workedExamples.numpyFromScratch;
+    if (preferredCode.code.trim().isNotEmpty) {
+      final trimmedLines = preferredCode.code
+          .split('\n')
+          .where((l) => l.trim().isNotEmpty)
+          .take(10)
+          .join('\n');
+      cards.add(
+        LearnCard(
+          kind: LearnCardKind.code,
+          title: 'See It in Python',
+          body: _shorten(preferredCode.explanation, 165),
+          codeTitle: preferredCode.title,
+          codeSnippet: trimmedLines,
+          codeOutput: preferredCode.expectedOutput,
+        ),
+      );
+    }
+
+    // Card 5: Pro Tips (When to Use + Top Pitfall)
+    final useTips = lesson.practicalGuide.whenToUse
+        .take(2)
+        .map((s) => _shorten(s, 120))
+        .toList();
+    final pitfall = lesson.practicalGuide.commonPitfalls.isNotEmpty
+        ? _shorten(lesson.practicalGuide.commonPitfalls.first, 155)
+        : null;
+    if (useTips.isNotEmpty || pitfall != null) {
+      cards.add(
+        LearnCard(
+          kind: LearnCardKind.proTips,
+          title: 'When to Use & Watch Out',
+          body: 'Keep these engineering rules handy before you practice:',
+          bullets: useTips,
+          warningText: pitfall,
+        ),
+      );
+    }
+
+    return cards;
+  }
 
   static List<InteractiveExercise> buildLessonExercises(Lesson lesson) {
     final rng = math.Random(lesson.slug.hashCode);

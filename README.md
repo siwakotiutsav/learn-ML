@@ -1,10 +1,10 @@
-# ML Mastery (`v2.0.0`)
+# ML Mastery (`v2.0.1`)
 
 A fun, gamified, **100% offline-first** Machine Learning mastery app built with **Flutter (Dart)** for **Android (phones & tablets)** and **Windows (x64 & native ARM64)**.
 
 ---
 
-## Direct Downloads (`v2.0.0`)
+## Direct Downloads (`v2.0.1`)
 
 Download the latest installers directly right here:
 
@@ -18,8 +18,10 @@ Download the latest installers directly right here:
 
 ---
 
-## What's New in `v2.0.0`
+## What's New in `v2.0.1`
 
+- **Learn → Practice 2-Phase Lesson Flow:** Every lesson now teaches first via **3–5 swipeable, bite-sized Learn cards** (intuition, mental models, offline LaTeX formulas, Python snippets, and pro tips) with a tactile **"Got it → Next"** button and a **"Skip to Quiz"** shortcut — plus a quick **Review Notes** book icon in the quiz top bar to peek back anytime without losing progress.
+- **Redesigned ML Mastery App Icon:** High-contrast dark slate launcher icon featuring our emerald-green & electric-blue geometric ML mascot emblem across Android adaptive icons and multi-resolution Windows `.ico`.
 - **Winding Skill-Tree Home Path:** Progress through all **13 ML Units (169 offline lessons)** along an interactive winding path with colorful unit banners, pulsing `START` node ring, gold crowned mastered nodes, and one-tap **Guidebooks** — all freely unlocked with **zero paywalls and zero hearts/lives limits**.
 - **5 Interactive Mini-Game Exercise Types:** Every lesson blends:
   1. Conceptual & Scenario Multiple Choice (with LaTeX & Python code snippets)

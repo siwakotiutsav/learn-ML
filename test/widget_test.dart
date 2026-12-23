@@ -99,7 +99,7 @@ void main() {
         expect(find.text('Daily XP Goal'), findsOneWidget);
         expect(find.text('Export Progress (.json)'), findsOneWidget);
         expect(find.text('Import Progress (.json)'), findsOneWidget);
-        expect(find.textContaining('v2.0.0'), findsOneWidget);
+        expect(find.textContaining('v2.0.1'), findsOneWidget);
       },
     );
 
@@ -120,15 +120,35 @@ void main() {
         expect(find.byType(DuolingoTopBar), findsOneWidget);
         expect(find.text('ML Mastery Path'), findsOneWidget);
 
-        // Launch the active interactive Duolingo-style lesson via Continue Path
+        // Launch the active interactive lesson via Continue Path -> Phase 1 (Learn) first!
         await tester.tap(find.text('Continue Path'));
         await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 80)));
         await tester.pump(const Duration(milliseconds: 450));
         await tester.pump(const Duration(milliseconds: 300));
 
-        // Verify Gamified Lesson Runner is active with CHECK ANSWER button
+        // Verify Phase 1 Learn cards appear BEFORE the quiz
+        expect(find.textContaining('LEARN  •  CARD 1 OF'), findsOneWidget);
+        expect(find.text('GOT IT → NEXT'), findsOneWidget);
+        expect(find.text('Skip to Quiz'), findsOneWidget);
+        expect(find.text('CHECK ANSWER'), findsNothing);
+
+        // Advance one Learn card via tactile button
+        await tester.tap(find.text('GOT IT → NEXT'));
+        await tester.pump(const Duration(milliseconds: 200));
+        await tester.pump(const Duration(milliseconds: 250));
+        expect(find.textContaining('CARD 2 OF'), findsOneWidget);
+
+        // Skip to Phase 2 Practice Quiz
+        await tester.tap(find.text('Skip to Quiz'));
+        await tester.pump(const Duration(milliseconds: 350));
         expect(find.text('CHECK ANSWER'), findsOneWidget);
+        expect(find.byTooltip('Review Notes'), findsOneWidget);
         expect(find.byType(MlMascot), findsWidgets);
+
+        // Tap Review Notes book icon to peek at Learn cards mid-quiz
+        await tester.tap(find.byTooltip('Review Notes'));
+        await tester.pump(const Duration(milliseconds: 350));
+        expect(find.text('Quick Review Notes'), findsOneWidget);
       },
     );
   });

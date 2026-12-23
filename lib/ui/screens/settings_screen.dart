@@ -392,7 +392,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               ?.copyWith(fontWeight: FontWeight.w700)),
                       const SizedBox(height: 6),
                       Text(
-                        'App Version: v2.0.0\n'
+                        'App Version: v2.0.1\n'
                         'Curriculum: ${stats.moduleCount} Units • ${stats.totalLeafLessons} Offline Lessons\n'
                         'Total XP: ${widget.controller.totalXp} XP • Active SM-2 Cards: ${widget.controller.allCards.length}',
                         style: theme.textTheme.bodySmall?.copyWith(height: 1.5),
