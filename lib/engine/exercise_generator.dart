@@ -71,6 +71,31 @@ class LearnCard {
   final String? warningText;
 }
 
+enum LessonStepKind { teach, practice }
+
+/// Single step in the interleaved Duolingo-style "Teach Inside the Quiz" loop.
+class LessonStep {
+  const LessonStep.teach({
+    required LearnCard this.teachCard,
+    required this.stageLabel,
+  })  : kind = LessonStepKind.teach,
+        exercise = null,
+        isFinalMiniQuiz = false;
+
+  const LessonStep.practice({
+    required InteractiveExercise this.exercise,
+    required this.stageLabel,
+    this.isFinalMiniQuiz = false,
+  })  : kind = LessonStepKind.practice,
+        teachCard = null;
+
+  final LessonStepKind kind;
+  final LearnCard? teachCard;
+  final InteractiveExercise? exercise;
+  final String stageLabel;
+  final bool isFinalMiniQuiz;
+}
+
 class InteractiveExercise {
   const InteractiveExercise({
     required this.id,
@@ -176,7 +201,7 @@ class ExerciseGenerator {
       );
     }
 
-    // Card 4: Compact Python / NumPy / Scikit-Learn Snippet
+    // Card 4: Compact Python / NumPy / Scikit-Learn Snippet (short & scannable)
     final preferredCode = lesson.workedExamples.scikitLearn.code.trim().isNotEmpty
         ? lesson.workedExamples.scikitLearn
         : lesson.workedExamples.numpyFromScratch;
@@ -184,13 +209,13 @@ class ExerciseGenerator {
       final trimmedLines = preferredCode.code
           .split('\n')
           .where((l) => l.trim().isNotEmpty)
-          .take(10)
+          .take(7)
           .join('\n');
       cards.add(
         LearnCard(
           kind: LearnCardKind.code,
           title: 'See It in Python',
-          body: _shorten(preferredCode.explanation, 165),
+          body: _shorten(preferredCode.explanation, 150),
           codeTitle: preferredCode.title,
           codeSnippet: trimmedLines,
           codeOutput: preferredCode.expectedOutput,
@@ -201,17 +226,17 @@ class ExerciseGenerator {
     // Card 5: Pro Tips (When to Use + Top Pitfall)
     final useTips = lesson.practicalGuide.whenToUse
         .take(2)
-        .map((s) => _shorten(s, 120))
+        .map((s) => _shorten(s, 110))
         .toList();
     final pitfall = lesson.practicalGuide.commonPitfalls.isNotEmpty
-        ? _shorten(lesson.practicalGuide.commonPitfalls.first, 155)
+        ? _shorten(lesson.practicalGuide.commonPitfalls.first, 145)
         : null;
     if (useTips.isNotEmpty || pitfall != null) {
       cards.add(
         LearnCard(
           kind: LearnCardKind.proTips,
           title: 'When to Use & Watch Out',
-          body: 'Keep these engineering rules handy before you practice:',
+          body: 'Two quick instincts to remember before your final challenge:',
           bullets: useTips,
           warningText: pitfall,
         ),
@@ -219,6 +244,111 @@ class ExerciseGenerator {
     }
 
     return cards;
+  }
+
+  /// Builds a true Duolingo-style interleaved "Teach Inside the Quiz" loop:
+  ///   Micro-Teach 1 (Intuition)  -> Quick Check 1 (True/False)
+  ///   Micro-Teach 2 (Formula)    -> Quick Check 2 (Match Pairs)
+  ///   Micro-Teach 3 (Python)     -> Quick Check 3 (Fill-in-Blank / Tap-to-Build)
+  ///   Final Mini-Quiz            -> 3 mixed tying-it-together questions!
+  static List<LessonStep> buildInterleavedSteps(Lesson lesson) {
+    final allLearn = buildLearnCards(lesson);
+    final allExercises = buildLessonExercises(lesson);
+    final usedExerciseIds = <String>{};
+    final steps = <LessonStep>[];
+
+    InteractiveExercise? takeExerciseByType(List<ExerciseType> preferred) {
+      for (final t in preferred) {
+        for (final ex in allExercises) {
+          if (ex.type == t && !usedExerciseIds.contains(ex.id)) {
+            usedExerciseIds.add(ex.id);
+            return ex;
+          }
+        }
+      }
+      for (final ex in allExercises) {
+        if (!usedExerciseIds.contains(ex.id)) {
+          usedExerciseIds.add(ex.id);
+          return ex;
+        }
+      }
+      return null;
+    }
+
+    // Pick up to 3 focused Micro-Teach cards: Intuition, Formula (or KeyIdeas), Code
+    LearnCard? pickCard(List<LearnCardKind> kinds) {
+      for (final k in kinds) {
+        for (final c in allLearn) {
+          if (c.kind == k) return c;
+        }
+      }
+      return null;
+    }
+
+    final teach1 = pickCard([LearnCardKind.intuition]);
+    final teach2 = pickCard([LearnCardKind.formula, LearnCardKind.keyIdeas]);
+    final teach3 = pickCard([LearnCardKind.code, LearnCardKind.proTips]);
+
+    // Block 1: Plain-English Intuition -> Immediate True/False Check
+    if (teach1 != null) {
+      steps.add(LessonStep.teach(
+        teachCard: teach1,
+        stageLabel: 'IDEA 1 OF 3 • INTUITION',
+      ));
+    }
+    final check1 = takeExerciseByType([ExerciseType.trueFalse, ExerciseType.multipleChoice]);
+    if (check1 != null) {
+      steps.add(LessonStep.practice(
+        exercise: check1,
+        stageLabel: 'QUICK CHECK • IDEA 1',
+      ));
+    }
+
+    // Block 2: Core Formula / Concept -> Immediate Match Pairs Check
+    if (teach2 != null) {
+      steps.add(LessonStep.teach(
+        teachCard: teach2,
+        stageLabel: 'IDEA 2 OF 3 • CORE CONCEPT',
+      ));
+    }
+    final check2 = takeExerciseByType([ExerciseType.matchPairs, ExerciseType.multipleChoice]);
+    if (check2 != null) {
+      steps.add(LessonStep.practice(
+        exercise: check2,
+        stageLabel: 'QUICK CHECK • IDEA 2',
+      ));
+    }
+
+    // Block 3: Python Snippet -> Immediate Fill-in-the-Blank / Tap-to-Build Check
+    if (teach3 != null) {
+      steps.add(LessonStep.teach(
+        teachCard: teach3,
+        stageLabel: 'IDEA 3 OF 3 • IN CODE',
+      ));
+    }
+    final check3 = takeExerciseByType([ExerciseType.fillInBlank, ExerciseType.tapToBuild]);
+    if (check3 != null) {
+      steps.add(LessonStep.practice(
+        exercise: check3,
+        stageLabel: 'QUICK CHECK • IDEA 3',
+      ));
+    }
+
+    // Final Mini-Quiz: 3-4 mixed questions tying everything together
+    var finalNum = 1;
+    for (final ex in allExercises) {
+      if (!usedExerciseIds.contains(ex.id)) {
+        usedExerciseIds.add(ex.id);
+        steps.add(LessonStep.practice(
+          exercise: ex,
+          stageLabel: 'FINAL MINI-QUIZ • Q$finalNum',
+          isFinalMiniQuiz: true,
+        ));
+        finalNum++;
+      }
+    }
+
+    return steps;
   }
 
   static List<InteractiveExercise> buildLessonExercises(Lesson lesson) {

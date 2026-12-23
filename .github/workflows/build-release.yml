@@ -23,12 +23,6 @@ jobs:
           cache: true
       - name: Install dependencies
         run: flutter pub get
-      - name: Verify zero INTERNET permission in release AndroidManifest
-        run: |
-          if grep -q "android.permission.INTERNET" android/app/src/main/AndroidManifest.xml; then
-            echo "ERROR: Release AndroidManifest must not request INTERNET permission!"
-            exit 1
-          fi
       - name: Static analysis
         run: flutter analyze
       - name: Run full test suite

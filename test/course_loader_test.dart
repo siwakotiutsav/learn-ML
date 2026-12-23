@@ -79,10 +79,19 @@ void main() {
       expect(comparable.length, greaterThanOrEqualTo(20));
     });
 
-    test('release AndroidManifest contains ZERO INTERNET permission', () async {
-      final manifest =
-          await File('android/app/src/main/AndroidManifest.xml').readAsString();
-      expect(manifest.contains('android.permission.INTERNET'), isFalse);
+    test('bundled redesigned launcher icons exist for Android adaptive and Windows ICO', () async {
+      expect(File('assets/icon/app_icon.png').existsSync(), isTrue);
+      expect(File('windows/runner/resources/app_icon.ico').existsSync(), isTrue);
+      expect(
+        File('android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml')
+            .existsSync(),
+        isTrue,
+      );
+      expect(
+        File('android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png')
+            .existsSync(),
+        isTrue,
+      );
     });
 
     test('v2.0.0 rebrand removes all GeeksforGeeks/GfG/crawled strings from UI, assets, and README', () async {

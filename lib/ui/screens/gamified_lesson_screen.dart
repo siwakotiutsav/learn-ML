@@ -12,14 +12,16 @@ import '../widgets/lesson_celebration_view.dart';
 import '../widgets/ml_mascot.dart';
 import '../widgets/tactile_button.dart';
 
-/// Duolingo-style 2-phase "Learn → Practice" lesson runner:
-///   Phase 1: 3-5 bite-sized swipeable/tappable Learn cards (intuition, mental
-///            model, offline LaTeX formula, Python snippet, pro tips) with a
-///            3D "Got it → Next" button and subtle "Skip to Quiz" shortcut.
-///   Phase 2: 6 varied interactive mini-games (Multiple Choice, Match Pairs,
-///            Fill-in-the-Blank, Tap-to-Build, True/False) with gleaming
-///            progress bar, quick "Review Notes" book icon peek modal, shake
-///            on mistake, sliding green/red feedback drawer, sounds & confetti!
+/// True Duolingo-style "Teach Inside the Quiz" interleaved lesson runner:
+///   Micro-Teach 1 (1 concept, plain English + MLMascot) -> Quick Check 1
+///   Micro-Teach 2 (Core formula + LaTeX)                -> Quick Check 2
+///   Micro-Teach 3 (Tiny Python snippet)                 -> Quick Check 3
+///   Final Mini-Quiz (3-4 mixed questions tying the lesson together)
+///
+/// Includes a "Skip Teach Cards" toggle for already-known lessons, a "Cheat
+/// Sheet" book icon in the top bar to peek back without losing progress,
+/// gleaming progress bar, shake on mistake, sliding green/red drawer, sounds,
+/// haptics, and Confetti Celebration!
 class GamifiedLessonScreen extends StatefulWidget {
   const GamifiedLessonScreen({
     super.key,
@@ -38,15 +40,13 @@ class GamifiedLessonScreen extends StatefulWidget {
 
 class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
     with SingleTickerProviderStateMixin {
-  late List<LearnCard> _learnCards;
-  late List<InteractiveExercise> _exercises;
-  late PageController _learnPageCtrl;
+  late List<LearnCard> _allTeachCards;
+  late List<LessonStep> _steps;
 
-  // Phase 1 (Learn) -> Phase 2 (Practice) -> Completed (Celebration)
-  bool _inLearnPhase = true;
-  int _learnIndex = 0;
+  int _stepIndex = 0;
+  bool _skipTeachCards = false;
 
-  int _index = 0;
+  int _practiceTotal = 0;
   int _correctCount = 0;
   int _combo = 0;
   int _xpEarned = 0;
@@ -72,46 +72,84 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
   @override
   void initState() {
     super.initState();
-    _learnCards = ExerciseGenerator.buildLearnCards(widget.lesson);
-    _exercises = ExerciseGenerator.buildLessonExercises(widget.lesson);
-    _learnPageCtrl = PageController();
-    _inLearnPhase = _learnCards.isNotEmpty;
+    _allTeachCards = ExerciseGenerator.buildLearnCards(widget.lesson);
+    _steps = ExerciseGenerator.buildInterleavedSteps(widget.lesson);
+    _practiceTotal =
+        _steps.where((s) => s.kind == LessonStepKind.practice).length;
     _shakeCtrl = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 420),
     );
-    _prepareExerciseState();
+    _prepareCurrentStep();
   }
 
   @override
   void dispose() {
-    _learnPageCtrl.dispose();
     _shakeCtrl.dispose();
     super.dispose();
   }
 
-  InteractiveExercise get _current => _exercises[_index];
+  LessonStep get _currentStep => _steps[_stepIndex];
 
-  void _advanceLearnCard() {
-    widget.controller.sound.playTap();
-    if (_learnIndex + 1 < _learnCards.length) {
-      _learnPageCtrl.nextPage(
-        duration: const Duration(milliseconds: 280),
-        curve: Curves.easeOutCubic,
-      );
-    } else {
-      _enterPracticePhase();
+  void _prepareCurrentStep() {
+    _checked = false;
+    _lastWasCorrect = false;
+    _feedbackText = '';
+    _selectedOptionIdx = null;
+    _selectedTrueFalse = null;
+    _chosenTokenIndices.clear();
+    _selectedLeftIdx = null;
+    _matchedLeftIndices.clear();
+    _matchedRightValues.clear();
+    _matchMistakes = 0;
+
+    if (_stepIndex < _steps.length &&
+        _steps[_stepIndex].kind == LessonStepKind.practice) {
+      final ex = _steps[_stepIndex].exercise!;
+      if (ex.type == ExerciseType.matchPairs) {
+        _shuffledRight = ex.pairs.map((p) => p.right).toList()
+          ..shuffle(math.Random(ex.id.hashCode));
+      }
     }
   }
 
-  void _enterPracticePhase() {
+  void _toggleSkipTeachCards() {
     widget.controller.sound.playTap();
-    setState(() => _inLearnPhase = false);
+    setState(() {
+      _skipTeachCards = !_skipTeachCards;
+      if (_skipTeachCards &&
+          _stepIndex < _steps.length &&
+          _steps[_stepIndex].kind == LessonStepKind.teach) {
+        _advanceToNextAllowedIndex(fromIndex: _stepIndex + 1);
+      }
+    });
   }
 
-  /// Opens a modal sheet letting the learner peek at the Learn cards anytime
-  /// during the quiz without losing quiz progress, combo, or answers.
-  void _showReviewNotesSheet() {
+  void _advanceToNextAllowedIndex({required int fromIndex}) {
+    var next = fromIndex;
+    while (next < _steps.length &&
+        _skipTeachCards &&
+        _steps[next].kind == LessonStepKind.teach) {
+      next++;
+    }
+    if (next < _steps.length) {
+      _stepIndex = next;
+      _prepareCurrentStep();
+    } else {
+      _finishLesson();
+    }
+  }
+
+  void _advanceFromTeachCard() {
+    widget.controller.sound.playTap();
+    setState(() {
+      _advanceToNextAllowedIndex(fromIndex: _stepIndex + 1);
+    });
+  }
+
+  /// Opens the "Cheat Sheet" bottom sheet so the learner can peek back at all
+  /// bite-sized concept cards anytime during a quiz without losing progress.
+  void _showCheatSheet() {
     widget.controller.sound.playTap();
     showModalBottomSheet<void>(
       context: context,
@@ -143,7 +181,7 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Quick Review Notes',
+                            'Lesson Cheat Sheet',
                             style: theme.textTheme.titleMedium
                                 ?.copyWith(fontWeight: FontWeight.w900),
                           ),
@@ -155,7 +193,7 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                       ),
                     ),
                     IconButton(
-                      tooltip: 'Close notes',
+                      tooltip: 'Close Cheat Sheet',
                       onPressed: () => Navigator.of(ctx).pop(),
                       icon: const Icon(Icons.close_rounded),
                     ),
@@ -167,10 +205,10 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                 child: ListView.separated(
                   controller: scrollCtrl,
                   padding: const EdgeInsets.all(16),
-                  itemCount: _learnCards.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 14),
+                  itemCount: _allTeachCards.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 12),
                   itemBuilder: (_, idx) =>
-                      _LearnCardBody(card: _learnCards[idx], compact: true),
+                      _MicroTeachCardView(card: _allTeachCards[idx], compact: true),
                 ),
               ),
             ],
@@ -180,29 +218,9 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
     );
   }
 
-  void _prepareExerciseState() {
-    _checked = false;
-    _lastWasCorrect = false;
-    _feedbackText = '';
-    _selectedOptionIdx = null;
-    _selectedTrueFalse = null;
-    _chosenTokenIndices.clear();
-    _selectedLeftIdx = null;
-    _matchedLeftIndices.clear();
-    _matchedRightValues.clear();
-    _matchMistakes = 0;
-
-    if (_index < _exercises.length &&
-        _exercises[_index].type == ExerciseType.matchPairs) {
-      final ex = _exercises[_index];
-      _shuffledRight = ex.pairs.map((p) => p.right).toList()
-        ..shuffle(math.Random(ex.id.hashCode));
-    }
-  }
-
   bool get _canSubmitCurrent {
-    if (_checked) return false;
-    final ex = _current;
+    if (_checked || _currentStep.kind != LessonStepKind.practice) return false;
+    final ex = _currentStep.exercise!;
     switch (ex.type) {
       case ExerciseType.multipleChoice:
       case ExerciseType.fillInBlank:
@@ -222,7 +240,7 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
         _matchedRightValues.contains(rightText)) {
       return;
     }
-    final ex = _current;
+    final ex = _currentStep.exercise!;
     final leftIdx = _selectedLeftIdx!;
     final expectedRight = ex.pairs[leftIdx].right;
 
@@ -237,8 +255,8 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
         await _finalizeExercise(
           isCorrect: _matchMistakes <= 1,
           feedback: _matchMistakes == 0
-              ? 'Flawless match! ${ex.explanation}'
-              : 'All pairs matched! ${ex.explanation}',
+              ? 'Clean sweep! ${ex.explanation}'
+              : 'All paired up! ${ex.explanation}',
         );
       }
     } else {
@@ -251,7 +269,7 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
 
   Future<void> _checkCurrentExercise() async {
     if (!_canSubmitCurrent) return;
-    final ex = _current;
+    final ex = _currentStep.exercise!;
     bool isCorrect = false;
     String feedback = ex.explanation;
 
@@ -292,7 +310,7 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
     required bool isCorrect,
     required String feedback,
   }) async {
-    final ex = _current;
+    final ex = _currentStep.exercise!;
     int gainedXp = 0;
 
     if (isCorrect) {
@@ -326,25 +344,35 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
     );
   }
 
-  Future<void> _nextStep() async {
+  Future<void> _finishLesson() async {
+    final acc = _practiceTotal == 0
+        ? 100
+        : ((_correctCount / _practiceTotal) * 100).round();
+    final completionBonus = 25 + (acc >= 85 ? 15 : 0);
+    _xpEarned += completionBonus;
+    await widget.controller
+        .markLessonStudied(widget.lesson, bonusXp: completionBonus);
+    widget.controller.sound.playCelebrate();
+    if (mounted) {
+      setState(() => _completed = true);
+    }
+  }
+
+  Future<void> _nextAfterPractice() async {
     widget.controller.sound.playTap();
-    if (_index + 1 < _exercises.length) {
+    var next = _stepIndex + 1;
+    while (next < _steps.length &&
+        _skipTeachCards &&
+        _steps[next].kind == LessonStepKind.teach) {
+      next++;
+    }
+    if (next < _steps.length) {
       setState(() {
-        _index++;
-        _prepareExerciseState();
+        _stepIndex = next;
+        _prepareCurrentStep();
       });
     } else {
-      final acc = _exercises.isEmpty
-          ? 100
-          : ((_correctCount / _exercises.length) * 100).round();
-      final completionBonus = 25 + (acc >= 85 ? 15 : 0);
-      _xpEarned += completionBonus;
-      await widget.controller
-          .markLessonStudied(widget.lesson, bonusXp: completionBonus);
-      widget.controller.sound.playCelebrate();
-      if (mounted) {
-        setState(() => _completed = true);
-      }
+      await _finishLesson();
     }
   }
 
@@ -353,9 +381,9 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
     final theme = Theme.of(context);
 
     if (_completed) {
-      final acc = _exercises.isEmpty
+      final acc = _practiceTotal == 0
           ? 100
-          : ((_correctCount / _exercises.length) * 100).round();
+          : ((_correctCount / _practiceTotal) * 100).round();
       return Scaffold(
         body: SafeArea(
           child: LessonCelebrationView(
@@ -375,220 +403,9 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
       );
     }
 
-    if (_inLearnPhase) {
-      return _buildLearnPhaseScaffold(theme);
-    }
-
-    return _buildPracticePhaseScaffold(theme);
-  }
-
-  // =========================================================================
-  // PHASE 1: BITE-SIZED INTERACTIVE LEARN CARDS (TEACH FIRST)
-  // =========================================================================
-
-  Widget _buildLearnPhaseScaffold(ThemeData theme) {
-    final total = _learnCards.length;
-    final progress = (_learnIndex + 1) / total;
-    final isLastCard = _learnIndex == total - 1;
-    final soundOn = widget.controller.soundEnabled;
-
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            // Top bar: Close + Gleaming Learn Progress Bar + Skip to Quiz + Mute
-            Padding(
-              padding: const EdgeInsets.fromLTRB(10, 10, 10, 6),
-              child: Row(
-                children: [
-                  IconButton(
-                    tooltip: 'Exit lesson',
-                    onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close_rounded, size: 26),
-                  ),
-                  const SizedBox(width: 4),
-                  Expanded(
-                    child: _GleamingProgressBar(
-                      progress: progress,
-                      colors: const [Color(0xFF6366F1), Color(0xFF38BDF8)],
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  TextButton(
-                    onPressed: _enterPracticePhase,
-                    style: TextButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 6),
-                      minimumSize: Size.zero,
-                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    ),
-                    child: Text(
-                      'Skip to Quiz',
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w800,
-                        color: theme.colorScheme.secondary,
-                      ),
-                    ),
-                  ),
-                  IconButton(
-                    tooltip: soundOn ? 'Mute sounds' : 'Unmute sounds',
-                    visualDensity: VisualDensity.compact,
-                    onPressed: () {
-                      widget.controller.toggleSound();
-                      setState(() {});
-                    },
-                    icon: Icon(
-                      soundOn
-                          ? Icons.volume_up_rounded
-                          : Icons.volume_off_rounded,
-                      size: 20,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            // Phase pill + swipe indicator
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Flexible(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: AppTheme.accentIndigo.withValues(alpha: 0.16),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Text(
-                        'LEARN  •  CARD ${_learnIndex + 1} OF $total',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: 0.7,
-                          color: Color(0xFF818CF8),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            // Swipeable bite-sized concept cards
-            Expanded(
-              child: PageView.builder(
-                controller: _learnPageCtrl,
-                itemCount: total,
-                onPageChanged: (idx) => setState(() => _learnIndex = idx),
-                itemBuilder: (context, idx) {
-                  return SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 680),
-                        child: _LearnCardBody(card: _learnCards[idx]),
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-
-            // Bottom pagination dots + 3D "Got it -> Next" / "Start Quiz" button
-            Container(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 18),
-              decoration: BoxDecoration(
-                color: theme.scaffoldBackgroundColor,
-                border: Border(top: BorderSide(color: theme.dividerColor)),
-              ),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 680),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          for (var i = 0; i < total; i++)
-                            AnimatedContainer(
-                              duration: const Duration(milliseconds: 220),
-                              margin: const EdgeInsets.symmetric(horizontal: 4),
-                              width: i == _learnIndex ? 22 : 8,
-                              height: 8,
-                              decoration: BoxDecoration(
-                                color: i == _learnIndex
-                                    ? const Color(0xFF38BDF8)
-                                    : theme.dividerColor,
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                            ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      Row(
-                        children: [
-                          if (_learnIndex > 0) ...[
-                            TactileButton(
-                              height: 48,
-                              color: theme.brightness == Brightness.dark
-                                  ? const Color(0xFF1F2B47)
-                                  : const Color(0xFFE2E8F0),
-                              foregroundColor: theme.colorScheme.onSurface,
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 14),
-                              onPressed: () {
-                                widget.controller.sound.playTap();
-                                _learnPageCtrl.previousPage(
-                                  duration: const Duration(milliseconds: 250),
-                                  curve: Curves.easeOutCubic,
-                                );
-                              },
-                              child: const Icon(Icons.arrow_back_rounded),
-                            ),
-                            const SizedBox(width: 10),
-                          ],
-                          Expanded(
-                            child: TactileButton(
-                              expand: true,
-                              height: 48,
-                              color: isLastCard
-                                  ? const Color(0xFF10B981)
-                                  : const Color(0xFF0EA5E9),
-                              onPressed: _advanceLearnCard,
-                              child: Text(
-                                isLastCard
-                                    ? 'START PRACTICE QUIZ →'
-                                    : 'GOT IT → NEXT',
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  // =========================================================================
-  // PHASE 2: GAMIFIED INTERACTIVE QUIZ + QUICK REVIEW NOTES PEEK
-  // =========================================================================
-
-  Widget _buildPracticePhaseScaffold(ThemeData theme) {
-    final ex = _current;
-    final progress = (_index + (_checked ? 1 : 0)) / _exercises.length;
+    final step = _currentStep;
+    final isTeach = step.kind == LessonStepKind.teach;
+    final progress = (_stepIndex + (_checked ? 1 : 0.4)) / _steps.length;
     final soundOn = widget.controller.soundEnabled;
 
     return Scaffold(
@@ -597,26 +414,32 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
           children: [
             Column(
               children: [
-                // Top gleaming progress bar + Review Notes book button + Combo + Mute
+                // Unified Top Bar: Close + Gleaming Progress + Skip Teach Toggle + Cheat Sheet + Mute
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(10, 10, 10, 8),
+                  padding: const EdgeInsets.fromLTRB(8, 10, 8, 6),
                   child: Row(
                     children: [
                       IconButton(
                         tooltip: 'Exit lesson',
+                        visualDensity: VisualDensity.compact,
                         onPressed: () => Navigator.of(context).pop(),
-                        icon: const Icon(Icons.close_rounded, size: 26),
+                        icon: const Icon(Icons.close_rounded, size: 24),
                       ),
-                      const SizedBox(width: 4),
+                      const SizedBox(width: 2),
                       Expanded(
-                        child: _GleamingProgressBar(progress: progress),
+                        child: _GleamingProgressBar(
+                          progress: progress,
+                          colors: isTeach
+                              ? const [Color(0xFF6366F1), Color(0xFF38BDF8)]
+                              : const [Color(0xFF10B981), Color(0xFF58CC02)],
+                        ),
                       ),
-                      const SizedBox(width: 8),
-                      if (_combo >= 2)
+                      const SizedBox(width: 6),
+                      if (!isTeach && _combo >= 2)
                         Container(
                           margin: const EdgeInsets.only(right: 4),
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 4),
+                              horizontal: 7, vertical: 3),
                           decoration: BoxDecoration(
                             color: AppTheme.accentAmber.withValues(alpha: 0.18),
                             borderRadius: BorderRadius.circular(10),
@@ -625,19 +448,49 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                             '${_combo}x',
                             style: const TextStyle(
                               fontWeight: FontWeight.w900,
-                              fontSize: 12.5,
+                              fontSize: 12,
                               color: AppTheme.accentAmber,
                             ),
                           ),
                         ),
-                      // Quick "Review Notes" book icon to peek at Learn cards anytime!
+                      // Skip Teach Cards toggle
+                      Tooltip(
+                        message: _skipTeachCards
+                            ? 'Teach cards skipped (tap to show)'
+                            : 'Skip Teach Cards (already know this topic)',
+                        child: TextButton(
+                          onPressed: _toggleSkipTeachCards,
+                          style: TextButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 5),
+                            minimumSize: Size.zero,
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            backgroundColor: _skipTeachCards
+                                ? theme.colorScheme.secondary
+                                    .withValues(alpha: 0.18)
+                                : null,
+                          ),
+                          child: Text(
+                            _skipTeachCards ? 'Teach: Off' : 'Skip Teach',
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w800,
+                              color: _skipTeachCards
+                                  ? theme.colorScheme.secondary
+                                  : theme.colorScheme.onSurface
+                                      .withValues(alpha: 0.72),
+                            ),
+                          ),
+                        ),
+                      ),
+                      // Cheat Sheet book icon button (peek anytime without losing progress)
                       IconButton(
-                        tooltip: 'Review Notes',
+                        tooltip: 'Cheat Sheet',
                         visualDensity: VisualDensity.compact,
-                        onPressed: _showReviewNotesSheet,
+                        onPressed: _showCheatSheet,
                         icon: Icon(
                           Icons.menu_book_rounded,
-                          size: 22,
+                          size: 21,
                           color: theme.colorScheme.secondary,
                         ),
                       ),
@@ -659,7 +512,7 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                   ),
                 ),
 
-                // Animated exercise body with horizontal shake on mistake
+                // Animated Interleaved Body (Micro-Teach OR Practice Check / Final Mini-Quiz)
                 Expanded(
                   child: AnimatedBuilder(
                     animation: _shakeCtrl,
@@ -685,100 +538,14 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                         child: FadeTransition(opacity: anim, child: child),
                       ),
                       child: SingleChildScrollView(
-                        key: ValueKey('ex_${_index}_${ex.id}'),
+                        key: ValueKey('step_$_stepIndex'),
                         padding: const EdgeInsets.fromLTRB(20, 8, 20, 175),
                         child: Center(
                           child: ConstrainedBox(
                             constraints: const BoxConstraints(maxWidth: 700),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                Row(
-                                  children: [
-                                    Flexible(
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 10, vertical: 4),
-                                        decoration: BoxDecoration(
-                                          color: theme.colorScheme.primary
-                                              .withValues(alpha: 0.16),
-                                          borderRadius:
-                                              BorderRadius.circular(10),
-                                        ),
-                                        child: Text(
-                                          '${ex.type.badgeLabel}  •  ${_index + 1}/${_exercises.length}',
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                            fontSize: 11,
-                                            fontWeight: FontWeight.w900,
-                                            letterSpacing: 0.6,
-                                            color: theme.colorScheme.primary,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 14),
-                                Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    MlMascot(
-                                      mood: !_checked
-                                          ? MascotMood.idle
-                                          : _lastWasCorrect
-                                              ? MascotMood.happy
-                                              : MascotMood.encouraging,
-                                      size: 58,
-                                    ),
-                                    const SizedBox(width: 12),
-                                    Expanded(
-                                      child: Container(
-                                        padding: const EdgeInsets.all(14),
-                                        decoration: BoxDecoration(
-                                          color: theme.cardTheme.color,
-                                          borderRadius:
-                                              BorderRadius.circular(16),
-                                          border: Border.all(
-                                              color: theme.dividerColor,
-                                              width: 1.5),
-                                        ),
-                                        child: Text(
-                                          ex.prompt,
-                                          style: theme.textTheme.titleMedium
-                                              ?.copyWith(
-                                            fontWeight: FontWeight.w800,
-                                            height: 1.35,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                if (ex.latex != null &&
-                                    ex.latex!.trim().isNotEmpty) ...[
-                                  const SizedBox(height: 14),
-                                  Card(
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(14),
-                                      child: LatexView(
-                                          latex: ex.latex!, fontSize: 16),
-                                    ),
-                                  ),
-                                ],
-                                if (ex.codeSnippet != null &&
-                                    ex.codeSnippet!.trim().isNotEmpty) ...[
-                                  const SizedBox(height: 14),
-                                  CodeBlockViewer(
-                                    title: 'Python Snippet',
-                                    code: ex.codeSnippet!,
-                                  ),
-                                ],
-                                const SizedBox(height: 18),
-                                _buildMiniGameBody(theme, ex),
-                              ],
-                            ),
+                            child: isTeach
+                                ? _buildMicroTeachStep(theme, step)
+                                : _buildPracticeStep(theme, step),
                           ),
                         ),
                       ),
@@ -788,8 +555,32 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
               ],
             ),
 
-            // Bottom Check Button
-            if (!_checked && ex.type != ExerciseType.matchPairs)
+            // Bottom Primary CTA (for Micro-Teach OR unchecked Practice)
+            if (isTeach)
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 18),
+                  decoration: BoxDecoration(
+                    color: theme.scaffoldBackgroundColor,
+                    border: Border(top: BorderSide(color: theme.dividerColor)),
+                  ),
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 700),
+                      child: TactileButton(
+                        expand: true,
+                        color: const Color(0xFF0EA5E9),
+                        onPressed: _advanceFromTeachCard,
+                        child: const Text('GOT IT — TRY IT NOW →'),
+                      ),
+                    ),
+                  ),
+                ),
+              )
+            else if (!_checked && step.exercise!.type != ExerciseType.matchPairs)
               Positioned(
                 left: 0,
                 right: 0,
@@ -815,7 +606,7 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                 ),
               ),
 
-            // Sliding Green / Red Bottom Feedback Drawer
+            // Sliding Green / Red Bottom Feedback Drawer (Practice steps)
             Positioned(
               left: 0,
               right: 0,
@@ -868,9 +659,9 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                                   child: Text(
                                     _lastWasCorrect
                                         ? (_combo >= 3
-                                            ? 'Amazing! ${_combo}x Combo (+15 XP)'
-                                            : 'Correct! (+10 XP)')
-                                        : 'Not quite — keep going!',
+                                            ? 'On fire! ${_combo}x Streak (+15 XP)'
+                                            : 'Nice! (+10 XP)')
+                                        : 'Good try — here is the trick:',
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
@@ -896,7 +687,7 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                               color: _lastWasCorrect
                                   ? AppTheme.accentEmerald
                                   : AppTheme.accentRose,
-                              onPressed: _nextStep,
+                              onPressed: _nextAfterPractice,
                               child: const Text('CONTINUE'),
                             ),
                           ],
@@ -910,6 +701,173 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildMicroTeachStep(ThemeData theme, LessonStep step) {
+    final card = step.teachCard!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Flexible(
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 11, vertical: 4),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF38BDF8).withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  'MICRO-TEACH  •  ${step.stageLabel}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 0.6,
+                    color: Color(0xFF38BDF8),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        // Friendly Mascot speech intro
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            const MLMascot(mood: MascotMood.idle, size: 64),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Container(
+                padding: const EdgeInsets.all(13),
+                decoration: BoxDecoration(
+                  color: theme.cardTheme.color,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: const Color(0xFF38BDF8).withValues(alpha: 0.45),
+                    width: 1.5,
+                  ),
+                ),
+                child: Text(
+                  _friendlyMascotLine(card.kind),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    height: 1.35,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        _MicroTeachCardView(card: card),
+      ],
+    );
+  }
+
+  String _friendlyMascotLine(LearnCardKind kind) {
+    return switch (kind) {
+      LearnCardKind.intuition =>
+        "New concept! Let's unpack ${widget.lesson.title} in plain English before we try a quick check.",
+      LearnCardKind.formula =>
+        'Here is the core math behind it — focus on what each piece means, then we will match it!',
+      LearnCardKind.code =>
+        "Here's how it looks in real Python. Spot the key function — you'll use it next!",
+      LearnCardKind.keyIdeas =>
+        'Keep these quick instincts in mind as we build your ML fluency.',
+      LearnCardKind.proTips =>
+        'Two quick pro-tips before you wrap up with the Final Mini-Quiz!',
+    };
+  }
+
+  Widget _buildPracticeStep(ThemeData theme, LessonStep step) {
+    final ex = step.exercise!;
+    final badgeColor =
+        step.isFinalMiniQuiz ? AppTheme.accentAmber : theme.colorScheme.primary;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Flexible(
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: badgeColor.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  '${step.stageLabel}  •  ${ex.type.badgeLabel}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 0.6,
+                    color: badgeColor,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            MLMascot(
+              mood: !_checked
+                  ? MascotMood.idle
+                  : _lastWasCorrect
+                      ? MascotMood.happy
+                      : MascotMood.encouraging,
+              size: 58,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: theme.cardTheme.color,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: theme.dividerColor, width: 1.5),
+                ),
+                child: Text(
+                  ex.prompt,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    height: 1.35,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        if (ex.latex != null && ex.latex!.trim().isNotEmpty) ...[
+          const SizedBox(height: 14),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: LatexView(latex: ex.latex!, fontSize: 16),
+            ),
+          ),
+        ],
+        if (ex.codeSnippet != null && ex.codeSnippet!.trim().isNotEmpty) ...[
+          const SizedBox(height: 14),
+          CodeBlockViewer(
+            title: 'Python Snippet',
+            code: ex.codeSnippet!,
+          ),
+        ],
+        const SizedBox(height: 18),
+        _buildMiniGameBody(theme, ex),
+      ],
     );
   }
 
@@ -1256,10 +1214,9 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
   }
 }
 
-/// Visual, bite-sized teaching card used in both Phase 1 (Learn) and the
-/// in-quiz "Review Notes" quick-peek bottom sheet.
-class _LearnCardBody extends StatelessWidget {
-  const _LearnCardBody({required this.card, this.compact = false});
+/// Short, punchy, beginner-first Micro-Teach card (no walls of text).
+class _MicroTeachCardView extends StatelessWidget {
+  const _MicroTeachCardView({required this.card, this.compact = false});
 
   final LearnCard card;
   final bool compact;
@@ -1284,71 +1241,55 @@ class _LearnCardBody extends StatelessWidget {
 
     return Card(
       child: Padding(
-        padding: EdgeInsets.all(compact ? 16 : 20),
+        padding: EdgeInsets.all(compact ? 15 : 18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(7),
                   decoration: BoxDecoration(
                     color: accent.withValues(alpha: 0.16),
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                   ),
-                  child: Icon(icon, size: 20, color: accent),
+                  child: Icon(icon, size: 18, color: accent),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    card.kind.badgeLabel,
-                    maxLines: 1,
+                    card.title,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 0.8,
-                      color: accent,
-                    ),
+                    style: theme.textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w900),
                   ),
                 ),
-                if (!compact && card.kind == LearnCardKind.intuition)
-                  const MlMascot(mood: MascotMood.idle, size: 46),
               ],
-            ),
-            const SizedBox(height: 14),
-            Text(
-              card.title,
-              style: (compact
-                      ? theme.textTheme.titleMedium
-                      : theme.textTheme.headlineSmall)
-                  ?.copyWith(fontWeight: FontWeight.w900, letterSpacing: -0.3),
             ),
             const SizedBox(height: 10),
             Text(
               card.body,
-              style: theme.textTheme.bodyLarge?.copyWith(height: 1.55),
+              style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
             ),
-
-            // Optional Mental Model Callout
             if (card.highlightText != null &&
                 card.highlightText!.trim().isNotEmpty) ...[
-              const SizedBox(height: 14),
+              const SizedBox(height: 12),
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   color: accent.withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border(left: BorderSide(color: accent, width: 4)),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border(left: BorderSide(color: accent, width: 3.5)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      (card.highlightTitle ?? 'Key Insight').toUpperCase(),
+                      (card.highlightTitle ?? 'Picture It').toUpperCase(),
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 10.5,
                         fontWeight: FontWeight.w900,
                         letterSpacing: 0.7,
                         color: accent,
@@ -1357,58 +1298,52 @@ class _LearnCardBody extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       card.highlightText!,
-                      style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
+                      style: theme.textTheme.bodySmall?.copyWith(height: 1.45),
                     ),
                   ],
                 ),
               ),
             ],
-
-            // Optional Offline LaTeX Formula Card
             if (card.latex != null && card.latex!.trim().isNotEmpty) ...[
-              const SizedBox(height: 16),
+              const SizedBox(height: 14),
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
                   color: AppTheme.accentIndigo.withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                     color: AppTheme.accentIndigo.withValues(alpha: 0.35),
                   ),
                 ),
                 child: Center(
-                  child: LatexView(latex: card.latex!, fontSize: 18),
+                  child: LatexView(latex: card.latex!, fontSize: 17),
                 ),
               ),
             ],
-
-            // Optional Syntax-Highlighted Python Snippet
             if (card.codeSnippet != null &&
                 card.codeSnippet!.trim().isNotEmpty) ...[
-              const SizedBox(height: 14),
+              const SizedBox(height: 12),
               CodeBlockViewer(
-                title: card.codeTitle ?? 'Python Example',
+                title: card.codeTitle ?? 'Python Snippet',
                 code: card.codeSnippet!,
                 expectedOutput: card.codeOutput,
               ),
             ],
-
-            // Optional Scannable Bullets
             if (card.bullets.isNotEmpty) ...[
-              const SizedBox(height: 14),
-              for (final b in card.bullets)
+              const SizedBox(height: 12),
+              for (final b in card.bullets.take(3))
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
+                  padding: const EdgeInsets.only(bottom: 6),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.check_circle_rounded, size: 17, color: accent),
+                      Icon(Icons.check_circle_rounded, size: 16, color: accent),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           b,
-                          style: theme.textTheme.bodyMedium
+                          style: theme.textTheme.bodySmall
                               ?.copyWith(height: 1.45),
                         ),
                       ),
@@ -1416,37 +1351,22 @@ class _LearnCardBody extends StatelessWidget {
                   ),
                 ),
             ],
-
-            // Optional Pitfall Warning Box
             if (card.warningText != null &&
                 card.warningText!.trim().isNotEmpty) ...[
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.all(12),
+                padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
                   color: AppTheme.accentRose.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: AppTheme.accentRose.withValues(alpha: 0.35),
-                  ),
+                  borderRadius: BorderRadius.circular(10),
                 ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(Icons.warning_amber_rounded,
-                        size: 18, color: AppTheme.accentRose),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        'Watch out: ${card.warningText!}',
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          height: 1.45,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ],
+                child: Text(
+                  'Watch out: ${card.warningText!}',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    height: 1.4,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],
@@ -1472,7 +1392,7 @@ class _GleamingProgressBar extends StatelessWidget {
         ? const Color(0xFF1F2B47)
         : const Color(0xFFE2E8F0);
     return Container(
-      height: 16,
+      height: 15,
       decoration: BoxDecoration(
         color: trackColor,
         borderRadius: BorderRadius.circular(10),
@@ -1484,10 +1404,10 @@ class _GleamingProgressBar extends StatelessWidget {
           return Stack(
             children: [
               AnimatedContainer(
-                duration: const Duration(milliseconds: 380),
+                duration: const Duration(milliseconds: 350),
                 curve: Curves.easeOutCubic,
                 width: targetW,
-                height: 16,
+                height: 15,
                 decoration: BoxDecoration(
                   gradient: LinearGradient(colors: colors),
                   borderRadius: BorderRadius.circular(10),

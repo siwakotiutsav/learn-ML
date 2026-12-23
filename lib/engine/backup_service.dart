@@ -33,7 +33,7 @@ class BackupService {
   const BackupService._();
 
   static const int currentSchemaVersion = 1;
-  static const String currentAppVersion = '2.0.1';
+  static const String currentAppVersion = '2.1.0';
 
   /// Produces canonical JSON with recursively sorted map keys so the SHA-256
   /// digest is deterministic across platforms and Dart versions.

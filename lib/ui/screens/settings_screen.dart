@@ -2,12 +2,13 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:file_selector/file_selector.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import '../../engine/backup_service.dart';
+import '../../services/update_service.dart';
 import '../../state/app_controller.dart';
 import '../theme.dart';
 
@@ -24,11 +25,113 @@ class _SettingsScreenState extends State<SettingsScreen> {
   String? _statusMessage;
   bool _statusIsError = false;
 
+  // Manual GitHub Releases Update Checker state (zero automatic calls!)
+  late TextEditingController _patController;
+  bool _obscurePat = true;
+  bool _checkingUpdates = false;
+  UpdateCheckResult? _updateResult;
+  bool _downloadingUpdate = false;
+  double _downloadProgress = 0.0;
+  String? _downloadStatusText;
+
+  @override
+  void initState() {
+    super.initState();
+    _patController = TextEditingController(text: widget.controller.githubPat);
+  }
+
+  @override
+  void dispose() {
+    _patController.dispose();
+    super.dispose();
+  }
+
   void _setStatus(String msg, {bool isError = false}) {
     setState(() {
       _statusMessage = msg;
       _statusIsError = isError;
     });
+  }
+
+  Future<void> _checkForUpdates() async {
+    widget.controller.sound.playTap();
+    setState(() {
+      _checkingUpdates = true;
+      _downloadStatusText = null;
+    });
+
+    final token = _patController.text.trim();
+    if (token != widget.controller.githubPat) {
+      await widget.controller.setGithubPat(token);
+    }
+
+    final result = await UpdateService.checkForUpdates(
+      githubPat: token.isEmpty ? null : token,
+    );
+
+    if (!mounted) return;
+    setState(() {
+      _checkingUpdates = false;
+      _updateResult = result;
+    });
+  }
+
+  Future<void> _downloadAndInstallUpdate() async {
+    final res = _updateResult;
+    final asset = res?.matchingAsset;
+    if (res == null) return;
+
+    widget.controller.sound.playTap();
+    if (asset == null) {
+      if (res.releaseUrl != null) {
+        await UpdateService.launchExternalUrl(res.releaseUrl!);
+      }
+      return;
+    }
+
+    setState(() {
+      _downloadingUpdate = true;
+      _downloadProgress = 0.0;
+      _downloadStatusText = 'Downloading ${asset.name}...';
+    });
+
+    try {
+      final token = _patController.text.trim();
+      final savedPath = await UpdateService.downloadReleaseAsset(
+        asset: asset,
+        githubPat: token.isEmpty ? null : token,
+        onProgress: (frac, received, total) {
+          if (!mounted) return;
+          final recMb = (received / (1024 * 1024)).toStringAsFixed(1);
+          final totMb = total > 0
+              ? (total / (1024 * 1024)).toStringAsFixed(1)
+              : '?';
+          setState(() {
+            _downloadProgress = frac;
+            _downloadStatusText = 'Downloading ${asset.name} ($recMb / $totMb MB)';
+          });
+        },
+      );
+
+      if (!mounted) return;
+      setState(() {
+        _downloadingUpdate = false;
+        _downloadProgress = 1.0;
+        _downloadStatusText = 'Downloaded to $savedPath — opening installer...';
+      });
+
+      await UpdateService.openDownloadedUpdate(
+        savedPath,
+        fallbackUrl: res.releaseUrl,
+      );
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _downloadingUpdate = false;
+        _downloadStatusText =
+            'Direct download failed ($e). Tap "Open Release Page" to download in browser.';
+      });
+    }
   }
 
   Future<void> _exportToFile() async {
@@ -52,7 +155,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
           savedPath = location.path;
         }
       } catch (_) {
-        // Fallback for platforms where native save dialog is unavailable
         final dir = await getApplicationDocumentsDirectory();
         final outFile = File(p.join(dir.path, fileName));
         await outFile.writeAsString(jsonStr, encoding: utf8);
@@ -208,7 +310,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              'All ${stats.totalLeafLessons} lessons, LaTeX formulas, quizzes, SM-2 schedules, and personal notes live exclusively on this device in local SQLite.',
+                              'All ${stats.totalLeafLessons} lessons, LaTeX formulas, mini-games, SM-2 schedules, and notes live locally in SQLite. Zero automatic background network calls.',
                               style: theme.textTheme.bodySmall,
                             ),
                           ],
@@ -297,6 +399,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               const SizedBox(height: 16),
 
+              // Manual App Updates (GitHub Releases — ONLY fetches when tapped!)
+              _buildAppUpdatesCard(theme),
+              const SizedBox(height: 16),
+
               // SHA-256 Verified Export / Import Progress
               Card(
                 child: Padding(
@@ -380,7 +486,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               const SizedBox(height: 16),
 
-              // Bundle & Danger Zone
+              // Bundle Info & Reset
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
@@ -392,7 +498,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               ?.copyWith(fontWeight: FontWeight.w700)),
                       const SizedBox(height: 6),
                       Text(
-                        'App Version: v2.0.1\n'
+                        'App Version: v${UpdateService.currentVersion}\n'
                         'Curriculum: ${stats.moduleCount} Units • ${stats.totalLeafLessons} Offline Lessons\n'
                         'Total XP: ${widget.controller.totalXp} XP • Active SM-2 Cards: ${widget.controller.allCards.length}',
                         style: theme.textTheme.bodySmall?.copyWith(height: 1.5),
@@ -412,6 +518,225 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAppUpdatesCard(ThemeData theme) {
+    final res = _updateResult;
+    final hasUpdate = res?.status == UpdateStatus.updateAvailable;
+    final isUpToDate = res?.status == UpdateStatus.upToDate;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.system_update_alt_rounded,
+                    color: theme.colorScheme.secondary),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'App Updates',
+                    style: theme.textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w800),
+                  ),
+                ),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.primary.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    'v${UpdateService.currentVersion}',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                      color: theme.colorScheme.primary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'Manual check against GitHub Releases (${UpdateService.repoOwner}/${UpdateService.repoName}). Never runs in the background.',
+              style: theme.textTheme.bodySmall?.copyWith(height: 1.45),
+            ),
+            const SizedBox(height: 14),
+            Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              children: [
+                FilledButton.icon(
+                  onPressed:
+                      _checkingUpdates || _downloadingUpdate ? null : _checkForUpdates,
+                  icon: _checkingUpdates
+                      ? const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.refresh_rounded),
+                  label: Text(
+                    _checkingUpdates ? 'Checking...' : 'Check for Updates',
+                  ),
+                ),
+                if (hasUpdate)
+                  FilledButton.tonalIcon(
+                    onPressed: _downloadingUpdate
+                        ? null
+                        : _downloadAndInstallUpdate,
+                    icon: const Icon(Icons.download_for_offline_rounded),
+                    label: Text(
+                      'Update / Download (${res!.latestTag})',
+                    ),
+                  ),
+                if (hasUpdate && res?.releaseUrl != null)
+                  OutlinedButton.icon(
+                    onPressed: () =>
+                        UpdateService.launchExternalUrl(res!.releaseUrl!),
+                    icon: const Icon(Icons.open_in_new_rounded, size: 17),
+                    label: const Text('Open Release Page'),
+                  ),
+              ],
+            ),
+
+            // Optional PAT field for private repository access
+            const SizedBox(height: 14),
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              childrenPadding: const EdgeInsets.only(top: 6, bottom: 4),
+              dense: true,
+              title: Text(
+                'Private Repo Access Token (Optional GitHub PAT)',
+                style: theme.textTheme.bodySmall
+                    ?.copyWith(fontWeight: FontWeight.w700),
+              ),
+              subtitle: Text(
+                widget.controller.githubPat.isEmpty
+                    ? 'Stored locally only (excluded from JSON backups)'
+                    : 'Token saved locally (excluded from JSON backups)',
+                style: theme.textTheme.bodySmall?.copyWith(fontSize: 11),
+              ),
+              children: [
+                TextField(
+                  controller: _patController,
+                  obscureText: _obscurePat,
+                  onSubmitted: (v) => widget.controller.setGithubPat(v),
+                  decoration: InputDecoration(
+                    isDense: true,
+                    hintText: 'github_pat_... or ghp_...',
+                    suffixIcon: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          tooltip: _obscurePat ? 'Show token' : 'Hide token',
+                          icon: Icon(
+                            _obscurePat
+                                ? Icons.visibility_outlined
+                                : Icons.visibility_off_outlined,
+                            size: 18,
+                          ),
+                          onPressed: () =>
+                              setState(() => _obscurePat = !_obscurePat),
+                        ),
+                        IconButton(
+                          tooltip: 'Save token locally',
+                          icon: const Icon(Icons.save_outlined, size: 18),
+                          onPressed: () async {
+                            await widget.controller
+                                .setGithubPat(_patController.text);
+                            if (!mounted) return;
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text(
+                                  'GitHub PAT saved locally in SQLite (excluded from backups).',
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+
+            // Update check result banner
+            if (res != null) ...[
+              const SizedBox(height: 12),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: (isUpToDate
+                          ? AppTheme.accentEmerald
+                          : hasUpdate
+                              ? AppTheme.accentCyan
+                              : AppTheme.accentAmber)
+                      .withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      res.message,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: isUpToDate
+                            ? AppTheme.accentEmerald
+                            : hasUpdate
+                                ? AppTheme.accentCyan
+                                : AppTheme.accentAmber,
+                      ),
+                    ),
+                    if (hasUpdate &&
+                        res.releaseNotes != null &&
+                        res.releaseNotes!.trim().isNotEmpty) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        res.releaseNotes!.trim(),
+                        maxLines: 6,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(height: 1.4),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+
+            // Download progress bar
+            if (_downloadingUpdate || _downloadStatusText != null) ...[
+              const SizedBox(height: 12),
+              if (_downloadingUpdate) ...[
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: LinearProgressIndicator(
+                    value: _downloadProgress > 0 ? _downloadProgress : null,
+                    minHeight: 8,
+                  ),
+                ),
+                const SizedBox(height: 6),
+              ],
+              if (_downloadStatusText != null)
+                Text(
+                  _downloadStatusText!,
+                  style: theme.textTheme.bodySmall
+                      ?.copyWith(fontWeight: FontWeight.w600),
+                ),
+            ],
+          ],
         ),
       ),
     );

@@ -1,10 +1,10 @@
-# ML Mastery (`v2.0.1`)
+# ML Mastery (`v2.1.0`)
 
-A fun, gamified, **100% offline-first** Machine Learning mastery app built with **Flutter (Dart)** for **Android (phones & tablets)** and **Windows (x64 & native ARM64)**.
+Learn Machine Learning like learning a brand-new language — fun, bite-sized, interactive, and **100% offline-first** on **Android (phones & tablets)** and **Windows (ARM64 & x64)**.
 
 ---
 
-## Direct Downloads (`v2.0.1`)
+## Direct Downloads (`v2.1.0`)
 
 Download the latest installers directly right here:
 
@@ -18,43 +18,17 @@ Download the latest installers directly right here:
 
 ---
 
-## What's New in `v2.0.1`
+## What's New in `v2.1.0`
 
-- **Learn → Practice 2-Phase Lesson Flow:** Every lesson now teaches first via **3–5 swipeable, bite-sized Learn cards** (intuition, mental models, offline LaTeX formulas, Python snippets, and pro tips) with a tactile **"Got it → Next"** button and a **"Skip to Quiz"** shortcut — plus a quick **Review Notes** book icon in the quiz top bar to peek back anytime without losing progress.
-- **Redesigned ML Mastery App Icon:** High-contrast dark slate launcher icon featuring our emerald-green & electric-blue geometric ML mascot emblem across Android adaptive icons and multi-resolution Windows `.ico`.
-- **Winding Skill-Tree Home Path:** Progress through all **13 ML Units (169 offline lessons)** along an interactive winding path with colorful unit banners, pulsing `START` node ring, gold crowned mastered nodes, and one-tap **Guidebooks** — all freely unlocked with **zero paywalls and zero hearts/lives limits**.
-- **5 Interactive Mini-Game Exercise Types:** Every lesson blends:
-  1. Conceptual & Scenario Multiple Choice (with LaTeX & Python code snippets)
-  2. Interactive **Match Pairs** grids
-  3. **Fill-in-the-Blank** Python / ML token drills
-  4. **Tap-to-Build** equation & code expression builders
-  5. **Quick True / False Speed Checks**
-- **3D Tactile Polish, Mascot & Celebrations:** Tactile 3D raised buttons with haptic feedback, gleaming animated lesson progress bar, shake on mistake, sliding green/red explanation drawers, our animated vector ML owl-bot mascot (**Byte**), and a **Lesson Complete Confetti Celebration** with XP count-up & streak tracking.
-- **Sticky Gamified Header:** Animated **Streak Flame**, **Total XP**, **Daily Goal Ring**, and instant **Sound Mute Toggle**.
-- **Synthesized Offline Sound Effects:** Crisp bundled `.wav` chimes, taps, gentle wrong-answer thuds, and celebration fanfare stored in `assets/sounds/` (100% offline, toggleable anytime).
+- **True Duolingo-Style "Teach Inside the Quiz" Flow:** Every lesson teaches ML like a new language — one bite-sized **Micro-Teach Card** (plain-English intuition, LaTeX formula, or tiny Python snippet) immediately followed by a playful check (True/False, Match Pairs, Fill-in-the-Blank, Tap-to-Build), finishing with a **Final Mini-Quiz** tying it all together. Includes a **"Skip Teach"** toggle and a **"Cheat Sheet"** book icon in the top bar to peek anytime without losing progress.
+- **Redesigned Neural-Spark App Logo & Animated `MLMascot`:** High-contrast dark navy (`#0F172A`) launcher icon combining an emerald-green (`#10B981`) & electric-blue (`#38BDF8`) robot/brain-spark emblem with connected neural nodes (Android adaptive icons + multi-resolution Windows `.ico`), plus our animated companion **Byte** with 4 reactive moods (`idle`, `happy`, `encouraging`, `celebrating`).
+- **Manual "Check for Updates" in Settings:** Check GitHub Releases (`siwakotiutsav/learn-ML`) only when you manually tap **Check for Updates** — with optional local GitHub PAT support for private repos, download progress bar, Android APK installer launch, and Windows ZIP download. Zero automatic background network calls.
 
 ---
 
 ## Core Offline Engine & Privacy Guarantee
 
-- **Zero accounts, zero login, zero ads, zero Firebase, zero cloud sync, zero runtime internet calls.**
-- **Deep Offline Guidebooks (13 Units, 169 Lessons):** Core intuition, real-world motivation, offline LaTeX derivations (`flutter_math_fork`), dual **From-Scratch NumPy** & **Scikit-Learn** worked examples with offline syntax highlighting, practical tuning guides, and a collapsible SQLite **Per-Lesson Scratchpad**.
-- **Adaptive Learning Core:** SM-2 Spaced Repetition (`Again / Hard / Good / Easy`), dynamic 0–100% mastery tracking with forgetting decay, and an auto-populated **26-Algorithm Comparison Matrix**.
-- **Local SQLite + SHA-256 Backups:** Persisted via `sqflite` (Android) and `sqflite_common_ffi` + native `sqlite3` (Windows x64 & ARM64), with tamper-checked `.json` export/import.
-
----
-
-## Local Development & Verification
-
-```powershell
-# Install dependencies
-flutter pub get
-
-# Static analysis & full unit/widget test suite
-flutter analyze
-flutter test
-
-# Local release builds
-.\scripts\build_android.ps1
-.\scripts\build_windows.ps1
-```
+- **Zero accounts, zero login, zero ads, zero Firebase, zero cloud sync, zero automatic background internet calls.**
+- **13 Unlocked ML Units (169 Offline Lessons):** Winding skill-tree path with colorful unit banners, pulsing `START` node, gold crowned mastered nodes, deep offline **Guidebooks** (LaTeX via `flutter_math_fork` + dual From-Scratch NumPy & Scikit-Learn examples), and collapsible SQLite **Per-Lesson Scratchpads**.
+- **Adaptive Learning Core:** SM-2 Spaced Repetition (`Again / Hard / Good / Easy`), dynamic 0–100% mastery with forgetting decay, synthesized offline `.wav` sound effects, and an auto-populated **26-Algorithm Comparison Matrix**.
+- **Local SQLite + SHA-256 Backups:** Persisted locally via `sqflite` (Android) and `sqflite_common_ffi` + native `sqlite3` (Windows x64 & ARM64).

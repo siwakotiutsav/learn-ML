@@ -308,7 +308,12 @@ class DatabaseService {
     final cards = await db.query('sm2_cards', orderBy: 'card_id ASC');
     final notes = await db.query('lesson_notes', orderBy: 'lesson_slug ASC');
     final days = await db.query('study_days', orderBy: 'day_key ASC');
-    final settings = await db.query('app_settings', orderBy: 'key ASC');
+    // Exclude local-only secrets (such as an optional GitHub PAT) from portable JSON backups
+    final settings = await db.query(
+      'app_settings',
+      where: "key != 'github_pat'",
+      orderBy: 'key ASC',
+    );
 
     return {
       'lessonProgress': progress,

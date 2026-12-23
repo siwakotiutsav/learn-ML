@@ -51,6 +51,18 @@ void main() {
       }
     });
 
+    test('builds interleaved Micro-Teach -> Quick Check -> Final Mini-Quiz loop for every lesson', () async {
+      final sitemap = await repo.loadSitemap();
+      for (final node in sitemap.allLessonNodes) {
+        final lesson = await repo.loadLesson(node.slug);
+        final steps = ExerciseGenerator.buildInterleavedSteps(lesson);
+        expect(steps.length, greaterThanOrEqualTo(7), reason: 'Interleaved steps for ${node.slug}');
+        expect(steps.first.kind, LessonStepKind.teach);
+        expect(steps[1].kind, LessonStepKind.practice);
+        expect(steps.any((s) => s.isFinalMiniQuiz), isTrue);
+      }
+    });
+
     test('generates valid 6-step interactive sessions for every lesson in the curriculum', () async {
       final sitemap = await repo.loadSitemap();
       for (final node in sitemap.allLessonNodes) {

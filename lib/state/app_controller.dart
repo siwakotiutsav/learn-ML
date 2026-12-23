@@ -49,6 +49,9 @@ class AppController extends ChangeNotifier {
   int _dailyXpEarned = 0;
   int get dailyXpEarned => _dailyXpEarned;
 
+  String _githubPat = '';
+  String get githubPat => _githubPat;
+
   double get dailyGoalProgress =>
       _dailyXpGoal <= 0 ? 1.0 : (_dailyXpEarned / _dailyXpGoal).clamp(0.0, 1.0);
 
@@ -94,6 +97,7 @@ class AppController extends ChangeNotifier {
 
     _totalXp = int.tryParse(settings['total_xp'] ?? '') ?? 0;
     _dailyXpGoal = int.tryParse(settings['daily_xp_goal'] ?? '') ?? 100;
+    _githubPat = settings['github_pat'] ?? '';
 
     final todayKey = RecommendationEngine.formatDayKey(DateTime.now());
     if (settings['daily_xp_date'] == todayKey) {
@@ -182,6 +186,14 @@ class AppController extends ChangeNotifier {
   Future<void> setDailyXpGoal(int goal) async {
     _dailyXpGoal = goal.clamp(20, 500);
     await database.setSetting('daily_xp_goal', '$_dailyXpGoal');
+    notifyListeners();
+  }
+
+  /// Stores an optional GitHub Personal Access Token strictly in local SQLite
+  /// (excluded from JSON backups) for manual private-repo update checks.
+  Future<void> setGithubPat(String token) async {
+    _githubPat = token.trim();
+    await database.setSetting('github_pat', _githubPat);
     notifyListeners();
   }
 
