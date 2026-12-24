@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../engine/exercise_generator.dart';
@@ -64,6 +65,8 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
   bool _checked = false;
   bool _lastWasCorrect = false;
   String _feedbackText = '';
+  bool _showHint = false;
+  bool _showMathCode = false;
 
   int? _selectedOptionIdx;
   bool? _selectedTrueFalse;
@@ -213,6 +216,8 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
     _checked = false;
     _lastWasCorrect = false;
     _feedbackText = '';
+    _showHint = false;
+    _showMathCode = false;
     _selectedOptionIdx = null;
     _selectedTrueFalse = null;
     _chosenTokenIndices.clear();
@@ -328,8 +333,11 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                   padding: const EdgeInsets.all(16),
                   itemCount: _allTeachCards.length,
                   separatorBuilder: (_, _) => const SizedBox(height: 12),
-                  itemBuilder: (_, idx) =>
-                      _MicroTeachCardView(card: _allTeachCards[idx], compact: true),
+                  itemBuilder: (_, idx) => _MicroTeachCardView(
+                    card: _allTeachCards[idx],
+                    compact: true,
+                    expandMathAndCode: true,
+                  ),
                 ),
               ),
             ],
@@ -448,9 +456,11 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
       _combo++;
       gainedXp = _inMistakeReview ? 5 : (10 + (_combo >= 3 ? 5 : 0));
       _xpEarned += gainedXp;
+      HapticFeedback.mediumImpact();
       widget.controller.sound.playCorrect();
     } else {
       _combo = 0;
+      HapticFeedback.heavyImpact();
       widget.controller.sound.playWrong();
       _shakeCtrl.forward(from: 0);
       // Queue for Mistake Review Loop at the end!
@@ -770,10 +780,10 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                         );
                       },
                       child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 260),
+                        duration: const Duration(milliseconds: 220),
                         transitionBuilder: (child, anim) => SlideTransition(
                           position: Tween<Offset>(
-                            begin: const Offset(0.12, 0),
+                            begin: const Offset(0.10, 0),
                             end: Offset.zero,
                           ).animate(CurvedAnimation(
                             parent: anim,
@@ -896,46 +906,72 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  Icon(
-                                    _lastWasCorrect
-                                        ? Icons.check_circle_rounded
-                                        : Icons.cancel_rounded,
-                                    color: _lastWasCorrect
-                                        ? AppTheme.primaryEmerald
-                                        : AppTheme.accentRose,
-                                    size: 26,
+                                  MLMascot(
+                                    mood: _lastWasCorrect
+                                        ? MascotMood.happy
+                                        : MascotMood.encouraging,
+                                    size: 46,
+                                    animate: false,
                                   ),
-                                  const SizedBox(width: 8),
+                                  const SizedBox(width: 10),
                                   Expanded(
-                                    child: Text(
-                                      _lastWasCorrect
-                                          ? (_inMistakeReview
-                                              ? 'Nailed that retry! (+5 XP)'
-                                              : _combo >= 3
-                                                  ? 'On fire! ${_combo}x Streak (+15 XP)'
-                                                  : 'Awesome! (+10 XP)')
-                                          : 'No worries — we will retry this at the end!',
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontSize: 16.5,
-                                        fontWeight: FontWeight.w900,
-                                        color: _lastWasCorrect
-                                            ? AppTheme.primaryEmerald
-                                            : AppTheme.accentRose,
-                                      ),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
+                                          children: [
+                                            Icon(
+                                              _lastWasCorrect
+                                                  ? Icons.check_circle_rounded
+                                                  : Icons.tips_and_updates_rounded,
+                                              color: _lastWasCorrect
+                                                  ? AppTheme.primaryEmerald
+                                                  : AppTheme.accentRose,
+                                              size: 20,
+                                            ),
+                                            const SizedBox(width: 6),
+                                            Expanded(
+                                              child: Text(
+                                                _lastWasCorrect
+                                                    ? (_inMistakeReview
+                                                        ? 'Nailed that retry! (+5 XP)'
+                                                        : _combo >= 3
+                                                            ? 'On fire! ${_combo}x Streak (+15 XP)'
+                                                            : 'Spot on! (+10 XP)')
+                                                    : 'Good try — we will retry this at the end!',
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: TextStyle(
+                                                  fontSize: 15.5,
+                                                  fontWeight: FontWeight.w900,
+                                                  color: _lastWasCorrect
+                                                      ? AppTheme.primaryEmerald
+                                                      : AppTheme.accentRose,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          _feedbackText,
+                                          maxLines: 3,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: theme.textTheme.bodyMedium
+                                              ?.copyWith(
+                                            height: 1.38,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 8),
-                              Text(
-                                _feedbackText,
-                                style: theme.textTheme.bodyMedium
-                                    ?.copyWith(height: 1.45),
-                              ),
-                              const SizedBox(height: 14),
+                              const SizedBox(height: 12),
                               TactileButton(
                                 expand: true,
                                 color: _lastWasCorrect
@@ -993,11 +1029,11 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
         Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const MLMascot(mood: MascotMood.idle, size: 64),
+            const MLMascot(mood: MascotMood.idle, size: 60),
             const SizedBox(width: 12),
             Expanded(
               child: Container(
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                 decoration: BoxDecoration(
                   color: theme.cardTheme.color,
                   borderRadius: BorderRadius.circular(20),
@@ -1009,8 +1045,8 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                 child: Text(
                   _friendlyMascotLine(card.kind),
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    height: 1.35,
+                    fontWeight: FontWeight.w800,
+                    height: 1.32,
                   ),
                 ),
               ),
@@ -1018,7 +1054,17 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
           ],
         ),
         const SizedBox(height: 14),
-        _MicroTeachCardView(card: card),
+        _MicroTeachCardView(
+          card: card,
+          expandMathAndCode: _showMathCode,
+          onToggleMathAndCode: card.hasMathOrCode
+              ? () {
+                  HapticFeedback.lightImpact();
+                  widget.controller.sound.playTap();
+                  setState(() => _showMathCode = !_showMathCode);
+                }
+              : null,
+        ),
       ],
     );
   }
@@ -1026,15 +1072,13 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
   String _friendlyMascotLine(LearnCardKind kind) {
     return switch (kind) {
       LearnCardKind.intuition =>
-        "New concept! Let's unpack ${widget.lesson.title} in plain English before we try a quick check.",
+        'Quick 10-second idea for ${widget.lesson.title}:',
       LearnCardKind.formula =>
-        'Here is the core math behind it — focus on what each piece means, then we will match it!',
+        'How it works in plain English (tap the chip if you want the math!):',
       LearnCardKind.code =>
-        "Here's how it looks in real Python. Spot the key function — you'll use it next!",
-      LearnCardKind.keyIdeas =>
-        'Keep these quick instincts in mind as we build your ML fluency.',
-      LearnCardKind.proTips =>
-        'Two quick pro-tips before you wrap up with the Final Mini-Quiz!',
+        'Where you use this in real life (Python is optional below!):',
+      LearnCardKind.keyIdeas => 'One quick mental shortcut to keep handy:',
+      LearnCardKind.proTips => 'Quick pro tip before the final check:',
     };
   }
 
@@ -1079,7 +1123,7 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
             ),
           ],
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -1091,7 +1135,7 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                   : _lastWasCorrect
                       ? MascotMood.happy
                       : MascotMood.encouraging,
-              size: 58,
+              size: 56,
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -1135,23 +1179,138 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
             ),
           ],
         ),
-        if (ex.latex != null && ex.latex!.trim().isNotEmpty) ...[
-          const SizedBox(height: 14),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: LatexView(latex: ex.latex!, fontSize: 16),
+        // Zero-penalty Hint chip + Optional collapsible "See the Math / Code" chip
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            if (!_checked)
+              ActionChip(
+                avatar: Icon(
+                  _showHint
+                      ? Icons.lightbulb_rounded
+                      : Icons.lightbulb_outline_rounded,
+                  size: 16,
+                  color: AppTheme.accentAmber,
+                ),
+                label: Text(
+                  _showHint ? 'Hide Hint' : 'Hint',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 12.5,
+                    color: AppTheme.accentAmber,
+                  ),
+                ),
+                backgroundColor: AppTheme.accentAmber.withValues(alpha: 0.14),
+                side: BorderSide(
+                  color: AppTheme.accentAmber.withValues(alpha: 0.45),
+                ),
+                onPressed: () {
+                  HapticFeedback.lightImpact();
+                  widget.controller.sound.playTap();
+                  setState(() => _showHint = !_showHint);
+                },
+              ),
+            if (ex.hasMathOrCode)
+              ActionChip(
+                avatar: Icon(
+                  _showMathCode
+                      ? Icons.expand_less_rounded
+                      : Icons.functions_rounded,
+                  size: 16,
+                  color: AppTheme.accentPurple,
+                ),
+                label: Text(
+                  _showMathCode ? 'Hide Math / Code' : 'See the Math / Code',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 12.5,
+                    color: AppTheme.accentPurple,
+                  ),
+                ),
+                backgroundColor: AppTheme.accentPurple.withValues(alpha: 0.14),
+                side: BorderSide(
+                  color: AppTheme.accentPurple.withValues(alpha: 0.45),
+                ),
+                onPressed: () {
+                  HapticFeedback.lightImpact();
+                  widget.controller.sound.playTap();
+                  setState(() => _showMathCode = !_showMathCode);
+                },
+              ),
+          ],
+        ),
+        AnimatedCrossFade(
+          duration: const Duration(milliseconds: 200),
+          crossFadeState: _showHint && !_checked
+              ? CrossFadeState.showSecond
+              : CrossFadeState.showFirst,
+          firstChild: const SizedBox.shrink(),
+          secondChild: Container(
+            width: double.infinity,
+            margin: const EdgeInsets.only(top: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+            decoration: BoxDecoration(
+              color: AppTheme.accentAmber.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                color: AppTheme.accentAmber.withValues(alpha: 0.45),
+              ),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(
+                  Icons.lightbulb_rounded,
+                  size: 18,
+                  color: AppTheme.accentAmber,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    ex.hint,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      height: 1.4,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
-        ],
-        if (ex.codeSnippet != null && ex.codeSnippet!.trim().isNotEmpty) ...[
-          const SizedBox(height: 14),
-          CodeBlockViewer(
-            title: 'Python Snippet',
-            code: ex.codeSnippet!,
+        ),
+        if (ex.hasMathOrCode)
+          AnimatedCrossFade(
+            duration: const Duration(milliseconds: 220),
+            crossFadeState: _showMathCode
+                ? CrossFadeState.showSecond
+                : CrossFadeState.showFirst,
+            firstChild: const SizedBox.shrink(),
+            secondChild: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (ex.latex != null && ex.latex!.trim().isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: LatexView(latex: ex.latex!, fontSize: 16),
+                    ),
+                  ),
+                ],
+                if (ex.codeSnippet != null &&
+                    ex.codeSnippet!.trim().isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  CodeBlockViewer(
+                    title: 'Python Snippet',
+                    code: ex.codeSnippet!,
+                  ),
+                ],
+              ],
+            ),
           ),
-        ],
-        const SizedBox(height: 18),
+        const SizedBox(height: 16),
         _buildMiniGameBody(theme, ex),
       ],
     );
@@ -1299,28 +1458,56 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
   Widget _buildFillInBlank(ThemeData theme, InteractiveExercise ex) {
     final chosenWord = _selectedOptionIdx != null
         ? ex.options[_selectedOptionIdx!]
-        : '_____';
-    final displayLine =
-        (ex.blankTemplate ?? '_____').replaceFirst('_____', '[ $chosenWord ]');
+        : '  _____  ';
+    final template = ex.blankTemplate ?? '_____';
+    final parts = template.split('_____');
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: const Color(0xFF0A0F1D),
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: const Color(0xFF253252), width: 1.5),
-          ),
-          child: Text(
-            displayLine,
-            style: const TextStyle(
-              fontFamily: 'monospace',
-              fontSize: 14.5,
-              height: 1.5,
-              color: Color(0xFF38BDF8),
-              fontWeight: FontWeight.w700,
+        Card(
+          color: AppTheme.accentSky.withValues(alpha: 0.08),
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Text.rich(
+              TextSpan(
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  height: 1.55,
+                ),
+                children: [
+                  TextSpan(text: parts.first),
+                  WidgetSpan(
+                    alignment: PlaceholderAlignment.middle,
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: _selectedOptionIdx != null
+                            ? AppTheme.accentSky.withValues(alpha: 0.22)
+                            : theme.dividerColor.withValues(alpha: 0.35),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: AppTheme.accentSky,
+                          width: 1.6,
+                        ),
+                      ),
+                      child: Text(
+                        chosenWord,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w900,
+                          color: AppTheme.accentSky,
+                          fontSize: 14.5,
+                        ),
+                      ),
+                    ),
+                  ),
+                  if (parts.length > 1) TextSpan(text: parts.sublist(1).join('')),
+                ],
+              ),
             ),
           ),
         ),
@@ -1337,17 +1524,16 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                     _checked && _selectedOptionIdx == i && i != ex.correctIndex,
                 disabled: _checked,
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
                 onTap: () {
                   widget.controller.sound.playTap();
                   setState(() => _selectedOptionIdx = i);
                 },
                 child: Text(
                   ex.options[i],
-                  style: const TextStyle(
-                    fontFamily: 'monospace',
+                  style: theme.textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w800,
-                    fontSize: 14,
+                    fontSize: 14.5,
                   ),
                 ),
               ),
@@ -1362,26 +1548,28 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Container(
-          constraints: const BoxConstraints(minHeight: 74),
+          constraints: const BoxConstraints(minHeight: 82),
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: const Color(0xFF0A0F1D),
-            borderRadius: BorderRadius.circular(18),
+            color: theme.cardTheme.color,
+            borderRadius: BorderRadius.circular(20),
             border: Border.all(
               color: _checked
                   ? (_lastWasCorrect
                       ? AppTheme.primaryEmerald
                       : AppTheme.accentRose)
-                  : AppTheme.accentSky.withValues(alpha: 0.5),
+                  : AppTheme.accentSky.withValues(alpha: 0.55),
               width: 2,
             ),
           ),
           child: _chosenTokenIndices.isEmpty
               ? Center(
                   child: Text(
-                    'Tap tokens below in order...',
-                    style: theme.textTheme.bodySmall
-                        ?.copyWith(color: const Color(0xFF94A3B8)),
+                    'Tap the concept tiles below in order...',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurface.withValues(alpha: 0.55),
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 )
               : Wrap(
@@ -1390,13 +1578,27 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                   children: [
                     for (var pos = 0; pos < _chosenTokenIndices.length; pos++)
                       ActionChip(
-                        backgroundColor: const Color(0xFF1E293B),
+                        avatar: CircleAvatar(
+                          radius: 10,
+                          backgroundColor: AppTheme.accentSky,
+                          child: Text(
+                            '${pos + 1}',
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w900,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                        backgroundColor:
+                            AppTheme.accentSky.withValues(alpha: 0.16),
+                        side: BorderSide(
+                          color: AppTheme.accentSky.withValues(alpha: 0.5),
+                        ),
                         label: Text(
                           ex.shuffledTokens[_chosenTokenIndices[pos]],
-                          style: const TextStyle(
-                            fontFamily: 'monospace',
+                          style: theme.textTheme.bodyMedium?.copyWith(
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFFE2E8F0),
                           ),
                         ),
                         onPressed: _checked
@@ -1421,17 +1623,16 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
                 child: TactileOptionCard(
                   disabled: _checked || _chosenTokenIndices.contains(i),
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
                   onTap: () {
                     widget.controller.sound.playTap();
                     setState(() => _chosenTokenIndices.add(i));
                   },
                   child: Text(
                     ex.shuffledTokens[i],
-                    style: const TextStyle(
-                      fontFamily: 'monospace',
+                    style: theme.textTheme.bodyMedium?.copyWith(
                       fontWeight: FontWeight.w800,
-                      fontSize: 13.5,
+                      fontSize: 14,
                     ),
                   ),
                 ),
@@ -1501,10 +1702,17 @@ class _GamifiedLessonScreenState extends State<GamifiedLessonScreen>
 }
 
 class _MicroTeachCardView extends StatelessWidget {
-  const _MicroTeachCardView({required this.card, this.compact = false});
+  const _MicroTeachCardView({
+    required this.card,
+    this.compact = false,
+    this.expandMathAndCode = false,
+    this.onToggleMathAndCode,
+  });
 
   final LearnCard card;
   final bool compact;
+  final bool expandMathAndCode;
+  final VoidCallback? onToggleMathAndCode;
 
   @override
   Widget build(BuildContext context) {
@@ -1520,7 +1728,7 @@ class _MicroTeachCardView extends StatelessWidget {
       LearnCardKind.intuition => Icons.lightbulb_rounded,
       LearnCardKind.keyIdeas => Icons.auto_awesome_rounded,
       LearnCardKind.formula => Icons.functions_rounded,
-      LearnCardKind.code => Icons.code_rounded,
+      LearnCardKind.code => Icons.rocket_launch_rounded,
       LearnCardKind.proTips => Icons.tips_and_updates_rounded,
     };
 
@@ -1555,7 +1763,10 @@ class _MicroTeachCardView extends StatelessWidget {
             const SizedBox(height: 10),
             Text(
               card.body,
-              style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
+              style: theme.textTheme.bodyLarge?.copyWith(
+                height: 1.45,
+                fontWeight: FontWeight.w600,
+              ),
             ),
             if (card.highlightText != null &&
                 card.highlightText!.trim().isNotEmpty) ...[
@@ -1583,14 +1794,46 @@ class _MicroTeachCardView extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       card.highlightText!,
-                      style: theme.textTheme.bodySmall?.copyWith(height: 1.45),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        height: 1.45,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ],
                 ),
               ),
             ],
-            if (card.latex != null && card.latex!.trim().isNotEmpty) ...[
-              const SizedBox(height: 14),
+            // Heavy LaTeX / Python code tucked behind optional collapsible chip
+            // in the main lesson flow (always expanded in Cheat Sheet!).
+            if (card.hasMathOrCode && !compact) ...[
+              const SizedBox(height: 12),
+              ActionChip(
+                avatar: Icon(
+                  expandMathAndCode
+                      ? Icons.expand_less_rounded
+                      : Icons.code_rounded,
+                  size: 16,
+                  color: accent,
+                ),
+                label: Text(
+                  expandMathAndCode
+                      ? 'Hide Math / Code'
+                      : 'See the Math / Code',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 12.5,
+                    color: accent,
+                  ),
+                ),
+                backgroundColor: accent.withValues(alpha: 0.13),
+                side: BorderSide(color: accent.withValues(alpha: 0.42)),
+                onPressed: onToggleMathAndCode,
+              ),
+            ],
+            if (expandMathAndCode &&
+                card.latex != null &&
+                card.latex!.trim().isNotEmpty) ...[
+              const SizedBox(height: 12),
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(14),
@@ -1606,7 +1849,8 @@ class _MicroTeachCardView extends StatelessWidget {
                 ),
               ),
             ],
-            if (card.codeSnippet != null &&
+            if (expandMathAndCode &&
+                card.codeSnippet != null &&
                 card.codeSnippet!.trim().isNotEmpty) ...[
               const SizedBox(height: 12),
               CodeBlockViewer(
@@ -1615,9 +1859,10 @@ class _MicroTeachCardView extends StatelessWidget {
                 expectedOutput: card.codeOutput,
               ),
             ],
-            if (card.bullets.isNotEmpty) ...[
+            if ((compact || expandMathAndCode || !card.hasMathOrCode) &&
+                card.bullets.isNotEmpty) ...[
               const SizedBox(height: 12),
-              for (final b in card.bullets.take(3))
+              for (final b in card.bullets.take(2))
                 Padding(
                   padding: const EdgeInsets.only(bottom: 6),
                   child: Row(
@@ -1629,7 +1874,7 @@ class _MicroTeachCardView extends StatelessWidget {
                         child: Text(
                           b,
                           style: theme.textTheme.bodySmall
-                              ?.copyWith(height: 1.45),
+                              ?.copyWith(height: 1.42),
                         ),
                       ),
                     ],

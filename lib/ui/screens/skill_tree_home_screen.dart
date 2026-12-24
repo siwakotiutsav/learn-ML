@@ -53,20 +53,12 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
       _unitHeaderKeys[i] = GlobalKey();
     }
 
-    // Smoothly scroll to the last active module if > 1
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final lastMod = widget.controller.lastActiveModuleNumber;
-      if (lastMod > 1) {
-        final ctx = _unitHeaderKeys[lastMod]?.currentContext;
-        if (ctx != null) {
-          Scrollable.ensureVisible(
-            ctx,
-            duration: const Duration(milliseconds: 450),
-            curve: Curves.easeOutCubic,
-          );
-        }
-      }
-    });
+    // Open straight to the user's active unit so 1-tap learning needs zero scrolling
+    final activeMod = widget.controller.mostRecentActiveSession?.moduleNumber ??
+        widget.controller.lastActiveModuleNumber;
+    if (activeMod > 1 && activeMod <= 13) {
+      _selectedModuleFilter = activeMod;
+    }
   }
 
   @override
@@ -305,12 +297,19 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
         : allModules
             .where((m) => m.moduleNumber == _selectedModuleFilter)
             .toList();
-    final activeSlug = dash.nextBestLesson?.slug;
     final resumeSession = widget.controller.mostRecentActiveSession;
+    final activeSlug = resumeSession?.lessonId ?? dash.nextBestLesson?.slug;
+    final targetLessonSlug =
+        resumeSession?.lessonId ?? dash.nextBestLesson?.slug;
+    final targetLessonTitle =
+        resumeSession?.lessonTitle ?? dash.nextBestLesson?.title ?? 'ML Mastery';
+    final targetModuleNumber = resumeSession?.moduleNumber ??
+        dash.nextBestLesson?.moduleNumber ??
+        widget.controller.lastActiveModuleNumber;
 
     return CustomScrollView(
       slivers: [
-        // Top Hub: Continue Banner + Quick Pills + Unit Jump Chips
+        // Top Hub: Prominent 1-Tap "Continue where you left off" Card + Quick Pills
         SliverToBoxAdapter(
           child: Center(
             child: ConstrainedBox(
@@ -320,122 +319,28 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // Compact "Continue where you left off" banner when an unfinished lesson exists!
-                    if (resumeSession != null) ...[
-                      _ContinueWhereYouLeftOffBanner(
-                        session: resumeSession,
-                        onResume: () {
-                          widget.controller.sound.playTap();
-                          widget.onPlayLesson(resumeSession.lessonId);
-                        },
-                      ),
-                      const SizedBox(height: 12),
-                    ],
-
-                    // Warm Game-Map Hero Card
-                    Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(18),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Row(
-                              children: [
-                                const MLMascot(mood: MascotMood.idle, size: 68),
-                                const SizedBox(width: 14),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        'ML Mastery Path',
-                                        style: theme.textTheme.titleLarge
-                                            ?.copyWith(
-                                          fontWeight: FontWeight.w900,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 3),
-                                      Text(
-                                        'Learn ML like a new language • 13 Units • ${dash.totalLessons} Lessons • No Lives Limit',
-                                        style: theme.textTheme.bodySmall,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 14),
-                            Wrap(
-                              spacing: 10,
-                              runSpacing: 10,
-                              children: [
-                                if (dash.nextBestLesson != null)
-                                  TactileButton(
-                                    height: 44,
-                                    color: AppTheme.primaryEmerald,
-                                    shadowColor: AppTheme.primaryEmeraldShadow,
-                                    onPressed: () {
-                                      widget.controller.sound.playTap();
-                                      widget.onPlayLesson(
-                                        dash.nextBestLesson!.slug,
-                                      );
-                                    },
-                                    child: const Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Icon(Icons.play_arrow_rounded, size: 20),
-                                        SizedBox(width: 4),
-                                        Text('Continue Path'),
-                                      ],
-                                    ),
-                                  ),
-                                if (dash.weakestTopicDrill != null)
-                                  TactileButton(
-                                    height: 44,
-                                    color: AppTheme.accentPurple,
-                                    onPressed: () {
-                                      widget.controller.sound.playTap();
-                                      widget.onPlayLesson(
-                                        dash.weakestTopicDrill!.slug,
-                                      );
-                                    },
-                                    child: const Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Icon(Icons.fitness_center_rounded,
-                                            size: 18),
-                                        SizedBox(width: 6),
-                                        Text('Practice Weak Concepts'),
-                                      ],
-                                    ),
-                                  ),
-                                TactileButton(
-                                  height: 44,
-                                  color: AppTheme.accentSky,
-                                  onPressed: () {
-                                    widget.controller.sound.playTap();
-                                    widget.onOpenReview();
-                                  },
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      const Icon(Icons.psychology_alt_rounded,
-                                          size: 18),
-                                      const SizedBox(width: 5),
-                                      Text(
-                                        dash.dueCards.isEmpty
-                                            ? 'SM-2 Deck'
-                                            : 'Review (${dash.dueCards.length})',
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
+                    // Prominent 1-tap "Continue where you left off" card (always visible!)
+                    _OneTapResumeLearnCard(
+                      session: resumeSession,
+                      lessonTitle: targetLessonTitle,
+                      moduleNumber: targetModuleNumber,
+                      onStartOrResume: targetLessonSlug == null
+                          ? null
+                          : () {
+                              widget.controller.sound.playTap();
+                              widget.onPlayLesson(targetLessonSlug);
+                            },
+                      onWeakestDrill: dash.weakestTopicDrill == null
+                          ? null
+                          : () {
+                              widget.controller.sound.playTap();
+                              widget.onPlayLesson(dash.weakestTopicDrill!.slug);
+                            },
+                      onOpenReview: () {
+                        widget.controller.sound.playTap();
+                        widget.onOpenReview();
+                      },
+                      dueCount: dash.dueCards.length,
                     ),
                     const SizedBox(height: 12),
 
@@ -605,69 +510,155 @@ class _SkillTreeHomeScreenState extends State<SkillTreeHomeScreen>
   }
 }
 
-class _ContinueWhereYouLeftOffBanner extends StatelessWidget {
-  const _ContinueWhereYouLeftOffBanner({
+class _OneTapResumeLearnCard extends StatelessWidget {
+  const _OneTapResumeLearnCard({
     required this.session,
-    required this.onResume,
+    required this.lessonTitle,
+    required this.moduleNumber,
+    required this.onStartOrResume,
+    required this.onWeakestDrill,
+    required this.onOpenReview,
+    required this.dueCount,
   });
 
-  final ActiveLessonSession session;
-  final VoidCallback onResume;
+  final ActiveLessonSession? session;
+  final String lessonTitle;
+  final int moduleNumber;
+  final VoidCallback? onStartOrResume;
+  final VoidCallback? onWeakestDrill;
+  final VoidCallback onOpenReview;
+  final int dueCount;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final stepNum = (session.currentIndex + 1).clamp(1, session.totalSteps);
+    final isResuming = session != null;
+    final stepNum = isResuming
+        ? (session!.currentIndex + 1).clamp(1, session!.totalSteps)
+        : 1;
+
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: AppTheme.primaryEmerald.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(22),
+        color: theme.cardTheme.color,
+        borderRadius: BorderRadius.circular(24),
         border: Border.all(
           color: AppTheme.primaryEmerald.withValues(alpha: 0.55),
           width: 2,
         ),
+        boxShadow: [
+          BoxShadow(
+            color: AppTheme.primaryEmerald.withValues(alpha: 0.12),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const MLMascot(mood: MascotMood.happy, size: 52, animate: false),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          Row(
+            children: [
+              MLMascot(
+                mood: isResuming ? MascotMood.happy : MascotMood.idle,
+                size: 62,
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'CONTINUE WHERE YOU LEFT OFF',
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 0.8,
+                        color: AppTheme.primaryEmerald,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      lessonTitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleLarge
+                          ?.copyWith(fontWeight: FontWeight.w900),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      isResuming
+                          ? 'Unit $moduleNumber • Step $stepNum of ${session!.totalSteps} • +${session!.sessionXp} XP'
+                          : 'Unit $moduleNumber • ~2 min burst • 9 bite-sized steps',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          TactileButton(
+            expand: true,
+            height: 50,
+            color: AppTheme.primaryEmerald,
+            shadowColor: AppTheme.primaryEmeraldShadow,
+            onPressed: onStartOrResume,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                const Text(
-                  'CONTINUE WHERE YOU LEFT OFF',
-                  style: TextStyle(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 0.8,
-                    color: AppTheme.primaryEmerald,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  session.lessonTitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.titleMedium
-                      ?.copyWith(fontWeight: FontWeight.w900),
-                ),
-                Text(
-                  'Unit ${session.moduleNumber} • Step $stepNum of ${session.totalSteps} • +${session.sessionXp} XP',
-                  style: theme.textTheme.bodySmall,
-                ),
+                const Icon(Icons.play_arrow_rounded, size: 22),
+                const SizedBox(width: 6),
+                Text(isResuming ? 'RESUME LESSON' : 'CONTINUE WHERE YOU LEFT OFF'),
               ],
             ),
           ),
-          const SizedBox(width: 10),
-          TactileButton(
-            height: 42,
-            color: AppTheme.primaryEmerald,
-            shadowColor: AppTheme.primaryEmeraldShadow,
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            onPressed: onResume,
-            child: const Text('RESUME', style: TextStyle(fontSize: 13)),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              if (onWeakestDrill != null)
+                ActionChip(
+                  avatar: const Icon(
+                    Icons.fitness_center_rounded,
+                    size: 16,
+                    color: AppTheme.accentPurple,
+                  ),
+                  label: const Text(
+                    'Practice Weak Concepts',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 12.5,
+                    ),
+                  ),
+                  backgroundColor:
+                      AppTheme.accentPurple.withValues(alpha: 0.14),
+                  side: BorderSide(
+                    color: AppTheme.accentPurple.withValues(alpha: 0.4),
+                  ),
+                  onPressed: onWeakestDrill,
+                ),
+              ActionChip(
+                avatar: const Icon(
+                  Icons.psychology_alt_rounded,
+                  size: 16,
+                  color: AppTheme.accentSky,
+                ),
+                label: Text(
+                  dueCount == 0 ? 'SM-2 Review' : 'SM-2 Review ($dueCount)',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 12.5,
+                  ),
+                ),
+                backgroundColor: AppTheme.accentSky.withValues(alpha: 0.14),
+                side: BorderSide(
+                  color: AppTheme.accentSky.withValues(alpha: 0.4),
+                ),
+                onPressed: onOpenReview,
+              ),
+            ],
           ),
         ],
       ),
