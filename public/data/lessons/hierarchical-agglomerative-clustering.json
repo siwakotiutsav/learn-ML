@@ -1,0 +1,178 @@
+{
+  "id": "hierarchical-agglomerative-clustering",
+  "moduleNumber": 8,
+  "moduleId": "unsupervised-learning",
+  "moduleTitle": "Unsupervised Learning",
+  "title": "Hierarchical & Agglomerative Clustering",
+  "subtitle": "Deep offline guide to Hierarchical & Agglomerative Clustering inside Module 8: Unsupervised Learning.",
+  "domain": "Unsupervised Learning",
+  "analogyTitle": "Stretching Space",
+  "analogySummary": "Treat Hierarchical & Agglomerative Clustering as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate.",
+  "durationSeconds": 56,
+  "sandboxKind": "linear-geometry",
+  "videoUrl": "videos/hierarchical-agglomerative-clustering.mp4",
+  "audioUrl": "audio/hierarchical-agglomerative-clustering.wav",
+  "coreEquation": {
+    "label": "Gaussian Mixture Log-Likelihood",
+    "latex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+    "caption": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM)."
+  },
+  "captions": [
+    {
+      "id": "hierarchical-agglomerative-clustering-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Hierarchical Clustering is an unsupervised learning technique that groups data into a hierarchy of clusters based on similarity.",
+      "highlights": [
+        "Hierarchical",
+        "Clustering",
+        "cluster"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "hierarchical-agglomerative-clustering-c2",
+      "startTime": 11,
+      "endTime": 23,
+      "text": "Treat Hierarchical & Agglomerative Clustering as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Hierarchical",
+        "Agglomerative",
+        "Clustering"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
+    },
+    {
+      "id": "hierarchical-agglomerative-clustering-c3",
+      "startTime": 23,
+      "endTime": 34,
+      "text": "Mastering Hierarchical & Agglomerative Clustering directly improves model reliability, debugging speed, and real-world generalization across unsupervised learning workflows.",
+      "highlights": [
+        "Hierarchical",
+        "Agglomerative",
+        "Clustering"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "hierarchical-agglomerative-clustering-c4",
+      "startTime": 34,
+      "endTime": 45,
+      "text": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM). Dendrogram: A dendrogram is like a family tree for clusters.",
+      "highlights": [
+        "margin",
+        "cluster"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
+    },
+    {
+      "id": "hierarchical-agglomerative-clustering-c5",
+      "startTime": 45,
+      "endTime": 56,
+      "text": "Use Hierarchical & Agglomerative Clustering when when your unsupervised learning pipeline needs a structured, reproducible approach to Hierarchical & Agglomerative.",
+      "highlights": [
+        "Hierarchical",
+        "Agglomerative",
+        "Clustering"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Hierarchical & Agglomerative Clustering — Vector Alignment & Projection Sandbox",
+    "objective": "Rotate the input vector angle and scale principal stretch to see dot-product alignment and low-dimensional projection respond live.",
+    "interactionHint": "Slide vector angle θ and axis scale.",
+    "keyInsight": "Dot products measure directional agreement; projections preserve maximum variance along principal axes."
+  },
+  "flashcards": [
+    {
+      "id": "hierarchical-agglomerative-clustering-fc-1",
+      "lessonId": "hierarchical-agglomerative-clustering",
+      "frontQuestion": "What is the core purpose of Hierarchical & Agglomerative Clustering in Unsupervised Learning?",
+      "promptHint": "Picture stretching space as you reason through Hierarchical & Agglomerative Clustering.",
+      "backTakeaway": "Hierarchical Clustering is an unsupervised learning technique that groups data into a hierarchy of clusters based on similarity.",
+      "analogyCue": "Treat Hierarchical & Agglomerative Clustering as a composable building block in the ML pipeline: inspect its inputs.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "hierarchical-agglomerative-clustering-fc-2",
+      "lessonId": "hierarchical-agglomerative-clustering",
+      "frontQuestion": "Key formula associated with Hierarchical & Agglomerative Clustering (Gaussian Mixture Log-Likelihood)",
+      "promptHint": "Picture stretching space as you reason through Hierarchical & Agglomerative Clustering.",
+      "backTakeaway": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM).",
+      "analogyCue": "Treat Hierarchical & Agglomerative Clustering as a composable building block in the ML pipeline: inspect its inputs.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "hierarchical-agglomerative-clustering-fc-3",
+      "lessonId": "hierarchical-agglomerative-clustering",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Hierarchical & Agglomerative Clustering?",
+      "promptHint": "Picture stretching space as you reason through Hierarchical & Agglomerative Clustering.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Hierarchical & Agglomerative Clustering as a composable building block in the ML pipeline: inspect its inputs.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "valley-slope"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "hierarchical-agglomerative-clustering-q-1",
+      "lessonId": "hierarchical-agglomerative-clustering",
+      "scenario": "In a real unsupervised learning setting involving Hierarchical & Agglomerative Clustering, consider how the geometry behaves.",
+      "question": "Within Unsupervised Learning, what is the primary objective of Hierarchical & Agglomerative Clustering?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Hierarchical & Agglomerative Clustering systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hierarchical & Agglomerative Clustering strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 23,
+      "replayLabel": "Hierarchical & Agglomerative Clustering Intuition (0:11 – 0:23)"
+    },
+    {
+      "id": "hierarchical-agglomerative-clustering-q-2",
+      "lessonId": "hierarchical-agglomerative-clustering",
+      "scenario": "In a real unsupervised learning setting involving Hierarchical & Agglomerative Clustering, consider how the geometry behaves.",
+      "question": "When integrating Hierarchical & Agglomerative Clustering into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 23,
+      "replayEnd": 34,
+      "replayLabel": "Hierarchical & Agglomerative Clustering Intuition (0:23 – 0:34)"
+    },
+    {
+      "id": "hierarchical-agglomerative-clustering-q-3",
+      "lessonId": "hierarchical-agglomerative-clustering",
+      "scenario": "In a real unsupervised learning setting involving Hierarchical & Agglomerative Clustering, consider how the geometry behaves.",
+      "question": "In the core equation for Gaussian Mixture Log-Likelihood, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "replayStart": 34,
+      "replayEnd": 45,
+      "replayLabel": "Hierarchical & Agglomerative Clustering Intuition (0:34 – 0:45)"
+    }
+  ],
+  "order": 127
+}

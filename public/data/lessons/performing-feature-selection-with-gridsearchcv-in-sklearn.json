@@ -1,0 +1,178 @@
+{
+  "id": "performing-feature-selection-with-gridsearchcv-in-sklearn",
+  "moduleNumber": 7,
+  "moduleId": "model-evaluation-optimization",
+  "moduleTitle": "Model Evaluation & Optimization",
+  "title": "Performing Feature Selection with gridsearchcv",
+  "subtitle": "Deep offline guide to Performing Feature Selection with gridsearchcv in Sklearn inside Module 7: Model Evaluation & Optimization.",
+  "domain": "Model Evaluation & Optimization",
+  "analogyTitle": "Balancing the Scales",
+  "analogySummary": "Treat Performing Feature Selection with gridsearchcv in Sklearn as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+  "durationSeconds": 57,
+  "sandboxKind": "data-scaling",
+  "videoUrl": "videos/performing-feature-selection-with-gridsearchcv-in-sklearn.mp4",
+  "audioUrl": "audio/performing-feature-selection-with-gridsearchcv-in-sklearn.wav",
+  "coreEquation": {
+    "label": "F1-Score & Bias-Variance Decomposition",
+    "latex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+    "caption": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise."
+  },
+  "captions": [
+    {
+      "id": "performing-feature-selection-with-gridsearchcv-in-sklearn-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Feature selection is a crucial step in machine learning, as it helps to identify the most relevant features in a dataset that contribute to the model's performance.",
+      "highlights": [
+        "Feature",
+        "Selection"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "performing-feature-selection-with-gridsearchcv-in-sklearn-c2",
+      "startTime": 11,
+      "endTime": 24,
+      "text": "Treat Performing Feature Selection with gridsearchcv in Sklearn as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Performing",
+        "Feature",
+        "Selection"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2"
+    },
+    {
+      "id": "performing-feature-selection-with-gridsearchcv-in-sklearn-c3",
+      "startTime": 24,
+      "endTime": 35,
+      "text": "Mastering Performing Feature Selection with gridsearchcv in Sklearn directly improves model reliability, debugging speed, and real-world generalization across model evaluation & optimization workflows.",
+      "highlights": [
+        "Performing",
+        "Feature",
+        "Selection"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "performing-feature-selection-with-gridsearchcv-in-sklearn-c4",
+      "startTime": 35,
+      "endTime": 46,
+      "text": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise.",
+      "highlights": [
+        "variance",
+        "bias",
+        "noise"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2"
+    },
+    {
+      "id": "performing-feature-selection-with-gridsearchcv-in-sklearn-c5",
+      "startTime": 46,
+      "endTime": 57,
+      "text": "Use Performing Feature Selection with gridsearchcv when when your model evaluation & optimization pipeline needs a structured, reproducible approach to Performing Feature.",
+      "highlights": [
+        "Performing",
+        "Feature",
+        "Selection"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Performing Feature Selection with gridsearchcv — Feature Scaling & Outlier Leverage Lab",
+    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier magnitude and scaling strength.",
+    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+  },
+  "flashcards": [
+    {
+      "id": "performing-feature-selection-with-gridsearchcv-in-sklearn-fc-1",
+      "lessonId": "performing-feature-selection-with-gridsearchcv-in-sklearn",
+      "frontQuestion": "What is the core purpose of Performing Feature Selection with gridsearchcv in Sklearn in Model Evaluation & Optimization?",
+      "promptHint": "Picture balancing the scales as you reason through Performing Feature Selection with gridsearchcv.",
+      "backTakeaway": "Feature selection is a crucial step in machine learning, as it helps to identify the most relevant features in a dataset that contribute to the model's performance.",
+      "analogyCue": "Treat Performing Feature Selection with gridsearchcv in Sklearn as a composable building block in the ML pipeline.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "performing-feature-selection-with-gridsearchcv-in-sklearn-fc-2",
+      "lessonId": "performing-feature-selection-with-gridsearchcv-in-sklearn",
+      "frontQuestion": "Key formula associated with Performing Feature Selection with gridsearchcv in Sklearn (F1-Score & Bias-Variance Decomposition)",
+      "promptHint": "Picture balancing the scales as you reason through Performing Feature Selection with gridsearchcv.",
+      "backTakeaway": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise.",
+      "analogyCue": "Treat Performing Feature Selection with gridsearchcv in Sklearn as a composable building block in the ML pipeline.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "performing-feature-selection-with-gridsearchcv-in-sklearn-fc-3",
+      "lessonId": "performing-feature-selection-with-gridsearchcv-in-sklearn",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Performing Feature Selection with gridsearchcv in Sklearn?",
+      "promptHint": "Picture balancing the scales as you reason through Performing Feature Selection with gridsearchcv.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Performing Feature Selection with gridsearchcv in Sklearn as a composable building block in the ML pipeline.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "step-size-bounce"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "performing-feature-selection-with-gridsearchcv-in-sklearn-q-1",
+      "lessonId": "performing-feature-selection-with-gridsearchcv-in-sklearn",
+      "scenario": "In a real model evaluation & optimization setting involving Performing Feature Selection with gridsearchcv, consider how the geometry behaves.",
+      "question": "Within Model Evaluation & Optimization, what is the primary objective of Performing Feature Selection with gridsearchcv in Sklearn?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Performing Feature Selection with gridsearchcv in Sklearn systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Performing Feature Selection with gridsearchcv in Sklearn strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 24,
+      "replayLabel": "Performing Feature Selection with gridsearchcv Intuition (0:11 – 0:24)"
+    },
+    {
+      "id": "performing-feature-selection-with-gridsearchcv-in-sklearn-q-2",
+      "lessonId": "performing-feature-selection-with-gridsearchcv-in-sklearn",
+      "scenario": "In a real model evaluation & optimization setting involving Performing Feature Selection with gridsearchcv, consider how the geometry behaves.",
+      "question": "When integrating Performing Feature Selection with gridsearchcv in Sklearn into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 24,
+      "replayEnd": 35,
+      "replayLabel": "Performing Feature Selection with gridsearchcv Intuition (0:24 – 0:35)"
+    },
+    {
+      "id": "performing-feature-selection-with-gridsearchcv-in-sklearn-q-3",
+      "lessonId": "performing-feature-selection-with-gridsearchcv-in-sklearn",
+      "scenario": "In a real model evaluation & optimization setting involving Performing Feature Selection with gridsearchcv, consider how the geometry behaves.",
+      "question": "In the core equation for F1-Score & Bias-Variance Decomposition, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "replayStart": 35,
+      "replayEnd": 46,
+      "replayLabel": "Performing Feature Selection with gridsearchcv Intuition (0:35 – 0:46)"
+    }
+  ],
+  "order": 109
+}

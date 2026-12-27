@@ -1,0 +1,173 @@
+{
+  "id": "basic-probability",
+  "moduleNumber": 3,
+  "moduleId": "mathematics-for-ml",
+  "moduleTitle": "Mathematics for ML",
+  "title": "Basic Probability",
+  "subtitle": "Deep offline guide to Basic Probability inside Module 3: Mathematics for ML.",
+  "domain": "Mathematics for ML",
+  "analogyTitle": "Shifting Belief Curves",
+  "analogySummary": "Treat Basic Probability as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact.",
+  "durationSeconds": 65,
+  "sandboxKind": "probability-bayes",
+  "videoUrl": "videos/basic-probability.mp4",
+  "audioUrl": "audio/basic-probability.wav",
+  "coreEquation": {
+    "label": "Bayes' Theorem & Gradient Step",
+    "latex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+    "caption": "Probabilistic inference updates beliefs via Bayes' rule; continuous optimization follows the negative gradient."
+  },
+  "captions": [
+    {
+      "id": "basic-probability-c1",
+      "startTime": 0,
+      "endTime": 17,
+      "text": "Probability is a number between 0 and 1 that measures how likely an event is to happen. A probability of 0 means the event is impossible, 1 means it is certain, and values in between show how likely it is.",
+      "highlights": [
+        "Probability"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "basic-probability-c2",
+      "startTime": 17,
+      "endTime": 28,
+      "text": "Treat Basic Probability as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Basic",
+        "Probability"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)"
+    },
+    {
+      "id": "basic-probability-c3",
+      "startTime": 28,
+      "endTime": 39,
+      "text": "Mastering Basic Probability directly improves model reliability, debugging speed, and real-world generalization across mathematics for ml workflows.",
+      "highlights": [
+        "Basic",
+        "Probability"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "basic-probability-c4",
+      "startTime": 39,
+      "endTime": 54,
+      "text": "Probabilistic inference updates beliefs via Bayes' rule; continuous optimization follows the negative gradient. Examples of Probability: What are the chances of the following events when we pick a random number from 1 to 10 ?",
+      "highlights": [
+        "Probability",
+        "gradient"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)"
+    },
+    {
+      "id": "basic-probability-c5",
+      "startTime": 54,
+      "endTime": 65,
+      "text": "Use Basic Probability when when your mathematics for ml pipeline needs a structured, reproducible approach to Basic Probability.",
+      "highlights": [
+        "Basic",
+        "Probability"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Basic Probability — Prior, Evidence & Posterior Sandbox",
+    "objective": "Adjust prior belief and evidence strength to watch the probability distribution shift smoothly into an updated posterior.",
+    "interactionHint": "Slide prior belief and observation strength.",
+    "keyInsight": "New evidence continuously pulls prior belief toward the likelihood; strong data overcomes weak priors."
+  },
+  "flashcards": [
+    {
+      "id": "basic-probability-fc-1",
+      "lessonId": "basic-probability",
+      "frontQuestion": "What is the core purpose of Basic Probability in Mathematics for ML?",
+      "promptHint": "Picture shifting belief curves as you reason through Basic Probability.",
+      "backTakeaway": "Probability is a number between 0 and 1 that measures how likely an event is to happen. A probability of 0 means the event is impossible, 1 means it is certain, and values in between show how likely it is.",
+      "analogyCue": "Treat Basic Probability as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+      "diagramType": "archery-quadrant"
+    },
+    {
+      "id": "basic-probability-fc-2",
+      "lessonId": "basic-probability",
+      "frontQuestion": "Key formula associated with Basic Probability (Bayes' Theorem & Gradient Step)",
+      "promptHint": "Picture shifting belief curves as you reason through Basic Probability.",
+      "backTakeaway": "Probabilistic inference updates beliefs via Bayes' rule; continuous optimization follows the negative gradient.",
+      "analogyCue": "Treat Basic Probability as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+      "diagramType": "archery-quadrant"
+    },
+    {
+      "id": "basic-probability-fc-3",
+      "lessonId": "basic-probability",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Basic Probability?",
+      "promptHint": "Picture shifting belief curves as you reason through Basic Probability.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Basic Probability as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+      "diagramType": "archery-quadrant"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "basic-probability-q-1",
+      "lessonId": "basic-probability",
+      "scenario": "In a real mathematics for ml setting involving Basic Probability, consider how the geometry behaves.",
+      "question": "Within Mathematics for ML, what is the primary objective of Basic Probability?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Basic Probability systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Basic Probability strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 17,
+      "replayEnd": 28,
+      "replayLabel": "Basic Probability Intuition (0:17 – 0:28)"
+    },
+    {
+      "id": "basic-probability-q-2",
+      "lessonId": "basic-probability",
+      "scenario": "In a real mathematics for ml setting involving Basic Probability, consider how the geometry behaves.",
+      "question": "When integrating Basic Probability into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 28,
+      "replayEnd": 39,
+      "replayLabel": "Basic Probability Intuition (0:28 – 0:39)"
+    },
+    {
+      "id": "basic-probability-q-3",
+      "lessonId": "basic-probability",
+      "scenario": "In a real mathematics for ml setting involving Basic Probability, consider how the geometry behaves.",
+      "question": "In the core equation for Bayes' Theorem & Gradient Step, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+      "replayStart": 39,
+      "replayEnd": 54,
+      "replayLabel": "Basic Probability Intuition (0:39 – 0:54)"
+    }
+  ],
+  "order": 24
+}

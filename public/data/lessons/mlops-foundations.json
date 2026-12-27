@@ -1,0 +1,174 @@
+{
+  "id": "mlops-foundations",
+  "moduleNumber": 12,
+  "moduleId": "deployment-mlops",
+  "moduleTitle": "Deployment & MLOps",
+  "title": "MLOps Foundations",
+  "subtitle": "Deep offline guide to MLOps Foundations inside Module 12: Deployment & MLOps.",
+  "domain": "Deployment & MLOps",
+  "analogyTitle": "The Living Pipeline",
+  "analogySummary": "Treat MLOps Foundations as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact.",
+  "durationSeconds": 61,
+  "sandboxKind": "ml-systems",
+  "videoUrl": "videos/mlops-foundations.mp4",
+  "audioUrl": "audio/mlops-foundations.wav",
+  "coreEquation": {
+    "label": "Population Stability Index (Data Drift)",
+    "latex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+    "caption": "Quantifies feature distribution drift between training and live production traffic (PSI > 0.25 signals significant shift)."
+  },
+  "captions": [
+    {
+      "id": "mlops-foundations-c1",
+      "startTime": 0,
+      "endTime": 13,
+      "text": "MLOps is a set of practices that combines machine learning, software engineering, and DevOps to manage the entire lifecycle of ML models—from development and training to deployment and monitoring in production.",
+      "highlights": [
+        "MLOps"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "mlops-foundations-c2",
+      "startTime": 13,
+      "endTime": 24,
+      "text": "Treat MLOps Foundations as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "MLOps",
+        "Foundations"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)"
+    },
+    {
+      "id": "mlops-foundations-c3",
+      "startTime": 24,
+      "endTime": 35,
+      "text": "Mastering MLOps Foundations directly improves model reliability, debugging speed, and real-world generalization across deployment & mlops workflows.",
+      "highlights": [
+        "MLOps",
+        "Foundations"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "mlops-foundations-c4",
+      "startTime": 35,
+      "endTime": 50,
+      "text": "Quantifies feature distribution drift between training and live production traffic (PSI > 0.25 signals significant shift). Why is MLOps Important: Imagine you build a model to predict house prices and it works well on your computer.",
+      "highlights": [
+        "MLOps",
+        "drift",
+        "feature"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)"
+    },
+    {
+      "id": "mlops-foundations-c5",
+      "startTime": 50,
+      "endTime": 61,
+      "text": "Use MLOps Foundations when when your deployment & mlops pipeline needs a structured, reproducible approach to MLOps Foundations.",
+      "highlights": [
+        "MLOps",
+        "Foundations"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "MLOps Foundations — Data Drift & System Stability Lab",
+    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "interactionHint": "Slide distribution shift and refresh rate.",
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+  },
+  "flashcards": [
+    {
+      "id": "mlops-foundations-fc-1",
+      "lessonId": "mlops-foundations",
+      "frontQuestion": "What is the core purpose of MLOps Foundations in Deployment & MLOps?",
+      "promptHint": "Picture the living pipeline as you reason through MLOps Foundations.",
+      "backTakeaway": "MLOps is a set of practices that combines machine learning, software engineering, and DevOps to manage the entire lifecycle of ML models—from development and training to deployment and monitoring in production.",
+      "analogyCue": "Treat MLOps Foundations as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "mlops-foundations-fc-2",
+      "lessonId": "mlops-foundations",
+      "frontQuestion": "Key formula associated with MLOps Foundations (Population Stability Index (Data Drift))",
+      "promptHint": "Picture the living pipeline as you reason through MLOps Foundations.",
+      "backTakeaway": "Quantifies feature distribution drift between training and live production traffic (PSI > 0.25 signals significant shift).",
+      "analogyCue": "Treat MLOps Foundations as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "mlops-foundations-fc-3",
+      "lessonId": "mlops-foundations",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying MLOps Foundations?",
+      "promptHint": "Picture the living pipeline as you reason through MLOps Foundations.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat MLOps Foundations as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "mlops-foundations-q-1",
+      "lessonId": "mlops-foundations",
+      "scenario": "In a real deployment & mlops setting involving MLOps Foundations, consider how the geometry behaves.",
+      "question": "Within Deployment & MLOps, what is the primary objective of MLOps Foundations?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply MLOps Foundations systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "MLOps Foundations strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 13,
+      "replayEnd": 24,
+      "replayLabel": "MLOps Foundations Intuition (0:13 – 0:24)"
+    },
+    {
+      "id": "mlops-foundations-q-2",
+      "lessonId": "mlops-foundations",
+      "scenario": "In a real deployment & mlops setting involving MLOps Foundations, consider how the geometry behaves.",
+      "question": "When integrating MLOps Foundations into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 24,
+      "replayEnd": 35,
+      "replayLabel": "MLOps Foundations Intuition (0:24 – 0:35)"
+    },
+    {
+      "id": "mlops-foundations-q-3",
+      "lessonId": "mlops-foundations",
+      "scenario": "In a real deployment & mlops setting involving MLOps Foundations, consider how the geometry behaves.",
+      "question": "In the core equation for Population Stability Index (Data Drift), why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+      "replayStart": 35,
+      "replayEnd": 50,
+      "replayLabel": "MLOps Foundations Intuition (0:35 – 0:50)"
+    }
+  ],
+  "order": 166
+}

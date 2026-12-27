@@ -1,0 +1,177 @@
+{
+  "id": "machine-learning-workflow",
+  "moduleNumber": 1,
+  "moduleId": "ml-fundamentals",
+  "moduleTitle": "ML Fundamentals",
+  "title": "Machine Learning Workflow",
+  "subtitle": "Deep offline guide to Machine Learning Workflow inside Module 1: ML Fundamentals.",
+  "domain": "ML Fundamentals",
+  "analogyTitle": "The Living Pipeline",
+  "analogySummary": "Treat Machine Learning Workflow as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream.",
+  "durationSeconds": 57,
+  "sandboxKind": "ml-systems",
+  "videoUrl": "videos/machine-learning-workflow.mp4",
+  "audioUrl": "audio/machine-learning-workflow.wav",
+  "coreEquation": {
+    "label": "Empirical Risk Minimization",
+    "latex": "\\hat{f} = \\arg\\min_{f \\in \\mathcal{H}} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}\\big(f(\\mathbf{x}^{(i)}),\\, y^{(i)}\\big)",
+    "caption": "Core ML principle: choose a hypothesis f minimizing average loss on observed training data."
+  },
+  "captions": [
+    {
+      "id": "machine-learning-workflow-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Machine Learning Lifecycle is a structured process used to develop, train, deploy and maintain machine learning models efficiently.",
+      "highlights": [
+        "Machine",
+        "Learning"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "machine-learning-workflow-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat Machine Learning Workflow as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Machine",
+        "Learning",
+        "Workflow"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\hat{f} = \\arg\\min_{f \\in \\mathcal{H}} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}\\big(f(\\mathbf{x}^{(i)}),\\, y^{(i)}\\big)"
+    },
+    {
+      "id": "machine-learning-workflow-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering Machine Learning Workflow directly improves model reliability, debugging speed, and real-world generalization across ml fundamentals workflows.",
+      "highlights": [
+        "Machine",
+        "Learning",
+        "Workflow"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "machine-learning-workflow-c4",
+      "startTime": 33,
+      "endTime": 46,
+      "text": "Core ML principle: choose a hypothesis f minimizing average loss on observed training data. Step 1: Problem Definition: The first step is clearly defining the problem that needs to be solved.",
+      "highlights": [
+        "principle",
+        "choose"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\hat{f} = \\arg\\min_{f \\in \\mathcal{H}} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}\\big(f(\\mathbf{x}^{(i)}),\\, y^{(i)}\\big)"
+    },
+    {
+      "id": "machine-learning-workflow-c5",
+      "startTime": 46,
+      "endTime": 57,
+      "text": "Use Machine Learning Workflow when when your ml fundamentals pipeline needs a structured, reproducible approach to Machine Learning Workflow.",
+      "highlights": [
+        "Machine",
+        "Learning",
+        "Workflow"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Machine Learning Workflow — Data Drift & System Stability Lab",
+    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "interactionHint": "Slide distribution shift and refresh rate.",
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+  },
+  "flashcards": [
+    {
+      "id": "machine-learning-workflow-fc-1",
+      "lessonId": "machine-learning-workflow",
+      "frontQuestion": "What is the core purpose of Machine Learning Workflow in ML Fundamentals?",
+      "promptHint": "Picture the living pipeline as you reason through Machine Learning Workflow.",
+      "backTakeaway": "Machine Learning Lifecycle is a structured process used to develop, train, deploy and maintain machine learning models efficiently.",
+      "analogyCue": "Treat Machine Learning Workflow as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\hat{f} = \\arg\\min_{f \\in \\mathcal{H}} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}\\big(f(\\mathbf{x}^{(i)}),\\, y^{(i)}\\big)",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "machine-learning-workflow-fc-2",
+      "lessonId": "machine-learning-workflow",
+      "frontQuestion": "Key formula associated with Machine Learning Workflow (Empirical Risk Minimization)",
+      "promptHint": "Picture the living pipeline as you reason through Machine Learning Workflow.",
+      "backTakeaway": "Core ML principle: choose a hypothesis f minimizing average loss on observed training data.",
+      "analogyCue": "Treat Machine Learning Workflow as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\hat{f} = \\arg\\min_{f \\in \\mathcal{H}} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}\\big(f(\\mathbf{x}^{(i)}),\\, y^{(i)}\\big)",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "machine-learning-workflow-fc-3",
+      "lessonId": "machine-learning-workflow",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Machine Learning Workflow?",
+      "promptHint": "Picture the living pipeline as you reason through Machine Learning Workflow.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Machine Learning Workflow as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\hat{f} = \\arg\\min_{f \\in \\mathcal{H}} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}\\big(f(\\mathbf{x}^{(i)}),\\, y^{(i)}\\big)",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "machine-learning-workflow-q-1",
+      "lessonId": "machine-learning-workflow",
+      "scenario": "In a real ml fundamentals setting involving Machine Learning Workflow, consider how the geometry behaves.",
+      "question": "Within ML Fundamentals, what is the primary objective of Machine Learning Workflow?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Machine Learning Workflow systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Machine Learning Workflow strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Machine Learning Workflow Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "machine-learning-workflow-q-2",
+      "lessonId": "machine-learning-workflow",
+      "scenario": "In a real ml fundamentals setting involving Machine Learning Workflow, consider how the geometry behaves.",
+      "question": "When integrating Machine Learning Workflow into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Machine Learning Workflow Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "machine-learning-workflow-q-3",
+      "lessonId": "machine-learning-workflow",
+      "scenario": "In a real ml fundamentals setting involving Machine Learning Workflow, consider how the geometry behaves.",
+      "question": "In the core equation for Empirical Risk Minimization, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\hat{f} = \\arg\\min_{f \\in \\mathcal{H}} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}\\big(f(\\mathbf{x}^{(i)}),\\, y^{(i)}\\big)",
+      "replayStart": 33,
+      "replayEnd": 46,
+      "replayLabel": "Machine Learning Workflow Intuition (0:33 – 0:46)"
+    }
+  ],
+  "order": 4
+}

@@ -1,0 +1,175 @@
+{
+  "id": "outliers",
+  "moduleNumber": 4,
+  "moduleId": "data-preparation",
+  "moduleTitle": "Data Preparation",
+  "title": "Outliers",
+  "subtitle": "Deep offline guide to Outliers inside Module 4: Data Preparation.",
+  "domain": "Data Preparation",
+  "analogyTitle": "Balancing the Scales",
+  "analogySummary": "Treat Outliers as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on.",
+  "durationSeconds": 60,
+  "sandboxKind": "data-scaling",
+  "videoUrl": "videos/outliers.mp4",
+  "audioUrl": "audio/outliers.wav",
+  "coreEquation": {
+    "label": "Z-Score & Min-Max Feature Scaling",
+    "latex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+    "caption": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]."
+  },
+  "captions": [
+    {
+      "id": "outliers-c1",
+      "startTime": 0,
+      "endTime": 13,
+      "text": "In machine learning, outliers are data points that deviate significantly from the general distribution of the dataset. They may occur due to errors in data collection, natural variation or rare events.",
+      "highlights": [
+        "Outliers",
+        "outlier",
+        "distribution"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "outliers-c2",
+      "startTime": 13,
+      "endTime": 24,
+      "text": "Treat Outliers as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Outliers",
+        "outlier"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
+    },
+    {
+      "id": "outliers-c3",
+      "startTime": 24,
+      "endTime": 35,
+      "text": "Mastering Outliers directly improves model reliability, debugging speed, and real-world generalization across data preparation workflows.",
+      "highlights": [
+        "Outliers",
+        "outlier"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "outliers-c4",
+      "startTime": 35,
+      "endTime": 46,
+      "text": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. 1.",
+      "highlights": [
+        "variance"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
+    },
+    {
+      "id": "outliers-c5",
+      "startTime": 46,
+      "endTime": 60,
+      "text": "Use Outliers when when your data preparation pipeline needs a structured, reproducible approach to Outliers. Watch out for one classic pitfall: Computing statistics across the full dataset prior to train/test splitting (data leakage).",
+      "highlights": [
+        "Outliers",
+        "prior",
+        "outlier"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Outliers — Feature Scaling & Outlier Leverage Lab",
+    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier magnitude and scaling strength.",
+    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+  },
+  "flashcards": [
+    {
+      "id": "outliers-fc-1",
+      "lessonId": "outliers",
+      "frontQuestion": "What is the core purpose of Outliers in Data Preparation?",
+      "promptHint": "Picture balancing the scales as you reason through Outliers.",
+      "backTakeaway": "In machine learning, outliers are data points that deviate significantly from the general distribution of the dataset. They may occur due to errors in data collection, natural variation or rare events.",
+      "analogyCue": "Treat Outliers as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "outliers-fc-2",
+      "lessonId": "outliers",
+      "frontQuestion": "Key formula associated with Outliers (Z-Score & Min-Max Feature Scaling)",
+      "promptHint": "Picture balancing the scales as you reason through Outliers.",
+      "backTakeaway": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Always fit on train split only.",
+      "analogyCue": "Treat Outliers as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "outliers-fc-3",
+      "lessonId": "outliers",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Outliers?",
+      "promptHint": "Picture balancing the scales as you reason through Outliers.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Outliers as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "step-size-bounce"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "outliers-q-1",
+      "lessonId": "outliers",
+      "scenario": "In a real data preparation setting involving Outliers, consider how the geometry behaves.",
+      "question": "Within Data Preparation, what is the primary objective of Outliers?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Outliers systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Outliers strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 13,
+      "replayEnd": 24,
+      "replayLabel": "Outliers Intuition (0:13 – 0:24)"
+    },
+    {
+      "id": "outliers-q-2",
+      "lessonId": "outliers",
+      "scenario": "In a real data preparation setting involving Outliers, consider how the geometry behaves.",
+      "question": "When integrating Outliers into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 24,
+      "replayEnd": 35,
+      "replayLabel": "Outliers Intuition (0:24 – 0:35)"
+    },
+    {
+      "id": "outliers-q-3",
+      "lessonId": "outliers",
+      "scenario": "In a real data preparation setting involving Outliers, consider how the geometry behaves.",
+      "question": "In the core equation for Z-Score & Min-Max Feature Scaling, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "replayStart": 35,
+      "replayEnd": 46,
+      "replayLabel": "Outliers Intuition (0:35 – 0:46)"
+    }
+  ],
+  "order": 51
+}

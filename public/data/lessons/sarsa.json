@@ -1,0 +1,161 @@
+{
+  "id": "sarsa",
+  "moduleNumber": 9,
+  "moduleId": "reinforcement-learning",
+  "moduleTitle": "Reinforcement Learning",
+  "title": "SARSA",
+  "subtitle": "Model-free off-policy temporal-difference reinforcement learning estimating optimal action-values Q*(s, a).",
+  "domain": "Reinforcement Learning",
+  "analogyTitle": "Navigating for Long-Term Reward",
+  "analogySummary": "Every time you step from room s to room s', you revise your mental map of how good that door was by comparing what you expected against the immediate.",
+  "durationSeconds": 63,
+  "sandboxKind": "rl-policy",
+  "videoUrl": "videos/sarsa.mp4",
+  "audioUrl": "audio/sarsa.wav",
+  "coreEquation": {
+    "label": "Q-Learning TD Update Rule",
+    "latex": "Q(s, a) \\leftarrow Q(s, a) + \\alpha \\Big[r + \\gamma \\max_{a'} Q(s', a') - Q(s, a)\\Big]",
+    "caption": "Moves Q(s, a) toward the bootstrapped Bellman optimality target at step size alpha."
+  },
+  "captions": [
+    {
+      "id": "sarsa-c1",
+      "startTime": 0,
+      "endTime": 15,
+      "text": "SARSA: Q-Learning learns a lookup table (or neural net) Q(s, a) predicting the total discounted future reward of taking action a in state s and acting optimally thereafter, without needing a model of environment transitions.",
+      "highlights": [
+        "SARSA",
+        "reward"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "sarsa-c2",
+      "startTime": 15,
+      "endTime": 30,
+      "text": "Every time you step from room s to room s', you revise your mental map of how good that door was by comparing what you expected against the immediate reward plus the best door out of s'.",
+      "highlights": [
+        "reward"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "Q(s, a) \\leftarrow Q(s, a) + \\alpha \\Big[r + \\gamma \\max_{a'} Q(s', a') - Q(s, a)\\Big]"
+    },
+    {
+      "id": "sarsa-c3",
+      "startTime": 30,
+      "endTime": 41,
+      "text": "Foundation of Atari-playing Deep Q-Networks (DQN), robotic control, inventory/routing optimization, and game AI.",
+      "highlights": [
+        "Foundation",
+        "Atari-playing"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "sarsa-c4",
+      "startTime": 41,
+      "endTime": 52,
+      "text": "Moves Q(s, a) toward the bootstrapped Bellman optimality target at step size alpha. Off-policy: learns the optimal greedy policy max_a' Q(s', a') while exploring via epsilon-greedy.",
+      "highlights": [
+        "policy"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "Q^*(s, a) = \\mathbb{E}\\left[R_{t+1} + \\gamma \\max_{a'} Q^*(S_{t+1}, a') \\;\\middle|\\; S_t=s, A_t=a\\right]"
+    },
+    {
+      "id": "sarsa-c5",
+      "startTime": 52,
+      "endTime": 63,
+      "text": "Use SARSA when model-free discrete-action sequential decision problems Watch out for one classic pitfall: Forgetting to set terminal-state bootstrap term to 0.",
+      "highlights": [
+        "SARSA"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "SARSA — Discount Horizon & Exploration Lab",
+    "objective": "Adjust discount factor γ (patience) and exploration rate ε to see how an agent values distant goals versus immediate rewards.",
+    "interactionHint": "Slide patience γ and exploration ε.",
+    "keyInsight": "Low γ creates short-sighted greed; high γ propagates distant goal rewards backward across every state."
+  },
+  "flashcards": [
+    {
+      "id": "sarsa-fc-1",
+      "lessonId": "sarsa",
+      "frontQuestion": "Why is Q-Learning classified as an off-policy algorithm?",
+      "promptHint": "Picture navigating for long-term reward as you reason through SARSA.",
+      "backTakeaway": "Its TD target uses max_a' Q(s', a') (the greedy target policy) even while the agent explores using an epsilon-greedy behavior policy.",
+      "analogyCue": "Every time you step from room s to room s', you revise your mental map of how good that door was by comparing what you.",
+      "equationLatex": "Q(s, a) \\leftarrow Q(s, a) + \\alpha \\Big[r + \\gamma \\max_{a'} Q(s', a') - Q(s, a)\\Big]",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "sarsa-fc-2",
+      "lessonId": "sarsa",
+      "frontQuestion": "How does SARSA's update differ from Q-Learning?",
+      "promptHint": "Picture navigating for long-term reward as you reason through SARSA.",
+      "backTakeaway": "SARSA replaces max_a' Q(s', a') with Q(s', a') for the actual next action a' taken by the current policy (on-policy).",
+      "analogyCue": "Every time you step from room s to room s', you revise your mental map of how good that door was by comparing what you.",
+      "equationLatex": "Q(s, a) \\leftarrow Q(s, a) + \\alpha \\Big[r + \\gamma \\max_{a'} Q(s', a') - Q(s, a)\\Big]",
+      "diagramType": "step-size-bounce"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "sarsa-q-1",
+      "lessonId": "sarsa",
+      "scenario": "In a real reinforcement learning setting involving SARSA, consider how the geometry behaves.",
+      "question": "Why is Q-Learning called 'model-free'?",
+      "options": [
+        "It has no parameters",
+        "It learns optimal action values directly from sampled experience without knowing transition probabilities P(s'|s,a)",
+        "It ignores rewards",
+        "It does not use states"
+      ],
+      "correctIndex": 1,
+      "explanation": "Unlike Value Iteration, Q-Learning never requires the environment's transition matrix or reward function upfront.",
+      "equationLatex": null,
+      "replayStart": 15,
+      "replayEnd": 30,
+      "replayLabel": "SARSA Intuition (0:15 – 0:30)"
+    },
+    {
+      "id": "sarsa-q-2",
+      "lessonId": "sarsa",
+      "scenario": "In a real reinforcement learning setting involving SARSA, consider how the geometry behaves.",
+      "question": "What happens when discount factor gamma = 0 in Q-Learning?",
+      "options": [
+        "The agent becomes completely myopic and optimizes only immediate next-step reward r",
+        "The agent values infinite-horizon future rewards equally",
+        "Q-values diverge to infinity",
+        "Exploration stops"
+      ],
+      "correctIndex": 0,
+      "explanation": "Setting gamma = 0 zeros out gamma * max Q(s', a'), leaving only immediate reward r.",
+      "equationLatex": null,
+      "replayStart": 30,
+      "replayEnd": 41,
+      "replayLabel": "SARSA Intuition (0:30 – 0:41)"
+    },
+    {
+      "id": "sarsa-q-3",
+      "lessonId": "sarsa",
+      "scenario": "In a real reinforcement learning setting involving SARSA, consider how the geometry behaves.",
+      "question": "In the Cliff Walking environment with epsilon-greedy exploration, how do Q-Learning and SARSA behave differently?",
+      "options": [
+        "Q-Learning learns the risky optimal path right along the cliff edge, whereas SARSA learns a safer path away from the cliff",
+        "SARSA walks off the cliff more often",
+        "Both learn identical paths",
+        "Q-Learning cannot solve Cliff Walking"
+      ],
+      "correctIndex": 0,
+      "explanation": "SARSA accounts for its own epsilon-random slips during updates, preferring the safe detour; Q-Learning assumes optimal greedy execution.",
+      "equationLatex": null,
+      "replayStart": 41,
+      "replayEnd": 52,
+      "replayLabel": "SARSA Intuition (0:41 – 0:52)"
+    }
+  ],
+  "order": 146
+}

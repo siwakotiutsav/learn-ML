@@ -1,0 +1,170 @@
+{
+  "id": "expectation-maximization-em",
+  "moduleNumber": 8,
+  "moduleId": "unsupervised-learning",
+  "moduleTitle": "Unsupervised Learning",
+  "title": "Expectation-Maximization (EM)",
+  "subtitle": "Deep offline guide to Expectation-Maximization (EM) inside Module 8: Unsupervised Learning.",
+  "domain": "Unsupervised Learning",
+  "analogyTitle": "Gravitational Centers",
+  "analogySummary": "Treat Expectation-Maximization (EM) as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its.",
+  "durationSeconds": 57,
+  "sandboxKind": "clustering-centroids",
+  "videoUrl": "videos/expectation-maximization-em.mp4",
+  "audioUrl": "audio/expectation-maximization-em.wav",
+  "coreEquation": {
+    "label": "Gaussian Mixture Log-Likelihood",
+    "latex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+    "caption": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM)."
+  },
+  "captions": [
+    {
+      "id": "expectation-maximization-em-c1",
+      "startTime": 0,
+      "endTime": 12,
+      "text": "The Expectation-Maximization (EM) algorithm is an iterative optimization technique used to estimate unknown parameters in probabilistic models, particularly when the data is incomplete, noisy or contains hidden (latent).",
+      "highlights": [
+        "Expectation-Maximization"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "expectation-maximization-em-c2",
+      "startTime": 12,
+      "endTime": 23,
+      "text": "Treat Expectation-Maximization (EM) as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Expectation-Maximization"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
+    },
+    {
+      "id": "expectation-maximization-em-c3",
+      "startTime": 23,
+      "endTime": 34,
+      "text": "Mastering Expectation-Maximization (EM) directly improves model reliability, debugging speed, and real-world generalization across unsupervised learning workflows.",
+      "highlights": [
+        "Expectation-Maximization"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "expectation-maximization-em-c4",
+      "startTime": 34,
+      "endTime": 46,
+      "text": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM). Key Concepts: Lets understand about some of the most commonly used key terms in the Expectation-Maximization (EM) Algorithm: •.",
+      "highlights": [
+        "Expectation-Maximization",
+        "margin"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
+    },
+    {
+      "id": "expectation-maximization-em-c5",
+      "startTime": 46,
+      "endTime": 57,
+      "text": "Use Expectation-Maximization (EM) when when your unsupervised learning pipeline needs a structured, reproducible approach to Expectation-Maximization.",
+      "highlights": [
+        "Expectation-Maximization"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Expectation-Maximization (EM) — Cluster Cohesion & Radius Sandbox",
+    "objective": "Adjust cluster count K and neighborhood radius to observe how unlabeled points self-organize into cohesive geometric groups.",
+    "interactionHint": "Tune number of groups K and spread.",
+    "keyInsight": "Unsupervised grouping discovers hidden geometric structure by balancing tight internal cohesion with clear separation."
+  },
+  "flashcards": [
+    {
+      "id": "expectation-maximization-em-fc-1",
+      "lessonId": "expectation-maximization-em",
+      "frontQuestion": "What is the core purpose of Expectation-Maximization (EM) in Unsupervised Learning?",
+      "promptHint": "Picture gravitational centers as you reason through Expectation-Maximization (EM).",
+      "backTakeaway": "The Expectation-Maximization (EM) algorithm is an iterative optimization technique used to estimate unknown parameters in probabilistic models, particularly when the data is incomplete, noisy or contains hidden (latent).",
+      "analogyCue": "Treat Expectation-Maximization (EM) as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "archery-quadrant"
+    },
+    {
+      "id": "expectation-maximization-em-fc-2",
+      "lessonId": "expectation-maximization-em",
+      "frontQuestion": "Key formula associated with Expectation-Maximization (EM) (Gaussian Mixture Log-Likelihood)",
+      "promptHint": "Picture gravitational centers as you reason through Expectation-Maximization (EM).",
+      "backTakeaway": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM).",
+      "analogyCue": "Treat Expectation-Maximization (EM) as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "archery-quadrant"
+    },
+    {
+      "id": "expectation-maximization-em-fc-3",
+      "lessonId": "expectation-maximization-em",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Expectation-Maximization (EM)?",
+      "promptHint": "Picture gravitational centers as you reason through Expectation-Maximization (EM).",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Expectation-Maximization (EM) as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "archery-quadrant"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "expectation-maximization-em-q-1",
+      "lessonId": "expectation-maximization-em",
+      "scenario": "In a real unsupervised learning setting involving Expectation-Maximization (EM), consider how the geometry behaves.",
+      "question": "Within Unsupervised Learning, what is the primary objective of Expectation-Maximization (EM)?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Expectation-Maximization (EM) systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Expectation-Maximization (EM) strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 12,
+      "replayEnd": 23,
+      "replayLabel": "Expectation-Maximization (EM) Intuition (0:12 – 0:23)"
+    },
+    {
+      "id": "expectation-maximization-em-q-2",
+      "lessonId": "expectation-maximization-em",
+      "scenario": "In a real unsupervised learning setting involving Expectation-Maximization (EM), consider how the geometry behaves.",
+      "question": "When integrating Expectation-Maximization (EM) into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 23,
+      "replayEnd": 34,
+      "replayLabel": "Expectation-Maximization (EM) Intuition (0:23 – 0:34)"
+    },
+    {
+      "id": "expectation-maximization-em-q-3",
+      "lessonId": "expectation-maximization-em",
+      "scenario": "In a real unsupervised learning setting involving Expectation-Maximization (EM), consider how the geometry behaves.",
+      "question": "In the core equation for Gaussian Mixture Log-Likelihood, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "replayStart": 34,
+      "replayEnd": 46,
+      "replayLabel": "Expectation-Maximization (EM) Intuition (0:34 – 0:46)"
+    }
+  ],
+  "order": 124
+}

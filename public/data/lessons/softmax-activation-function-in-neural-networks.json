@@ -1,0 +1,179 @@
+{
+  "id": "softmax-activation-function-in-neural-networks",
+  "moduleNumber": 6,
+  "moduleId": "supervised-learning",
+  "moduleTitle": "Supervised Learning",
+  "title": "Softmax Activation Function in Neural Networks",
+  "subtitle": "Deep offline guide to Softmax Activation Function in Neural Networks inside Module 6: Supervised Learning.",
+  "domain": "Supervised Learning",
+  "analogyTitle": "Carving the Margin",
+  "analogySummary": "Treat Softmax Activation Function in Neural Networks as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+  "durationSeconds": 57,
+  "sandboxKind": "decision-boundary",
+  "videoUrl": "videos/softmax-activation-function-in-neural-networks.mp4",
+  "audioUrl": "audio/softmax-activation-function-in-neural-networks.wav",
+  "coreEquation": {
+    "label": "Regularized Supervised Risk",
+    "latex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+    "caption": "Balances empirical data fit against structural complexity penalty Omega(theta)."
+  },
+  "captions": [
+    {
+      "id": "softmax-activation-function-in-neural-networks-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "In Deep Learning, activation functions are important because they introduce non-linearity into neural networks allowing them to learn complex patterns.",
+      "highlights": [
+        "Activation",
+        "Function",
+        "Neural"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "softmax-activation-function-in-neural-networks-c2",
+      "startTime": 11,
+      "endTime": 23,
+      "text": "Treat Softmax Activation Function in Neural Networks as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Softmax",
+        "Activation",
+        "Function"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)"
+    },
+    {
+      "id": "softmax-activation-function-in-neural-networks-c3",
+      "startTime": 23,
+      "endTime": 34,
+      "text": "Mastering Softmax Activation Function in Neural Networks directly improves model reliability, debugging speed, and real-world generalization across supervised learning workflows.",
+      "highlights": [
+        "Softmax",
+        "Activation",
+        "Function"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "softmax-activation-function-in-neural-networks-c4",
+      "startTime": 34,
+      "endTime": 46,
+      "text": "Balances empirical data fit against structural complexity penalty Omega(theta). Softmax Function: For a given vector, z = [z_1, z_2, \\dots, z_n] the Softmax function is defined as: \\sigma(z_i) =.",
+      "highlights": [
+        "Softmax",
+        "Function",
+        "vector"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)"
+    },
+    {
+      "id": "softmax-activation-function-in-neural-networks-c5",
+      "startTime": 46,
+      "endTime": 57,
+      "text": "Use Softmax Activation Function in Neural Networks when when your supervised learning pipeline needs a structured, reproducible approach to Softmax Activation Function in.",
+      "highlights": [
+        "Softmax",
+        "Activation",
+        "Function"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Softmax Activation Function in Neural Networks — Decision Boundary & Curvature Sandbox",
+    "objective": "Tune boundary flexibility and margin width to see how classifiers separate overlapping regions without chasing stray points.",
+    "interactionHint": "Slide boundary curvature and margin strictness.",
+    "keyInsight": "Wider margins generalize cleanly on unseen points, while overly twisted boundaries memorize isolated noise."
+  },
+  "flashcards": [
+    {
+      "id": "softmax-activation-function-in-neural-networks-fc-1",
+      "lessonId": "softmax-activation-function-in-neural-networks",
+      "frontQuestion": "What is the core purpose of Softmax Activation Function in Neural Networks in Supervised Learning?",
+      "promptHint": "Picture carving the margin as you reason through Softmax Activation Function in Neural Networks.",
+      "backTakeaway": "In Deep Learning, activation functions are important because they introduce non-linearity into neural networks allowing them to learn complex patterns.",
+      "analogyCue": "Treat Softmax Activation Function in Neural Networks as a composable building block in the ML pipeline: inspect its.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "u-curve-complexity"
+    },
+    {
+      "id": "softmax-activation-function-in-neural-networks-fc-2",
+      "lessonId": "softmax-activation-function-in-neural-networks",
+      "frontQuestion": "Key formula associated with Softmax Activation Function in Neural Networks (Regularized Supervised Risk)",
+      "promptHint": "Picture carving the margin as you reason through Softmax Activation Function in Neural Networks.",
+      "backTakeaway": "Balances empirical data fit against structural complexity penalty Omega(theta).",
+      "analogyCue": "Treat Softmax Activation Function in Neural Networks as a composable building block in the ML pipeline: inspect its.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "u-curve-complexity"
+    },
+    {
+      "id": "softmax-activation-function-in-neural-networks-fc-3",
+      "lessonId": "softmax-activation-function-in-neural-networks",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Softmax Activation Function in Neural Networks?",
+      "promptHint": "Picture carving the margin as you reason through Softmax Activation Function in Neural Networks.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Softmax Activation Function in Neural Networks as a composable building block in the ML pipeline: inspect its.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "u-curve-complexity"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "softmax-activation-function-in-neural-networks-q-1",
+      "lessonId": "softmax-activation-function-in-neural-networks",
+      "scenario": "In a real supervised learning setting involving Softmax Activation Function in Neural Networks, consider how the geometry behaves.",
+      "question": "Within Supervised Learning, what is the primary objective of Softmax Activation Function in Neural Networks?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Softmax Activation Function in Neural Networks systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Softmax Activation Function in Neural Networks strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 23,
+      "replayLabel": "Softmax Activation Function in Neural Networks Intuition (0:11 – 0:23)"
+    },
+    {
+      "id": "softmax-activation-function-in-neural-networks-q-2",
+      "lessonId": "softmax-activation-function-in-neural-networks",
+      "scenario": "In a real supervised learning setting involving Softmax Activation Function in Neural Networks, consider how the geometry behaves.",
+      "question": "When integrating Softmax Activation Function in Neural Networks into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 23,
+      "replayEnd": 34,
+      "replayLabel": "Softmax Activation Function in Neural Networks Intuition (0:23 – 0:34)"
+    },
+    {
+      "id": "softmax-activation-function-in-neural-networks-q-3",
+      "lessonId": "softmax-activation-function-in-neural-networks",
+      "scenario": "In a real supervised learning setting involving Softmax Activation Function in Neural Networks, consider how the geometry behaves.",
+      "question": "In the core equation for Regularized Supervised Risk, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "replayStart": 34,
+      "replayEnd": 46,
+      "replayLabel": "Softmax Activation Function in Neural Networks Intuition (0:34 – 0:46)"
+    }
+  ],
+  "order": 94
+}

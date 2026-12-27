@@ -1,0 +1,165 @@
+{
+  "id": "k-nearest-neighbor-knn-algorithm",
+  "moduleNumber": 4,
+  "moduleId": "data-preparation",
+  "moduleTitle": "Data Preparation",
+  "title": "K-Nearest Neighbor(KNN) Algorithm",
+  "subtitle": "Non-parametric instance-based learning predicting via majority vote or mean of the k closest neighbors.",
+  "domain": "Data Preparation",
+  "analogyTitle": "Balancing the Scales",
+  "analogySummary": "You are the average of your k closest neighbors — provided every coordinate axis is measured on the same ruler.",
+  "durationSeconds": 56,
+  "sandboxKind": "data-scaling",
+  "videoUrl": "videos/k-nearest-neighbor-knn-algorithm.mp4",
+  "audioUrl": "audio/k-nearest-neighbor-knn-algorithm.wav",
+  "coreEquation": {
+    "label": "Minkowski Distance (p=2 Euclidean, p=1 Manhattan)",
+    "latex": "d_p(\\mathbf{x}, \\mathbf{x}') = \\left(\\sum_{j=1}^{d} |x_j - x'_j|^p\\right)^{1/p}",
+    "caption": "Generalizes Manhattan (p=1) and Euclidean (p=2) distances."
+  },
+  "captions": [
+    {
+      "id": "k-nearest-neighbor-knn-algorithm-c1",
+      "startTime": 0,
+      "endTime": 12,
+      "text": "K-Nearest Neighbor(KNN) Algorithm: k-NN stores the training dataset and classifies or regresses a new query point by aggregating the labels of its k nearest training points in feature space.",
+      "highlights": [
+        "K-Nearest",
+        "Neighbor(KNN",
+        "Algorithm"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "k-nearest-neighbor-knn-algorithm-c2",
+      "startTime": 12,
+      "endTime": 23,
+      "text": "You are the average of your k closest neighbors — provided every coordinate axis is measured on the same ruler.",
+      "highlights": [
+        "average",
+        "closest"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "d_p(\\mathbf{x}, \\mathbf{x}') = \\left(\\sum_{j=1}^{d} |x_j - x'_j|^p\\right)^{1/p}"
+    },
+    {
+      "id": "k-nearest-neighbor-knn-algorithm-c3",
+      "startTime": 23,
+      "endTime": 34,
+      "text": "Used in recommendation similarity search, image/embedding retrieval, anomaly scoring, and nonparametric imputation (KNNImputer).",
+      "highlights": [
+        "recommendation",
+        "similarity"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "k-nearest-neighbor-knn-algorithm-c4",
+      "startTime": 34,
+      "endTime": 45,
+      "text": "Generalizes Manhattan (p=1) and Euclidean (p=2) distances. Lazy learner: O(1) training work, but inference scans or queries a spatial tree (KD-Tree / Ball-Tree).",
+      "highlights": [
+        "generalize"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\hat{y}(\\mathbf{x}) = \\frac{\\sum_{i \\in \\mathcal{N}_k(\\mathbf{x})} w_i y_i}{\\sum_{i \\in \\mathcal{N}_k(\\mathbf{x})} w_i}, \\quad w_i = \\frac{1}{d(\\mathbf{x}, \\mathbf{x}_i) + \\epsilon}"
+    },
+    {
+      "id": "k-nearest-neighbor-knn-algorithm-c5",
+      "startTime": 45,
+      "endTime": 56,
+      "text": "Use K-Nearest Neighbor(KNN) Algorithm when low-to-moderate dimensional datasets with complex local boundaries Watch out for one classic pitfall: Forgetting feature scaling.",
+      "highlights": [
+        "K-Nearest",
+        "Neighbor(KNN",
+        "Algorithm"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "K-Nearest Neighbor(KNN) Algorithm — Feature Scaling & Outlier Leverage Lab",
+    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier magnitude and scaling strength.",
+    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+  },
+  "flashcards": [
+    {
+      "id": "k-nearest-neighbor-knn-algorithm-fc-1",
+      "lessonId": "k-nearest-neighbor-knn-algorithm",
+      "frontQuestion": "How does increasing k affect bias and variance in k-NN?",
+      "promptHint": "Picture balancing the scales as you reason through K-Nearest Neighbor(KNN) Algorithm.",
+      "backTakeaway": "Increasing k increases bias (smoother boundary) and decreases variance (less sensitive to noise).",
+      "analogyCue": "You are the average of your k closest neighbors — provided every coordinate axis is measured on the same ruler.",
+      "equationLatex": "d_p(\\mathbf{x}, \\mathbf{x}') = \\left(\\sum_{j=1}^{d} |x_j - x'_j|^p\\right)^{1/p}",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "k-nearest-neighbor-knn-algorithm-fc-2",
+      "lessonId": "k-nearest-neighbor-knn-algorithm",
+      "frontQuestion": "Why is feature scaling mandatory for Euclidean k-NN?",
+      "promptHint": "Picture balancing the scales as you reason through K-Nearest Neighbor(KNN) Algorithm.",
+      "backTakeaway": "Features with larger numeric ranges dominate the squared differences in distance computation.",
+      "analogyCue": "You are the average of your k closest neighbors — provided every coordinate axis is measured on the same ruler.",
+      "equationLatex": "d_p(\\mathbf{x}, \\mathbf{x}') = \\left(\\sum_{j=1}^{d} |x_j - x'_j|^p\\right)^{1/p}",
+      "diagramType": "step-size-bounce"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "k-nearest-neighbor-knn-algorithm-q-1",
+      "lessonId": "k-nearest-neighbor-knn-algorithm",
+      "scenario": "In a real data preparation setting involving K-Nearest Neighbor(KNN) Algorithm, consider how the geometry behaves.",
+      "question": "What happens to the decision boundary of k-NN when k = 1?",
+      "options": [
+        "It becomes a single linear hyperplane",
+        "It achieves 100% accuracy on unique training points and heavily overfits noise",
+        "It always predicts the majority class",
+        "It requires zero memory"
+      ],
+      "correctIndex": 1,
+      "explanation": "At k=1 every training point is its own nearest neighbor (0% training error) creating jagged Voronoi islands around noisy points.",
+      "equationLatex": null,
+      "replayStart": 12,
+      "replayEnd": 23,
+      "replayLabel": "K-Nearest Neighbor(KNN) Algorithm Intuition (0:12 – 0:23)"
+    },
+    {
+      "id": "k-nearest-neighbor-knn-algorithm-q-2",
+      "lessonId": "k-nearest-neighbor-knn-algorithm",
+      "scenario": "In a real data preparation setting involving K-Nearest Neighbor(KNN) Algorithm, consider how the geometry behaves.",
+      "question": "Why is an odd value of k often chosen for binary k-NN classification?",
+      "options": [
+        "Even k is not supported in scikit-learn",
+        "Odd k avoids exact 50/50 voting ties under uniform weighting",
+        "Odd k halves prediction time",
+        "Odd k eliminates the need for feature scaling"
+      ],
+      "correctIndex": 1,
+      "explanation": "With two classes and uniform weights, an odd number of votes guarantees a strict majority.",
+      "equationLatex": null,
+      "replayStart": 23,
+      "replayEnd": 34,
+      "replayLabel": "K-Nearest Neighbor(KNN) Algorithm Intuition (0:23 – 0:34)"
+    },
+    {
+      "id": "k-nearest-neighbor-knn-algorithm-q-3",
+      "lessonId": "k-nearest-neighbor-knn-algorithm",
+      "scenario": "In a real data preparation setting involving K-Nearest Neighbor(KNN) Algorithm, consider how the geometry behaves.",
+      "question": "What is the Manhattan (L1) distance between (1, 4) and (4, 0)?",
+      "options": [
+        "5",
+        "7",
+        "25",
+        "3.5"
+      ],
+      "correctIndex": 1,
+      "explanation": "|1 - 4| + |4 - 0| = 3 + 4 = 7. (5 is the Euclidean L2 distance.)",
+      "equationLatex": "d_1(\\mathbf{x}, \\mathbf{x}') = |1-4| + |4-0|",
+      "replayStart": 34,
+      "replayEnd": 45,
+      "replayLabel": "K-Nearest Neighbor(KNN) Algorithm Intuition (0:34 – 0:45)"
+    }
+  ],
+  "order": 50
+}

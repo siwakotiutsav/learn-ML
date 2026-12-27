@@ -1,0 +1,177 @@
+{
+  "id": "markov-decision-processes-mdps-2",
+  "moduleNumber": 9,
+  "moduleId": "reinforcement-learning",
+  "moduleTitle": "Reinforcement Learning",
+  "title": "Markov Decision Processes (MDPs)",
+  "subtitle": "Deep offline guide to Markov Decision Processes (MDPs) inside Module 9: Reinforcement Learning.",
+  "domain": "Reinforcement Learning",
+  "analogyTitle": "The Decision Gate",
+  "analogySummary": "Treat Markov Decision Processes (MDPs) as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its.",
+  "durationSeconds": 56,
+  "sandboxKind": "evaluation-roc",
+  "videoUrl": "videos/markov-decision-processes-mdps-2.mp4",
+  "audioUrl": "audio/markov-decision-processes-mdps-2.wav",
+  "coreEquation": {
+    "label": "Bellman Expectation & Policy Gradient",
+    "latex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]",
+    "caption": "Value methods recurse via Bellman equations; policy gradients shift action probabilities proportional to advantage A(s, a)."
+  },
+  "captions": [
+    {
+      "id": "markov-decision-processes-mdps-2-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "A Markov Decision Process (MDP) is a mathematical framework used to model sequential decision-making problems where the outcome of an action is uncertain.",
+      "highlights": [
+        "Markov",
+        "Decision"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "markov-decision-processes-mdps-2-c2",
+      "startTime": 11,
+      "endTime": 23,
+      "text": "Treat Markov Decision Processes (MDPs) as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Markov",
+        "Decision",
+        "Processes"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]"
+    },
+    {
+      "id": "markov-decision-processes-mdps-2-c3",
+      "startTime": 23,
+      "endTime": 34,
+      "text": "Mastering Markov Decision Processes (MDPs) directly improves model reliability, debugging speed, and real-world generalization across reinforcement learning workflows.",
+      "highlights": [
+        "Markov",
+        "Decision",
+        "Processes"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "markov-decision-processes-mdps-2-c4",
+      "startTime": 34,
+      "endTime": 45,
+      "text": "Value methods recurse via Bellman equations; policy gradients shift action probabilities proportional to advantage A(s, a). Components: 1.",
+      "highlights": [
+        "gradient",
+        "policy"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]"
+    },
+    {
+      "id": "markov-decision-processes-mdps-2-c5",
+      "startTime": 45,
+      "endTime": 56,
+      "text": "Use Markov Decision Processes (MDPs) when when your reinforcement learning pipeline needs a structured, reproducible approach to Markov Decision Processes.",
+      "highlights": [
+        "Markov",
+        "Decision",
+        "Processes"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Markov Decision Processes (MDPs) — Classification Threshold & ROC Tradeoff Lab",
+    "objective": "Move the decision threshold gate across overlapping class distributions and watch precision, recall, and ROC position respond instantly.",
+    "interactionHint": "Slide the decision threshold left or right.",
+    "keyInsight": "Lowering the gate catches more positives (higher recall) at the cost of extra false alarms (lower precision)."
+  },
+  "flashcards": [
+    {
+      "id": "markov-decision-processes-mdps-2-fc-1",
+      "lessonId": "markov-decision-processes-mdps-2",
+      "frontQuestion": "What is the core purpose of Markov Decision Processes (MDPs) in Reinforcement Learning?",
+      "promptHint": "Picture the decision gate as you reason through Markov Decision Processes (MDPs).",
+      "backTakeaway": "A Markov Decision Process (MDP) is a mathematical framework used to model sequential decision-making problems where the outcome of an action is uncertain.",
+      "analogyCue": "Treat Markov Decision Processes (MDPs) as a composable building block in the ML pipeline: inspect its inputs, verify.",
+      "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "markov-decision-processes-mdps-2-fc-2",
+      "lessonId": "markov-decision-processes-mdps-2",
+      "frontQuestion": "Key formula associated with Markov Decision Processes (MDPs) (Bellman Expectation & Policy Gradient)",
+      "promptHint": "Picture the decision gate as you reason through Markov Decision Processes (MDPs).",
+      "backTakeaway": "Value methods recurse via Bellman equations; policy gradients shift action probabilities proportional to advantage A(s, a).",
+      "analogyCue": "Treat Markov Decision Processes (MDPs) as a composable building block in the ML pipeline: inspect its inputs, verify.",
+      "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "markov-decision-processes-mdps-2-fc-3",
+      "lessonId": "markov-decision-processes-mdps-2",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Markov Decision Processes (MDPs)?",
+      "promptHint": "Picture the decision gate as you reason through Markov Decision Processes (MDPs).",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Markov Decision Processes (MDPs) as a composable building block in the ML pipeline: inspect its inputs, verify.",
+      "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "markov-decision-processes-mdps-2-q-1",
+      "lessonId": "markov-decision-processes-mdps-2",
+      "scenario": "In a real reinforcement learning setting involving Markov Decision Processes (MDPs), consider how the geometry behaves.",
+      "question": "Within Reinforcement Learning, what is the primary objective of Markov Decision Processes (MDPs)?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Markov Decision Processes (MDPs) systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Markov Decision Processes (MDPs) strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 23,
+      "replayLabel": "Markov Decision Processes (MDPs) Intuition (0:11 – 0:23)"
+    },
+    {
+      "id": "markov-decision-processes-mdps-2-q-2",
+      "lessonId": "markov-decision-processes-mdps-2",
+      "scenario": "In a real reinforcement learning setting involving Markov Decision Processes (MDPs), consider how the geometry behaves.",
+      "question": "When integrating Markov Decision Processes (MDPs) into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 23,
+      "replayEnd": 34,
+      "replayLabel": "Markov Decision Processes (MDPs) Intuition (0:23 – 0:34)"
+    },
+    {
+      "id": "markov-decision-processes-mdps-2-q-3",
+      "lessonId": "markov-decision-processes-mdps-2",
+      "scenario": "In a real reinforcement learning setting involving Markov Decision Processes (MDPs), consider how the geometry behaves.",
+      "question": "In the core equation for Bellman Expectation & Policy Gradient, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]",
+      "replayStart": 34,
+      "replayEnd": 45,
+      "replayLabel": "Markov Decision Processes (MDPs) Intuition (0:34 – 0:45)"
+    }
+  ],
+  "order": 141
+}

@@ -11,6 +11,7 @@ import {
 import type {
   Lesson,
   LessonStage,
+  MediaManifest,
   ScenarioQuizQuestion,
   VisualFlashcard,
 } from '../../types/lesson';
@@ -27,6 +28,7 @@ import { HybridMediaStage, type SmartReplayRequest } from './HybridMediaStage';
 
 interface LessonPlayerProps {
   lesson: Lesson;
+  mediaManifest: MediaManifest;
   initialStage?: LessonStage;
   srsStore: SrsStore;
   onRateFlashcard: (card: VisualFlashcard, quality: ReviewQuality) => void;
@@ -44,6 +46,7 @@ const STAGES: { id: LessonStage; step: number; label: string; icon: typeof Headp
 
 export function LessonPlayer({
   lesson,
+  mediaManifest,
   initialStage = 'intuition',
   srsStore,
   onRateFlashcard,
@@ -178,6 +181,7 @@ export function LessonPlayer({
           >
             <HybridMediaStage
               lesson={lesson}
+              mediaManifest={mediaManifest}
               smartReplay={smartReplay}
               onClearSmartReplay={() => {
                 setSmartReplay(null);
@@ -246,7 +250,7 @@ export function LessonPlayer({
                 </div>
               </div>
 
-              <InteractiveVisual lessonId={lesson.id} mode="sandbox" visualPhase={3} />
+              <InteractiveVisual sandboxKind={lesson.sandboxKind} mode="sandbox" visualPhase={3} />
 
               <div
                 className="rounded-xl border px-4 py-3 text-xs leading-relaxed"

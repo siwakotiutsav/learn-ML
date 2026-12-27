@@ -1,0 +1,164 @@
+{
+  "id": "k-means",
+  "moduleNumber": 8,
+  "moduleId": "unsupervised-learning",
+  "moduleTitle": "Unsupervised Learning",
+  "title": "K-Means++",
+  "subtitle": "Centroid-based partitioning minimizing within-cluster sum of squared Euclidean distances (inertia).",
+  "domain": "Unsupervised Learning",
+  "analogyTitle": "Gravitational Centers",
+  "analogySummary": "Place K magnets on a floor of metal marbles; each marble snaps to the nearest magnet, then slide each magnet to the center of mass of its marbles until.",
+  "durationSeconds": 60,
+  "sandboxKind": "clustering-centroids",
+  "videoUrl": "videos/k-means.mp4",
+  "audioUrl": "audio/k-means.wav",
+  "coreEquation": {
+    "label": "K-Means Inertia (WCSS) Objective",
+    "latex": "J = \\sum_{k=1}^{K} \\sum_{\\mathbf{x}_i \\in C_k} \\|\\mathbf{x}_i - \\boldsymbol{\\mu}_k\\|_2^2",
+    "caption": "Sum of squared distances from every sample to its assigned cluster centroid."
+  },
+  "captions": [
+    {
+      "id": "k-means-c1",
+      "startTime": 0,
+      "endTime": 12,
+      "text": "K-Means++: K-Means partitions unlabeled data into K spherical clusters by alternating between assigning each point to its nearest centroid and moving each centroid to the mean of its assigned points.",
+      "highlights": [
+        "K-Means++",
+        "cluster",
+        "centroid"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "k-means-c2",
+      "startTime": 12,
+      "endTime": 25,
+      "text": "Place K magnets on a floor of metal marbles; each marble snaps to the nearest magnet, then slide each magnet to the center of mass of its marbles until nothing moves.",
+      "highlights": [
+        "magnets",
+        "marbles"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "J = \\sum_{k=1}^{K} \\sum_{\\mathbf{x}_i \\in C_k} \\|\\mathbf{x}_i - \\boldsymbol{\\mu}_k\\|_2^2"
+    },
+    {
+      "id": "k-means-c3",
+      "startTime": 25,
+      "endTime": 36,
+      "text": "Widely used for customer segmentation, color quantization, document topic grouping, and vector quantization in search indexes.",
+      "highlights": [
+        "vector"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "k-means-c4",
+      "startTime": 36,
+      "endTime": 47,
+      "text": "Sum of squared distances from every sample to its assigned cluster centroid. Minimizes Within-Cluster Sum of Squares (WCSS / Inertia) via Lloyd's alternating minimization.",
+      "highlights": [
+        "cluster",
+        "centroid"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "P(\\mathbf{x}_i) = \\frac{D(\\mathbf{x}_i)^2}{\\sum_{j=1}^{n} D(\\mathbf{x}_j)^2}"
+    },
+    {
+      "id": "k-means-c5",
+      "startTime": 47,
+      "endTime": 60,
+      "text": "Use K-Means++ when large datasets needing fast O(n K d) spherical clustering Watch out for one classic pitfall: Choosing K strictly by minimum inertia (inertia always drops to 0 when K=n!).",
+      "highlights": [
+        "K-Means++",
+        "cluster"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "K-Means++ — Cluster Cohesion & Radius Sandbox",
+    "objective": "Adjust cluster count K and neighborhood radius to observe how unlabeled points self-organize into cohesive geometric groups.",
+    "interactionHint": "Tune number of groups K and spread.",
+    "keyInsight": "Unsupervised grouping discovers hidden geometric structure by balancing tight internal cohesion with clear separation."
+  },
+  "flashcards": [
+    {
+      "id": "k-means-fc-1",
+      "lessonId": "k-means",
+      "frontQuestion": "Why can't we pick K in K-Means by simply minimizing inertia?",
+      "promptHint": "Picture gravitational centers as you reason through K-Means++.",
+      "backTakeaway": "Inertia decreases monotonically with K and hits 0 when K = n (every point is its own cluster).",
+      "analogyCue": "Place K magnets on a floor of metal marbles; each marble snaps to the nearest magnet, then slide each magnet to the.",
+      "equationLatex": "J = \\sum_{k=1}^{K} \\sum_{\\mathbf{x}_i \\in C_k} \\|\\mathbf{x}_i - \\boldsymbol{\\mu}_k\\|_2^2",
+      "diagramType": "archery-quadrant"
+    },
+    {
+      "id": "k-means-fc-2",
+      "lessonId": "k-means",
+      "frontQuestion": "How does K-Means++ improve initialization?",
+      "promptHint": "Picture gravitational centers as you reason through K-Means++.",
+      "backTakeaway": "It picks each subsequent centroid with probability proportional to D(x)^2, spreading initial centers across distinct clusters.",
+      "analogyCue": "Place K magnets on a floor of metal marbles; each marble snaps to the nearest magnet, then slide each magnet to the.",
+      "equationLatex": "J = \\sum_{k=1}^{K} \\sum_{\\mathbf{x}_i \\in C_k} \\|\\mathbf{x}_i - \\boldsymbol{\\mu}_k\\|_2^2",
+      "diagramType": "archery-quadrant"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "k-means-q-1",
+      "lessonId": "k-means",
+      "scenario": "In a real unsupervised learning setting involving K-Means++, consider how the geometry behaves.",
+      "question": "What are the two alternating steps of Lloyd's K-Means algorithm?",
+      "options": [
+        "Compute eigenvalues, then project",
+        "Assign points to nearest centroid, then update each centroid to the mean of its assigned points",
+        "Merge closest clusters, then prune leaves",
+        "Compute gradients, then apply softmax"
+      ],
+      "correctIndex": 1,
+      "explanation": "Assignment minimizes WCSS for fixed centroids; mean update minimizes WCSS for fixed assignments.",
+      "equationLatex": null,
+      "replayStart": 12,
+      "replayEnd": 25,
+      "replayLabel": "K-Means++ Intuition (0:12 – 0:25)"
+    },
+    {
+      "id": "k-means-q-2",
+      "lessonId": "k-means",
+      "scenario": "In a real unsupervised learning setting involving K-Means++, consider how the geometry behaves.",
+      "question": "Why does K-Means fail on two concentric circles?",
+      "options": [
+        "It requires labels",
+        "Voronoi partitions around centroids are always convex polygons and cannot enclose a ring around an inner circle",
+        "K-Means only works in 1D",
+        "Inertia is negative on circles"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nearest-centroid decision regions are linear half-space intersections (convex Voronoi cells).",
+      "equationLatex": null,
+      "replayStart": 25,
+      "replayEnd": 36,
+      "replayLabel": "K-Means++ Intuition (0:25 – 0:36)"
+    },
+    {
+      "id": "k-means-q-3",
+      "lessonId": "k-means",
+      "scenario": "In a real unsupervised learning setting involving K-Means++, consider how the geometry behaves.",
+      "question": "What happens to K-Means inertia when K equals the number of unique data points n?",
+      "options": [
+        "Infinity",
+        "1.0",
+        "0.0",
+        "Equal to dataset variance"
+      ],
+      "correctIndex": 2,
+      "explanation": "Every point becomes its own centroid at distance 0, giving inertia = 0.0 (complete overfitting).",
+      "equationLatex": null,
+      "replayStart": 36,
+      "replayEnd": 47,
+      "replayLabel": "K-Means++ Intuition (0:36 – 0:47)"
+    }
+  ],
+  "order": 131
+}

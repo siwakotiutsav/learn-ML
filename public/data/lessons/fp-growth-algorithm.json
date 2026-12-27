@@ -1,0 +1,174 @@
+{
+  "id": "fp-growth-algorithm",
+  "moduleNumber": 8,
+  "moduleId": "unsupervised-learning",
+  "moduleTitle": "Unsupervised Learning",
+  "title": "FP-Growth Algorithm",
+  "subtitle": "Deep offline guide to FP-Growth Algorithm inside Module 8: Unsupervised Learning.",
+  "domain": "Unsupervised Learning",
+  "analogyTitle": "Gravitational Centers",
+  "analogySummary": "Treat FP-Growth Algorithm as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact.",
+  "durationSeconds": 55,
+  "sandboxKind": "clustering-centroids",
+  "videoUrl": "videos/fp-growth-algorithm.mp4",
+  "audioUrl": "audio/fp-growth-algorithm.wav",
+  "coreEquation": {
+    "label": "Gaussian Mixture Log-Likelihood",
+    "latex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+    "caption": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM)."
+  },
+  "captions": [
+    {
+      "id": "fp-growth-algorithm-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "The FP-Growth (Frequent Pattern Growth) algorithm efficiently mines frequent itemsets from large transactional datasets.",
+      "highlights": [
+        "FP-Growth",
+        "Algorithm"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "fp-growth-algorithm-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat FP-Growth Algorithm as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "FP-Growth",
+        "Algorithm"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
+    },
+    {
+      "id": "fp-growth-algorithm-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering FP-Growth Algorithm directly improves model reliability, debugging speed, and real-world generalization across unsupervised learning workflows.",
+      "highlights": [
+        "FP-Growth",
+        "Algorithm"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "fp-growth-algorithm-c4",
+      "startTime": 33,
+      "endTime": 44,
+      "text": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM). How FP-Growth Works: • Data Compression: First FP-Growth compresses the dataset into a smaller structure called the Frequent.",
+      "highlights": [
+        "FP-Growth",
+        "margin"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
+    },
+    {
+      "id": "fp-growth-algorithm-c5",
+      "startTime": 44,
+      "endTime": 55,
+      "text": "Use FP-Growth Algorithm when when your unsupervised learning pipeline needs a structured, reproducible approach to FP-Growth Algorithm.",
+      "highlights": [
+        "FP-Growth",
+        "Algorithm"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "FP-Growth Algorithm — Cluster Cohesion & Radius Sandbox",
+    "objective": "Adjust cluster count K and neighborhood radius to observe how unlabeled points self-organize into cohesive geometric groups.",
+    "interactionHint": "Tune number of groups K and spread.",
+    "keyInsight": "Unsupervised grouping discovers hidden geometric structure by balancing tight internal cohesion with clear separation."
+  },
+  "flashcards": [
+    {
+      "id": "fp-growth-algorithm-fc-1",
+      "lessonId": "fp-growth-algorithm",
+      "frontQuestion": "What is the core purpose of FP-Growth Algorithm in Unsupervised Learning?",
+      "promptHint": "Picture gravitational centers as you reason through FP-Growth Algorithm.",
+      "backTakeaway": "The FP-Growth (Frequent Pattern Growth) algorithm efficiently mines frequent itemsets from large transactional datasets.",
+      "analogyCue": "Treat FP-Growth Algorithm as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "archery-quadrant"
+    },
+    {
+      "id": "fp-growth-algorithm-fc-2",
+      "lessonId": "fp-growth-algorithm",
+      "frontQuestion": "Key formula associated with FP-Growth Algorithm (Gaussian Mixture Log-Likelihood)",
+      "promptHint": "Picture gravitational centers as you reason through FP-Growth Algorithm.",
+      "backTakeaway": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM).",
+      "analogyCue": "Treat FP-Growth Algorithm as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "archery-quadrant"
+    },
+    {
+      "id": "fp-growth-algorithm-fc-3",
+      "lessonId": "fp-growth-algorithm",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying FP-Growth Algorithm?",
+      "promptHint": "Picture gravitational centers as you reason through FP-Growth Algorithm.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat FP-Growth Algorithm as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "archery-quadrant"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "fp-growth-algorithm-q-1",
+      "lessonId": "fp-growth-algorithm",
+      "scenario": "In a real unsupervised learning setting involving FP-Growth Algorithm, consider how the geometry behaves.",
+      "question": "Within Unsupervised Learning, what is the primary objective of FP-Growth Algorithm?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply FP-Growth Algorithm systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "FP-Growth Algorithm strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "FP-Growth Algorithm Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "fp-growth-algorithm-q-2",
+      "lessonId": "fp-growth-algorithm",
+      "scenario": "In a real unsupervised learning setting involving FP-Growth Algorithm, consider how the geometry behaves.",
+      "question": "When integrating FP-Growth Algorithm into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "FP-Growth Algorithm Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "fp-growth-algorithm-q-3",
+      "lessonId": "fp-growth-algorithm",
+      "scenario": "In a real unsupervised learning setting involving FP-Growth Algorithm, consider how the geometry behaves.",
+      "question": "In the core equation for Gaussian Mixture Log-Likelihood, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "replayStart": 33,
+      "replayEnd": 44,
+      "replayLabel": "FP-Growth Algorithm Intuition (0:33 – 0:44)"
+    }
+  ],
+  "order": 125
+}

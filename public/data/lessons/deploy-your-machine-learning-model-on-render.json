@@ -1,0 +1,179 @@
+{
+  "id": "deploy-your-machine-learning-model-on-render",
+  "moduleNumber": 12,
+  "moduleId": "deployment-mlops",
+  "moduleTitle": "Deployment & MLOps",
+  "title": "Deploy your Machine Learning model on Render",
+  "subtitle": "Deep offline guide to Deploy your Machine Learning model on Render inside Module 12: Deployment & MLOps.",
+  "domain": "Deployment & MLOps",
+  "analogyTitle": "The Living Pipeline",
+  "analogySummary": "Treat Deploy your Machine Learning model on Render as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+  "durationSeconds": 57,
+  "sandboxKind": "ml-systems",
+  "videoUrl": "videos/deploy-your-machine-learning-model-on-render.mp4",
+  "audioUrl": "audio/deploy-your-machine-learning-model-on-render.wav",
+  "coreEquation": {
+    "label": "Population Stability Index (Data Drift)",
+    "latex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+    "caption": "Quantifies feature distribution drift between training and live production traffic (PSI > 0.25 signals significant shift)."
+  },
+  "captions": [
+    {
+      "id": "deploy-your-machine-learning-model-on-render-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Render is a cloud-based Platform as a Service (PaaS) that enables seamless deployment, management and scaling of machine learning models and applications.",
+      "highlights": [
+        "Deploy",
+        "Machine",
+        "Learning"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "deploy-your-machine-learning-model-on-render-c2",
+      "startTime": 11,
+      "endTime": 24,
+      "text": "Treat Deploy your Machine Learning model on Render as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Deploy",
+        "your",
+        "Machine"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)"
+    },
+    {
+      "id": "deploy-your-machine-learning-model-on-render-c3",
+      "startTime": 24,
+      "endTime": 35,
+      "text": "Mastering Deploy your Machine Learning model on Render directly improves model reliability, debugging speed, and real-world generalization across deployment & mlops workflows.",
+      "highlights": [
+        "Deploy",
+        "your",
+        "Machine"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "deploy-your-machine-learning-model-on-render-c4",
+      "startTime": 35,
+      "endTime": 46,
+      "text": "Quantifies feature distribution drift between training and live production traffic (PSI > 0.25 signals significant shift).",
+      "highlights": [
+        "drift",
+        "feature",
+        "distribution"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)"
+    },
+    {
+      "id": "deploy-your-machine-learning-model-on-render-c5",
+      "startTime": 46,
+      "endTime": 57,
+      "text": "Use Deploy your Machine Learning model on Render when when your deployment & mlops pipeline needs a structured, reproducible approach to Deploy your Machine Learning.",
+      "highlights": [
+        "Deploy",
+        "your",
+        "Machine"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Deploy your Machine Learning model on Render — Data Drift & System Stability Lab",
+    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "interactionHint": "Slide distribution shift and refresh rate.",
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+  },
+  "flashcards": [
+    {
+      "id": "deploy-your-machine-learning-model-on-render-fc-1",
+      "lessonId": "deploy-your-machine-learning-model-on-render",
+      "frontQuestion": "What is the core purpose of Deploy your Machine Learning model on Render in Deployment & MLOps?",
+      "promptHint": "Picture the living pipeline as you reason through Deploy your Machine Learning model on Render.",
+      "backTakeaway": "Render is a cloud-based Platform as a Service (PaaS) that enables seamless deployment, management and scaling of machine learning models and applications.",
+      "analogyCue": "Treat Deploy your Machine Learning model on Render as a composable building block in the ML pipeline: inspect its.",
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "deploy-your-machine-learning-model-on-render-fc-2",
+      "lessonId": "deploy-your-machine-learning-model-on-render",
+      "frontQuestion": "Key formula associated with Deploy your Machine Learning model on Render (Population Stability Index (Data Drift))",
+      "promptHint": "Picture the living pipeline as you reason through Deploy your Machine Learning model on Render.",
+      "backTakeaway": "Quantifies feature distribution drift between training and live production traffic (PSI > 0.25 signals significant shift).",
+      "analogyCue": "Treat Deploy your Machine Learning model on Render as a composable building block in the ML pipeline: inspect its.",
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "deploy-your-machine-learning-model-on-render-fc-3",
+      "lessonId": "deploy-your-machine-learning-model-on-render",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Deploy your Machine Learning model on Render?",
+      "promptHint": "Picture the living pipeline as you reason through Deploy your Machine Learning model on Render.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Deploy your Machine Learning model on Render as a composable building block in the ML pipeline: inspect its.",
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "deploy-your-machine-learning-model-on-render-q-1",
+      "lessonId": "deploy-your-machine-learning-model-on-render",
+      "scenario": "In a real deployment & mlops setting involving Deploy your Machine Learning model on Render, consider how the geometry behaves.",
+      "question": "Within Deployment & MLOps, what is the primary objective of Deploy your Machine Learning model on Render?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Deploy your Machine Learning model on Render systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Deploy your Machine Learning model on Render strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 24,
+      "replayLabel": "Deploy your Machine Learning model on Render Intuition (0:11 – 0:24)"
+    },
+    {
+      "id": "deploy-your-machine-learning-model-on-render-q-2",
+      "lessonId": "deploy-your-machine-learning-model-on-render",
+      "scenario": "In a real deployment & mlops setting involving Deploy your Machine Learning model on Render, consider how the geometry behaves.",
+      "question": "When integrating Deploy your Machine Learning model on Render into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 24,
+      "replayEnd": 35,
+      "replayLabel": "Deploy your Machine Learning model on Render Intuition (0:24 – 0:35)"
+    },
+    {
+      "id": "deploy-your-machine-learning-model-on-render-q-3",
+      "lessonId": "deploy-your-machine-learning-model-on-render",
+      "scenario": "In a real deployment & mlops setting involving Deploy your Machine Learning model on Render, consider how the geometry behaves.",
+      "question": "In the core equation for Population Stability Index (Data Drift), why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+      "replayStart": 35,
+      "replayEnd": 46,
+      "replayLabel": "Deploy your Machine Learning model on Render Intuition (0:35 – 0:46)"
+    }
+  ],
+  "order": 159
+}

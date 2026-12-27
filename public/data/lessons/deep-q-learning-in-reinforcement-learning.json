@@ -1,0 +1,163 @@
+{
+  "id": "deep-q-learning-in-reinforcement-learning",
+  "moduleNumber": 9,
+  "moduleId": "reinforcement-learning",
+  "moduleTitle": "Reinforcement Learning",
+  "title": "Deep Q-Learning in Reinforcement Learning",
+  "subtitle": "Model-free off-policy temporal-difference reinforcement learning estimating optimal action-values Q*(s, a).",
+  "domain": "Reinforcement Learning",
+  "analogyTitle": "Navigating for Long-Term Reward",
+  "analogySummary": "Every time you step from room s to room s', you revise your mental map of how good that door was by comparing what you expected against the immediate.",
+  "durationSeconds": 62,
+  "sandboxKind": "rl-policy",
+  "videoUrl": "videos/deep-q-learning-in-reinforcement-learning.mp4",
+  "audioUrl": "audio/deep-q-learning-in-reinforcement-learning.wav",
+  "coreEquation": {
+    "label": "Q-Learning TD Update Rule",
+    "latex": "Q(s, a) \\leftarrow Q(s, a) + \\alpha \\Big[r + \\gamma \\max_{a'} Q(s', a') - Q(s, a)\\Big]",
+    "caption": "Moves Q(s, a) toward the bootstrapped Bellman optimality target at step size alpha."
+  },
+  "captions": [
+    {
+      "id": "deep-q-learning-in-reinforcement-learning-c1",
+      "startTime": 0,
+      "endTime": 14,
+      "text": "Deep Q-Learning in Reinforcement Learning: Q-Learning learns a lookup table (or neural net) Q(s, a) predicting the total discounted future reward of taking action a in state s and acting optimally thereafter, without needing.",
+      "highlights": [
+        "Deep",
+        "Q-Learning",
+        "Reinforcement"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "deep-q-learning-in-reinforcement-learning-c2",
+      "startTime": 14,
+      "endTime": 29,
+      "text": "Every time you step from room s to room s', you revise your mental map of how good that door was by comparing what you expected against the immediate reward plus the best door out of s'.",
+      "highlights": [
+        "reward"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "Q(s, a) \\leftarrow Q(s, a) + \\alpha \\Big[r + \\gamma \\max_{a'} Q(s', a') - Q(s, a)\\Big]"
+    },
+    {
+      "id": "deep-q-learning-in-reinforcement-learning-c3",
+      "startTime": 29,
+      "endTime": 40,
+      "text": "Foundation of Atari-playing Deep Q-Networks (DQN), robotic control, inventory/routing optimization, and game AI.",
+      "highlights": [
+        "Deep"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "deep-q-learning-in-reinforcement-learning-c4",
+      "startTime": 40,
+      "endTime": 51,
+      "text": "Moves Q(s, a) toward the bootstrapped Bellman optimality target at step size alpha. Off-policy: learns the optimal greedy policy max_a' Q(s', a') while exploring via epsilon-greedy.",
+      "highlights": [
+        "policy"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "Q^*(s, a) = \\mathbb{E}\\left[R_{t+1} + \\gamma \\max_{a'} Q^*(S_{t+1}, a') \\;\\middle|\\; S_t=s, A_t=a\\right]"
+    },
+    {
+      "id": "deep-q-learning-in-reinforcement-learning-c5",
+      "startTime": 51,
+      "endTime": 62,
+      "text": "Use Deep Q-Learning in Reinforcement Learning when model-free discrete-action sequential decision problems Watch out for one classic pitfall: Forgetting to set terminal-state bootstrap term to 0.",
+      "highlights": [
+        "Deep",
+        "Q-Learning",
+        "Reinforcement"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Deep Q-Learning in Reinforcement Learning — Discount Horizon & Exploration Lab",
+    "objective": "Adjust discount factor γ (patience) and exploration rate ε to see how an agent values distant goals versus immediate rewards.",
+    "interactionHint": "Slide patience γ and exploration ε.",
+    "keyInsight": "Low γ creates short-sighted greed; high γ propagates distant goal rewards backward across every state."
+  },
+  "flashcards": [
+    {
+      "id": "deep-q-learning-in-reinforcement-learning-fc-1",
+      "lessonId": "deep-q-learning-in-reinforcement-learning",
+      "frontQuestion": "Why is Q-Learning classified as an off-policy algorithm?",
+      "promptHint": "Picture navigating for long-term reward as you reason through Deep Q-Learning in Reinforcement Learning.",
+      "backTakeaway": "Its TD target uses max_a' Q(s', a') (the greedy target policy) even while the agent explores using an epsilon-greedy behavior policy.",
+      "analogyCue": "Every time you step from room s to room s', you revise your mental map of how good that door was by comparing what you.",
+      "equationLatex": "Q(s, a) \\leftarrow Q(s, a) + \\alpha \\Big[r + \\gamma \\max_{a'} Q(s', a') - Q(s, a)\\Big]",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "deep-q-learning-in-reinforcement-learning-fc-2",
+      "lessonId": "deep-q-learning-in-reinforcement-learning",
+      "frontQuestion": "How does SARSA's update differ from Q-Learning?",
+      "promptHint": "Picture navigating for long-term reward as you reason through Deep Q-Learning in Reinforcement Learning.",
+      "backTakeaway": "SARSA replaces max_a' Q(s', a') with Q(s', a') for the actual next action a' taken by the current policy (on-policy).",
+      "analogyCue": "Every time you step from room s to room s', you revise your mental map of how good that door was by comparing what you.",
+      "equationLatex": "Q(s, a) \\leftarrow Q(s, a) + \\alpha \\Big[r + \\gamma \\max_{a'} Q(s', a') - Q(s, a)\\Big]",
+      "diagramType": "step-size-bounce"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "deep-q-learning-in-reinforcement-learning-q-1",
+      "lessonId": "deep-q-learning-in-reinforcement-learning",
+      "scenario": "In a real reinforcement learning setting involving Deep Q-Learning in Reinforcement Learning, consider how the geometry behaves.",
+      "question": "Why is Q-Learning called 'model-free'?",
+      "options": [
+        "It has no parameters",
+        "It learns optimal action values directly from sampled experience without knowing transition probabilities P(s'|s,a)",
+        "It ignores rewards",
+        "It does not use states"
+      ],
+      "correctIndex": 1,
+      "explanation": "Unlike Value Iteration, Q-Learning never requires the environment's transition matrix or reward function upfront.",
+      "equationLatex": null,
+      "replayStart": 14,
+      "replayEnd": 29,
+      "replayLabel": "Deep Q-Learning in Reinforcement Learning Intuition (0:14 – 0:29)"
+    },
+    {
+      "id": "deep-q-learning-in-reinforcement-learning-q-2",
+      "lessonId": "deep-q-learning-in-reinforcement-learning",
+      "scenario": "In a real reinforcement learning setting involving Deep Q-Learning in Reinforcement Learning, consider how the geometry behaves.",
+      "question": "What happens when discount factor gamma = 0 in Q-Learning?",
+      "options": [
+        "The agent becomes completely myopic and optimizes only immediate next-step reward r",
+        "The agent values infinite-horizon future rewards equally",
+        "Q-values diverge to infinity",
+        "Exploration stops"
+      ],
+      "correctIndex": 0,
+      "explanation": "Setting gamma = 0 zeros out gamma * max Q(s', a'), leaving only immediate reward r.",
+      "equationLatex": null,
+      "replayStart": 29,
+      "replayEnd": 40,
+      "replayLabel": "Deep Q-Learning in Reinforcement Learning Intuition (0:29 – 0:40)"
+    },
+    {
+      "id": "deep-q-learning-in-reinforcement-learning-q-3",
+      "lessonId": "deep-q-learning-in-reinforcement-learning",
+      "scenario": "In a real reinforcement learning setting involving Deep Q-Learning in Reinforcement Learning, consider how the geometry behaves.",
+      "question": "In the Cliff Walking environment with epsilon-greedy exploration, how do Q-Learning and SARSA behave differently?",
+      "options": [
+        "Q-Learning learns the risky optimal path right along the cliff edge, whereas SARSA learns a safer path away from the cliff",
+        "SARSA walks off the cliff more often",
+        "Both learn identical paths",
+        "Q-Learning cannot solve Cliff Walking"
+      ],
+      "correctIndex": 0,
+      "explanation": "SARSA accounts for its own epsilon-random slips during updates, preferring the safe detour; Q-Learning assumes optimal greedy execution.",
+      "equationLatex": null,
+      "replayStart": 40,
+      "replayEnd": 51,
+      "replayLabel": "Deep Q-Learning in Reinforcement Learning Intuition (0:40 – 0:51)"
+    }
+  ],
+  "order": 140
+}

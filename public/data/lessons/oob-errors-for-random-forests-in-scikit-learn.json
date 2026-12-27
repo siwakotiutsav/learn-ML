@@ -1,0 +1,165 @@
+{
+  "id": "oob-errors-for-random-forests-in-scikit-learn",
+  "moduleNumber": 6,
+  "moduleId": "supervised-learning",
+  "moduleTitle": "Supervised Learning",
+  "title": "OOB Errors for Random Forests",
+  "subtitle": "Bagging ensemble of decorrelated Decision Trees reducing variance via bootstrap sampling and feature subsampling.",
+  "domain": "Supervised Learning",
+  "analogyTitle": "The Decision Gate",
+  "analogySummary": "A diverse committee of specialists who each saw slightly different cases and clues makes far fewer erratic mistakes than any single overconfident expert.",
+  "durationSeconds": 59,
+  "sandboxKind": "evaluation-roc",
+  "videoUrl": "videos/oob-errors-for-random-forests-in-scikit-learn.mp4",
+  "audioUrl": "audio/oob-errors-for-random-forests-in-scikit-learn.wav",
+  "coreEquation": {
+    "label": "Ensemble Variance Reduction",
+    "latex": "\\operatorname{Var}\\!\\left(\\frac{1}{B}\\sum_{b=1}^{B} T_b(\\mathbf{x})\\right) = \\rho\\sigma^2 + \\frac{1 - \\rho}{B}\\sigma^2",
+    "caption": "Shows why lowering inter-tree correlation rho (via max_features) is critical even as B -> infinity."
+  },
+  "captions": [
+    {
+      "id": "oob-errors-for-random-forests-in-scikit-learn-c1",
+      "startTime": 0,
+      "endTime": 14,
+      "text": "OOB Errors for Random Forests in Scikit Learn: Random Forest trains hundreds of deep Decision Trees on bootstrap samples while restricting each split to a random subset of features, then averages their predictions.",
+      "highlights": [
+        "Errors",
+        "Random",
+        "Forests"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "oob-errors-for-random-forests-in-scikit-learn-c2",
+      "startTime": 14,
+      "endTime": 25,
+      "text": "A diverse committee of specialists who each saw slightly different cases and clues makes far fewer erratic mistakes than any single overconfident expert.",
+      "highlights": [
+        "diverse",
+        "committee"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\operatorname{Var}\\!\\left(\\frac{1}{B}\\sum_{b=1}^{B} T_b(\\mathbf{x})\\right) = \\rho\\sigma^2 + \\frac{1 - \\rho}{B}\\sigma^2"
+    },
+    {
+      "id": "oob-errors-for-random-forests-in-scikit-learn-c3",
+      "startTime": 25,
+      "endTime": 36,
+      "text": "One of the most reliable off-the-shelf tabular models requiring minimal preprocessing, providing built-in out-of-bag (OOB) validation and feature importances.",
+      "highlights": [
+        "feature"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "oob-errors-for-random-forests-in-scikit-learn-c4",
+      "startTime": 36,
+      "endTime": 47,
+      "text": "Shows why lowering inter-tree correlation rho (via max_features) is critical even as B -> infinity. Bootstrap sampling (bagging) + random feature subsampling (max_features) decorrelates trees.",
+      "highlights": [
+        "Random",
+        "feature"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "P(\\text{sample } i \\notin \\text{bootstrap}_b) = \\left(1 - \\frac{1}{n}\\right)^n \\xrightarrow{n \\to \\infty} e^{-1} \\approx 0.368"
+    },
+    {
+      "id": "oob-errors-for-random-forests-in-scikit-learn-c5",
+      "startTime": 47,
+      "endTime": 59,
+      "text": "Use OOB Errors for Random Forests when strong out-of-the-box tabular baseline Watch out for one classic pitfall: Expecting Random Forest Regressor to extrapolate trends beyond training target range.",
+      "highlights": [
+        "Errors",
+        "Random",
+        "Forests"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "OOB Errors for Random Forests — Classification Threshold & ROC Tradeoff Lab",
+    "objective": "Move the decision threshold gate across overlapping class distributions and watch precision, recall, and ROC position respond instantly.",
+    "interactionHint": "Slide the decision threshold left or right.",
+    "keyInsight": "Lowering the gate catches more positives (higher recall) at the cost of extra false alarms (lower precision)."
+  },
+  "flashcards": [
+    {
+      "id": "oob-errors-for-random-forests-in-scikit-learn-fc-1",
+      "lessonId": "oob-errors-for-random-forests-in-scikit-learn",
+      "frontQuestion": "What are the two sources of randomness in Random Forest?",
+      "promptHint": "Picture the decision gate as you reason through OOB Errors for Random Forests.",
+      "backTakeaway": "1) Bootstrap sampling of rows (bagging), and 2) Random subsampling of features (max_features) at each node split.",
+      "analogyCue": "A diverse committee of specialists who each saw slightly different cases and clues makes far fewer erratic mistakes.",
+      "equationLatex": "\\operatorname{Var}\\!\\left(\\frac{1}{B}\\sum_{b=1}^{B} T_b(\\mathbf{x})\\right) = \\rho\\sigma^2 + \\frac{1 - \\rho}{B}\\sigma^2",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "oob-errors-for-random-forests-in-scikit-learn-fc-2",
+      "lessonId": "oob-errors-for-random-forests-in-scikit-learn",
+      "frontQuestion": "What fraction of samples are Out-Of-Bag (OOB) for each bootstrap tree?",
+      "promptHint": "Picture the decision gate as you reason through OOB Errors for Random Forests.",
+      "backTakeaway": "Approximately 1/e ≈ 36.8%.",
+      "analogyCue": "A diverse committee of specialists who each saw slightly different cases and clues makes far fewer erratic mistakes.",
+      "equationLatex": "(1 - 1/n)^n \\to e^{-1} \\approx 0.368",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "oob-errors-for-random-forests-in-scikit-learn-q-1",
+      "lessonId": "oob-errors-for-random-forests-in-scikit-learn",
+      "scenario": "In a real supervised learning setting involving OOB Errors for Random Forests, consider how the geometry behaves.",
+      "question": "How does Random Forest primarily improve over a single deep Decision Tree?",
+      "options": [
+        "By reducing bias to zero",
+        "By reducing variance through averaging decorrelated bootstrap trees",
+        "By converting splits into linear regressions",
+        "By eliminating the need for training labels"
+      ],
+      "correctIndex": 1,
+      "explanation": "Single deep trees have low bias and high variance; Random Forest averages many decorrelated trees to slash variance.",
+      "equationLatex": null,
+      "replayStart": 14,
+      "replayEnd": 25,
+      "replayLabel": "OOB Errors for Random Forests Intuition (0:14 – 0:25)"
+    },
+    {
+      "id": "oob-errors-for-random-forests-in-scikit-learn-q-2",
+      "lessonId": "oob-errors-for-random-forests-in-scikit-learn",
+      "scenario": "In a real supervised learning setting involving OOB Errors for Random Forests, consider how the geometry behaves.",
+      "question": "Why does Random Forest restrict each split to a random subset of features (max_features)?",
+      "options": [
+        "To prevent one dominant feature from making every tree look nearly identical (reduces inter-tree correlation rho)",
+        "Because decision trees can only read 3 features",
+        "To make the algorithm linearly separable",
+        "To enable extrapolation"
+      ],
+      "correctIndex": 0,
+      "explanation": "Without feature subsampling, strong predictors dominate top splits across all bootstrap trees, keeping rho high.",
+      "equationLatex": null,
+      "replayStart": 25,
+      "replayEnd": 36,
+      "replayLabel": "OOB Errors for Random Forests Intuition (0:25 – 0:36)"
+    },
+    {
+      "id": "oob-errors-for-random-forests-in-scikit-learn-q-3",
+      "lessonId": "oob-errors-for-random-forests-in-scikit-learn",
+      "scenario": "In a real supervised learning setting involving OOB Errors for Random Forests, consider how the geometry behaves.",
+      "question": "As the number of trees B approaches infinity in a Random Forest, what does the ensemble variance converge to?",
+      "options": [
+        "0",
+        "rho * sigma^2",
+        "sigma^2",
+        "B * sigma^2"
+      ],
+      "correctIndex": 1,
+      "explanation": "In rho*sigma^2 + ((1-rho)/B)*sigma^2, the second term vanishes as B -> infinity, leaving the correlation floor rho*sigma^2.",
+      "equationLatex": "\\lim_{B\\to\\infty}\\left(\\rho\\sigma^2 + \\frac{1-\\rho}{B}\\sigma^2\\right) = \\rho\\sigma^2",
+      "replayStart": 36,
+      "replayEnd": 47,
+      "replayLabel": "OOB Errors for Random Forests Intuition (0:36 – 0:47)"
+    }
+  ],
+  "order": 89
+}

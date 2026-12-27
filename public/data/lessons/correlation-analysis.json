@@ -1,0 +1,172 @@
+{
+  "id": "correlation-analysis",
+  "moduleNumber": 5,
+  "moduleId": "exploratory-data-analysis",
+  "moduleTitle": "Exploratory Data Analysis",
+  "title": "Correlation Analysis",
+  "subtitle": "Deep offline guide to Correlation Analysis inside Module 5: Exploratory Data Analysis.",
+  "domain": "Exploratory Data Analysis",
+  "analogyTitle": "Shifting Belief Curves",
+  "analogySummary": "Treat Correlation Analysis as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream.",
+  "durationSeconds": 55,
+  "sandboxKind": "probability-bayes",
+  "videoUrl": "videos/correlation-analysis.mp4",
+  "audioUrl": "audio/correlation-analysis.wav",
+  "coreEquation": {
+    "label": "Pearson Correlation Coefficient",
+    "latex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}",
+    "caption": "Measures linear association in [-1, +1]; invariant to positive affine scaling."
+  },
+  "captions": [
+    {
+      "id": "correlation-analysis-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Correlation is one of the most commonly used statistical measures to understand how variables are related to each other.",
+      "highlights": [
+        "Correlation"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "correlation-analysis-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat Correlation Analysis as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Correlation",
+        "Analysis"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}"
+    },
+    {
+      "id": "correlation-analysis-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering Correlation Analysis directly improves model reliability, debugging speed, and real-world generalization across exploratory data analysis workflows.",
+      "highlights": [
+        "Correlation",
+        "Analysis"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "correlation-analysis-c4",
+      "startTime": 33,
+      "endTime": 44,
+      "text": "Measures linear association in [-1, +1]; invariant to positive affine scaling. 1.",
+      "highlights": [
+        "scaling"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}"
+    },
+    {
+      "id": "correlation-analysis-c5",
+      "startTime": 44,
+      "endTime": 55,
+      "text": "Use Correlation Analysis when when your exploratory data analysis pipeline needs a structured, reproducible approach to Correlation Analysis.",
+      "highlights": [
+        "Correlation",
+        "Analysis"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Correlation Analysis — Prior, Evidence & Posterior Sandbox",
+    "objective": "Adjust prior belief and evidence strength to watch the probability distribution shift smoothly into an updated posterior.",
+    "interactionHint": "Slide prior belief and observation strength.",
+    "keyInsight": "New evidence continuously pulls prior belief toward the likelihood; strong data overcomes weak priors."
+  },
+  "flashcards": [
+    {
+      "id": "correlation-analysis-fc-1",
+      "lessonId": "correlation-analysis",
+      "frontQuestion": "What is the core purpose of Correlation Analysis in Exploratory Data Analysis?",
+      "promptHint": "Picture shifting belief curves as you reason through Correlation Analysis.",
+      "backTakeaway": "Correlation is one of the most commonly used statistical measures to understand how variables are related to each other.",
+      "analogyCue": "Treat Correlation Analysis as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}",
+      "diagramType": "archery-quadrant"
+    },
+    {
+      "id": "correlation-analysis-fc-2",
+      "lessonId": "correlation-analysis",
+      "frontQuestion": "Key formula associated with Correlation Analysis (Pearson Correlation Coefficient)",
+      "promptHint": "Picture shifting belief curves as you reason through Correlation Analysis.",
+      "backTakeaway": "Measures linear association in [-1, +1]; invariant to positive affine scaling.",
+      "analogyCue": "Treat Correlation Analysis as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}",
+      "diagramType": "archery-quadrant"
+    },
+    {
+      "id": "correlation-analysis-fc-3",
+      "lessonId": "correlation-analysis",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Correlation Analysis?",
+      "promptHint": "Picture shifting belief curves as you reason through Correlation Analysis.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Correlation Analysis as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}",
+      "diagramType": "archery-quadrant"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "correlation-analysis-q-1",
+      "lessonId": "correlation-analysis",
+      "scenario": "In a real exploratory data analysis setting involving Correlation Analysis, consider how the geometry behaves.",
+      "question": "Within Exploratory Data Analysis, what is the primary objective of Correlation Analysis?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Correlation Analysis systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Correlation Analysis strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Correlation Analysis Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "correlation-analysis-q-2",
+      "lessonId": "correlation-analysis",
+      "scenario": "In a real exploratory data analysis setting involving Correlation Analysis, consider how the geometry behaves.",
+      "question": "When integrating Correlation Analysis into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Correlation Analysis Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "correlation-analysis-q-3",
+      "lessonId": "correlation-analysis",
+      "scenario": "In a real exploratory data analysis setting involving Correlation Analysis, consider how the geometry behaves.",
+      "question": "In the core equation for Pearson Correlation Coefficient, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}",
+      "replayStart": 33,
+      "replayEnd": 44,
+      "replayLabel": "Correlation Analysis Intuition (0:33 – 0:44)"
+    }
+  ],
+  "order": 59
+}

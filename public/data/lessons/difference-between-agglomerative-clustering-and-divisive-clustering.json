@@ -1,0 +1,179 @@
+{
+  "id": "difference-between-agglomerative-clustering-and-divisive-clustering",
+  "moduleNumber": 8,
+  "moduleId": "unsupervised-learning",
+  "moduleTitle": "Unsupervised Learning",
+  "title": "Difference Between Agglomerative clustering and Divisive clustering",
+  "subtitle": "Deep offline guide to Difference Between Agglomerative clustering and Divisive clustering inside Module 8: Unsupervised Learning.",
+  "domain": "Unsupervised Learning",
+  "analogyTitle": "Gravitational Centers",
+  "analogySummary": "Treat Difference Between Agglomerative clustering and Divisive clustering as a composable building block in the ML pipeline: inspect its inputs, verify.",
+  "durationSeconds": 57,
+  "sandboxKind": "clustering-centroids",
+  "videoUrl": "videos/difference-between-agglomerative-clustering-and-divisive-clustering.mp4",
+  "audioUrl": "audio/difference-between-agglomerative-clustering-and-divisive-clustering.wav",
+  "coreEquation": {
+    "label": "Gaussian Mixture Log-Likelihood",
+    "latex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+    "caption": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM)."
+  },
+  "captions": [
+    {
+      "id": "difference-between-agglomerative-clustering-and-divisive-clustering-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Agglomerative and divisive clustering are two main types of hierarchical clustering methods.",
+      "highlights": [
+        "Agglomerative",
+        "clustering",
+        "Divisive"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "difference-between-agglomerative-clustering-and-divisive-clustering-c2",
+      "startTime": 11,
+      "endTime": 24,
+      "text": "Treat Difference Between Agglomerative clustering and Divisive clustering as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Difference",
+        "Between",
+        "Agglomerative"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
+    },
+    {
+      "id": "difference-between-agglomerative-clustering-and-divisive-clustering-c3",
+      "startTime": 24,
+      "endTime": 35,
+      "text": "Mastering Difference Between Agglomerative clustering and Divisive clustering directly improves model reliability, debugging speed, and real-world generalization across unsupervised learning workflows.",
+      "highlights": [
+        "Difference",
+        "Between",
+        "Agglomerative"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "difference-between-agglomerative-clustering-and-divisive-clustering-c4",
+      "startTime": 35,
+      "endTime": 46,
+      "text": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM). Agglomerative Clustering: Agglomerative clustering is a bottom-up approach where each data point starts as its own individual.",
+      "highlights": [
+        "Agglomerative",
+        "clustering",
+        "margin"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
+    },
+    {
+      "id": "difference-between-agglomerative-clustering-and-divisive-clustering-c5",
+      "startTime": 46,
+      "endTime": 57,
+      "text": "Use Difference Between Agglomerative clustering and Divisive clustering when when your unsupervised learning pipeline needs a structured, reproducible approach to Difference Between.",
+      "highlights": [
+        "Difference",
+        "Between",
+        "Agglomerative"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Difference Between Agglomerative clustering and Divisive clustering — Cluster Cohesion & Radius Sandbox",
+    "objective": "Adjust cluster count K and neighborhood radius to observe how unlabeled points self-organize into cohesive geometric groups.",
+    "interactionHint": "Tune number of groups K and spread.",
+    "keyInsight": "Unsupervised grouping discovers hidden geometric structure by balancing tight internal cohesion with clear separation."
+  },
+  "flashcards": [
+    {
+      "id": "difference-between-agglomerative-clustering-and-divisive-clustering-fc-1",
+      "lessonId": "difference-between-agglomerative-clustering-and-divisive-clustering",
+      "frontQuestion": "What is the core purpose of Difference Between Agglomerative clustering and Divisive clustering in Unsupervised Learning?",
+      "promptHint": "Picture gravitational centers as you reason through Difference Between Agglomerative clustering and Divisive clustering.",
+      "backTakeaway": "Agglomerative and divisive clustering are two main types of hierarchical clustering methods.",
+      "analogyCue": "Treat Difference Between Agglomerative clustering and Divisive clustering as a composable building block in the ML.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "archery-quadrant"
+    },
+    {
+      "id": "difference-between-agglomerative-clustering-and-divisive-clustering-fc-2",
+      "lessonId": "difference-between-agglomerative-clustering-and-divisive-clustering",
+      "frontQuestion": "Key formula associated with Difference Between Agglomerative clustering and Divisive clustering (Gaussian Mixture Log-Likelihood)",
+      "promptHint": "Picture gravitational centers as you reason through Difference Between Agglomerative clustering and Divisive clustering.",
+      "backTakeaway": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM).",
+      "analogyCue": "Treat Difference Between Agglomerative clustering and Divisive clustering as a composable building block in the ML.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "archery-quadrant"
+    },
+    {
+      "id": "difference-between-agglomerative-clustering-and-divisive-clustering-fc-3",
+      "lessonId": "difference-between-agglomerative-clustering-and-divisive-clustering",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Difference Between Agglomerative clustering and Divisive clustering?",
+      "promptHint": "Picture gravitational centers as you reason through Difference Between Agglomerative clustering and Divisive clustering.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Difference Between Agglomerative clustering and Divisive clustering as a composable building block in the ML.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "archery-quadrant"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "difference-between-agglomerative-clustering-and-divisive-clustering-q-1",
+      "lessonId": "difference-between-agglomerative-clustering-and-divisive-clustering",
+      "scenario": "In a real unsupervised learning setting involving Difference Between Agglomerative clustering and Divisive clustering, consider how the geometry behaves.",
+      "question": "Within Unsupervised Learning, what is the primary objective of Difference Between Agglomerative clustering and Divisive clustering?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Difference Between Agglomerative clustering and Divisive clustering systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Difference Between Agglomerative clustering and Divisive clustering strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 24,
+      "replayLabel": "Difference Between Agglomerative clustering and Divisive clustering Intuition (0:11 – 0:24)"
+    },
+    {
+      "id": "difference-between-agglomerative-clustering-and-divisive-clustering-q-2",
+      "lessonId": "difference-between-agglomerative-clustering-and-divisive-clustering",
+      "scenario": "In a real unsupervised learning setting involving Difference Between Agglomerative clustering and Divisive clustering, consider how the geometry behaves.",
+      "question": "When integrating Difference Between Agglomerative clustering and Divisive clustering into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 24,
+      "replayEnd": 35,
+      "replayLabel": "Difference Between Agglomerative clustering and Divisive clustering Intuition (0:24 – 0:35)"
+    },
+    {
+      "id": "difference-between-agglomerative-clustering-and-divisive-clustering-q-3",
+      "lessonId": "difference-between-agglomerative-clustering-and-divisive-clustering",
+      "scenario": "In a real unsupervised learning setting involving Difference Between Agglomerative clustering and Divisive clustering, consider how the geometry behaves.",
+      "question": "In the core equation for Gaussian Mixture Log-Likelihood, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "replayStart": 35,
+      "replayEnd": 46,
+      "replayLabel": "Difference Between Agglomerative clustering and Divisive clustering Intuition (0:35 – 0:46)"
+    }
+  ],
+  "order": 122
+}

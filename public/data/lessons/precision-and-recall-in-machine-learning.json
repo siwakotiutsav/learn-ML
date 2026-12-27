@@ -1,0 +1,178 @@
+{
+  "id": "precision-and-recall-in-machine-learning",
+  "moduleNumber": 6,
+  "moduleId": "supervised-learning",
+  "moduleTitle": "Supervised Learning",
+  "title": "Precision and Recall in Machine Learning",
+  "subtitle": "Deep offline guide to Precision and Recall in Machine Learning inside Module 6: Supervised Learning.",
+  "domain": "Supervised Learning",
+  "analogyTitle": "The Decision Gate",
+  "analogySummary": "Treat Precision and Recall in Machine Learning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate.",
+  "durationSeconds": 57,
+  "sandboxKind": "evaluation-roc",
+  "videoUrl": "videos/precision-and-recall-in-machine-learning.mp4",
+  "audioUrl": "audio/precision-and-recall-in-machine-learning.wav",
+  "coreEquation": {
+    "label": "Regularized Supervised Risk",
+    "latex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+    "caption": "Balances empirical data fit against structural complexity penalty Omega(theta)."
+  },
+  "captions": [
+    {
+      "id": "precision-and-recall-in-machine-learning-c1",
+      "startTime": 0,
+      "endTime": 12,
+      "text": "Precision and recall are two evaluation metric used to check the performance of Machine Learning Model. Precision is the ratio of a model’s classification of all positive classifications as positive.",
+      "highlights": [
+        "Precision",
+        "Recall",
+        "Machine"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "precision-and-recall-in-machine-learning-c2",
+      "startTime": 12,
+      "endTime": 24,
+      "text": "Treat Precision and Recall in Machine Learning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Precision",
+        "Recall",
+        "Machine"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)"
+    },
+    {
+      "id": "precision-and-recall-in-machine-learning-c3",
+      "startTime": 24,
+      "endTime": 35,
+      "text": "Mastering Precision and Recall in Machine Learning directly improves model reliability, debugging speed, and real-world generalization across supervised learning workflows.",
+      "highlights": [
+        "Precision",
+        "Recall",
+        "Machine"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "precision-and-recall-in-machine-learning-c4",
+      "startTime": 35,
+      "endTime": 46,
+      "text": "Balances empirical data fit against structural complexity penalty Omega(theta). 1.",
+      "highlights": [
+        "Balances",
+        "empirical"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)"
+    },
+    {
+      "id": "precision-and-recall-in-machine-learning-c5",
+      "startTime": 46,
+      "endTime": 57,
+      "text": "Use Precision and Recall in Machine Learning when when your supervised learning pipeline needs a structured, reproducible approach to Precision and Recall in.",
+      "highlights": [
+        "Precision",
+        "Recall",
+        "Machine"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Precision and Recall in Machine Learning — Classification Threshold & ROC Tradeoff Lab",
+    "objective": "Move the decision threshold gate across overlapping class distributions and watch precision, recall, and ROC position respond instantly.",
+    "interactionHint": "Slide the decision threshold left or right.",
+    "keyInsight": "Lowering the gate catches more positives (higher recall) at the cost of extra false alarms (lower precision)."
+  },
+  "flashcards": [
+    {
+      "id": "precision-and-recall-in-machine-learning-fc-1",
+      "lessonId": "precision-and-recall-in-machine-learning",
+      "frontQuestion": "What is the core purpose of Precision and Recall in Machine Learning in Supervised Learning?",
+      "promptHint": "Picture the decision gate as you reason through Precision and Recall in Machine Learning.",
+      "backTakeaway": "Precision and recall are two evaluation metric used to check the performance of Machine Learning Model. Precision is the ratio of a model’s classification of all positive classifications as positive.",
+      "analogyCue": "Treat Precision and Recall in Machine Learning as a composable building block in the ML pipeline: inspect its inputs.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "precision-and-recall-in-machine-learning-fc-2",
+      "lessonId": "precision-and-recall-in-machine-learning",
+      "frontQuestion": "Key formula associated with Precision and Recall in Machine Learning (Regularized Supervised Risk)",
+      "promptHint": "Picture the decision gate as you reason through Precision and Recall in Machine Learning.",
+      "backTakeaway": "Balances empirical data fit against structural complexity penalty Omega(theta).",
+      "analogyCue": "Treat Precision and Recall in Machine Learning as a composable building block in the ML pipeline: inspect its inputs.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "precision-and-recall-in-machine-learning-fc-3",
+      "lessonId": "precision-and-recall-in-machine-learning",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Precision and Recall in Machine Learning?",
+      "promptHint": "Picture the decision gate as you reason through Precision and Recall in Machine Learning.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Precision and Recall in Machine Learning as a composable building block in the ML pipeline: inspect its inputs.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "precision-and-recall-in-machine-learning-q-1",
+      "lessonId": "precision-and-recall-in-machine-learning",
+      "scenario": "In a real supervised learning setting involving Precision and Recall in Machine Learning, consider how the geometry behaves.",
+      "question": "Within Supervised Learning, what is the primary objective of Precision and Recall in Machine Learning?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Precision and Recall in Machine Learning systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Precision and Recall in Machine Learning strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 12,
+      "replayEnd": 24,
+      "replayLabel": "Precision and Recall in Machine Learning Intuition (0:12 – 0:24)"
+    },
+    {
+      "id": "precision-and-recall-in-machine-learning-q-2",
+      "lessonId": "precision-and-recall-in-machine-learning",
+      "scenario": "In a real supervised learning setting involving Precision and Recall in Machine Learning, consider how the geometry behaves.",
+      "question": "When integrating Precision and Recall in Machine Learning into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 24,
+      "replayEnd": 35,
+      "replayLabel": "Precision and Recall in Machine Learning Intuition (0:24 – 0:35)"
+    },
+    {
+      "id": "precision-and-recall-in-machine-learning-q-3",
+      "lessonId": "precision-and-recall-in-machine-learning",
+      "scenario": "In a real supervised learning setting involving Precision and Recall in Machine Learning, consider how the geometry behaves.",
+      "question": "In the core equation for Regularized Supervised Risk, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "replayStart": 35,
+      "replayEnd": 46,
+      "replayLabel": "Precision and Recall in Machine Learning Intuition (0:35 – 0:46)"
+    }
+  ],
+  "order": 90
+}

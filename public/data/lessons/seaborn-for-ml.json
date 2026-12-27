@@ -1,0 +1,169 @@
+{
+  "id": "seaborn-for-ml",
+  "moduleNumber": 2,
+  "moduleId": "python-for-ml",
+  "moduleTitle": "Python for ML",
+  "title": "Seaborn for ML",
+  "subtitle": "Deep offline guide to Seaborn for ML inside Module 2: Python for ML.",
+  "domain": "Python for ML",
+  "analogyTitle": "The Living Pipeline",
+  "analogySummary": "Treat Seaborn for ML as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on.",
+  "durationSeconds": 55,
+  "sandboxKind": "ml-systems",
+  "videoUrl": "videos/seaborn-for-ml.mp4",
+  "audioUrl": "audio/seaborn-for-ml.wav",
+  "coreEquation": {
+    "label": "Vectorized Feature Standardization",
+    "latex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+    "caption": "NumPy broadcasts scalar mean and std across entire arrays in C-speed without Python loops."
+  },
+  "captions": [
+    {
+      "id": "seaborn-for-ml-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Seaborn is a Python library built on top of Matplotlib that focuses on statistical data visualization.",
+      "highlights": [
+        "Seaborn"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "seaborn-for-ml-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat Seaborn for ML as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Seaborn"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i"
+    },
+    {
+      "id": "seaborn-for-ml-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering Seaborn for ML directly improves model reliability, debugging speed, and real-world generalization across python for ml workflows.",
+      "highlights": [
+        "Seaborn"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "seaborn-for-ml-c4",
+      "startTime": 33,
+      "endTime": 44,
+      "text": "NumPy broadcasts scalar mean and std across entire arrays in C-speed without Python loops. Getting Started: These articles introduce Seaborn fundamentals and basic plotting workflow.",
+      "highlights": [
+        "Seaborn"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i"
+    },
+    {
+      "id": "seaborn-for-ml-c5",
+      "startTime": 44,
+      "endTime": 55,
+      "text": "Use Seaborn for ML when when your python for ml pipeline needs a structured, reproducible approach to Seaborn for ML.",
+      "highlights": [
+        "Seaborn"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Seaborn for ML — Data Drift & System Stability Lab",
+    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "interactionHint": "Slide distribution shift and refresh rate.",
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+  },
+  "flashcards": [
+    {
+      "id": "seaborn-for-ml-fc-1",
+      "lessonId": "seaborn-for-ml",
+      "frontQuestion": "What is the core purpose of Seaborn for ML in Python for ML?",
+      "promptHint": "Picture the living pipeline as you reason through Seaborn for ML.",
+      "backTakeaway": "Seaborn is a Python library built on top of Matplotlib that focuses on statistical data visualization.",
+      "analogyCue": "Treat Seaborn for ML as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "seaborn-for-ml-fc-2",
+      "lessonId": "seaborn-for-ml",
+      "frontQuestion": "Key formula associated with Seaborn for ML (Vectorized Feature Standardization)",
+      "promptHint": "Picture the living pipeline as you reason through Seaborn for ML.",
+      "backTakeaway": "NumPy broadcasts scalar mean and std across entire arrays in C-speed without Python loops.",
+      "analogyCue": "Treat Seaborn for ML as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "seaborn-for-ml-fc-3",
+      "lessonId": "seaborn-for-ml",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Seaborn for ML?",
+      "promptHint": "Picture the living pipeline as you reason through Seaborn for ML.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Seaborn for ML as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "seaborn-for-ml-q-1",
+      "lessonId": "seaborn-for-ml",
+      "scenario": "In a real python for ml setting involving Seaborn for ML, consider how the geometry behaves.",
+      "question": "Within Python for ML, what is the primary objective of Seaborn for ML?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Seaborn for ML systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Seaborn for ML strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Seaborn for ML Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "seaborn-for-ml-q-2",
+      "lessonId": "seaborn-for-ml",
+      "scenario": "In a real python for ml setting involving Seaborn for ML, consider how the geometry behaves.",
+      "question": "When integrating Seaborn for ML into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Seaborn for ML Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "seaborn-for-ml-q-3",
+      "lessonId": "seaborn-for-ml",
+      "scenario": "In a real python for ml setting involving Seaborn for ML, consider how the geometry behaves.",
+      "question": "In the core equation for Vectorized Feature Standardization, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+      "replayStart": 33,
+      "replayEnd": 44,
+      "replayLabel": "Seaborn for ML Intuition (0:33 – 0:44)"
+    }
+  ],
+  "order": 22
+}

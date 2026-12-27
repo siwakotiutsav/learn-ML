@@ -1,0 +1,169 @@
+{
+  "id": "matrices",
+  "moduleNumber": 3,
+  "moduleId": "mathematics-for-ml",
+  "moduleTitle": "Mathematics for ML",
+  "title": "Matrices",
+  "subtitle": "Deep offline guide to Matrices inside Module 3: Mathematics for ML.",
+  "domain": "Mathematics for ML",
+  "analogyTitle": "Stretching Space",
+  "analogySummary": "Treat Matrices as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on.",
+  "durationSeconds": 55,
+  "sandboxKind": "linear-geometry",
+  "videoUrl": "videos/matrices.mp4",
+  "audioUrl": "audio/matrices.wav",
+  "coreEquation": {
+    "label": "Bayes' Theorem & Gradient Step",
+    "latex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+    "caption": "Probabilistic inference updates beliefs via Bayes' rule; continuous optimization follows the negative gradient."
+  },
+  "captions": [
+    {
+      "id": "matrices-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Matrices are key concepts in mathematics, widely used in solving equations and problems in fields like physics and computer science.",
+      "highlights": [
+        "Matrices"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "matrices-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat Matrices as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Matrices"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)"
+    },
+    {
+      "id": "matrices-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering Matrices directly improves model reliability, debugging speed, and real-world generalization across mathematics for ml workflows.",
+      "highlights": [
+        "Matrices"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "matrices-c4",
+      "startTime": 33,
+      "endTime": 44,
+      "text": "Probabilistic inference updates beliefs via Bayes' rule; continuous optimization follows the negative gradient.",
+      "highlights": [
+        "gradient"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)"
+    },
+    {
+      "id": "matrices-c5",
+      "startTime": 44,
+      "endTime": 55,
+      "text": "Use Matrices when when your mathematics for ml pipeline needs a structured, reproducible approach to Matrices.",
+      "highlights": [
+        "Matrices"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Matrices — Vector Alignment & Projection Sandbox",
+    "objective": "Rotate the input vector angle and scale principal stretch to see dot-product alignment and low-dimensional projection respond live.",
+    "interactionHint": "Slide vector angle θ and axis scale.",
+    "keyInsight": "Dot products measure directional agreement; projections preserve maximum variance along principal axes."
+  },
+  "flashcards": [
+    {
+      "id": "matrices-fc-1",
+      "lessonId": "matrices",
+      "frontQuestion": "What is the core purpose of Matrices in Mathematics for ML?",
+      "promptHint": "Picture stretching space as you reason through Matrices.",
+      "backTakeaway": "Matrices are key concepts in mathematics, widely used in solving equations and problems in fields like physics and computer science.",
+      "analogyCue": "Treat Matrices as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "matrices-fc-2",
+      "lessonId": "matrices",
+      "frontQuestion": "Key formula associated with Matrices (Bayes' Theorem & Gradient Step)",
+      "promptHint": "Picture stretching space as you reason through Matrices.",
+      "backTakeaway": "Probabilistic inference updates beliefs via Bayes' rule; continuous optimization follows the negative gradient.",
+      "analogyCue": "Treat Matrices as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "matrices-fc-3",
+      "lessonId": "matrices",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Matrices?",
+      "promptHint": "Picture stretching space as you reason through Matrices.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Matrices as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+      "diagramType": "valley-slope"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "matrices-q-1",
+      "lessonId": "matrices",
+      "scenario": "In a real mathematics for ml setting involving Matrices, consider how the geometry behaves.",
+      "question": "Within Mathematics for ML, what is the primary objective of Matrices?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Matrices systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Matrices strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Matrices Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "matrices-q-2",
+      "lessonId": "matrices",
+      "scenario": "In a real mathematics for ml setting involving Matrices, consider how the geometry behaves.",
+      "question": "When integrating Matrices into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Matrices Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "matrices-q-3",
+      "lessonId": "matrices",
+      "scenario": "In a real mathematics for ml setting involving Matrices, consider how the geometry behaves.",
+      "question": "In the core equation for Bayes' Theorem & Gradient Step, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+      "replayStart": 33,
+      "replayEnd": 44,
+      "replayLabel": "Matrices Intuition (0:33 – 0:44)"
+    }
+  ],
+  "order": 32
+}

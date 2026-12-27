@@ -1,0 +1,176 @@
+{
+  "id": "value-iteration",
+  "moduleNumber": 9,
+  "moduleId": "reinforcement-learning",
+  "moduleTitle": "Reinforcement Learning",
+  "title": "Value Iteration",
+  "subtitle": "Deep offline guide to Value Iteration inside Module 9: Reinforcement Learning.",
+  "domain": "Reinforcement Learning",
+  "analogyTitle": "Navigating for Long-Term Reward",
+  "analogySummary": "Treat Value Iteration as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on.",
+  "durationSeconds": 55,
+  "sandboxKind": "rl-policy",
+  "videoUrl": "videos/value-iteration.mp4",
+  "audioUrl": "audio/value-iteration.wav",
+  "coreEquation": {
+    "label": "Bellman Expectation & Policy Gradient",
+    "latex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]",
+    "caption": "Value methods recurse via Bellman equations; policy gradients shift action probabilities proportional to advantage A(s, a)."
+  },
+  "captions": [
+    {
+      "id": "value-iteration-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Value iteration is a fundamental algorithm in the field of Reinforcement learning(RL) used to find the optimal policy for a Markov Decision Process (MDP).",
+      "highlights": [
+        "Value",
+        "Iteration",
+        "policy"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "value-iteration-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat Value Iteration as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Value",
+        "Iteration"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]"
+    },
+    {
+      "id": "value-iteration-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering Value Iteration directly improves model reliability, debugging speed, and real-world generalization across reinforcement learning workflows.",
+      "highlights": [
+        "Value",
+        "Iteration"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "value-iteration-c4",
+      "startTime": 33,
+      "endTime": 44,
+      "text": "Value methods recurse via Bellman equations; policy gradients shift action probabilities proportional to advantage A(s, a).",
+      "highlights": [
+        "Value",
+        "gradient",
+        "policy"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]"
+    },
+    {
+      "id": "value-iteration-c5",
+      "startTime": 44,
+      "endTime": 55,
+      "text": "Use Value Iteration when when your reinforcement learning pipeline needs a structured, reproducible approach to Value Iteration.",
+      "highlights": [
+        "Value",
+        "Iteration"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Value Iteration — Discount Horizon & Exploration Lab",
+    "objective": "Adjust discount factor γ (patience) and exploration rate ε to see how an agent values distant goals versus immediate rewards.",
+    "interactionHint": "Slide patience γ and exploration ε.",
+    "keyInsight": "Low γ creates short-sighted greed; high γ propagates distant goal rewards backward across every state."
+  },
+  "flashcards": [
+    {
+      "id": "value-iteration-fc-1",
+      "lessonId": "value-iteration",
+      "frontQuestion": "What is the core purpose of Value Iteration in Reinforcement Learning?",
+      "promptHint": "Picture navigating for long-term reward as you reason through Value Iteration.",
+      "backTakeaway": "Value iteration is a fundamental algorithm in the field of Reinforcement learning(RL) used to find the optimal policy for a Markov Decision Process (MDP).",
+      "analogyCue": "Treat Value Iteration as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "value-iteration-fc-2",
+      "lessonId": "value-iteration",
+      "frontQuestion": "Key formula associated with Value Iteration (Bellman Expectation & Policy Gradient)",
+      "promptHint": "Picture navigating for long-term reward as you reason through Value Iteration.",
+      "backTakeaway": "Value methods recurse via Bellman equations; policy gradients shift action probabilities proportional to advantage A(s, a).",
+      "analogyCue": "Treat Value Iteration as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "value-iteration-fc-3",
+      "lessonId": "value-iteration",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Value Iteration?",
+      "promptHint": "Picture navigating for long-term reward as you reason through Value Iteration.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Value Iteration as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]",
+      "diagramType": "step-size-bounce"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "value-iteration-q-1",
+      "lessonId": "value-iteration",
+      "scenario": "In a real reinforcement learning setting involving Value Iteration, consider how the geometry behaves.",
+      "question": "Within Reinforcement Learning, what is the primary objective of Value Iteration?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Value Iteration systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Value Iteration strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Value Iteration Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "value-iteration-q-2",
+      "lessonId": "value-iteration",
+      "scenario": "In a real reinforcement learning setting involving Value Iteration, consider how the geometry behaves.",
+      "question": "When integrating Value Iteration into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Value Iteration Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "value-iteration-q-3",
+      "lessonId": "value-iteration",
+      "scenario": "In a real reinforcement learning setting involving Value Iteration, consider how the geometry behaves.",
+      "question": "In the core equation for Bellman Expectation & Policy Gradient, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]",
+      "replayStart": 33,
+      "replayEnd": 44,
+      "replayLabel": "Value Iteration Intuition (0:33 – 0:44)"
+    }
+  ],
+  "order": 147
+}

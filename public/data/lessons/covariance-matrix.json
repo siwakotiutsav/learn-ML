@@ -1,0 +1,179 @@
+{
+  "id": "covariance-matrix",
+  "moduleNumber": 8,
+  "moduleId": "unsupervised-learning",
+  "moduleTitle": "Unsupervised Learning",
+  "title": "Covariance Matrix",
+  "subtitle": "Deep offline guide to Covariance Matrix inside Module 8: Unsupervised Learning.",
+  "domain": "Unsupervised Learning",
+  "analogyTitle": "Stretching Space",
+  "analogySummary": "Treat Covariance Matrix as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact.",
+  "durationSeconds": 55,
+  "sandboxKind": "linear-geometry",
+  "videoUrl": "videos/covariance-matrix.mp4",
+  "audioUrl": "audio/covariance-matrix.wav",
+  "coreEquation": {
+    "label": "Gaussian Mixture Log-Likelihood",
+    "latex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+    "caption": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM)."
+  },
+  "captions": [
+    {
+      "id": "covariance-matrix-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "A covariance matrix is a type of matrix used to describe the covariance values between two items in a random vector.",
+      "highlights": [
+        "Covariance",
+        "Matrix",
+        "variance"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "covariance-matrix-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat Covariance Matrix as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Covariance",
+        "Matrix",
+        "variance"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
+    },
+    {
+      "id": "covariance-matrix-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering Covariance Matrix directly improves model reliability, debugging speed, and real-world generalization across unsupervised learning workflows.",
+      "highlights": [
+        "Covariance",
+        "Matrix",
+        "variance"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "covariance-matrix-c4",
+      "startTime": 33,
+      "endTime": 44,
+      "text": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM). Mathematical Definition: The variance -covariance matrix is a square matrix with diagonal elements that represent the variance.",
+      "highlights": [
+        "Covariance",
+        "Matrix",
+        "variance"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
+    },
+    {
+      "id": "covariance-matrix-c5",
+      "startTime": 44,
+      "endTime": 55,
+      "text": "Use Covariance Matrix when when your unsupervised learning pipeline needs a structured, reproducible approach to Covariance Matrix.",
+      "highlights": [
+        "Covariance",
+        "Matrix",
+        "variance"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Covariance Matrix — Vector Alignment & Projection Sandbox",
+    "objective": "Rotate the input vector angle and scale principal stretch to see dot-product alignment and low-dimensional projection respond live.",
+    "interactionHint": "Slide vector angle θ and axis scale.",
+    "keyInsight": "Dot products measure directional agreement; projections preserve maximum variance along principal axes."
+  },
+  "flashcards": [
+    {
+      "id": "covariance-matrix-fc-1",
+      "lessonId": "covariance-matrix",
+      "frontQuestion": "What is the core purpose of Covariance Matrix in Unsupervised Learning?",
+      "promptHint": "Picture stretching space as you reason through Covariance Matrix.",
+      "backTakeaway": "A covariance matrix is a type of matrix used to describe the covariance values between two items in a random vector.",
+      "analogyCue": "Treat Covariance Matrix as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "covariance-matrix-fc-2",
+      "lessonId": "covariance-matrix",
+      "frontQuestion": "Key formula associated with Covariance Matrix (Gaussian Mixture Log-Likelihood)",
+      "promptHint": "Picture stretching space as you reason through Covariance Matrix.",
+      "backTakeaway": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM).",
+      "analogyCue": "Treat Covariance Matrix as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "covariance-matrix-fc-3",
+      "lessonId": "covariance-matrix",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Covariance Matrix?",
+      "promptHint": "Picture stretching space as you reason through Covariance Matrix.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Covariance Matrix as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "valley-slope"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "covariance-matrix-q-1",
+      "lessonId": "covariance-matrix",
+      "scenario": "In a real unsupervised learning setting involving Covariance Matrix, consider how the geometry behaves.",
+      "question": "Within Unsupervised Learning, what is the primary objective of Covariance Matrix?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Covariance Matrix systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Covariance Matrix strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Covariance Matrix Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "covariance-matrix-q-2",
+      "lessonId": "covariance-matrix",
+      "scenario": "In a real unsupervised learning setting involving Covariance Matrix, consider how the geometry behaves.",
+      "question": "When integrating Covariance Matrix into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Covariance Matrix Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "covariance-matrix-q-3",
+      "lessonId": "covariance-matrix",
+      "scenario": "In a real unsupervised learning setting involving Covariance Matrix, consider how the geometry behaves.",
+      "question": "In the core equation for Gaussian Mixture Log-Likelihood, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "replayStart": 33,
+      "replayEnd": 44,
+      "replayLabel": "Covariance Matrix Intuition (0:33 – 0:44)"
+    }
+  ],
+  "order": 120
+}

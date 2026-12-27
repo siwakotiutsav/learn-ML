@@ -1,0 +1,171 @@
+{
+  "id": "isomap",
+  "moduleNumber": 8,
+  "moduleId": "unsupervised-learning",
+  "moduleTitle": "Unsupervised Learning",
+  "title": "Isomap",
+  "subtitle": "Deep offline guide to Isomap inside Module 8: Unsupervised Learning.",
+  "domain": "Unsupervised Learning",
+  "analogyTitle": "Stretching Space",
+  "analogySummary": "Treat Isomap as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out.",
+  "durationSeconds": 61,
+  "sandboxKind": "linear-geometry",
+  "videoUrl": "videos/isomap.mp4",
+  "audioUrl": "audio/isomap.wav",
+  "coreEquation": {
+    "label": "Gaussian Mixture Log-Likelihood",
+    "latex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+    "caption": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM)."
+  },
+  "captions": [
+    {
+      "id": "isomap-c1",
+      "startTime": 0,
+      "endTime": 14,
+      "text": "Isomap (Isometric Mapping) is a non-linear dimensionality reduction method that reduces features while keeping the structure of the data intact. It works well when the data lies on a curved or complex surface.",
+      "highlights": [
+        "Isomap",
+        "feature"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "isomap-c2",
+      "startTime": 14,
+      "endTime": 25,
+      "text": "Treat Isomap as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Isomap"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
+    },
+    {
+      "id": "isomap-c3",
+      "startTime": 25,
+      "endTime": 36,
+      "text": "Mastering Isomap directly improves model reliability, debugging speed, and real-world generalization across unsupervised learning workflows.",
+      "highlights": [
+        "Isomap"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "isomap-c4",
+      "startTime": 36,
+      "endTime": 47,
+      "text": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM). Manifold Learning: Manifold learning assumes that high-dimensional data actually lies on a lower-dimensional surface called a.",
+      "highlights": [
+        "margin"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
+    },
+    {
+      "id": "isomap-c5",
+      "startTime": 47,
+      "endTime": 61,
+      "text": "Use Isomap when when your unsupervised learning pipeline needs a structured, reproducible approach to Isomap. Watch out for one classic pitfall: Computing statistics across the full dataset prior to train/test splitting (data leakage).",
+      "highlights": [
+        "Isomap",
+        "prior"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Isomap — Vector Alignment & Projection Sandbox",
+    "objective": "Rotate the input vector angle and scale principal stretch to see dot-product alignment and low-dimensional projection respond live.",
+    "interactionHint": "Slide vector angle θ and axis scale.",
+    "keyInsight": "Dot products measure directional agreement; projections preserve maximum variance along principal axes."
+  },
+  "flashcards": [
+    {
+      "id": "isomap-fc-1",
+      "lessonId": "isomap",
+      "frontQuestion": "What is the core purpose of Isomap in Unsupervised Learning?",
+      "promptHint": "Picture stretching space as you reason through Isomap.",
+      "backTakeaway": "Isomap (Isometric Mapping) is a non-linear dimensionality reduction method that reduces features while keeping the structure of the data intact. It works well when the data lies on a curved or complex surface.",
+      "analogyCue": "Treat Isomap as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "isomap-fc-2",
+      "lessonId": "isomap",
+      "frontQuestion": "Key formula associated with Isomap (Gaussian Mixture Log-Likelihood)",
+      "promptHint": "Picture stretching space as you reason through Isomap.",
+      "backTakeaway": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM).",
+      "analogyCue": "Treat Isomap as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "isomap-fc-3",
+      "lessonId": "isomap",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Isomap?",
+      "promptHint": "Picture stretching space as you reason through Isomap.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Isomap as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "valley-slope"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "isomap-q-1",
+      "lessonId": "isomap",
+      "scenario": "In a real unsupervised learning setting involving Isomap, consider how the geometry behaves.",
+      "question": "Within Unsupervised Learning, what is the primary objective of Isomap?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Isomap systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Isomap strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 14,
+      "replayEnd": 25,
+      "replayLabel": "Isomap Intuition (0:14 – 0:25)"
+    },
+    {
+      "id": "isomap-q-2",
+      "lessonId": "isomap",
+      "scenario": "In a real unsupervised learning setting involving Isomap, consider how the geometry behaves.",
+      "question": "When integrating Isomap into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 25,
+      "replayEnd": 36,
+      "replayLabel": "Isomap Intuition (0:25 – 0:36)"
+    },
+    {
+      "id": "isomap-q-3",
+      "lessonId": "isomap",
+      "scenario": "In a real unsupervised learning setting involving Isomap, consider how the geometry behaves.",
+      "question": "In the core equation for Gaussian Mixture Log-Likelihood, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "replayStart": 36,
+      "replayEnd": 47,
+      "replayLabel": "Isomap Intuition (0:36 – 0:47)"
+    }
+  ],
+  "order": 130
+}

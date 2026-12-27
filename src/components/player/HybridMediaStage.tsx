@@ -9,7 +9,8 @@ import {
   SlidersHorizontal,
   Volume2,
 } from 'lucide-react';
-import type { CaptionCue, Lesson, PlaybackSpeed } from '../../types/lesson';
+import type { CaptionCue, Lesson, MediaManifest, PlaybackSpeed } from '../../types/lesson';
+import { assetUrl } from '../../lib/assetUrl';
 import {
   HybridNarrationEngine,
   type NarrationStateSnapshot,
@@ -27,6 +28,7 @@ export interface SmartReplayRequest {
 
 interface HybridMediaStageProps {
   lesson: Lesson;
+  mediaManifest: MediaManifest;
   smartReplay?: SmartReplayRequest | null;
   onClearSmartReplay?: () => void;
   onNarrationComplete?: () => void;
@@ -103,6 +105,7 @@ function SyncedCaptionLine({
 
 export function HybridMediaStage({
   lesson,
+  mediaManifest,
   smartReplay,
   onClearSmartReplay,
   onNarrationComplete,
@@ -111,51 +114,36 @@ export function HybridMediaStage({
   const engineRef = useRef<HybridNarrationEngine | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
-  const [hasPrebuiltVideo, setHasPrebuiltVideo] = useState(false);
-  const [surfaceMode, setSurfaceMode] = useState<'video' | 'interactive'>('interactive');
+  const hasPrebuiltVideo = Boolean(
+    lesson.videoUrl && mediaManifest.videos.includes(lesson.id),
+  );
+  const hasLocalAudio = mediaManifest.audio.includes(lesson.id);
+  const resolvedVideoUrl = lesson.videoUrl ? assetUrl(lesson.videoUrl) : undefined;
+  const resolvedAudioUrl = assetUrl(lesson.audioUrl);
+
+  const [surfaceMode, setSurfaceMode] = useState<'video' | 'interactive'>(
+    hasPrebuiltVideo ? 'video' : 'interactive',
+  );
 
   const [snap, setSnap] = useState<NarrationStateSnapshot>({
     isPlaying: false,
     currentTime: 0,
     duration: lesson.durationSeconds,
     speed: 1,
-    engineMode: 'speech-synthesis',
+    engineMode: hasLocalAudio ? 'sherpa-audio' : 'speech-synthesis',
     activeCueIndex: 0,
     waveformLevels: Array.from({ length: 32 }, () => 0.14),
     loopEndTime: null,
   });
 
   useEffect(() => {
-    let cancelled = false;
-    setHasPrebuiltVideo(false);
-    setSurfaceMode('interactive');
-
-    if (!lesson.videoUrl) return;
-    fetch(lesson.videoUrl, { method: 'HEAD' })
-      .then((res) => {
-        if (cancelled) return;
-        const ct = res.headers.get('content-type') ?? '';
-        const valid =
-          res.ok &&
-          (ct.startsWith('video/') || ct.includes('octet-stream')) &&
-          !ct.includes('text/html');
-        if (valid) {
-          setHasPrebuiltVideo(true);
-          setSurfaceMode('video');
-        }
-      })
-      .catch(() => {
-        // Stay cleanly in live interactive visual mode
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [lesson.videoUrl]);
+    setSurfaceMode(hasPrebuiltVideo ? 'video' : 'interactive');
+  }, [lesson.id, hasPrebuiltVideo]);
 
   useEffect(() => {
     const engine = new HybridNarrationEngine({
-      audioUrl: lesson.audioUrl,
+      audioUrl: resolvedAudioUrl,
+      hasLocalAudio,
       captions: lesson.captions,
       duration: lesson.durationSeconds,
       onUpdate: setSnap,
@@ -166,7 +154,7 @@ export function HybridMediaStage({
       engine.dispose();
       engineRef.current = null;
     };
-  }, [lesson, onNarrationComplete]);
+  }, [lesson, resolvedAudioUrl, hasLocalAudio, onNarrationComplete]);
 
   useEffect(() => {
     if (!smartReplay || !engineRef.current) return;
@@ -280,7 +268,7 @@ export function HybridMediaStage({
           </div>
 
           <AnimatePresence mode="wait">
-            {surfaceMode === 'video' && hasPrebuiltVideo && lesson.videoUrl ? (
+            {surfaceMode === 'video' && hasPrebuiltVideo && resolvedVideoUrl ? (
               <motion.div
                 key="video-slot"
                 initial={{ opacity: 0 }}
@@ -291,7 +279,7 @@ export function HybridMediaStage({
               >
                 <video
                   ref={videoRef}
-                  src={lesson.videoUrl}
+                  src={resolvedVideoUrl}
                   controls
                   className="aspect-video w-full"
                   onEnded={() => {
@@ -308,7 +296,7 @@ export function HybridMediaStage({
                 exit={{ opacity: 0 }}
               >
                 <InteractiveVisual
-                  lessonId={lesson.id}
+                  sandboxKind={lesson.sandboxKind}
                   mode="narration"
                   visualPhase={activeCue?.visualPhase ?? 0}
                   currentTime={snap.currentTime}

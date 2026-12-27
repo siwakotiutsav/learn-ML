@@ -1,0 +1,173 @@
+{
+  "id": "self-supervised-learning",
+  "moduleNumber": 10,
+  "moduleId": "semi-self-supervised-learning",
+  "moduleTitle": "Semi-Supervised & Self-Supervised Learning",
+  "title": "Self-Supervised Learning",
+  "subtitle": "Deep offline guide to Self-Supervised Learning inside Module 10: Semi-Supervised & Self-Supervised Learning.",
+  "domain": "Semi-Supervised & Self-Supervised Learning",
+  "analogyTitle": "The Dynamic Spotlight",
+  "analogySummary": "Treat Self-Supervised Learning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream.",
+  "durationSeconds": 58,
+  "sandboxKind": "attention-spotlight",
+  "videoUrl": "videos/self-supervised-learning.mp4",
+  "audioUrl": "audio/self-supervised-learning.wav",
+  "coreEquation": {
+    "label": "Semi-Supervised Pseudo-Label Objective",
+    "latex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)",
+    "caption": "Combines supervised loss on labeled data with confidence-thresholded pseudo-labels on unlabeled data."
+  },
+  "captions": [
+    {
+      "id": "self-supervised-learning-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Self-Supervised Learning (SSL) is a type of machine learning where a model is trained using data that does not have any labels or answers provided.",
+      "highlights": [
+        "Self-Supervised",
+        "Learning"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "self-supervised-learning-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat Self-Supervised Learning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Self-Supervised",
+        "Learning"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)"
+    },
+    {
+      "id": "self-supervised-learning-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering Self-Supervised Learning directly improves model reliability, debugging speed, and real-world generalization across semi-supervised & self-supervised learning workflows.",
+      "highlights": [
+        "Self-Supervised",
+        "Learning"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "self-supervised-learning-c4",
+      "startTime": 33,
+      "endTime": 47,
+      "text": "Combines supervised loss on labeled data with confidence-thresholded pseudo-labels on unlabeled data. Step 1: Import Libraries and Load Dataset: We will import the required libraries such as TensorFlow , Keras , numpy .",
+      "highlights": [
+        "threshold"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)"
+    },
+    {
+      "id": "self-supervised-learning-c5",
+      "startTime": 47,
+      "endTime": 58,
+      "text": "Use Self-Supervised Learning when when your semi-supervised & self-supervised learning pipeline needs a structured, reproducible approach to.",
+      "highlights": [
+        "Self-Supervised",
+        "Learning"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Self-Supervised Learning — Query–Key Spotlight & Weight Matrix",
+    "objective": "Tap tokens to redirect the Query spotlight and adjust Softmax temperature τ to sharpen or diffuse contextual focus.",
+    "interactionHint": "Tap words in the top row and slide temperature τ.",
+    "keyInsight": "Attention dynamically shifts weights across the entire sequence based on Query–Key geometric alignment."
+  },
+  "flashcards": [
+    {
+      "id": "self-supervised-learning-fc-1",
+      "lessonId": "self-supervised-learning",
+      "frontQuestion": "What is the core purpose of Self-Supervised Learning in Semi-Supervised & Self-Supervised Learning?",
+      "promptHint": "Picture the dynamic spotlight as you reason through Self-Supervised Learning.",
+      "backTakeaway": "Self-Supervised Learning (SSL) is a type of machine learning where a model is trained using data that does not have any labels or answers provided.",
+      "analogyCue": "Treat Self-Supervised Learning as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)",
+      "diagramType": "spotlight-qkv"
+    },
+    {
+      "id": "self-supervised-learning-fc-2",
+      "lessonId": "self-supervised-learning",
+      "frontQuestion": "Key formula associated with Self-Supervised Learning (Semi-Supervised Pseudo-Label Objective)",
+      "promptHint": "Picture the dynamic spotlight as you reason through Self-Supervised Learning.",
+      "backTakeaway": "Combines supervised loss on labeled data with confidence-thresholded pseudo-labels on unlabeled data.",
+      "analogyCue": "Treat Self-Supervised Learning as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)",
+      "diagramType": "spotlight-qkv"
+    },
+    {
+      "id": "self-supervised-learning-fc-3",
+      "lessonId": "self-supervised-learning",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Self-Supervised Learning?",
+      "promptHint": "Picture the dynamic spotlight as you reason through Self-Supervised Learning.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Self-Supervised Learning as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)",
+      "diagramType": "spotlight-qkv"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "self-supervised-learning-q-1",
+      "lessonId": "self-supervised-learning",
+      "scenario": "In a real semi-supervised & self-supervised learning setting involving Self-Supervised Learning, consider how the geometry behaves.",
+      "question": "Within Semi-Supervised & Self-Supervised Learning, what is the primary objective of Self-Supervised Learning?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Self-Supervised Learning systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Self-Supervised Learning strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Self-Supervised Learning Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "self-supervised-learning-q-2",
+      "lessonId": "self-supervised-learning",
+      "scenario": "In a real semi-supervised & self-supervised learning setting involving Self-Supervised Learning, consider how the geometry behaves.",
+      "question": "When integrating Self-Supervised Learning into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Self-Supervised Learning Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "self-supervised-learning-q-3",
+      "lessonId": "self-supervised-learning",
+      "scenario": "In a real semi-supervised & self-supervised learning setting involving Self-Supervised Learning, consider how the geometry behaves.",
+      "question": "In the core equation for Semi-Supervised Pseudo-Label Objective, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)",
+      "replayStart": 33,
+      "replayEnd": 47,
+      "replayLabel": "Self-Supervised Learning Intuition (0:33 – 0:47)"
+    }
+  ],
+  "order": 149
+}

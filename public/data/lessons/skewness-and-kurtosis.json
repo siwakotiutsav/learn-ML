@@ -1,0 +1,175 @@
+{
+  "id": "skewness-and-kurtosis",
+  "moduleNumber": 3,
+  "moduleId": "mathematics-for-ml",
+  "moduleTitle": "Mathematics for ML",
+  "title": "Skewness and Kurtosis",
+  "subtitle": "Deep offline guide to Skewness and Kurtosis inside Module 3: Mathematics for ML.",
+  "domain": "Mathematics for ML",
+  "analogyTitle": "Shifting Belief Curves",
+  "analogySummary": "Treat Skewness and Kurtosis as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream.",
+  "durationSeconds": 55,
+  "sandboxKind": "probability-bayes",
+  "videoUrl": "videos/skewness-and-kurtosis.mp4",
+  "audioUrl": "audio/skewness-and-kurtosis.wav",
+  "coreEquation": {
+    "label": "Bayes' Theorem & Gradient Step",
+    "latex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+    "caption": "Probabilistic inference updates beliefs via Bayes' rule; continuous optimization follows the negative gradient."
+  },
+  "captions": [
+    {
+      "id": "skewness-and-kurtosis-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Skewness and Kurtosis is a core concept in Mathematics for ML that enables reliable, reproducible machine learning pipelines and rigorous generalization.",
+      "highlights": [
+        "Skewness",
+        "Kurtosis"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "skewness-and-kurtosis-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat Skewness and Kurtosis as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Skewness",
+        "Kurtosis"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)"
+    },
+    {
+      "id": "skewness-and-kurtosis-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering Skewness and Kurtosis directly improves model reliability, debugging speed, and real-world generalization across mathematics for ml workflows.",
+      "highlights": [
+        "Skewness",
+        "Kurtosis"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "skewness-and-kurtosis-c4",
+      "startTime": 33,
+      "endTime": 44,
+      "text": "Probabilistic inference updates beliefs via Bayes' rule; continuous optimization follows the negative gradient. Understand how Skewness and Kurtosis operates mathematically and algorithmically within Mathematics for ML.",
+      "highlights": [
+        "Skewness",
+        "Kurtosis",
+        "gradient"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)"
+    },
+    {
+      "id": "skewness-and-kurtosis-c5",
+      "startTime": 44,
+      "endTime": 55,
+      "text": "Use Skewness and Kurtosis when when your mathematics for ml pipeline needs a structured, reproducible approach to Skewness and Kurtosis.",
+      "highlights": [
+        "Skewness",
+        "Kurtosis"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Skewness and Kurtosis — Prior, Evidence & Posterior Sandbox",
+    "objective": "Adjust prior belief and evidence strength to watch the probability distribution shift smoothly into an updated posterior.",
+    "interactionHint": "Slide prior belief and observation strength.",
+    "keyInsight": "New evidence continuously pulls prior belief toward the likelihood; strong data overcomes weak priors."
+  },
+  "flashcards": [
+    {
+      "id": "skewness-and-kurtosis-fc-1",
+      "lessonId": "skewness-and-kurtosis",
+      "frontQuestion": "What is the core purpose of Skewness and Kurtosis in Mathematics for ML?",
+      "promptHint": "Picture shifting belief curves as you reason through Skewness and Kurtosis.",
+      "backTakeaway": "Skewness and Kurtosis is a core concept in Mathematics for ML that enables reliable, reproducible machine learning pipelines and rigorous generalization.",
+      "analogyCue": "Treat Skewness and Kurtosis as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+      "diagramType": "archery-quadrant"
+    },
+    {
+      "id": "skewness-and-kurtosis-fc-2",
+      "lessonId": "skewness-and-kurtosis",
+      "frontQuestion": "Key formula associated with Skewness and Kurtosis (Bayes' Theorem & Gradient Step)",
+      "promptHint": "Picture shifting belief curves as you reason through Skewness and Kurtosis.",
+      "backTakeaway": "Probabilistic inference updates beliefs via Bayes' rule; continuous optimization follows the negative gradient.",
+      "analogyCue": "Treat Skewness and Kurtosis as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+      "diagramType": "archery-quadrant"
+    },
+    {
+      "id": "skewness-and-kurtosis-fc-3",
+      "lessonId": "skewness-and-kurtosis",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Skewness and Kurtosis?",
+      "promptHint": "Picture shifting belief curves as you reason through Skewness and Kurtosis.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Skewness and Kurtosis as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+      "diagramType": "archery-quadrant"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "skewness-and-kurtosis-q-1",
+      "lessonId": "skewness-and-kurtosis",
+      "scenario": "In a real mathematics for ml setting involving Skewness and Kurtosis, consider how the geometry behaves.",
+      "question": "Within Mathematics for ML, what is the primary objective of Skewness and Kurtosis?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Skewness and Kurtosis systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Skewness and Kurtosis strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Skewness and Kurtosis Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "skewness-and-kurtosis-q-2",
+      "lessonId": "skewness-and-kurtosis",
+      "scenario": "In a real mathematics for ml setting involving Skewness and Kurtosis, consider how the geometry behaves.",
+      "question": "When integrating Skewness and Kurtosis into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Skewness and Kurtosis Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "skewness-and-kurtosis-q-3",
+      "lessonId": "skewness-and-kurtosis",
+      "scenario": "In a real mathematics for ml setting involving Skewness and Kurtosis, consider how the geometry behaves.",
+      "question": "In the core equation for Bayes' Theorem & Gradient Step, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+      "replayStart": 33,
+      "replayEnd": 44,
+      "replayLabel": "Skewness and Kurtosis Intuition (0:33 – 0:44)"
+    }
+  ],
+  "order": 35
+}

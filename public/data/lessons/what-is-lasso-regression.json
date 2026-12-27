@@ -1,0 +1,179 @@
+{
+  "id": "what-is-lasso-regression",
+  "moduleNumber": 7,
+  "moduleId": "model-evaluation-optimization",
+  "moduleTitle": "Model Evaluation & Optimization",
+  "title": "What is Lasso Regression",
+  "subtitle": "Deep offline guide to What is Lasso Regression inside Module 7: Model Evaluation & Optimization.",
+  "domain": "Model Evaluation & Optimization",
+  "analogyTitle": "The Archery Target",
+  "analogySummary": "Treat What is Lasso Regression as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream.",
+  "durationSeconds": 56,
+  "sandboxKind": "bias-variance",
+  "videoUrl": "videos/what-is-lasso-regression.mp4",
+  "audioUrl": "audio/what-is-lasso-regression.wav",
+  "coreEquation": {
+    "label": "F1-Score & Bias-Variance Decomposition",
+    "latex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+    "caption": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise."
+  },
+  "captions": [
+    {
+      "id": "what-is-lasso-regression-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Lasso Regression (Least Absolute Shrinkage and Selection Operator) is a linear regression technique with L1 regularization that improves model generalization by adding a penalty.",
+      "highlights": [
+        "Lasso",
+        "Regression",
+        "regularization"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "what-is-lasso-regression-c2",
+      "startTime": 11,
+      "endTime": 23,
+      "text": "Treat What is Lasso Regression as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "What",
+        "Lasso",
+        "Regression"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2"
+    },
+    {
+      "id": "what-is-lasso-regression-c3",
+      "startTime": 23,
+      "endTime": 34,
+      "text": "Mastering What is Lasso Regression directly improves model reliability, debugging speed, and real-world generalization across model evaluation & optimization workflows.",
+      "highlights": [
+        "What",
+        "Lasso",
+        "Regression"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "what-is-lasso-regression-c4",
+      "startTime": 34,
+      "endTime": 45,
+      "text": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise.",
+      "highlights": [
+        "variance",
+        "bias",
+        "noise"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2"
+    },
+    {
+      "id": "what-is-lasso-regression-c5",
+      "startTime": 45,
+      "endTime": 56,
+      "text": "Use What is Lasso Regression when when your model evaluation & optimization pipeline needs a structured, reproducible approach to What is Lasso.",
+      "highlights": [
+        "What",
+        "Lasso",
+        "Regression"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "What is Lasso Regression — Model Flexibility & Noise Sandbox",
+    "objective": "Slide model complexity from rigid line to high-degree curve and vary measurement noise to watch bias and variance trade off.",
+    "interactionHint": "Adjust complexity degree and noise σ.",
+    "keyInsight": "Too rigid misses the true pattern (high bias); too flexible memorizes random static (high variance)."
+  },
+  "flashcards": [
+    {
+      "id": "what-is-lasso-regression-fc-1",
+      "lessonId": "what-is-lasso-regression",
+      "frontQuestion": "What is the core purpose of What is Lasso Regression in Model Evaluation & Optimization?",
+      "promptHint": "Picture the archery target as you reason through What is Lasso Regression.",
+      "backTakeaway": "Lasso Regression (Least Absolute Shrinkage and Selection Operator) is a linear regression technique with L1 regularization that improves model generalization by adding a penalty.",
+      "analogyCue": "Treat What is Lasso Regression as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "u-curve-complexity"
+    },
+    {
+      "id": "what-is-lasso-regression-fc-2",
+      "lessonId": "what-is-lasso-regression",
+      "frontQuestion": "Key formula associated with What is Lasso Regression (F1-Score & Bias-Variance Decomposition)",
+      "promptHint": "Picture the archery target as you reason through What is Lasso Regression.",
+      "backTakeaway": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise.",
+      "analogyCue": "Treat What is Lasso Regression as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "u-curve-complexity"
+    },
+    {
+      "id": "what-is-lasso-regression-fc-3",
+      "lessonId": "what-is-lasso-regression",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying What is Lasso Regression?",
+      "promptHint": "Picture the archery target as you reason through What is Lasso Regression.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat What is Lasso Regression as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "u-curve-complexity"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "what-is-lasso-regression-q-1",
+      "lessonId": "what-is-lasso-regression",
+      "scenario": "In a real model evaluation & optimization setting involving What is Lasso Regression, consider how the geometry behaves.",
+      "question": "Within Model Evaluation & Optimization, what is the primary objective of What is Lasso Regression?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply What is Lasso Regression systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "What is Lasso Regression strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 23,
+      "replayLabel": "What is Lasso Regression Intuition (0:11 – 0:23)"
+    },
+    {
+      "id": "what-is-lasso-regression-q-2",
+      "lessonId": "what-is-lasso-regression",
+      "scenario": "In a real model evaluation & optimization setting involving What is Lasso Regression, consider how the geometry behaves.",
+      "question": "When integrating What is Lasso Regression into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 23,
+      "replayEnd": 34,
+      "replayLabel": "What is Lasso Regression Intuition (0:23 – 0:34)"
+    },
+    {
+      "id": "what-is-lasso-regression-q-3",
+      "lessonId": "what-is-lasso-regression",
+      "scenario": "In a real model evaluation & optimization setting involving What is Lasso Regression, consider how the geometry behaves.",
+      "question": "In the core equation for F1-Score & Bias-Variance Decomposition, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "replayStart": 34,
+      "replayEnd": 45,
+      "replayLabel": "What is Lasso Regression Intuition (0:34 – 0:45)"
+    }
+  ],
+  "order": 115
+}

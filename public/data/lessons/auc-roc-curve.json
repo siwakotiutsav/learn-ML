@@ -1,0 +1,175 @@
+{
+  "id": "auc-roc-curve",
+  "moduleNumber": 7,
+  "moduleId": "model-evaluation-optimization",
+  "moduleTitle": "Model Evaluation & Optimization",
+  "title": "AUC-ROC Curve",
+  "subtitle": "Deep offline guide to AUC-ROC Curve inside Module 7: Model Evaluation & Optimization.",
+  "domain": "Model Evaluation & Optimization",
+  "analogyTitle": "The Decision Gate",
+  "analogySummary": "Treat AUC-ROC Curve as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on.",
+  "durationSeconds": 55,
+  "sandboxKind": "evaluation-roc",
+  "videoUrl": "videos/auc-roc-curve.mp4",
+  "audioUrl": "audio/auc-roc-curve.wav",
+  "coreEquation": {
+    "label": "F1-Score & Bias-Variance Decomposition",
+    "latex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+    "caption": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise."
+  },
+  "captions": [
+    {
+      "id": "auc-roc-curve-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "AUC-ROC curve is a graph used to check how well a binary classification model works.",
+      "highlights": [
+        "AUC-ROC",
+        "Curve"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "auc-roc-curve-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat AUC-ROC Curve as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "AUC-ROC",
+        "Curve"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2"
+    },
+    {
+      "id": "auc-roc-curve-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering AUC-ROC Curve directly improves model reliability, debugging speed, and real-world generalization across model evaluation & optimization workflows.",
+      "highlights": [
+        "AUC-ROC",
+        "Curve"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "auc-roc-curve-c4",
+      "startTime": 33,
+      "endTime": 44,
+      "text": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise.",
+      "highlights": [
+        "variance",
+        "bias",
+        "noise"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2"
+    },
+    {
+      "id": "auc-roc-curve-c5",
+      "startTime": 44,
+      "endTime": 55,
+      "text": "Use AUC-ROC Curve when when your model evaluation & optimization pipeline needs a structured, reproducible approach to AUC-ROC Curve.",
+      "highlights": [
+        "AUC-ROC",
+        "Curve"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "AUC-ROC Curve — Classification Threshold & ROC Tradeoff Lab",
+    "objective": "Move the decision threshold gate across overlapping class distributions and watch precision, recall, and ROC position respond instantly.",
+    "interactionHint": "Slide the decision threshold left or right.",
+    "keyInsight": "Lowering the gate catches more positives (higher recall) at the cost of extra false alarms (lower precision)."
+  },
+  "flashcards": [
+    {
+      "id": "auc-roc-curve-fc-1",
+      "lessonId": "auc-roc-curve",
+      "frontQuestion": "What is the core purpose of AUC-ROC Curve in Model Evaluation & Optimization?",
+      "promptHint": "Picture the decision gate as you reason through AUC-ROC Curve.",
+      "backTakeaway": "AUC-ROC curve is a graph used to check how well a binary classification model works.",
+      "analogyCue": "Treat AUC-ROC Curve as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "auc-roc-curve-fc-2",
+      "lessonId": "auc-roc-curve",
+      "frontQuestion": "Key formula associated with AUC-ROC Curve (F1-Score & Bias-Variance Decomposition)",
+      "promptHint": "Picture the decision gate as you reason through AUC-ROC Curve.",
+      "backTakeaway": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise.",
+      "analogyCue": "Treat AUC-ROC Curve as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "auc-roc-curve-fc-3",
+      "lessonId": "auc-roc-curve",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying AUC-ROC Curve?",
+      "promptHint": "Picture the decision gate as you reason through AUC-ROC Curve.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat AUC-ROC Curve as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "auc-roc-curve-q-1",
+      "lessonId": "auc-roc-curve",
+      "scenario": "In a real model evaluation & optimization setting involving AUC-ROC Curve, consider how the geometry behaves.",
+      "question": "Within Model Evaluation & Optimization, what is the primary objective of AUC-ROC Curve?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply AUC-ROC Curve systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "AUC-ROC Curve strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "AUC-ROC Curve Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "auc-roc-curve-q-2",
+      "lessonId": "auc-roc-curve",
+      "scenario": "In a real model evaluation & optimization setting involving AUC-ROC Curve, consider how the geometry behaves.",
+      "question": "When integrating AUC-ROC Curve into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "AUC-ROC Curve Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "auc-roc-curve-q-3",
+      "lessonId": "auc-roc-curve",
+      "scenario": "In a real model evaluation & optimization setting involving AUC-ROC Curve, consider how the geometry behaves.",
+      "question": "In the core equation for F1-Score & Bias-Variance Decomposition, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "replayStart": 33,
+      "replayEnd": 44,
+      "replayLabel": "AUC-ROC Curve Intuition (0:33 – 0:44)"
+    }
+  ],
+  "order": 99
+}

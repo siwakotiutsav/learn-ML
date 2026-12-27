@@ -1,0 +1,177 @@
+{
+  "id": "ml-interview-questions-answers",
+  "moduleNumber": 13,
+  "moduleId": "projects-practice",
+  "moduleTitle": "Projects & Practice",
+  "title": "ML Interview Questions & Answers",
+  "subtitle": "Deep offline guide to ML Interview Questions & Answers inside Module 13: Projects & Practice.",
+  "domain": "Projects & Practice",
+  "analogyTitle": "The Living Pipeline",
+  "analogySummary": "Treat ML Interview Questions & Answers as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its.",
+  "durationSeconds": 56,
+  "sandboxKind": "ml-systems",
+  "videoUrl": "videos/ml-interview-questions-answers.mp4",
+  "audioUrl": "audio/ml-interview-questions-answers.wav",
+  "coreEquation": {
+    "label": "End-to-End Cross-Validated Generalization Error",
+    "latex": "\\widehat{\\text{Err}}_{\\text{CV}} = \\frac{1}{K}\\sum_{k=1}^{K} \\mathcal{L}\\big(\\hat{f}^{(-k)}(\\mathbf{X}_k),\\, \\mathbf{y}_k\\big)",
+    "caption": "Estimates out-of-sample production performance while ensuring all preprocessing lives strictly inside each fold."
+  },
+  "captions": [
+    {
+      "id": "ml-interview-questions-answers-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Machine Learning concepts form the foundation of how models are built, trained and evaluated.",
+      "highlights": [
+        "Machine",
+        "Learning"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "ml-interview-questions-answers-c2",
+      "startTime": 11,
+      "endTime": 23,
+      "text": "Treat ML Interview Questions & Answers as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Interview",
+        "Questions",
+        "Answers"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\widehat{\\text{Err}}_{\\text{CV}} = \\frac{1}{K}\\sum_{k=1}^{K} \\mathcal{L}\\big(\\hat{f}^{(-k)}(\\mathbf{X}_k),\\, \\mathbf{y}_k\\big)"
+    },
+    {
+      "id": "ml-interview-questions-answers-c3",
+      "startTime": 23,
+      "endTime": 34,
+      "text": "Mastering ML Interview Questions & Answers directly improves model reliability, debugging speed, and real-world generalization across projects & practice workflows.",
+      "highlights": [
+        "Interview",
+        "Questions",
+        "Answers"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "ml-interview-questions-answers-c4",
+      "startTime": 34,
+      "endTime": 45,
+      "text": "Estimates out-of-sample production performance while ensuring all preprocessing lives strictly inside each fold. 1.",
+      "highlights": [
+        "Estimates",
+        "out-of-sample"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\widehat{\\text{Err}}_{\\text{CV}} = \\frac{1}{K}\\sum_{k=1}^{K} \\mathcal{L}\\big(\\hat{f}^{(-k)}(\\mathbf{X}_k),\\, \\mathbf{y}_k\\big)"
+    },
+    {
+      "id": "ml-interview-questions-answers-c5",
+      "startTime": 45,
+      "endTime": 56,
+      "text": "Use ML Interview Questions & Answers when when your projects & practice pipeline needs a structured, reproducible approach to ML Interview Questions &.",
+      "highlights": [
+        "Interview",
+        "Questions",
+        "Answers"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "ML Interview Questions & Answers — Data Drift & System Stability Lab",
+    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "interactionHint": "Slide distribution shift and refresh rate.",
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+  },
+  "flashcards": [
+    {
+      "id": "ml-interview-questions-answers-fc-1",
+      "lessonId": "ml-interview-questions-answers",
+      "frontQuestion": "What is the core purpose of ML Interview Questions & Answers in Projects & Practice?",
+      "promptHint": "Picture the living pipeline as you reason through ML Interview Questions & Answers.",
+      "backTakeaway": "Machine Learning concepts form the foundation of how models are built, trained and evaluated.",
+      "analogyCue": "Treat ML Interview Questions & Answers as a composable building block in the ML pipeline: inspect its inputs, verify.",
+      "equationLatex": "\\widehat{\\text{Err}}_{\\text{CV}} = \\frac{1}{K}\\sum_{k=1}^{K} \\mathcal{L}\\big(\\hat{f}^{(-k)}(\\mathbf{X}_k),\\, \\mathbf{y}_k\\big)",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "ml-interview-questions-answers-fc-2",
+      "lessonId": "ml-interview-questions-answers",
+      "frontQuestion": "Key formula associated with ML Interview Questions & Answers (End-to-End Cross-Validated Generalization Error)",
+      "promptHint": "Picture the living pipeline as you reason through ML Interview Questions & Answers.",
+      "backTakeaway": "Estimates out-of-sample production performance while ensuring all preprocessing lives strictly inside each fold.",
+      "analogyCue": "Treat ML Interview Questions & Answers as a composable building block in the ML pipeline: inspect its inputs, verify.",
+      "equationLatex": "\\widehat{\\text{Err}}_{\\text{CV}} = \\frac{1}{K}\\sum_{k=1}^{K} \\mathcal{L}\\big(\\hat{f}^{(-k)}(\\mathbf{X}_k),\\, \\mathbf{y}_k\\big)",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "ml-interview-questions-answers-fc-3",
+      "lessonId": "ml-interview-questions-answers",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying ML Interview Questions & Answers?",
+      "promptHint": "Picture the living pipeline as you reason through ML Interview Questions & Answers.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat ML Interview Questions & Answers as a composable building block in the ML pipeline: inspect its inputs, verify.",
+      "equationLatex": "\\widehat{\\text{Err}}_{\\text{CV}} = \\frac{1}{K}\\sum_{k=1}^{K} \\mathcal{L}\\big(\\hat{f}^{(-k)}(\\mathbf{X}_k),\\, \\mathbf{y}_k\\big)",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "ml-interview-questions-answers-q-1",
+      "lessonId": "ml-interview-questions-answers",
+      "scenario": "In a real projects & practice setting involving ML Interview Questions & Answers, consider how the geometry behaves.",
+      "question": "Within Projects & Practice, what is the primary objective of ML Interview Questions & Answers?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply ML Interview Questions & Answers systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "ML Interview Questions & Answers strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 23,
+      "replayLabel": "ML Interview Questions & Answers Intuition (0:11 – 0:23)"
+    },
+    {
+      "id": "ml-interview-questions-answers-q-2",
+      "lessonId": "ml-interview-questions-answers",
+      "scenario": "In a real projects & practice setting involving ML Interview Questions & Answers, consider how the geometry behaves.",
+      "question": "When integrating ML Interview Questions & Answers into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 23,
+      "replayEnd": 34,
+      "replayLabel": "ML Interview Questions & Answers Intuition (0:23 – 0:34)"
+    },
+    {
+      "id": "ml-interview-questions-answers-q-3",
+      "lessonId": "ml-interview-questions-answers",
+      "scenario": "In a real projects & practice setting involving ML Interview Questions & Answers, consider how the geometry behaves.",
+      "question": "In the core equation for End-to-End Cross-Validated Generalization Error, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\widehat{\\text{Err}}_{\\text{CV}} = \\frac{1}{K}\\sum_{k=1}^{K} \\mathcal{L}\\big(\\hat{f}^{(-k)}(\\mathbf{X}_k),\\, \\mathbf{y}_k\\big)",
+      "replayStart": 34,
+      "replayEnd": 45,
+      "replayLabel": "ML Interview Questions & Answers Intuition (0:34 – 0:45)"
+    }
+  ],
+  "order": 170
+}

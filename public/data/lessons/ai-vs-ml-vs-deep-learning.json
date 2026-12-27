@@ -1,0 +1,174 @@
+{
+  "id": "ai-vs-ml-vs-deep-learning",
+  "moduleNumber": 1,
+  "moduleId": "ml-fundamentals",
+  "moduleTitle": "ML Fundamentals",
+  "title": "AI vs ML vs Deep Learning",
+  "subtitle": "Deep offline guide to AI vs ML vs Deep Learning inside Module 1: ML Fundamentals.",
+  "domain": "ML Fundamentals",
+  "analogyTitle": "The Living Pipeline",
+  "analogySummary": "Treat AI vs ML vs Deep Learning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream.",
+  "durationSeconds": 57,
+  "sandboxKind": "ml-systems",
+  "videoUrl": "videos/ai-vs-ml-vs-deep-learning.mp4",
+  "audioUrl": "audio/ai-vs-ml-vs-deep-learning.wav",
+  "coreEquation": {
+    "label": "Empirical Risk Minimization",
+    "latex": "\\hat{f} = \\arg\\min_{f \\in \\mathcal{H}} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}\\big(f(\\mathbf{x}^{(i)}),\\, y^{(i)}\\big)",
+    "caption": "Core ML principle: choose a hypothesis f minimizing average loss on observed training data."
+  },
+  "captions": [
+    {
+      "id": "ai-vs-ml-vs-deep-learning-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Artificial Intelligence (AI), Machine Learning (ML), and Deep Learning (DL) are closely related technologies that enable machines to perform intelligent tasks.",
+      "highlights": [
+        "Deep",
+        "Learning"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "ai-vs-ml-vs-deep-learning-c2",
+      "startTime": 11,
+      "endTime": 23,
+      "text": "Treat AI vs ML vs Deep Learning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Deep",
+        "Learning"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\hat{f} = \\arg\\min_{f \\in \\mathcal{H}} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}\\big(f(\\mathbf{x}^{(i)}),\\, y^{(i)}\\big)"
+    },
+    {
+      "id": "ai-vs-ml-vs-deep-learning-c3",
+      "startTime": 23,
+      "endTime": 34,
+      "text": "Mastering AI vs ML vs Deep Learning directly improves model reliability, debugging speed, and real-world generalization across ml fundamentals workflows.",
+      "highlights": [
+        "Deep",
+        "Learning"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "ai-vs-ml-vs-deep-learning-c4",
+      "startTime": 34,
+      "endTime": 46,
+      "text": "Core ML principle: choose a hypothesis f minimizing average loss on observed training data. Understand how AI vs ML vs Deep Learning operates mathematically and algorithmically within ML Fundamentals.",
+      "highlights": [
+        "Deep",
+        "Learning"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\hat{f} = \\arg\\min_{f \\in \\mathcal{H}} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}\\big(f(\\mathbf{x}^{(i)}),\\, y^{(i)}\\big)"
+    },
+    {
+      "id": "ai-vs-ml-vs-deep-learning-c5",
+      "startTime": 46,
+      "endTime": 57,
+      "text": "Use AI vs ML vs Deep Learning when when your ml fundamentals pipeline needs a structured, reproducible approach to AI vs ML vs Deep Learning.",
+      "highlights": [
+        "Deep",
+        "Learning"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "AI vs ML vs Deep Learning — Data Drift & System Stability Lab",
+    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "interactionHint": "Slide distribution shift and refresh rate.",
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+  },
+  "flashcards": [
+    {
+      "id": "ai-vs-ml-vs-deep-learning-fc-1",
+      "lessonId": "ai-vs-ml-vs-deep-learning",
+      "frontQuestion": "What is the core purpose of AI vs ML vs Deep Learning in ML Fundamentals?",
+      "promptHint": "Picture the living pipeline as you reason through AI vs ML vs Deep Learning.",
+      "backTakeaway": "Artificial Intelligence (AI), Machine Learning (ML), and Deep Learning (DL) are closely related technologies that enable machines to perform intelligent tasks.",
+      "analogyCue": "Treat AI vs ML vs Deep Learning as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\hat{f} = \\arg\\min_{f \\in \\mathcal{H}} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}\\big(f(\\mathbf{x}^{(i)}),\\, y^{(i)}\\big)",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "ai-vs-ml-vs-deep-learning-fc-2",
+      "lessonId": "ai-vs-ml-vs-deep-learning",
+      "frontQuestion": "Key formula associated with AI vs ML vs Deep Learning (Empirical Risk Minimization)",
+      "promptHint": "Picture the living pipeline as you reason through AI vs ML vs Deep Learning.",
+      "backTakeaway": "Core ML principle: choose a hypothesis f minimizing average loss on observed training data.",
+      "analogyCue": "Treat AI vs ML vs Deep Learning as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\hat{f} = \\arg\\min_{f \\in \\mathcal{H}} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}\\big(f(\\mathbf{x}^{(i)}),\\, y^{(i)}\\big)",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "ai-vs-ml-vs-deep-learning-fc-3",
+      "lessonId": "ai-vs-ml-vs-deep-learning",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying AI vs ML vs Deep Learning?",
+      "promptHint": "Picture the living pipeline as you reason through AI vs ML vs Deep Learning.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat AI vs ML vs Deep Learning as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\hat{f} = \\arg\\min_{f \\in \\mathcal{H}} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}\\big(f(\\mathbf{x}^{(i)}),\\, y^{(i)}\\big)",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "ai-vs-ml-vs-deep-learning-q-1",
+      "lessonId": "ai-vs-ml-vs-deep-learning",
+      "scenario": "In a real ml fundamentals setting involving AI vs ML vs Deep Learning, consider how the geometry behaves.",
+      "question": "Within ML Fundamentals, what is the primary objective of AI vs ML vs Deep Learning?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply AI vs ML vs Deep Learning systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "AI vs ML vs Deep Learning strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 23,
+      "replayLabel": "AI vs ML vs Deep Learning Intuition (0:11 – 0:23)"
+    },
+    {
+      "id": "ai-vs-ml-vs-deep-learning-q-2",
+      "lessonId": "ai-vs-ml-vs-deep-learning",
+      "scenario": "In a real ml fundamentals setting involving AI vs ML vs Deep Learning, consider how the geometry behaves.",
+      "question": "When integrating AI vs ML vs Deep Learning into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 23,
+      "replayEnd": 34,
+      "replayLabel": "AI vs ML vs Deep Learning Intuition (0:23 – 0:34)"
+    },
+    {
+      "id": "ai-vs-ml-vs-deep-learning-q-3",
+      "lessonId": "ai-vs-ml-vs-deep-learning",
+      "scenario": "In a real ml fundamentals setting involving AI vs ML vs Deep Learning, consider how the geometry behaves.",
+      "question": "In the core equation for Empirical Risk Minimization, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\hat{f} = \\arg\\min_{f \\in \\mathcal{H}} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}\\big(f(\\mathbf{x}^{(i)}),\\, y^{(i)}\\big)",
+      "replayStart": 34,
+      "replayEnd": 46,
+      "replayLabel": "AI vs ML vs Deep Learning Intuition (0:34 – 0:46)"
+    }
+  ],
+  "order": 1
+}

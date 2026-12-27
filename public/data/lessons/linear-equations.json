@@ -1,0 +1,174 @@
+{
+  "id": "linear-equations",
+  "moduleNumber": 3,
+  "moduleId": "mathematics-for-ml",
+  "moduleTitle": "Mathematics for ML",
+  "title": "Linear Equations",
+  "subtitle": "Deep offline guide to Linear Equations inside Module 3: Mathematics for ML.",
+  "domain": "Mathematics for ML",
+  "analogyTitle": "Stretching Space",
+  "analogySummary": "Treat Linear Equations as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on.",
+  "durationSeconds": 56,
+  "sandboxKind": "linear-geometry",
+  "videoUrl": "videos/linear-equations.mp4",
+  "audioUrl": "audio/linear-equations.wav",
+  "coreEquation": {
+    "label": "Bayes' Theorem & Gradient Step",
+    "latex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+    "caption": "Probabilistic inference updates beliefs via Bayes' rule; continuous optimization follows the negative gradient."
+  },
+  "captions": [
+    {
+      "id": "linear-equations-c1",
+      "startTime": 0,
+      "endTime": 12,
+      "text": "A linear equation is one in which the highest power of a variable (like x, y, etc.) is 1. For example, x + 10, y + 1, etc.",
+      "highlights": [
+        "Linear"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "linear-equations-c2",
+      "startTime": 12,
+      "endTime": 23,
+      "text": "Treat Linear Equations as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Linear",
+        "Equations"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)"
+    },
+    {
+      "id": "linear-equations-c3",
+      "startTime": 23,
+      "endTime": 34,
+      "text": "Mastering Linear Equations directly improves model reliability, debugging speed, and real-world generalization across mathematics for ml workflows.",
+      "highlights": [
+        "Linear",
+        "Equations"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "linear-equations-c4",
+      "startTime": 34,
+      "endTime": 45,
+      "text": "Probabilistic inference updates beliefs via Bayes' rule; continuous optimization follows the negative gradient. Foundations: Covers the basic concepts of linear equations.",
+      "highlights": [
+        "Linear",
+        "Equations",
+        "gradient"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)"
+    },
+    {
+      "id": "linear-equations-c5",
+      "startTime": 45,
+      "endTime": 56,
+      "text": "Use Linear Equations when when your mathematics for ml pipeline needs a structured, reproducible approach to Linear Equations.",
+      "highlights": [
+        "Linear",
+        "Equations"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Linear Equations — Vector Alignment & Projection Sandbox",
+    "objective": "Rotate the input vector angle and scale principal stretch to see dot-product alignment and low-dimensional projection respond live.",
+    "interactionHint": "Slide vector angle θ and axis scale.",
+    "keyInsight": "Dot products measure directional agreement; projections preserve maximum variance along principal axes."
+  },
+  "flashcards": [
+    {
+      "id": "linear-equations-fc-1",
+      "lessonId": "linear-equations",
+      "frontQuestion": "What is the core purpose of Linear Equations in Mathematics for ML?",
+      "promptHint": "Picture stretching space as you reason through Linear Equations.",
+      "backTakeaway": "A linear equation is one in which the highest power of a variable (like x, y, etc.) is 1. For example, x + 10, y + 1, etc.",
+      "analogyCue": "Treat Linear Equations as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "linear-equations-fc-2",
+      "lessonId": "linear-equations",
+      "frontQuestion": "Key formula associated with Linear Equations (Bayes' Theorem & Gradient Step)",
+      "promptHint": "Picture stretching space as you reason through Linear Equations.",
+      "backTakeaway": "Probabilistic inference updates beliefs via Bayes' rule; continuous optimization follows the negative gradient.",
+      "analogyCue": "Treat Linear Equations as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "linear-equations-fc-3",
+      "lessonId": "linear-equations",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Linear Equations?",
+      "promptHint": "Picture stretching space as you reason through Linear Equations.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Linear Equations as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+      "diagramType": "valley-slope"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "linear-equations-q-1",
+      "lessonId": "linear-equations",
+      "scenario": "In a real mathematics for ml setting involving Linear Equations, consider how the geometry behaves.",
+      "question": "Within Mathematics for ML, what is the primary objective of Linear Equations?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Linear Equations systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Linear Equations strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 12,
+      "replayEnd": 23,
+      "replayLabel": "Linear Equations Intuition (0:12 – 0:23)"
+    },
+    {
+      "id": "linear-equations-q-2",
+      "lessonId": "linear-equations",
+      "scenario": "In a real mathematics for ml setting involving Linear Equations, consider how the geometry behaves.",
+      "question": "When integrating Linear Equations into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 23,
+      "replayEnd": 34,
+      "replayLabel": "Linear Equations Intuition (0:23 – 0:34)"
+    },
+    {
+      "id": "linear-equations-q-3",
+      "lessonId": "linear-equations",
+      "scenario": "In a real mathematics for ml setting involving Linear Equations, consider how the geometry behaves.",
+      "question": "In the core equation for Bayes' Theorem & Gradient Step, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+      "replayStart": 34,
+      "replayEnd": 45,
+      "replayLabel": "Linear Equations Intuition (0:34 – 0:45)"
+    }
+  ],
+  "order": 31
+}

@@ -1,0 +1,170 @@
+{
+  "id": "matplotlib",
+  "moduleNumber": 2,
+  "moduleId": "python-for-ml",
+  "moduleTitle": "Python for ML",
+  "title": "Matplotlib",
+  "subtitle": "Deep offline guide to Matplotlib inside Module 2: Python for ML.",
+  "domain": "Python for ML",
+  "analogyTitle": "The Living Pipeline",
+  "analogySummary": "Treat Matplotlib as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on.",
+  "durationSeconds": 61,
+  "sandboxKind": "ml-systems",
+  "videoUrl": "videos/matplotlib.mp4",
+  "audioUrl": "audio/matplotlib.wav",
+  "coreEquation": {
+    "label": "Vectorized Feature Standardization",
+    "latex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+    "caption": "NumPy broadcasts scalar mean and std across entire arrays in C-speed without Python loops."
+  },
+  "captions": [
+    {
+      "id": "matplotlib-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Matplotlib is a Python library used for creating static, animated and interactive data visualizations.",
+      "highlights": [
+        "Matplotlib"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "matplotlib-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat Matplotlib as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Matplotlib"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i"
+    },
+    {
+      "id": "matplotlib-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering Matplotlib directly improves model reliability, debugging speed, and real-world generalization across python for ml workflows.",
+      "highlights": [
+        "Matplotlib"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "matplotlib-c4",
+      "startTime": 33,
+      "endTime": 47,
+      "text": "NumPy broadcasts scalar mean and std across entire arrays in C-speed without Python loops. Visualizing Data with Pyplot using Matplotlib: Pyplot is a module in Matplotlib that provides a simple interface for creating.",
+      "highlights": [
+        "Matplotlib"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i"
+    },
+    {
+      "id": "matplotlib-c5",
+      "startTime": 47,
+      "endTime": 61,
+      "text": "Use Matplotlib when when your python for ml pipeline needs a structured, reproducible approach to Matplotlib. Watch out for one classic pitfall: Computing statistics across the full dataset prior to train/test splitting (data leakage).",
+      "highlights": [
+        "Matplotlib",
+        "prior"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Matplotlib — Data Drift & System Stability Lab",
+    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "interactionHint": "Slide distribution shift and refresh rate.",
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+  },
+  "flashcards": [
+    {
+      "id": "matplotlib-fc-1",
+      "lessonId": "matplotlib",
+      "frontQuestion": "What is the core purpose of Matplotlib in Python for ML?",
+      "promptHint": "Picture the living pipeline as you reason through Matplotlib.",
+      "backTakeaway": "Matplotlib is a Python library used for creating static, animated and interactive data visualizations.",
+      "analogyCue": "Treat Matplotlib as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "matplotlib-fc-2",
+      "lessonId": "matplotlib",
+      "frontQuestion": "Key formula associated with Matplotlib (Vectorized Feature Standardization)",
+      "promptHint": "Picture the living pipeline as you reason through Matplotlib.",
+      "backTakeaway": "NumPy broadcasts scalar mean and std across entire arrays in C-speed without Python loops.",
+      "analogyCue": "Treat Matplotlib as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "matplotlib-fc-3",
+      "lessonId": "matplotlib",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Matplotlib?",
+      "promptHint": "Picture the living pipeline as you reason through Matplotlib.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Matplotlib as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "matplotlib-q-1",
+      "lessonId": "matplotlib",
+      "scenario": "In a real python for ml setting involving Matplotlib, consider how the geometry behaves.",
+      "question": "Within Python for ML, what is the primary objective of Matplotlib?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Matplotlib systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Matplotlib strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Matplotlib Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "matplotlib-q-2",
+      "lessonId": "matplotlib",
+      "scenario": "In a real python for ml setting involving Matplotlib, consider how the geometry behaves.",
+      "question": "When integrating Matplotlib into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Matplotlib Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "matplotlib-q-3",
+      "lessonId": "matplotlib",
+      "scenario": "In a real python for ml setting involving Matplotlib, consider how the geometry behaves.",
+      "question": "In the core equation for Vectorized Feature Standardization, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+      "replayStart": 33,
+      "replayEnd": 47,
+      "replayLabel": "Matplotlib Intuition (0:33 – 0:47)"
+    }
+  ],
+  "order": 7
+}

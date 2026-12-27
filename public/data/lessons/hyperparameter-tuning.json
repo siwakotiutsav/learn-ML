@@ -1,0 +1,175 @@
+{
+  "id": "hyperparameter-tuning",
+  "moduleNumber": 7,
+  "moduleId": "model-evaluation-optimization",
+  "moduleTitle": "Model Evaluation & Optimization",
+  "title": "Hyperparameter Tuning",
+  "subtitle": "Deep offline guide to Hyperparameter Tuning inside Module 7: Model Evaluation & Optimization.",
+  "domain": "Model Evaluation & Optimization",
+  "analogyTitle": "The Decision Gate",
+  "analogySummary": "Treat Hyperparameter Tuning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream.",
+  "durationSeconds": 55,
+  "sandboxKind": "evaluation-roc",
+  "videoUrl": "videos/hyperparameter-tuning.mp4",
+  "audioUrl": "audio/hyperparameter-tuning.wav",
+  "coreEquation": {
+    "label": "F1-Score & Bias-Variance Decomposition",
+    "latex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+    "caption": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise."
+  },
+  "captions": [
+    {
+      "id": "hyperparameter-tuning-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Hyperparameter tuning is the process of selecting the optimal values for a machine learning model's hyperparameters.",
+      "highlights": [
+        "Hyperparameter",
+        "Tuning"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "hyperparameter-tuning-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat Hyperparameter Tuning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Hyperparameter",
+        "Tuning"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2"
+    },
+    {
+      "id": "hyperparameter-tuning-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering Hyperparameter Tuning directly improves model reliability, debugging speed, and real-world generalization across model evaluation & optimization workflows.",
+      "highlights": [
+        "Hyperparameter",
+        "Tuning"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "hyperparameter-tuning-c4",
+      "startTime": 33,
+      "endTime": 44,
+      "text": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise.",
+      "highlights": [
+        "variance",
+        "bias",
+        "noise"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2"
+    },
+    {
+      "id": "hyperparameter-tuning-c5",
+      "startTime": 44,
+      "endTime": 55,
+      "text": "Use Hyperparameter Tuning when when your model evaluation & optimization pipeline needs a structured, reproducible approach to Hyperparameter.",
+      "highlights": [
+        "Hyperparameter",
+        "Tuning"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Hyperparameter Tuning — Classification Threshold & ROC Tradeoff Lab",
+    "objective": "Move the decision threshold gate across overlapping class distributions and watch precision, recall, and ROC position respond instantly.",
+    "interactionHint": "Slide the decision threshold left or right.",
+    "keyInsight": "Lowering the gate catches more positives (higher recall) at the cost of extra false alarms (lower precision)."
+  },
+  "flashcards": [
+    {
+      "id": "hyperparameter-tuning-fc-1",
+      "lessonId": "hyperparameter-tuning",
+      "frontQuestion": "What is the core purpose of Hyperparameter Tuning in Model Evaluation & Optimization?",
+      "promptHint": "Picture the decision gate as you reason through Hyperparameter Tuning.",
+      "backTakeaway": "Hyperparameter tuning is the process of selecting the optimal values for a machine learning model's hyperparameters.",
+      "analogyCue": "Treat Hyperparameter Tuning as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "hyperparameter-tuning-fc-2",
+      "lessonId": "hyperparameter-tuning",
+      "frontQuestion": "Key formula associated with Hyperparameter Tuning (F1-Score & Bias-Variance Decomposition)",
+      "promptHint": "Picture the decision gate as you reason through Hyperparameter Tuning.",
+      "backTakeaway": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise.",
+      "analogyCue": "Treat Hyperparameter Tuning as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "hyperparameter-tuning-fc-3",
+      "lessonId": "hyperparameter-tuning",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Hyperparameter Tuning?",
+      "promptHint": "Picture the decision gate as you reason through Hyperparameter Tuning.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Hyperparameter Tuning as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "hyperparameter-tuning-q-1",
+      "lessonId": "hyperparameter-tuning",
+      "scenario": "In a real model evaluation & optimization setting involving Hyperparameter Tuning, consider how the geometry behaves.",
+      "question": "Within Model Evaluation & Optimization, what is the primary objective of Hyperparameter Tuning?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Hyperparameter Tuning systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hyperparameter Tuning strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Hyperparameter Tuning Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "hyperparameter-tuning-q-2",
+      "lessonId": "hyperparameter-tuning",
+      "scenario": "In a real model evaluation & optimization setting involving Hyperparameter Tuning, consider how the geometry behaves.",
+      "question": "When integrating Hyperparameter Tuning into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Hyperparameter Tuning Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "hyperparameter-tuning-q-3",
+      "lessonId": "hyperparameter-tuning",
+      "scenario": "In a real model evaluation & optimization setting involving Hyperparameter Tuning, consider how the geometry behaves.",
+      "question": "In the core equation for F1-Score & Bias-Variance Decomposition, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "replayStart": 33,
+      "replayEnd": 44,
+      "replayLabel": "Hyperparameter Tuning Intuition (0:33 – 0:44)"
+    }
+  ],
+  "order": 104
+}

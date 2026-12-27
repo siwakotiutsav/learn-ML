@@ -1,0 +1,178 @@
+{
+  "id": "multicollinearity-in-regression-analysis",
+  "moduleNumber": 6,
+  "moduleId": "supervised-learning",
+  "moduleTitle": "Supervised Learning",
+  "title": "Multicollinearity in Regression Analysis",
+  "subtitle": "Deep offline guide to Multicollinearity in Regression Analysis inside Module 6: Supervised Learning.",
+  "domain": "Supervised Learning",
+  "analogyTitle": "Carving the Margin",
+  "analogySummary": "Treat Multicollinearity in Regression Analysis as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate.",
+  "durationSeconds": 56,
+  "sandboxKind": "decision-boundary",
+  "videoUrl": "videos/multicollinearity-in-regression-analysis.mp4",
+  "audioUrl": "audio/multicollinearity-in-regression-analysis.wav",
+  "coreEquation": {
+    "label": "Regularized Supervised Risk",
+    "latex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+    "caption": "Balances empirical data fit against structural complexity penalty Omega(theta)."
+  },
+  "captions": [
+    {
+      "id": "multicollinearity-in-regression-analysis-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Multicollinearity occurs when two or more independent variables in a regression model are highly correlated with each other.",
+      "highlights": [
+        "Multicollinearity",
+        "Regression"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "multicollinearity-in-regression-analysis-c2",
+      "startTime": 11,
+      "endTime": 23,
+      "text": "Treat Multicollinearity in Regression Analysis as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Multicollinearity",
+        "Regression",
+        "Analysis"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)"
+    },
+    {
+      "id": "multicollinearity-in-regression-analysis-c3",
+      "startTime": 23,
+      "endTime": 34,
+      "text": "Mastering Multicollinearity in Regression Analysis directly improves model reliability, debugging speed, and real-world generalization across supervised learning workflows.",
+      "highlights": [
+        "Multicollinearity",
+        "Regression",
+        "Analysis"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "multicollinearity-in-regression-analysis-c4",
+      "startTime": 34,
+      "endTime": 45,
+      "text": "Balances empirical data fit against structural complexity penalty Omega(theta). Causes of Multicollinearity in Regression Analysis: The typical causes of multicollinearity in regression analysis include: •.",
+      "highlights": [
+        "Multicollinearity",
+        "Regression",
+        "Analysis"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)"
+    },
+    {
+      "id": "multicollinearity-in-regression-analysis-c5",
+      "startTime": 45,
+      "endTime": 56,
+      "text": "Use Multicollinearity in Regression Analysis when when your supervised learning pipeline needs a structured, reproducible approach to Multicollinearity in.",
+      "highlights": [
+        "Multicollinearity",
+        "Regression",
+        "Analysis"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Multicollinearity in Regression Analysis — Decision Boundary & Curvature Sandbox",
+    "objective": "Tune boundary flexibility and margin width to see how classifiers separate overlapping regions without chasing stray points.",
+    "interactionHint": "Slide boundary curvature and margin strictness.",
+    "keyInsight": "Wider margins generalize cleanly on unseen points, while overly twisted boundaries memorize isolated noise."
+  },
+  "flashcards": [
+    {
+      "id": "multicollinearity-in-regression-analysis-fc-1",
+      "lessonId": "multicollinearity-in-regression-analysis",
+      "frontQuestion": "What is the core purpose of Multicollinearity in Regression Analysis in Supervised Learning?",
+      "promptHint": "Picture carving the margin as you reason through Multicollinearity in Regression Analysis.",
+      "backTakeaway": "Multicollinearity occurs when two or more independent variables in a regression model are highly correlated with each other.",
+      "analogyCue": "Treat Multicollinearity in Regression Analysis as a composable building block in the ML pipeline: inspect its inputs.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "u-curve-complexity"
+    },
+    {
+      "id": "multicollinearity-in-regression-analysis-fc-2",
+      "lessonId": "multicollinearity-in-regression-analysis",
+      "frontQuestion": "Key formula associated with Multicollinearity in Regression Analysis (Regularized Supervised Risk)",
+      "promptHint": "Picture carving the margin as you reason through Multicollinearity in Regression Analysis.",
+      "backTakeaway": "Balances empirical data fit against structural complexity penalty Omega(theta).",
+      "analogyCue": "Treat Multicollinearity in Regression Analysis as a composable building block in the ML pipeline: inspect its inputs.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "u-curve-complexity"
+    },
+    {
+      "id": "multicollinearity-in-regression-analysis-fc-3",
+      "lessonId": "multicollinearity-in-regression-analysis",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Multicollinearity in Regression Analysis?",
+      "promptHint": "Picture carving the margin as you reason through Multicollinearity in Regression Analysis.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Multicollinearity in Regression Analysis as a composable building block in the ML pipeline: inspect its inputs.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "u-curve-complexity"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "multicollinearity-in-regression-analysis-q-1",
+      "lessonId": "multicollinearity-in-regression-analysis",
+      "scenario": "In a real supervised learning setting involving Multicollinearity in Regression Analysis, consider how the geometry behaves.",
+      "question": "Within Supervised Learning, what is the primary objective of Multicollinearity in Regression Analysis?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Multicollinearity in Regression Analysis systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Multicollinearity in Regression Analysis strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 23,
+      "replayLabel": "Multicollinearity in Regression Analysis Intuition (0:11 – 0:23)"
+    },
+    {
+      "id": "multicollinearity-in-regression-analysis-q-2",
+      "lessonId": "multicollinearity-in-regression-analysis",
+      "scenario": "In a real supervised learning setting involving Multicollinearity in Regression Analysis, consider how the geometry behaves.",
+      "question": "When integrating Multicollinearity in Regression Analysis into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 23,
+      "replayEnd": 34,
+      "replayLabel": "Multicollinearity in Regression Analysis Intuition (0:23 – 0:34)"
+    },
+    {
+      "id": "multicollinearity-in-regression-analysis-q-3",
+      "lessonId": "multicollinearity-in-regression-analysis",
+      "scenario": "In a real supervised learning setting involving Multicollinearity in Regression Analysis, consider how the geometry behaves.",
+      "question": "In the core equation for Regularized Supervised Risk, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "replayStart": 34,
+      "replayEnd": 45,
+      "replayLabel": "Multicollinearity in Regression Analysis Intuition (0:34 – 0:45)"
+    }
+  ],
+  "order": 84
+}

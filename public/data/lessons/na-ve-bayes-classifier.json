@@ -1,0 +1,166 @@
+{
+  "id": "na-ve-bayes-classifier",
+  "moduleNumber": 6,
+  "moduleId": "supervised-learning",
+  "moduleTitle": "Supervised Learning",
+  "title": "Naïve Bayes Classifier",
+  "subtitle": "Fast generative probabilistic classification applying Bayes' theorem with conditional feature independence.",
+  "domain": "Supervised Learning",
+  "analogyTitle": "Shifting Belief Curves",
+  "analogySummary": "Each feature casts an independent log-likelihood vote for each class, added on top of the prior baseline odds.",
+  "durationSeconds": 55,
+  "sandboxKind": "probability-bayes",
+  "videoUrl": "videos/na-ve-bayes-classifier.mp4",
+  "audioUrl": "audio/na-ve-bayes-classifier.wav",
+  "coreEquation": {
+    "label": "MAP Decision Rule (Log Space)",
+    "latex": "\\hat{y} = \\arg\\max_{c} \\left[\\log P(y=c) + \\sum_{j=1}^{d} \\log P(x_j \\mid y=c)\\right]",
+    "caption": "Summing log-probabilities prevents numerical underflow when multiplying hundreds of small likelihoods."
+  },
+  "captions": [
+    {
+      "id": "na-ve-bayes-classifier-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Naïve Bayes Classifier: Naïve Bayes predicts the class with highest posterior probability P(y|x) by multiplying the class prior P(y) by the product of individual feature likelihoods P(x_j|y).",
+      "highlights": [
+        "Naïve",
+        "Bayes",
+        "Classifier"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "na-ve-bayes-classifier-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Each feature casts an independent log-likelihood vote for each class, added on top of the prior baseline odds.",
+      "highlights": [
+        "prior",
+        "feature"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\hat{y} = \\arg\\max_{c} \\left[\\log P(y=c) + \\sum_{j=1}^{d} \\log P(x_j \\mid y=c)\\right]"
+    },
+    {
+      "id": "na-ve-bayes-classifier-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Industry classic for ultra-fast spam filtering, document/sentiment categorization, and real-time streaming classification with tiny memory.",
+      "highlights": [
+        "Industry",
+        "classic"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "na-ve-bayes-classifier-c4",
+      "startTime": 33,
+      "endTime": 44,
+      "text": "Summing log-probabilities prevents numerical underflow when multiplying hundreds of small likelihoods. Gaussian NB assumes continuous features follow class-conditional normal distributions.",
+      "highlights": [
+        "feature",
+        "distribution"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "P(x_j \\mid y=c) = \\frac{1}{\\sqrt{2\\pi \\sigma_{c,j}^2}} \\exp\\left(-\\frac{(x_j - \\mu_{c,j})^2}{2\\sigma_{c,j}^2}\\right)"
+    },
+    {
+      "id": "na-ve-bayes-classifier-c5",
+      "startTime": 44,
+      "endTime": 55,
+      "text": "Use Naïve Bayes Classifier when high-dimensional sparse text classification Watch out for one classic pitfall: Using GaussianNB on sparse bag-of-words counts instead of MultinomialNB/ComplementNB.",
+      "highlights": [
+        "Naïve",
+        "Bayes",
+        "Classifier"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Naïve Bayes Classifier — Prior, Evidence & Posterior Sandbox",
+    "objective": "Adjust prior belief and evidence strength to watch the probability distribution shift smoothly into an updated posterior.",
+    "interactionHint": "Slide prior belief and observation strength.",
+    "keyInsight": "New evidence continuously pulls prior belief toward the likelihood; strong data overcomes weak priors."
+  },
+  "flashcards": [
+    {
+      "id": "na-ve-bayes-classifier-fc-1",
+      "lessonId": "na-ve-bayes-classifier",
+      "frontQuestion": "Why do we compute Naïve Bayes in log-space?",
+      "promptHint": "Picture shifting belief curves as you reason through Naïve Bayes Classifier.",
+      "backTakeaway": "Multiplying hundreds of small probabilities underflows float64 to 0; summing log-probabilities stays numerically stable.",
+      "analogyCue": "Each feature casts an independent log-likelihood vote for each class, added on top of the prior baseline odds.",
+      "equationLatex": "\\hat{y} = \\arg\\max_{c} \\left[\\log P(y=c) + \\sum_{j=1}^{d} \\log P(x_j \\mid y=c)\\right]",
+      "diagramType": "archery-quadrant"
+    },
+    {
+      "id": "na-ve-bayes-classifier-fc-2",
+      "lessonId": "na-ve-bayes-classifier",
+      "frontQuestion": "What problem does Laplace smoothing solve?",
+      "promptHint": "Picture shifting belief curves as you reason through Naïve Bayes Classifier.",
+      "backTakeaway": "The zero-frequency problem: an unseen word in test data would otherwise make P(w|c)=0 and wipe out the entire posterior.",
+      "analogyCue": "Each feature casts an independent log-likelihood vote for each class, added on top of the prior baseline odds.",
+      "equationLatex": "\\hat{y} = \\arg\\max_{c} \\left[\\log P(y=c) + \\sum_{j=1}^{d} \\log P(x_j \\mid y=c)\\right]",
+      "diagramType": "archery-quadrant"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "na-ve-bayes-classifier-q-1",
+      "lessonId": "na-ve-bayes-classifier",
+      "scenario": "In a real supervised learning setting involving Naïve Bayes Classifier, consider how the geometry behaves.",
+      "question": "What is the 'naïve' assumption in Naïve Bayes?",
+      "options": [
+        "All classes have equal prior probability",
+        "All features are conditionally independent given the class label",
+        "All features follow a uniform distribution",
+        "The dataset has no missing values"
+      ],
+      "correctIndex": 1,
+      "explanation": "Naïve Bayes factors P(x_1..x_d | y) = prod P(x_j | y), assuming conditional independence given y.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Naïve Bayes Classifier Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "na-ve-bayes-classifier-q-2",
+      "lessonId": "na-ve-bayes-classifier",
+      "scenario": "In a real supervised learning setting involving Naïve Bayes Classifier, consider how the geometry behaves.",
+      "question": "Which Naïve Bayes variant is best suited for TF-IDF / word-count text classification?",
+      "options": [
+        "GaussianNB",
+        "MultinomialNB",
+        "LinearRegression",
+        "DBSCAN"
+      ],
+      "correctIndex": 1,
+      "explanation": "MultinomialNB models discrete event counts / term frequencies naturally.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Naïve Bayes Classifier Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "na-ve-bayes-classifier-q-3",
+      "lessonId": "na-ve-bayes-classifier",
+      "scenario": "In a real supervised learning setting involving Naïve Bayes Classifier, consider how the geometry behaves.",
+      "question": "In MultinomialNB with alpha=1, V=1000 words, and class c having 500 total words where word 'quantum' appeared 0 times, what is P('quantum'|c)?",
+      "options": [
+        "0.0",
+        "1 / 1500",
+        "1 / 500",
+        "1 / 1000"
+      ],
+      "correctIndex": 1,
+      "explanation": "(0 + 1) / (500 + 1 * 1000) = 1 / 1500.",
+      "equationLatex": "\\frac{0 + 1}{500 + 1 \\cdot 1000} = \\frac{1}{1500}",
+      "replayStart": 33,
+      "replayEnd": 44,
+      "replayLabel": "Naïve Bayes Classifier Intuition (0:33 – 0:44)"
+    }
+  ],
+  "order": 88
+}

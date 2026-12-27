@@ -1,0 +1,176 @@
+{
+  "id": "getting-started-with-classification",
+  "moduleNumber": 6,
+  "moduleId": "supervised-learning",
+  "moduleTitle": "Supervised Learning",
+  "title": "Getting started with Classification",
+  "subtitle": "Deep offline guide to Getting started with Classification inside Module 6: Supervised Learning.",
+  "domain": "Supervised Learning",
+  "analogyTitle": "Stretching Space",
+  "analogySummary": "Treat Getting started with Classification as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its.",
+  "durationSeconds": 57,
+  "sandboxKind": "linear-geometry",
+  "videoUrl": "videos/getting-started-with-classification.mp4",
+  "audioUrl": "audio/getting-started-with-classification.wav",
+  "coreEquation": {
+    "label": "Regularized Supervised Risk",
+    "latex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+    "caption": "Balances empirical data fit against structural complexity penalty Omega(theta)."
+  },
+  "captions": [
+    {
+      "id": "getting-started-with-classification-c1",
+      "startTime": 0,
+      "endTime": 12,
+      "text": "Classification is a supervised machine learning technique used to predict labels or categories from input data. It assigns each data point to a predefined class based on learned patterns.",
+      "highlights": [
+        "Classification"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "getting-started-with-classification-c2",
+      "startTime": 12,
+      "endTime": 24,
+      "text": "Treat Getting started with Classification as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Getting",
+        "started",
+        "with"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)"
+    },
+    {
+      "id": "getting-started-with-classification-c3",
+      "startTime": 24,
+      "endTime": 35,
+      "text": "Mastering Getting started with Classification directly improves model reliability, debugging speed, and real-world generalization across supervised learning workflows.",
+      "highlights": [
+        "Getting",
+        "started",
+        "with"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "getting-started-with-classification-c4",
+      "startTime": 35,
+      "endTime": 46,
+      "text": "Balances empirical data fit against structural complexity penalty Omega(theta). Types of Classification: Classification in machine learning involves sorting data into categories based on their features or.",
+      "highlights": [
+        "Classification",
+        "feature"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)"
+    },
+    {
+      "id": "getting-started-with-classification-c5",
+      "startTime": 46,
+      "endTime": 57,
+      "text": "Use Getting started with Classification when when your supervised learning pipeline needs a structured, reproducible approach to Getting started with.",
+      "highlights": [
+        "Getting",
+        "started",
+        "with"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Getting started with Classification — Vector Alignment & Projection Sandbox",
+    "objective": "Rotate the input vector angle and scale principal stretch to see dot-product alignment and low-dimensional projection respond live.",
+    "interactionHint": "Slide vector angle θ and axis scale.",
+    "keyInsight": "Dot products measure directional agreement; projections preserve maximum variance along principal axes."
+  },
+  "flashcards": [
+    {
+      "id": "getting-started-with-classification-fc-1",
+      "lessonId": "getting-started-with-classification",
+      "frontQuestion": "What is the core purpose of Getting started with Classification in Supervised Learning?",
+      "promptHint": "Picture stretching space as you reason through Getting started with Classification.",
+      "backTakeaway": "Classification is a supervised machine learning technique used to predict labels or categories from input data. It assigns each data point to a predefined class based on learned patterns.",
+      "analogyCue": "Treat Getting started with Classification as a composable building block in the ML pipeline: inspect its inputs, verify.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "getting-started-with-classification-fc-2",
+      "lessonId": "getting-started-with-classification",
+      "frontQuestion": "Key formula associated with Getting started with Classification (Regularized Supervised Risk)",
+      "promptHint": "Picture stretching space as you reason through Getting started with Classification.",
+      "backTakeaway": "Balances empirical data fit against structural complexity penalty Omega(theta).",
+      "analogyCue": "Treat Getting started with Classification as a composable building block in the ML pipeline: inspect its inputs, verify.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "getting-started-with-classification-fc-3",
+      "lessonId": "getting-started-with-classification",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Getting started with Classification?",
+      "promptHint": "Picture stretching space as you reason through Getting started with Classification.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Getting started with Classification as a composable building block in the ML pipeline: inspect its inputs, verify.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "valley-slope"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "getting-started-with-classification-q-1",
+      "lessonId": "getting-started-with-classification",
+      "scenario": "In a real supervised learning setting involving Getting started with Classification, consider how the geometry behaves.",
+      "question": "Within Supervised Learning, what is the primary objective of Getting started with Classification?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Getting started with Classification systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Getting started with Classification strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 12,
+      "replayEnd": 24,
+      "replayLabel": "Getting started with Classification Intuition (0:12 – 0:24)"
+    },
+    {
+      "id": "getting-started-with-classification-q-2",
+      "lessonId": "getting-started-with-classification",
+      "scenario": "In a real supervised learning setting involving Getting started with Classification, consider how the geometry behaves.",
+      "question": "When integrating Getting started with Classification into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 24,
+      "replayEnd": 35,
+      "replayLabel": "Getting started with Classification Intuition (0:24 – 0:35)"
+    },
+    {
+      "id": "getting-started-with-classification-q-3",
+      "lessonId": "getting-started-with-classification",
+      "scenario": "In a real supervised learning setting involving Getting started with Classification, consider how the geometry behaves.",
+      "question": "In the core equation for Regularized Supervised Risk, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "replayStart": 35,
+      "replayEnd": 46,
+      "replayLabel": "Getting started with Classification Intuition (0:35 – 0:46)"
+    }
+  ],
+  "order": 74
+}

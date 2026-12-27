@@ -1,0 +1,179 @@
+{
+  "id": "asynchronous-advantage-actor-critic-a3c",
+  "moduleNumber": 9,
+  "moduleId": "reinforcement-learning",
+  "moduleTitle": "Reinforcement Learning",
+  "title": "Asynchronous Advantage Actor-Critic (A3C)",
+  "subtitle": "Deep offline guide to Asynchronous Advantage Actor-Critic (A3C) inside Module 9: Reinforcement Learning.",
+  "domain": "Reinforcement Learning",
+  "analogyTitle": "Navigating for Long-Term Reward",
+  "analogySummary": "Treat Asynchronous Advantage Actor-Critic (A3C) as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate.",
+  "durationSeconds": 56,
+  "sandboxKind": "rl-policy",
+  "videoUrl": "videos/asynchronous-advantage-actor-critic-a3c.mp4",
+  "audioUrl": "audio/asynchronous-advantage-actor-critic-a3c.wav",
+  "coreEquation": {
+    "label": "Bellman Expectation & Policy Gradient",
+    "latex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]",
+    "caption": "Value methods recurse via Bellman equations; policy gradients shift action probabilities proportional to advantage A(s, a)."
+  },
+  "captions": [
+    {
+      "id": "asynchronous-advantage-actor-critic-a3c-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Asynchronous Advantage Actor-Critic (A3C) uses a shared global network along with multiple worker agents that operate in parallel.",
+      "highlights": [
+        "Asynchronous",
+        "Advantage",
+        "Actor-Critic"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "asynchronous-advantage-actor-critic-a3c-c2",
+      "startTime": 11,
+      "endTime": 23,
+      "text": "Treat Asynchronous Advantage Actor-Critic (A3C) as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Asynchronous",
+        "Advantage",
+        "Actor-Critic"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]"
+    },
+    {
+      "id": "asynchronous-advantage-actor-critic-a3c-c3",
+      "startTime": 23,
+      "endTime": 34,
+      "text": "Mastering Asynchronous Advantage Actor-Critic (A3C) directly improves model reliability, debugging speed, and real-world generalization across reinforcement learning workflows.",
+      "highlights": [
+        "Asynchronous",
+        "Advantage",
+        "Actor-Critic"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "asynchronous-advantage-actor-critic-a3c-c4",
+      "startTime": 34,
+      "endTime": 45,
+      "text": "Value methods recurse via Bellman equations; policy gradients shift action probabilities proportional to advantage A(s, a). 1.",
+      "highlights": [
+        "Advantage",
+        "gradient",
+        "policy"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]"
+    },
+    {
+      "id": "asynchronous-advantage-actor-critic-a3c-c5",
+      "startTime": 45,
+      "endTime": 56,
+      "text": "Use Asynchronous Advantage Actor-Critic (A3C) when when your reinforcement learning pipeline needs a structured, reproducible approach to Asynchronous Advantage.",
+      "highlights": [
+        "Asynchronous",
+        "Advantage",
+        "Actor-Critic"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Asynchronous Advantage Actor-Critic (A3C) — Discount Horizon & Exploration Lab",
+    "objective": "Adjust discount factor γ (patience) and exploration rate ε to see how an agent values distant goals versus immediate rewards.",
+    "interactionHint": "Slide patience γ and exploration ε.",
+    "keyInsight": "Low γ creates short-sighted greed; high γ propagates distant goal rewards backward across every state."
+  },
+  "flashcards": [
+    {
+      "id": "asynchronous-advantage-actor-critic-a3c-fc-1",
+      "lessonId": "asynchronous-advantage-actor-critic-a3c",
+      "frontQuestion": "What is the core purpose of Asynchronous Advantage Actor-Critic (A3C) in Reinforcement Learning?",
+      "promptHint": "Picture navigating for long-term reward as you reason through Asynchronous Advantage Actor-Critic (A3C).",
+      "backTakeaway": "Asynchronous Advantage Actor-Critic (A3C) uses a shared global network along with multiple worker agents that operate in parallel.",
+      "analogyCue": "Treat Asynchronous Advantage Actor-Critic (A3C) as a composable building block in the ML pipeline: inspect its inputs.",
+      "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "asynchronous-advantage-actor-critic-a3c-fc-2",
+      "lessonId": "asynchronous-advantage-actor-critic-a3c",
+      "frontQuestion": "Key formula associated with Asynchronous Advantage Actor-Critic (A3C) (Bellman Expectation & Policy Gradient)",
+      "promptHint": "Picture navigating for long-term reward as you reason through Asynchronous Advantage Actor-Critic (A3C).",
+      "backTakeaway": "Value methods recurse via Bellman equations; policy gradients shift action probabilities proportional to advantage A(s, a).",
+      "analogyCue": "Treat Asynchronous Advantage Actor-Critic (A3C) as a composable building block in the ML pipeline: inspect its inputs.",
+      "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "asynchronous-advantage-actor-critic-a3c-fc-3",
+      "lessonId": "asynchronous-advantage-actor-critic-a3c",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Asynchronous Advantage Actor-Critic (A3C)?",
+      "promptHint": "Picture navigating for long-term reward as you reason through Asynchronous Advantage Actor-Critic (A3C).",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Asynchronous Advantage Actor-Critic (A3C) as a composable building block in the ML pipeline: inspect its inputs.",
+      "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]",
+      "diagramType": "step-size-bounce"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "asynchronous-advantage-actor-critic-a3c-q-1",
+      "lessonId": "asynchronous-advantage-actor-critic-a3c",
+      "scenario": "In a real reinforcement learning setting involving Asynchronous Advantage Actor-Critic (A3C), consider how the geometry behaves.",
+      "question": "Within Reinforcement Learning, what is the primary objective of Asynchronous Advantage Actor-Critic (A3C)?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Asynchronous Advantage Actor-Critic (A3C) systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Asynchronous Advantage Actor-Critic (A3C) strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 23,
+      "replayLabel": "Asynchronous Advantage Actor-Critic (A3C) Intuition (0:11 – 0:23)"
+    },
+    {
+      "id": "asynchronous-advantage-actor-critic-a3c-q-2",
+      "lessonId": "asynchronous-advantage-actor-critic-a3c",
+      "scenario": "In a real reinforcement learning setting involving Asynchronous Advantage Actor-Critic (A3C), consider how the geometry behaves.",
+      "question": "When integrating Asynchronous Advantage Actor-Critic (A3C) into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 23,
+      "replayEnd": 34,
+      "replayLabel": "Asynchronous Advantage Actor-Critic (A3C) Intuition (0:23 – 0:34)"
+    },
+    {
+      "id": "asynchronous-advantage-actor-critic-a3c-q-3",
+      "lessonId": "asynchronous-advantage-actor-critic-a3c",
+      "scenario": "In a real reinforcement learning setting involving Asynchronous Advantage Actor-Critic (A3C), consider how the geometry behaves.",
+      "question": "In the core equation for Bellman Expectation & Policy Gradient, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]",
+      "replayStart": 34,
+      "replayEnd": 45,
+      "replayLabel": "Asynchronous Advantage Actor-Critic (A3C) Intuition (0:34 – 0:45)"
+    }
+  ],
+  "order": 138
+}

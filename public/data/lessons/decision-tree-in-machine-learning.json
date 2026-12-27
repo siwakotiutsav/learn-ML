@@ -1,0 +1,167 @@
+{
+  "id": "decision-tree-in-machine-learning",
+  "moduleNumber": 4,
+  "moduleId": "data-preparation",
+  "moduleTitle": "Data Preparation",
+  "title": "Decision Tree in Machine Learning",
+  "subtitle": "Recursive axis-aligned partitioning optimizing impurity reduction (Gini or Entropy/Information Gain).",
+  "domain": "Data Preparation",
+  "analogyTitle": "Balancing the Scales",
+  "analogySummary": "Like playing '20 Questions' where every question is chosen to eliminate as much uncertainty about the answer as possible.",
+  "durationSeconds": 55,
+  "sandboxKind": "data-scaling",
+  "videoUrl": "videos/decision-tree-in-machine-learning.mp4",
+  "audioUrl": "audio/decision-tree-in-machine-learning.wav",
+  "coreEquation": {
+    "label": "Gini Impurity",
+    "latex": "G(t) = 1 - \\sum_{k=1}^{K} p_k^2",
+    "caption": "Probability that two randomly chosen samples from node t have different classes; 0 when pure."
+  },
+  "captions": [
+    {
+      "id": "decision-tree-in-machine-learning-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Decision Tree in Machine Learning: A Decision Tree recursively splits feature space into pure rectangular regions by asking greedy if-then threshold questions that maximize purity gain.",
+      "highlights": [
+        "Decision",
+        "Tree",
+        "Machine"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "decision-tree-in-machine-learning-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Like playing '20 Questions' where every question is chosen to eliminate as much uncertainty about the answer as possible.",
+      "highlights": [
+        "playing",
+        "Questions'"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "G(t) = 1 - \\sum_{k=1}^{K} p_k^2"
+    },
+    {
+      "id": "decision-tree-in-machine-learning-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Forms the interpretable backbone of clinical decision rules, loan underwriting, and the weak learners powering Random Forests and Gradient Boosted Trees.",
+      "highlights": [
+        "Decision",
+        "Tree",
+        "gradient"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "decision-tree-in-machine-learning-c4",
+      "startTime": 33,
+      "endTime": 44,
+      "text": "Probability that two randomly chosen samples from node t have different classes; 0 when pure. Classification splits minimize weighted Gini impurity or Shannon Entropy (Information Gain).",
+      "highlights": [
+        "probability",
+        "weight"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "H(t) = -\\sum_{k=1}^{K} p_k \\log_2(p_k)"
+    },
+    {
+      "id": "decision-tree-in-machine-learning-c5",
+      "startTime": 44,
+      "endTime": 55,
+      "text": "Use Decision Tree in Machine Learning when need transparent human-auditable rules Watch out for one classic pitfall: Diagonal boundaries require deep staircase approximations.",
+      "highlights": [
+        "Decision",
+        "Tree",
+        "Machine"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Decision Tree in Machine Learning — Feature Scaling & Outlier Leverage Lab",
+    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier magnitude and scaling strength.",
+    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+  },
+  "flashcards": [
+    {
+      "id": "decision-tree-in-machine-learning-fc-1",
+      "lessonId": "decision-tree-in-machine-learning",
+      "frontQuestion": "What is the maximum Gini impurity for a balanced binary node (50/50)?",
+      "promptHint": "Picture balancing the scales as you reason through Decision Tree in Machine Learning.",
+      "backTakeaway": "G = 1 - (0.5^2 + 0.5^2) = 0.5.",
+      "analogyCue": "Like playing '20 Questions' where every question is chosen to eliminate as much uncertainty about the answer as.",
+      "equationLatex": "G = 1 - (0.5^2 + 0.5^2) = 0.5",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "decision-tree-in-machine-learning-fc-2",
+      "lessonId": "decision-tree-in-machine-learning",
+      "frontQuestion": "Do Decision Trees require StandardScaler?",
+      "promptHint": "Picture balancing the scales as you reason through Decision Tree in Machine Learning.",
+      "backTakeaway": "No — splits depend only on feature ordering (rank), so monotonic transformations leave splits unchanged.",
+      "analogyCue": "Like playing '20 Questions' where every question is chosen to eliminate as much uncertainty about the answer as.",
+      "equationLatex": "G(t) = 1 - \\sum_{k=1}^{K} p_k^2",
+      "diagramType": "step-size-bounce"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "decision-tree-in-machine-learning-q-1",
+      "lessonId": "decision-tree-in-machine-learning",
+      "scenario": "In a real data preparation setting involving Decision Tree in Machine Learning, consider how the geometry behaves.",
+      "question": "What is the Gini impurity of a leaf containing 100% Class A samples?",
+      "options": [
+        "0.0",
+        "0.5",
+        "1.0",
+        "log2(1)"
+      ],
+      "correctIndex": 0,
+      "explanation": "1 - 1^2 = 0.0, representing complete purity.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Decision Tree in Machine Learning Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "decision-tree-in-machine-learning-q-2",
+      "lessonId": "decision-tree-in-machine-learning",
+      "scenario": "In a real data preparation setting involving Decision Tree in Machine Learning, consider how the geometry behaves.",
+      "question": "Why don't Decision Trees require feature standardization?",
+      "options": [
+        "They automatically compute z-scores inside fit()",
+        "Splits rely only on relative rank ordering of each feature",
+        "Gini impurity divides by feature variance",
+        "Trees only work on binary features"
+      ],
+      "correctIndex": 1,
+      "explanation": "Any strictly increasing transformation preserves sorted order and yields identical split partitions.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Decision Tree in Machine Learning Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "decision-tree-in-machine-learning-q-3",
+      "lessonId": "decision-tree-in-machine-learning",
+      "scenario": "In a real data preparation setting involving Decision Tree in Machine Learning, consider how the geometry behaves.",
+      "question": "What happens when a Decision Tree Regressor is asked to predict at x = 100 when training data only covered x in [0, 10]?",
+      "options": [
+        "It linearly extrapolates the trend",
+        "It outputs the constant mean of the rightmost leaf from x in [0, 10]",
+        "It raises a ValueError",
+        "It returns 0.0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tree leaves store constant averages; inputs beyond the training range fall into the extreme leaf and cannot extrapolate.",
+      "equationLatex": null,
+      "replayStart": 33,
+      "replayEnd": 44,
+      "replayLabel": "Decision Tree in Machine Learning Intuition (0:33 – 0:44)"
+    }
+  ],
+  "order": 39
+}

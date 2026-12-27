@@ -1,0 +1,177 @@
+{
+  "id": "ensemble-learning-overview",
+  "moduleNumber": 6,
+  "moduleId": "supervised-learning",
+  "moduleTitle": "Supervised Learning",
+  "title": "Ensemble Learning Overview",
+  "subtitle": "Deep offline guide to Ensemble Learning Overview inside Module 6: Supervised Learning.",
+  "domain": "Supervised Learning",
+  "analogyTitle": "Carving the Margin",
+  "analogySummary": "Treat Ensemble Learning Overview as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream.",
+  "durationSeconds": 55,
+  "sandboxKind": "decision-boundary",
+  "videoUrl": "videos/ensemble-learning-overview.mp4",
+  "audioUrl": "audio/ensemble-learning-overview.wav",
+  "coreEquation": {
+    "label": "Regularized Supervised Risk",
+    "latex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+    "caption": "Balances empirical data fit against structural complexity penalty Omega(theta)."
+  },
+  "captions": [
+    {
+      "id": "ensemble-learning-overview-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Ensemble methods in Python are machine learning techniques that combine multiple models to improve overall performance and accuracy.",
+      "highlights": [
+        "Ensemble",
+        "Learning"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "ensemble-learning-overview-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat Ensemble Learning Overview as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Ensemble",
+        "Learning",
+        "Overview"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)"
+    },
+    {
+      "id": "ensemble-learning-overview-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering Ensemble Learning Overview directly improves model reliability, debugging speed, and real-world generalization across supervised learning workflows.",
+      "highlights": [
+        "Ensemble",
+        "Learning",
+        "Overview"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "ensemble-learning-overview-c4",
+      "startTime": 33,
+      "endTime": 44,
+      "text": "Balances empirical data fit against structural complexity penalty Omega(theta). Architecture of Ensemble Models: The architecture of ensemble learning defines how multiple models are organized, trained and.",
+      "highlights": [
+        "Ensemble",
+        "Learning"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)"
+    },
+    {
+      "id": "ensemble-learning-overview-c5",
+      "startTime": 44,
+      "endTime": 55,
+      "text": "Use Ensemble Learning Overview when when your supervised learning pipeline needs a structured, reproducible approach to Ensemble Learning Overview.",
+      "highlights": [
+        "Ensemble",
+        "Learning",
+        "Overview"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Ensemble Learning Overview — Decision Boundary & Curvature Sandbox",
+    "objective": "Tune boundary flexibility and margin width to see how classifiers separate overlapping regions without chasing stray points.",
+    "interactionHint": "Slide boundary curvature and margin strictness.",
+    "keyInsight": "Wider margins generalize cleanly on unseen points, while overly twisted boundaries memorize isolated noise."
+  },
+  "flashcards": [
+    {
+      "id": "ensemble-learning-overview-fc-1",
+      "lessonId": "ensemble-learning-overview",
+      "frontQuestion": "What is the core purpose of Ensemble Learning Overview in Supervised Learning?",
+      "promptHint": "Picture carving the margin as you reason through Ensemble Learning Overview.",
+      "backTakeaway": "Ensemble methods in Python are machine learning techniques that combine multiple models to improve overall performance and accuracy.",
+      "analogyCue": "Treat Ensemble Learning Overview as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "u-curve-complexity"
+    },
+    {
+      "id": "ensemble-learning-overview-fc-2",
+      "lessonId": "ensemble-learning-overview",
+      "frontQuestion": "Key formula associated with Ensemble Learning Overview (Regularized Supervised Risk)",
+      "promptHint": "Picture carving the margin as you reason through Ensemble Learning Overview.",
+      "backTakeaway": "Balances empirical data fit against structural complexity penalty Omega(theta).",
+      "analogyCue": "Treat Ensemble Learning Overview as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "u-curve-complexity"
+    },
+    {
+      "id": "ensemble-learning-overview-fc-3",
+      "lessonId": "ensemble-learning-overview",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Ensemble Learning Overview?",
+      "promptHint": "Picture carving the margin as you reason through Ensemble Learning Overview.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Ensemble Learning Overview as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "u-curve-complexity"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "ensemble-learning-overview-q-1",
+      "lessonId": "ensemble-learning-overview",
+      "scenario": "In a real supervised learning setting involving Ensemble Learning Overview, consider how the geometry behaves.",
+      "question": "Within Supervised Learning, what is the primary objective of Ensemble Learning Overview?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Ensemble Learning Overview systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ensemble Learning Overview strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Ensemble Learning Overview Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "ensemble-learning-overview-q-2",
+      "lessonId": "ensemble-learning-overview",
+      "scenario": "In a real supervised learning setting involving Ensemble Learning Overview, consider how the geometry behaves.",
+      "question": "When integrating Ensemble Learning Overview into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Ensemble Learning Overview Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "ensemble-learning-overview-q-3",
+      "lessonId": "ensemble-learning-overview",
+      "scenario": "In a real supervised learning setting involving Ensemble Learning Overview, consider how the geometry behaves.",
+      "question": "In the core equation for Regularized Supervised Risk, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "replayStart": 33,
+      "replayEnd": 44,
+      "replayLabel": "Ensemble Learning Overview Intuition (0:33 – 0:44)"
+    }
+  ],
+  "order": 72
+}

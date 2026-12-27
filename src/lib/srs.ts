@@ -1,6 +1,6 @@
-import type { Lesson, LessonId } from '../types/lesson';
+import type { Lesson, LessonId, LessonSummary } from '../types/lesson';
 
-export type ReviewQuality = 1 | 3 | 4 | 5; // Again | Hard | Good | Easy
+export type ReviewQuality = 1 | 3 | 4 | 5;
 
 export type ReviewItemKind = 'flashcard' | 'quiz';
 
@@ -20,13 +20,14 @@ export interface SrsCardState {
 export interface SrsStore {
   version: 1;
   cards: Record<string, SrsCardState>;
-  completedStages: Record<string, string[]>; // lessonId -> stage[]
+  completedStages: Record<string, string[]>;
 }
 
 export interface DueReviewItem {
   id: string;
   lessonId: LessonId;
   lessonTitle: string;
+  moduleTitle: string;
   kind: ReviewItemKind;
   label: string;
   isNew: boolean;
@@ -64,19 +65,10 @@ export function saveSrsStore(store: SrsStore): void {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
   } catch {
-    // Ignore storage quota errors in restricted browsing modes
+    // Ignore storage errors in restricted browsing contexts
   }
 }
 
-/**
- * Standard SM-2 spaced-repetition calculation.
- * - Quality 1 ("Again" / wrong quiz answer): resets repetitions to 0,
- *   schedules an immediate/short review (10 minutes / 0.007 days) so the
- *   concept returns rapidly after Smart Replay.
- * - Quality 3 ("Hard"): gentle interval expansion, slight ease penalty.
- * - Quality 4 ("Good"): standard SM-2 progression (1d -> 6d -> interval * EF).
- * - Quality 5 ("Easy"): accelerated progression with EF bonus.
- */
 export function computeSm2Next(
   previous: SrsCardState | undefined,
   params: {
@@ -104,7 +96,7 @@ export function computeSm2Next(
 
   if (q < 3) {
     nextReps = 0;
-    nextIntervalDays = 0; // Due again immediately / same session
+    nextIntervalDays = 0;
     nextLapses = prevLapses + 1;
   } else {
     nextReps = prevReps + 1;
@@ -113,14 +105,15 @@ export function computeSm2Next(
     } else if (nextReps === 2) {
       nextIntervalDays = q === 3 ? 3 : q === 5 ? 8 : 6;
     } else {
-      const multiplier = q === 3 ? Math.max(1.2, nextEf * 0.8) : q === 5 ? nextEf * 1.25 : nextEf;
+      const multiplier =
+        q === 3 ? Math.max(1.2, nextEf * 0.8) : q === 5 ? nextEf * 1.25 : nextEf;
       nextIntervalDays = Math.max(1, Math.round(prevInterval * multiplier));
     }
   }
 
   const nextReviewMs =
     nextIntervalDays === 0
-      ? now.getTime() + 10 * 60 * 1000 // Return in 10 minutes
+      ? now.getTime() + 10 * 60 * 1000
       : now.getTime() + nextIntervalDays * DAY_MS;
 
   return {
@@ -182,7 +175,11 @@ export function isCardDue(state: SrsCardState | undefined, now = new Date()): bo
   return new Date(state.nextReviewAt).getTime() <= now.getTime();
 }
 
-export function getDueReviewItems(lessons: Lesson[], store: SrsStore, now = new Date()): DueReviewItem[] {
+export function getDueReviewItems(
+  lessons: LessonSummary[],
+  store: SrsStore,
+  now = new Date(),
+): DueReviewItem[] {
   const due: DueReviewItem[] = [];
 
   for (const lesson of lessons) {
@@ -196,8 +193,9 @@ export function getDueReviewItems(lessons: Lesson[], store: SrsStore, now = new 
           id: fc.id,
           lessonId: lesson.id,
           lessonTitle: lesson.title,
+          moduleTitle: lesson.moduleTitle,
           kind: 'flashcard',
-          label: fc.frontQuestion,
+          label: fc.question,
           isNew: !st,
           overdueDays,
           state: st,
@@ -205,7 +203,7 @@ export function getDueReviewItems(lessons: Lesson[], store: SrsStore, now = new 
       }
     }
 
-    for (const q of lesson.quiz) {
+    for (const q of lesson.quizzes) {
       const st = store.cards[q.id];
       if (!st || isCardDue(st, now)) {
         const overdueDays = st
@@ -215,6 +213,7 @@ export function getDueReviewItems(lessons: Lesson[], store: SrsStore, now = new 
           id: q.id,
           lessonId: lesson.id,
           lessonTitle: lesson.title,
+          moduleTitle: lesson.moduleTitle,
           kind: 'quiz',
           label: q.question,
           isNew: !st,
@@ -225,31 +224,24 @@ export function getDueReviewItems(lessons: Lesson[], store: SrsStore, now = new 
     }
   }
 
-  // Prioritize previously missed / overdue reviewed cards ahead of unseen cards
+  // Prioritize reviewed-but-due cards first, then featured concepts
   return due.sort((a, b) => {
     if (a.isNew !== b.isNew) return a.isNew ? 1 : -1;
     return b.overdueDays - a.overdueDays;
   });
 }
 
-/**
- * Returns 0..100 mastery score for a single lesson combining stage progress and
- * SM-2 card retention strength (ease factor + successful repetitions).
- */
-export function getLessonMastery(lesson: Lesson, store: SrsStore): number {
-  const totalItems = lesson.flashcards.length + lesson.quiz.length;
-  const stageCount = (store.completedStages[lesson.id] ?? []).length;
+function computeMasteryFromIds(
+  lessonId: string,
+  itemIds: string[],
+  store: SrsStore,
+): number {
+  const stageCount = (store.completedStages[lessonId] ?? []).length;
   const stageWeight = Math.min(1, stageCount / 4) * 30;
-
-  if (totalItems === 0) return Math.round(stageWeight);
+  if (itemIds.length === 0) return Math.round(stageWeight);
 
   let retentionSum = 0;
-  const allIds = [
-    ...lesson.flashcards.map((f) => f.id),
-    ...lesson.quiz.map((q) => q.id),
-  ];
-
-  for (const id of allIds) {
+  for (const id of itemIds) {
     const st = store.cards[id];
     if (!st) continue;
     if (st.lastQuality === 1) {
@@ -260,15 +252,26 @@ export function getLessonMastery(lesson: Lesson, store: SrsStore): number {
       retentionSum += Math.min(1, repStrength * 0.8 + efBoost * 0.2);
     }
   }
-
-  const srsWeight = (retentionSum / totalItems) * 70;
+  const srsWeight = (retentionSum / itemIds.length) * 70;
   return Math.min(100, Math.round(stageWeight + srsWeight));
 }
 
-export function getOverallMastery(lessons: Lesson[], store: SrsStore): number {
+export function getLessonMastery(lesson: Lesson | LessonSummary, store: SrsStore): number {
+  const itemIds =
+    'quiz' in lesson
+      ? [...lesson.flashcards.map((f) => f.id), ...lesson.quiz.map((q) => q.id)]
+      : [...lesson.flashcards.map((f) => f.id), ...lesson.quizzes.map((q) => q.id)];
+  return computeMasteryFromIds(lesson.id, itemIds, store);
+}
+
+export function getModuleMastery(lessons: LessonSummary[], store: SrsStore): number {
   if (lessons.length === 0) return 0;
   const sum = lessons.reduce((acc, l) => acc + getLessonMastery(l, store), 0);
   return Math.round(sum / lessons.length);
+}
+
+export function getOverallMastery(lessons: LessonSummary[], store: SrsStore): number {
+  return getModuleMastery(lessons, store);
 }
 
 export function formatIntervalLabel(intervalDays: number): string {

@@ -1,0 +1,179 @@
+{
+  "id": "machine-learning-deployment",
+  "moduleNumber": 12,
+  "moduleId": "deployment-mlops",
+  "moduleTitle": "Deployment & MLOps",
+  "title": "Machine learning deployment",
+  "subtitle": "Deep offline guide to Machine learning deployment inside Module 12: Deployment & MLOps.",
+  "domain": "Deployment & MLOps",
+  "analogyTitle": "The Living Pipeline",
+  "analogySummary": "Treat Machine learning deployment as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its.",
+  "durationSeconds": 55,
+  "sandboxKind": "ml-systems",
+  "videoUrl": "videos/machine-learning-deployment.mp4",
+  "audioUrl": "audio/machine-learning-deployment.wav",
+  "coreEquation": {
+    "label": "Population Stability Index (Data Drift)",
+    "latex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+    "caption": "Quantifies feature distribution drift between training and live production traffic (PSI > 0.25 signals significant shift)."
+  },
+  "captions": [
+    {
+      "id": "machine-learning-deployment-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Machine learning deployment is the process of integrating a trained model into a real-world environment so it can generate predictions on live data and deliver practical value.",
+      "highlights": [
+        "Machine",
+        "learning",
+        "deployment"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "machine-learning-deployment-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat Machine learning deployment as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Machine",
+        "learning",
+        "deployment"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)"
+    },
+    {
+      "id": "machine-learning-deployment-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering Machine learning deployment directly improves model reliability, debugging speed, and real-world generalization across deployment & mlops workflows.",
+      "highlights": [
+        "Machine",
+        "learning",
+        "deployment"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "machine-learning-deployment-c4",
+      "startTime": 33,
+      "endTime": 44,
+      "text": "Quantifies feature distribution drift between training and live production traffic (PSI > 0.25 signals significant shift).",
+      "highlights": [
+        "drift",
+        "feature",
+        "distribution"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)"
+    },
+    {
+      "id": "machine-learning-deployment-c5",
+      "startTime": 44,
+      "endTime": 55,
+      "text": "Use Machine learning deployment when when your deployment & mlops pipeline needs a structured, reproducible approach to Machine learning deployment.",
+      "highlights": [
+        "Machine",
+        "learning",
+        "deployment"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Machine learning deployment — Data Drift & System Stability Lab",
+    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "interactionHint": "Slide distribution shift and refresh rate.",
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+  },
+  "flashcards": [
+    {
+      "id": "machine-learning-deployment-fc-1",
+      "lessonId": "machine-learning-deployment",
+      "frontQuestion": "What is the core purpose of Machine learning deployment in Deployment & MLOps?",
+      "promptHint": "Picture the living pipeline as you reason through Machine learning deployment.",
+      "backTakeaway": "Machine learning deployment is the process of integrating a trained model into a real-world environment so it can generate predictions on live data and deliver practical value.",
+      "analogyCue": "Treat Machine learning deployment as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "machine-learning-deployment-fc-2",
+      "lessonId": "machine-learning-deployment",
+      "frontQuestion": "Key formula associated with Machine learning deployment (Population Stability Index (Data Drift))",
+      "promptHint": "Picture the living pipeline as you reason through Machine learning deployment.",
+      "backTakeaway": "Quantifies feature distribution drift between training and live production traffic (PSI > 0.25 signals significant shift).",
+      "analogyCue": "Treat Machine learning deployment as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "machine-learning-deployment-fc-3",
+      "lessonId": "machine-learning-deployment",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Machine learning deployment?",
+      "promptHint": "Picture the living pipeline as you reason through Machine learning deployment.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Machine learning deployment as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "machine-learning-deployment-q-1",
+      "lessonId": "machine-learning-deployment",
+      "scenario": "In a real deployment & mlops setting involving Machine learning deployment, consider how the geometry behaves.",
+      "question": "Within Deployment & MLOps, what is the primary objective of Machine learning deployment?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Machine learning deployment systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Machine learning deployment strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Machine learning deployment Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "machine-learning-deployment-q-2",
+      "lessonId": "machine-learning-deployment",
+      "scenario": "In a real deployment & mlops setting involving Machine learning deployment, consider how the geometry behaves.",
+      "question": "When integrating Machine learning deployment into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Machine learning deployment Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "machine-learning-deployment-q-3",
+      "lessonId": "machine-learning-deployment",
+      "scenario": "In a real deployment & mlops setting involving Machine learning deployment, consider how the geometry behaves.",
+      "question": "In the core equation for Population Stability Index (Data Drift), why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+      "replayStart": 33,
+      "replayEnd": 44,
+      "replayLabel": "Machine learning deployment Intuition (0:33 – 0:44)"
+    }
+  ],
+  "order": 164
+}

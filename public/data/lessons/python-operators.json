@@ -1,0 +1,174 @@
+{
+  "id": "python-operators",
+  "moduleNumber": 2,
+  "moduleId": "python-for-ml",
+  "moduleTitle": "Python for ML",
+  "title": "Python Operators",
+  "subtitle": "Deep offline guide to Python Operators inside Module 2: Python for ML.",
+  "domain": "Python for ML",
+  "analogyTitle": "The Living Pipeline",
+  "analogySummary": "Treat Python Operators as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on.",
+  "durationSeconds": 57,
+  "sandboxKind": "ml-systems",
+  "videoUrl": "videos/python-operators.mp4",
+  "audioUrl": "audio/python-operators.wav",
+  "coreEquation": {
+    "label": "Vectorized Feature Standardization",
+    "latex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+    "caption": "NumPy broadcasts scalar mean and std across entire arrays in C-speed without Python loops."
+  },
+  "captions": [
+    {
+      "id": "python-operators-c1",
+      "startTime": 0,
+      "endTime": 12,
+      "text": "In Python, operators are special symbols such as +, -, *, and / used to perform operations on values and variables. • Operators act on operands to perform specific operations.",
+      "highlights": [
+        "Python",
+        "Operators"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "python-operators-c2",
+      "startTime": 12,
+      "endTime": 23,
+      "text": "Treat Python Operators as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Python",
+        "Operators"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i"
+    },
+    {
+      "id": "python-operators-c3",
+      "startTime": 23,
+      "endTime": 34,
+      "text": "Mastering Python Operators directly improves model reliability, debugging speed, and real-world generalization across python for ml workflows.",
+      "highlights": [
+        "Python",
+        "Operators"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "python-operators-c4",
+      "startTime": 34,
+      "endTime": 46,
+      "text": "NumPy broadcasts scalar mean and std across entire arrays in C-speed without Python loops. Types of Operators: Arithmetic operators are used to perform basic mathematical operations like addition, subtraction.",
+      "highlights": [
+        "Python",
+        "Operators"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i"
+    },
+    {
+      "id": "python-operators-c5",
+      "startTime": 46,
+      "endTime": 57,
+      "text": "Use Python Operators when when your python for ml pipeline needs a structured, reproducible approach to Python Operators.",
+      "highlights": [
+        "Python",
+        "Operators"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Python Operators — Data Drift & System Stability Lab",
+    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "interactionHint": "Slide distribution shift and refresh rate.",
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+  },
+  "flashcards": [
+    {
+      "id": "python-operators-fc-1",
+      "lessonId": "python-operators",
+      "frontQuestion": "What is the core purpose of Python Operators in Python for ML?",
+      "promptHint": "Picture the living pipeline as you reason through Python Operators.",
+      "backTakeaway": "In Python, operators are special symbols such as +, -, *, and / used to perform operations on values and variables. • Operators act on operands to perform specific operations.",
+      "analogyCue": "Treat Python Operators as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "python-operators-fc-2",
+      "lessonId": "python-operators",
+      "frontQuestion": "Key formula associated with Python Operators (Vectorized Feature Standardization)",
+      "promptHint": "Picture the living pipeline as you reason through Python Operators.",
+      "backTakeaway": "NumPy broadcasts scalar mean and std across entire arrays in C-speed without Python loops.",
+      "analogyCue": "Treat Python Operators as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "python-operators-fc-3",
+      "lessonId": "python-operators",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Python Operators?",
+      "promptHint": "Picture the living pipeline as you reason through Python Operators.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Python Operators as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "python-operators-q-1",
+      "lessonId": "python-operators",
+      "scenario": "In a real python for ml setting involving Python Operators, consider how the geometry behaves.",
+      "question": "Within Python for ML, what is the primary objective of Python Operators?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Python Operators systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Python Operators strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 12,
+      "replayEnd": 23,
+      "replayLabel": "Python Operators Intuition (0:12 – 0:23)"
+    },
+    {
+      "id": "python-operators-q-2",
+      "lessonId": "python-operators",
+      "scenario": "In a real python for ml setting involving Python Operators, consider how the geometry behaves.",
+      "question": "When integrating Python Operators into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 23,
+      "replayEnd": 34,
+      "replayLabel": "Python Operators Intuition (0:23 – 0:34)"
+    },
+    {
+      "id": "python-operators-q-3",
+      "lessonId": "python-operators",
+      "scenario": "In a real python for ml setting involving Python Operators, consider how the geometry behaves.",
+      "question": "In the core equation for Vectorized Feature Standardization, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+      "replayStart": 34,
+      "replayEnd": 46,
+      "replayLabel": "Python Operators Intuition (0:34 – 0:46)"
+    }
+  ],
+  "order": 18
+}

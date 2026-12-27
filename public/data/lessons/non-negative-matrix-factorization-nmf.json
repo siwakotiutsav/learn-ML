@@ -1,0 +1,178 @@
+{
+  "id": "non-negative-matrix-factorization-nmf",
+  "moduleNumber": 8,
+  "moduleId": "unsupervised-learning",
+  "moduleTitle": "Unsupervised Learning",
+  "title": "Non-Negative Matrix Factorization (NMF)",
+  "subtitle": "Deep offline guide to Non-Negative Matrix Factorization (NMF) inside Module 8: Unsupervised Learning.",
+  "domain": "Unsupervised Learning",
+  "analogyTitle": "Stretching Space",
+  "analogySummary": "Treat Non-Negative Matrix Factorization (NMF) as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate.",
+  "durationSeconds": 58,
+  "sandboxKind": "linear-geometry",
+  "videoUrl": "videos/non-negative-matrix-factorization-nmf.mp4",
+  "audioUrl": "audio/non-negative-matrix-factorization-nmf.wav",
+  "coreEquation": {
+    "label": "Gaussian Mixture Log-Likelihood",
+    "latex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+    "caption": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM)."
+  },
+  "captions": [
+    {
+      "id": "non-negative-matrix-factorization-nmf-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Non-Negative Matrix Factorization (NMF) is a technique used to break down large dataset into smaller meaningful parts while ensuring that all values remain non-negative.",
+      "highlights": [
+        "Non-Negative",
+        "Matrix",
+        "Factorization"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "non-negative-matrix-factorization-nmf-c2",
+      "startTime": 11,
+      "endTime": 23,
+      "text": "Treat Non-Negative Matrix Factorization (NMF) as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Non-Negative",
+        "Matrix",
+        "Factorization"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
+    },
+    {
+      "id": "non-negative-matrix-factorization-nmf-c3",
+      "startTime": 23,
+      "endTime": 34,
+      "text": "Mastering Non-Negative Matrix Factorization (NMF) directly improves model reliability, debugging speed, and real-world generalization across unsupervised learning workflows.",
+      "highlights": [
+        "Non-Negative",
+        "Matrix",
+        "Factorization"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "non-negative-matrix-factorization-nmf-c4",
+      "startTime": 34,
+      "endTime": 47,
+      "text": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM). Matrix Decomposition and Representation in NMF: For a matrix A of dimensions m \\times n where each element is \\geq 0 NMF.",
+      "highlights": [
+        "Matrix",
+        "margin"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
+    },
+    {
+      "id": "non-negative-matrix-factorization-nmf-c5",
+      "startTime": 47,
+      "endTime": 58,
+      "text": "Use Non-Negative Matrix Factorization (NMF) when when your unsupervised learning pipeline needs a structured, reproducible approach to Non-Negative Matrix.",
+      "highlights": [
+        "Non-Negative",
+        "Matrix",
+        "Factorization"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Non-Negative Matrix Factorization (NMF) — Vector Alignment & Projection Sandbox",
+    "objective": "Rotate the input vector angle and scale principal stretch to see dot-product alignment and low-dimensional projection respond live.",
+    "interactionHint": "Slide vector angle θ and axis scale.",
+    "keyInsight": "Dot products measure directional agreement; projections preserve maximum variance along principal axes."
+  },
+  "flashcards": [
+    {
+      "id": "non-negative-matrix-factorization-nmf-fc-1",
+      "lessonId": "non-negative-matrix-factorization-nmf",
+      "frontQuestion": "What is the core purpose of Non-Negative Matrix Factorization (NMF) in Unsupervised Learning?",
+      "promptHint": "Picture stretching space as you reason through Non-Negative Matrix Factorization (NMF).",
+      "backTakeaway": "Non-Negative Matrix Factorization (NMF) is a technique used to break down large dataset into smaller meaningful parts while ensuring that all values remain non-negative.",
+      "analogyCue": "Treat Non-Negative Matrix Factorization (NMF) as a composable building block in the ML pipeline: inspect its inputs.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "non-negative-matrix-factorization-nmf-fc-2",
+      "lessonId": "non-negative-matrix-factorization-nmf",
+      "frontQuestion": "Key formula associated with Non-Negative Matrix Factorization (NMF) (Gaussian Mixture Log-Likelihood)",
+      "promptHint": "Picture stretching space as you reason through Non-Negative Matrix Factorization (NMF).",
+      "backTakeaway": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM).",
+      "analogyCue": "Treat Non-Negative Matrix Factorization (NMF) as a composable building block in the ML pipeline: inspect its inputs.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "non-negative-matrix-factorization-nmf-fc-3",
+      "lessonId": "non-negative-matrix-factorization-nmf",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Non-Negative Matrix Factorization (NMF)?",
+      "promptHint": "Picture stretching space as you reason through Non-Negative Matrix Factorization (NMF).",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Non-Negative Matrix Factorization (NMF) as a composable building block in the ML pipeline: inspect its inputs.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "valley-slope"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "non-negative-matrix-factorization-nmf-q-1",
+      "lessonId": "non-negative-matrix-factorization-nmf",
+      "scenario": "In a real unsupervised learning setting involving Non-Negative Matrix Factorization (NMF), consider how the geometry behaves.",
+      "question": "Within Unsupervised Learning, what is the primary objective of Non-Negative Matrix Factorization (NMF)?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Non-Negative Matrix Factorization (NMF) systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Non-Negative Matrix Factorization (NMF) strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 23,
+      "replayLabel": "Non-Negative Matrix Factorization (NMF) Intuition (0:11 – 0:23)"
+    },
+    {
+      "id": "non-negative-matrix-factorization-nmf-q-2",
+      "lessonId": "non-negative-matrix-factorization-nmf",
+      "scenario": "In a real unsupervised learning setting involving Non-Negative Matrix Factorization (NMF), consider how the geometry behaves.",
+      "question": "When integrating Non-Negative Matrix Factorization (NMF) into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 23,
+      "replayEnd": 34,
+      "replayLabel": "Non-Negative Matrix Factorization (NMF) Intuition (0:23 – 0:34)"
+    },
+    {
+      "id": "non-negative-matrix-factorization-nmf-q-3",
+      "lessonId": "non-negative-matrix-factorization-nmf",
+      "scenario": "In a real unsupervised learning setting involving Non-Negative Matrix Factorization (NMF), consider how the geometry behaves.",
+      "question": "In the core equation for Gaussian Mixture Log-Likelihood, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "replayStart": 34,
+      "replayEnd": 47,
+      "replayLabel": "Non-Negative Matrix Factorization (NMF) Intuition (0:34 – 0:47)"
+    }
+  ],
+  "order": 133
+}

@@ -1,0 +1,169 @@
+{
+  "id": "differentiation",
+  "moduleNumber": 3,
+  "moduleId": "mathematics-for-ml",
+  "moduleTitle": "Mathematics for ML",
+  "title": "Differentiation",
+  "subtitle": "Deep offline guide to Differentiation inside Module 3: Mathematics for ML.",
+  "domain": "Mathematics for ML",
+  "analogyTitle": "The Foggy Valley",
+  "analogySummary": "Treat Differentiation as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on.",
+  "durationSeconds": 56,
+  "sandboxKind": "gradient-descent",
+  "videoUrl": "videos/differentiation.mp4",
+  "audioUrl": "audio/differentiation.wav",
+  "coreEquation": {
+    "label": "Bayes' Theorem & Gradient Step",
+    "latex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+    "caption": "Probabilistic inference updates beliefs via Bayes' rule; continuous optimization follows the negative gradient."
+  },
+  "captions": [
+    {
+      "id": "differentiation-c1",
+      "startTime": 0,
+      "endTime": 12,
+      "text": "Differentiation in mathematics refers to the process of finding the derivative of a function, which involves determining the rate of change of a function with respect to its variables.",
+      "highlights": [
+        "Differentiation"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "differentiation-c2",
+      "startTime": 12,
+      "endTime": 23,
+      "text": "Treat Differentiation as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Differentiation"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)"
+    },
+    {
+      "id": "differentiation-c3",
+      "startTime": 23,
+      "endTime": 34,
+      "text": "Mastering Differentiation directly improves model reliability, debugging speed, and real-world generalization across mathematics for ml workflows.",
+      "highlights": [
+        "Differentiation"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "differentiation-c4",
+      "startTime": 34,
+      "endTime": 45,
+      "text": "Probabilistic inference updates beliefs via Bayes' rule; continuous optimization follows the negative gradient.",
+      "highlights": [
+        "gradient"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)"
+    },
+    {
+      "id": "differentiation-c5",
+      "startTime": 45,
+      "endTime": 56,
+      "text": "Use Differentiation when when your mathematics for ml pipeline needs a structured, reproducible approach to Differentiation.",
+      "highlights": [
+        "Differentiation"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Differentiation — Loss Landscape & Step Size Sandbox",
+    "objective": "Drag the marble along the loss curve or tune the learning rate η to see smooth convergence versus slope overshooting.",
+    "interactionHint": "Drag the marble horizontally and adjust η.",
+    "keyInsight": "Update distance equals step size multiplied by local slope; near a minimum, flattening slopes act as a natural brake."
+  },
+  "flashcards": [
+    {
+      "id": "differentiation-fc-1",
+      "lessonId": "differentiation",
+      "frontQuestion": "What is the core purpose of Differentiation in Mathematics for ML?",
+      "promptHint": "Picture the foggy valley as you reason through Differentiation.",
+      "backTakeaway": "Differentiation in mathematics refers to the process of finding the derivative of a function, which involves determining the rate of change of a function with respect to its variables.",
+      "analogyCue": "Treat Differentiation as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "differentiation-fc-2",
+      "lessonId": "differentiation",
+      "frontQuestion": "Key formula associated with Differentiation (Bayes' Theorem & Gradient Step)",
+      "promptHint": "Picture the foggy valley as you reason through Differentiation.",
+      "backTakeaway": "Probabilistic inference updates beliefs via Bayes' rule; continuous optimization follows the negative gradient.",
+      "analogyCue": "Treat Differentiation as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "differentiation-fc-3",
+      "lessonId": "differentiation",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Differentiation?",
+      "promptHint": "Picture the foggy valley as you reason through Differentiation.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Differentiation as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+      "diagramType": "valley-slope"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "differentiation-q-1",
+      "lessonId": "differentiation",
+      "scenario": "In a real mathematics for ml setting involving Differentiation, consider how the geometry behaves.",
+      "question": "Within Mathematics for ML, what is the primary objective of Differentiation?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Differentiation systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Differentiation strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 12,
+      "replayEnd": 23,
+      "replayLabel": "Differentiation Intuition (0:12 – 0:23)"
+    },
+    {
+      "id": "differentiation-q-2",
+      "lessonId": "differentiation",
+      "scenario": "In a real mathematics for ml setting involving Differentiation, consider how the geometry behaves.",
+      "question": "When integrating Differentiation into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 23,
+      "replayEnd": 34,
+      "replayLabel": "Differentiation Intuition (0:23 – 0:34)"
+    },
+    {
+      "id": "differentiation-q-3",
+      "lessonId": "differentiation",
+      "scenario": "In a real mathematics for ml setting involving Differentiation, consider how the geometry behaves.",
+      "question": "In the core equation for Bayes' Theorem & Gradient Step, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
+      "replayStart": 34,
+      "replayEnd": 45,
+      "replayLabel": "Differentiation Intuition (0:34 – 0:45)"
+    }
+  ],
+  "order": 29
+}

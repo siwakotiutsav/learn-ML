@@ -1,0 +1,178 @@
+{
+  "id": "clustering-in-machine-learning",
+  "moduleNumber": 6,
+  "moduleId": "supervised-learning",
+  "moduleTitle": "Supervised Learning",
+  "title": "Clustering in Machine Learning",
+  "subtitle": "Deep offline guide to Clustering in Machine Learning inside Module 6: Supervised Learning.",
+  "domain": "Supervised Learning",
+  "analogyTitle": "Gravitational Centers",
+  "analogySummary": "Treat Clustering in Machine Learning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its.",
+  "durationSeconds": 56,
+  "sandboxKind": "clustering-centroids",
+  "videoUrl": "videos/clustering-in-machine-learning.mp4",
+  "audioUrl": "audio/clustering-in-machine-learning.wav",
+  "coreEquation": {
+    "label": "Regularized Supervised Risk",
+    "latex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+    "caption": "Balances empirical data fit against structural complexity penalty Omega(theta)."
+  },
+  "captions": [
+    {
+      "id": "clustering-in-machine-learning-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Clustering is an unsupervised machine learning technique used to group similar data points together without using labelled data.",
+      "highlights": [
+        "Clustering",
+        "Machine",
+        "Learning"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "clustering-in-machine-learning-c2",
+      "startTime": 11,
+      "endTime": 23,
+      "text": "Treat Clustering in Machine Learning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Clustering",
+        "Machine",
+        "Learning"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)"
+    },
+    {
+      "id": "clustering-in-machine-learning-c3",
+      "startTime": 23,
+      "endTime": 34,
+      "text": "Mastering Clustering in Machine Learning directly improves model reliability, debugging speed, and real-world generalization across supervised learning workflows.",
+      "highlights": [
+        "Clustering",
+        "Machine",
+        "Learning"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "clustering-in-machine-learning-c4",
+      "startTime": 34,
+      "endTime": 45,
+      "text": "Balances empirical data fit against structural complexity penalty Omega(theta). 1.",
+      "highlights": [
+        "Balances",
+        "empirical"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)"
+    },
+    {
+      "id": "clustering-in-machine-learning-c5",
+      "startTime": 45,
+      "endTime": 56,
+      "text": "Use Clustering in Machine Learning when when your supervised learning pipeline needs a structured, reproducible approach to Clustering in Machine Learning.",
+      "highlights": [
+        "Clustering",
+        "Machine",
+        "Learning"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Clustering in Machine Learning — Cluster Cohesion & Radius Sandbox",
+    "objective": "Adjust cluster count K and neighborhood radius to observe how unlabeled points self-organize into cohesive geometric groups.",
+    "interactionHint": "Tune number of groups K and spread.",
+    "keyInsight": "Unsupervised grouping discovers hidden geometric structure by balancing tight internal cohesion with clear separation."
+  },
+  "flashcards": [
+    {
+      "id": "clustering-in-machine-learning-fc-1",
+      "lessonId": "clustering-in-machine-learning",
+      "frontQuestion": "What is the core purpose of Clustering in Machine Learning in Supervised Learning?",
+      "promptHint": "Picture gravitational centers as you reason through Clustering in Machine Learning.",
+      "backTakeaway": "Clustering is an unsupervised machine learning technique used to group similar data points together without using labelled data.",
+      "analogyCue": "Treat Clustering in Machine Learning as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "archery-quadrant"
+    },
+    {
+      "id": "clustering-in-machine-learning-fc-2",
+      "lessonId": "clustering-in-machine-learning",
+      "frontQuestion": "Key formula associated with Clustering in Machine Learning (Regularized Supervised Risk)",
+      "promptHint": "Picture gravitational centers as you reason through Clustering in Machine Learning.",
+      "backTakeaway": "Balances empirical data fit against structural complexity penalty Omega(theta).",
+      "analogyCue": "Treat Clustering in Machine Learning as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "archery-quadrant"
+    },
+    {
+      "id": "clustering-in-machine-learning-fc-3",
+      "lessonId": "clustering-in-machine-learning",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Clustering in Machine Learning?",
+      "promptHint": "Picture gravitational centers as you reason through Clustering in Machine Learning.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Clustering in Machine Learning as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "archery-quadrant"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "clustering-in-machine-learning-q-1",
+      "lessonId": "clustering-in-machine-learning",
+      "scenario": "In a real supervised learning setting involving Clustering in Machine Learning, consider how the geometry behaves.",
+      "question": "Within Supervised Learning, what is the primary objective of Clustering in Machine Learning?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Clustering in Machine Learning systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Clustering in Machine Learning strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 23,
+      "replayLabel": "Clustering in Machine Learning Intuition (0:11 – 0:23)"
+    },
+    {
+      "id": "clustering-in-machine-learning-q-2",
+      "lessonId": "clustering-in-machine-learning",
+      "scenario": "In a real supervised learning setting involving Clustering in Machine Learning, consider how the geometry behaves.",
+      "question": "When integrating Clustering in Machine Learning into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 23,
+      "replayEnd": 34,
+      "replayLabel": "Clustering in Machine Learning Intuition (0:23 – 0:34)"
+    },
+    {
+      "id": "clustering-in-machine-learning-q-3",
+      "lessonId": "clustering-in-machine-learning",
+      "scenario": "In a real supervised learning setting involving Clustering in Machine Learning, consider how the geometry behaves.",
+      "question": "In the core equation for Regularized Supervised Risk, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "replayStart": 34,
+      "replayEnd": 45,
+      "replayLabel": "Clustering in Machine Learning Intuition (0:34 – 0:45)"
+    }
+  ],
+  "order": 68
+}

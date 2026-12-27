@@ -1,0 +1,175 @@
+{
+  "id": "variance-threshold",
+  "moduleNumber": 4,
+  "moduleId": "data-preparation",
+  "moduleTitle": "Data Preparation",
+  "title": "Variance Threshold",
+  "subtitle": "Deep offline guide to Variance Threshold inside Module 4: Data Preparation.",
+  "domain": "Data Preparation",
+  "analogyTitle": "Balancing the Scales",
+  "analogySummary": "Treat Variance Threshold as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact.",
+  "durationSeconds": 58,
+  "sandboxKind": "data-scaling",
+  "videoUrl": "videos/variance-threshold.mp4",
+  "audioUrl": "audio/variance-threshold.wav",
+  "coreEquation": {
+    "label": "Z-Score & Min-Max Feature Scaling",
+    "latex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+    "caption": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]."
+  },
+  "captions": [
+    {
+      "id": "variance-threshold-c1",
+      "startTime": 0,
+      "endTime": 13,
+      "text": "Variance Threshold is a simple technique that removes all features whose variance does not meet a specified threshold. Variance in data represents how spread out the values of a feature are.",
+      "highlights": [
+        "Variance",
+        "Threshold",
+        "feature"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "variance-threshold-c2",
+      "startTime": 13,
+      "endTime": 24,
+      "text": "Treat Variance Threshold as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Variance",
+        "Threshold"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
+    },
+    {
+      "id": "variance-threshold-c3",
+      "startTime": 24,
+      "endTime": 35,
+      "text": "Mastering Variance Threshold directly improves model reliability, debugging speed, and real-world generalization across data preparation workflows.",
+      "highlights": [
+        "Variance",
+        "Threshold"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "variance-threshold-c4",
+      "startTime": 35,
+      "endTime": 47,
+      "text": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Steps-by-step Working: The process of using the Variance Threshold method involves the following steps: • Calculate variance for.",
+      "highlights": [
+        "Variance",
+        "Threshold"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
+    },
+    {
+      "id": "variance-threshold-c5",
+      "startTime": 47,
+      "endTime": 58,
+      "text": "Use Variance Threshold when when your data preparation pipeline needs a structured, reproducible approach to Variance Threshold.",
+      "highlights": [
+        "Variance",
+        "Threshold"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Variance Threshold — Feature Scaling & Outlier Leverage Lab",
+    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier magnitude and scaling strength.",
+    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+  },
+  "flashcards": [
+    {
+      "id": "variance-threshold-fc-1",
+      "lessonId": "variance-threshold",
+      "frontQuestion": "What is the core purpose of Variance Threshold in Data Preparation?",
+      "promptHint": "Picture balancing the scales as you reason through Variance Threshold.",
+      "backTakeaway": "Variance Threshold is a simple technique that removes all features whose variance does not meet a specified threshold. Variance in data represents how spread out the values of a feature are.",
+      "analogyCue": "Treat Variance Threshold as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "variance-threshold-fc-2",
+      "lessonId": "variance-threshold",
+      "frontQuestion": "Key formula associated with Variance Threshold (Z-Score & Min-Max Feature Scaling)",
+      "promptHint": "Picture balancing the scales as you reason through Variance Threshold.",
+      "backTakeaway": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Always fit on train split only.",
+      "analogyCue": "Treat Variance Threshold as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "variance-threshold-fc-3",
+      "lessonId": "variance-threshold",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Variance Threshold?",
+      "promptHint": "Picture balancing the scales as you reason through Variance Threshold.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Variance Threshold as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "step-size-bounce"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "variance-threshold-q-1",
+      "lessonId": "variance-threshold",
+      "scenario": "In a real data preparation setting involving Variance Threshold, consider how the geometry behaves.",
+      "question": "Within Data Preparation, what is the primary objective of Variance Threshold?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Variance Threshold systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Variance Threshold strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 13,
+      "replayEnd": 24,
+      "replayLabel": "Variance Threshold Intuition (0:13 – 0:24)"
+    },
+    {
+      "id": "variance-threshold-q-2",
+      "lessonId": "variance-threshold",
+      "scenario": "In a real data preparation setting involving Variance Threshold, consider how the geometry behaves.",
+      "question": "When integrating Variance Threshold into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 24,
+      "replayEnd": 35,
+      "replayLabel": "Variance Threshold Intuition (0:24 – 0:35)"
+    },
+    {
+      "id": "variance-threshold-q-3",
+      "lessonId": "variance-threshold",
+      "scenario": "In a real data preparation setting involving Variance Threshold, consider how the geometry behaves.",
+      "question": "In the core equation for Z-Score & Min-Max Feature Scaling, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "replayStart": 35,
+      "replayEnd": 47,
+      "replayLabel": "Variance Threshold Intuition (0:35 – 0:47)"
+    }
+  ],
+  "order": 54
+}

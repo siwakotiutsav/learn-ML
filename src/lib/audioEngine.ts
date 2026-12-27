@@ -24,14 +24,15 @@ function idleBars(): number[] {
 
 /**
  * Hybrid Voice-First Narration Controller:
- *  1. Prefers pre-generated local Sherpa-ONNX `.wav`/`.mp3` files under `public/audio/`
- *     with true Web Audio `AnalyserNode` waveform extraction.
- *  2. Automatically falls back to browser Web Speech API (`speechSynthesis`) synced
- *     frame-by-frame to the lesson's caption timestamps so the app works immediately
- *     even before running `scripts/generate_lesson.py`.
+ *  1. When `hasLocalAudio` is true (verified from `media-manifest.json`), loads the
+ *     pre-generated Sherpa-ONNX `.wav`/`.mp3` file with real-time Web Audio `AnalyserNode`
+ *     waveform extraction.
+ *  2. Otherwise falls back cleanly to browser Web Speech API (`speechSynthesis`) synced
+ *     frame-by-frame to caption timestamps—with zero 404 network probes!
  */
 export class HybridNarrationEngine {
   private audioUrl: string;
+  private hasLocalAudio: boolean;
   private captions: CaptionCue[];
   private duration: number;
   private onUpdate: (snapshot: NarrationStateSnapshot) => void;
@@ -54,42 +55,28 @@ export class HybridNarrationEngine {
 
   constructor(params: {
     audioUrl: string;
+    hasLocalAudio: boolean;
     captions: CaptionCue[];
     duration: number;
     onUpdate: (snapshot: NarrationStateSnapshot) => void;
     onEnded?: () => void;
   }) {
     this.audioUrl = params.audioUrl;
+    this.hasLocalAudio = params.hasLocalAudio;
     this.captions = params.captions;
     this.duration = params.duration;
     this.onUpdate = params.onUpdate;
     this.onEnded = params.onEnded;
 
-    this.probeSherpaAudio();
+    if (this.hasLocalAudio && this.audioUrl) {
+      void this.initLocalAudio();
+    } else {
+      this.setFallbackMode();
+    }
   }
 
-  private async probeSherpaAudio(): Promise<void> {
-    if (!this.audioUrl) {
-      this.setFallbackMode();
-      return;
-    }
-
+  private async initLocalAudio(): Promise<void> {
     try {
-      const res = await fetch(this.audioUrl, { method: 'HEAD' });
-      const contentType = res.headers.get('content-type') ?? '';
-      const isAudio =
-        res.ok &&
-        (contentType.startsWith('audio/') ||
-          contentType.includes('octet-stream') ||
-          this.audioUrl.endsWith('.wav') ||
-          this.audioUrl.endsWith('.mp3')) &&
-        !contentType.includes('text/html');
-
-      if (!isAudio || this.disposed) {
-        this.setFallbackMode();
-        return;
-      }
-
       const el = new Audio(this.audioUrl);
       el.preload = 'metadata';
       el.crossOrigin = 'anonymous';
@@ -134,7 +121,9 @@ export class HybridNarrationEngine {
   private ensureWebAudioAnalyser(): void {
     if (!this.audioEl || this.analyser) return;
     try {
-      const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const Ctx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (!Ctx) return;
       this.audioCtx = new Ctx();
       const source = this.audioCtx.createMediaElementSource(this.audioEl);
@@ -145,7 +134,7 @@ export class HybridNarrationEngine {
       this.analyser.connect(this.audioCtx.destination);
       this.freqData = new Uint8Array(new ArrayBuffer(this.analyser.frequencyBinCount));
     } catch {
-      // Fallback to synthetic pulse bars if AudioContext is blocked
+      // Fallback smoothly to synthetic envelope
     }
   }
 
@@ -179,19 +168,14 @@ export class HybridNarrationEngine {
     this.isPlaying = false;
     this.loopEndTime = null;
     this.stopRaf();
-    if (this.audioEl) {
-      this.audioEl.pause();
-    }
+    if (this.audioEl) this.audioEl.pause();
     this.cancelSpeech();
     this.emit();
   }
 
   public togglePlay(): void {
-    if (this.isPlaying) {
-      this.pause();
-    } else {
-      this.play();
-    }
+    if (this.isPlaying) this.pause();
+    else this.play();
   }
 
   public seek(seconds: number): void {
@@ -211,15 +195,9 @@ export class HybridNarrationEngine {
   public replayLast10Seconds(): void {
     this.loopEndTime = null;
     this.seek(Math.max(0, this.currentTime - 10));
-    if (!this.isPlaying) {
-      this.play();
-    }
+    if (!this.isPlaying) this.play();
   }
 
-  /**
-   * Smart Replay: jumps directly to a concept's exact narration timestamp
-   * window (`startTime`..`endTime`) and auto-pauses cleanly at `endTime`.
-   */
   public playSegment(startTime: number, endTime: number): void {
     this.loopEndTime = Math.min(this.duration, endTime);
     this.seek(startTime);
@@ -247,9 +225,7 @@ export class HybridNarrationEngine {
   private getActiveCueIndex(timeSec = this.currentTime): number {
     for (let i = 0; i < this.captions.length; i++) {
       const cue = this.captions[i];
-      if (timeSec >= cue.startTime && timeSec < cue.endTime) {
-        return i;
-      }
+      if (timeSec >= cue.startTime && timeSec < cue.endTime) return i;
     }
     if (timeSec >= this.duration && this.captions.length > 0) {
       return this.captions.length - 1;
@@ -261,8 +237,7 @@ export class HybridNarrationEngine {
     if (this.engineMode !== 'speech-synthesis' || !this.isPlaying) return;
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
 
-    const idx = this.getActiveCueIndex();
-    const cue = this.captions[idx];
+    const cue = this.captions[this.getActiveCueIndex()];
     if (!cue) return;
     if (!force && this.spokenCueId === cue.id) return;
 
@@ -344,14 +319,13 @@ export class HybridNarrationEngine {
       });
     }
 
-    // Expressive voice-cadence envelope during Web Speech fallback
     const t = this.currentTime * 6.5;
     return Array.from({ length: WAVEFORM_BARS }, (_, i) => {
       const center = 1 - Math.abs(i - WAVEFORM_BARS / 2) / (WAVEFORM_BARS / 2);
-      const wave1 = Math.sin(t + i * 0.48) * 0.5 + 0.5;
-      const wave2 = Math.cos(t * 1.7 - i * 0.31) * 0.5 + 0.5;
-      const syllableGate = Math.sin(t * 0.9) > -0.45 ? 1 : 0.38;
-      return Math.max(0.12, Math.min(0.98, (0.18 + center * 0.45 + wave1 * wave2 * 0.48) * syllableGate));
+      const w1 = Math.sin(t + i * 0.48) * 0.5 + 0.5;
+      const w2 = Math.cos(t * 1.7 - i * 0.31) * 0.5 + 0.5;
+      const gate = Math.sin(t * 0.9) > -0.45 ? 1 : 0.38;
+      return Math.max(0.12, Math.min(0.98, (0.18 + center * 0.45 + w1 * w2 * 0.48) * gate));
     });
   }
 

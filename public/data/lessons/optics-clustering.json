@@ -1,0 +1,165 @@
+{
+  "id": "optics-clustering",
+  "moduleNumber": 8,
+  "moduleId": "unsupervised-learning",
+  "moduleTitle": "Unsupervised Learning",
+  "title": "OPTICS Clustering",
+  "subtitle": "Density-based spatial clustering discovering arbitrary-shaped clusters and explicitly flagging noise outliers.",
+  "domain": "Unsupervised Learning",
+  "analogyTitle": "Gravitational Centers",
+  "analogySummary": "Imagine crowds at a festival: dense groups merge whenever people stand within arm's reach (eps), while lone wanderers in empty fields are labeled noise.",
+  "durationSeconds": 59,
+  "sandboxKind": "clustering-centroids",
+  "videoUrl": "videos/optics-clustering.mp4",
+  "audioUrl": "audio/optics-clustering.wav",
+  "coreEquation": {
+    "label": "Core Point Condition",
+    "latex": "|N_{\\varepsilon}(\\mathbf{p})| = \\big|\\{\\mathbf{q} \\in \\mathcal{D} : d(\\mathbf{p}, \\mathbf{q}) \\le \\varepsilon\\}\\big| \\ge \\text{minPts}",
+    "caption": "A point qualifies as a cluster seed only when at least minPts samples fall within radius eps."
+  },
+  "captions": [
+    {
+      "id": "optics-clustering-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "OPTICS Clustering: DBSCAN defines clusters as dense contiguous regions separated by sparse low-density space, automatically determining the number of clusters and labeling isolated points as noise (-1).",
+      "highlights": [
+        "OPTICS",
+        "Clustering",
+        "noise"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "optics-clustering-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Imagine crowds at a festival: dense groups merge whenever people stand within arm's reach (eps), while lone wanderers in empty fields are labeled noise.",
+      "highlights": [
+        "noise"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "|N_{\\varepsilon}(\\mathbf{p})| = \\big|\\{\\mathbf{q} \\in \\mathcal{D} : d(\\mathbf{p}, \\mathbf{q}) \\le \\varepsilon\\}\\big| \\ge \\text{minPts}"
+    },
+    {
+      "id": "optics-clustering-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Ideal for geospatial hotspot clustering (GPS coordinates), anomaly detection, and non-spherical clusters where K-Means fails.",
+      "highlights": [
+        "Clustering",
+        "cluster"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "optics-clustering-c4",
+      "startTime": 33,
+      "endTime": 48,
+      "text": "A point qualifies as a cluster seed only when at least minPts samples fall within radius eps. Classifies every point as Core (≥ min_samples within eps), Border (within eps of a Core point), or Noise (-1).",
+      "highlights": [
+        "noise",
+        "cluster"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "|N_{\\varepsilon}(\\mathbf{p})| = \\big|\\{\\mathbf{q} \\in \\mathcal{D} : d(\\mathbf{p}, \\mathbf{q}) \\le \\varepsilon\\}\\big| \\ge \\text{minPts}"
+    },
+    {
+      "id": "optics-clustering-c5",
+      "startTime": 48,
+      "endTime": 59,
+      "text": "Use OPTICS Clustering when arbitrary non-convex cluster shapes Watch out for one classic pitfall: Picking eps blindly instead of plotting the k-distance elbow graph (k = min_samples).",
+      "highlights": [
+        "OPTICS",
+        "Clustering",
+        "cluster"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "OPTICS Clustering — Cluster Cohesion & Radius Sandbox",
+    "objective": "Adjust cluster count K and neighborhood radius to observe how unlabeled points self-organize into cohesive geometric groups.",
+    "interactionHint": "Tune number of groups K and spread.",
+    "keyInsight": "Unsupervised grouping discovers hidden geometric structure by balancing tight internal cohesion with clear separation."
+  },
+  "flashcards": [
+    {
+      "id": "optics-clustering-fc-1",
+      "lessonId": "optics-clustering",
+      "frontQuestion": "What are the three point types in DBSCAN?",
+      "promptHint": "Picture gravitational centers as you reason through OPTICS Clustering.",
+      "backTakeaway": "Core points (>= minPts within eps), Border points (within eps of a core point but < minPts neighbors), and Noise points (-1).",
+      "analogyCue": "Imagine crowds at a festival: dense groups merge whenever people stand within arm's reach (eps), while lone wanderers.",
+      "equationLatex": "|N_{\\varepsilon}(\\mathbf{p})| = \\big|\\{\\mathbf{q} \\in \\mathcal{D} : d(\\mathbf{p}, \\mathbf{q}) \\le \\varepsilon\\}\\big| \\ge \\text{minPts}",
+      "diagramType": "archery-quadrant"
+    },
+    {
+      "id": "optics-clustering-fc-2",
+      "lessonId": "optics-clustering",
+      "frontQuestion": "How do you systematically pick eps in DBSCAN?",
+      "promptHint": "Picture gravitational centers as you reason through OPTICS Clustering.",
+      "backTakeaway": "Plot sorted distances to each point's k-th nearest neighbor (k = min_samples) and pick the sharp knee/elbow.",
+      "analogyCue": "Imagine crowds at a festival: dense groups merge whenever people stand within arm's reach (eps), while lone wanderers.",
+      "equationLatex": "|N_{\\varepsilon}(\\mathbf{p})| = \\big|\\{\\mathbf{q} \\in \\mathcal{D} : d(\\mathbf{p}, \\mathbf{q}) \\le \\varepsilon\\}\\big| \\ge \\text{minPts}",
+      "diagramType": "archery-quadrant"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "optics-clustering-q-1",
+      "lessonId": "optics-clustering",
+      "scenario": "In a real unsupervised learning setting involving OPTICS Clustering, consider how the geometry behaves.",
+      "question": "What label does scikit-learn's DBSCAN assign to noise/outlier points?",
+      "options": [
+        "0",
+        "-1",
+        "None",
+        "999"
+      ],
+      "correctIndex": 1,
+      "explanation": "Noise points that are neither core nor border points receive cluster label -1.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "OPTICS Clustering Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "optics-clustering-q-2",
+      "lessonId": "optics-clustering",
+      "scenario": "In a real unsupervised learning setting involving OPTICS Clustering, consider how the geometry behaves.",
+      "question": "Which advantage does DBSCAN hold over K-Means?",
+      "options": [
+        "DBSCAN never needs feature scaling",
+        "DBSCAN discovers arbitrary non-convex shapes without requiring K upfront",
+        "DBSCAN always runs in O(1) time",
+        "DBSCAN works best in 10,000 dimensions"
+      ],
+      "correctIndex": 1,
+      "explanation": "Density-reachability follows curved manifolds and ignores noise automatically.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "OPTICS Clustering Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "optics-clustering-q-3",
+      "lessonId": "optics-clustering",
+      "scenario": "In a real unsupervised learning setting involving OPTICS Clustering, consider how the geometry behaves.",
+      "question": "What happens in DBSCAN if eps is set far too small?",
+      "options": [
+        "All points merge into cluster 0",
+        "Almost all points have fewer than min_samples neighbors and are labeled as noise (-1)",
+        "Runtime drops to O(1)",
+        "It behaves identically to K-Means"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tiny radius leaves neighborhoods nearly empty, preventing core points from forming.",
+      "equationLatex": null,
+      "replayStart": 33,
+      "replayEnd": 48,
+      "replayLabel": "OPTICS Clustering Intuition (0:33 – 0:48)"
+    }
+  ],
+  "order": 134
+}

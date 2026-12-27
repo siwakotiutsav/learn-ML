@@ -1,0 +1,176 @@
+{
+  "id": "independent-component-analysis-ica",
+  "moduleNumber": 8,
+  "moduleId": "unsupervised-learning",
+  "moduleTitle": "Unsupervised Learning",
+  "title": "Independent Component Analysis (ICA)",
+  "subtitle": "Deep offline guide to Independent Component Analysis (ICA) inside Module 8: Unsupervised Learning.",
+  "domain": "Unsupervised Learning",
+  "analogyTitle": "Stretching Space",
+  "analogySummary": "Treat Independent Component Analysis (ICA) as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its.",
+  "durationSeconds": 60,
+  "sandboxKind": "linear-geometry",
+  "videoUrl": "videos/independent-component-analysis-ica.mp4",
+  "audioUrl": "audio/independent-component-analysis-ica.wav",
+  "coreEquation": {
+    "label": "Gaussian Mixture Log-Likelihood",
+    "latex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+    "caption": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM)."
+  },
+  "captions": [
+    {
+      "id": "independent-component-analysis-ica-c1",
+      "startTime": 0,
+      "endTime": 15,
+      "text": "Blind Source Separation (BSS) refers to the process of separating signals when the source signals are unknown and the method of mixing is also unknown. FastICA is a widely used algorithm for solving this problem.",
+      "highlights": [
+        "Source",
+        "Separation"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "independent-component-analysis-ica-c2",
+      "startTime": 15,
+      "endTime": 27,
+      "text": "Treat Independent Component Analysis (ICA) as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Independent",
+        "Component",
+        "Analysis"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
+    },
+    {
+      "id": "independent-component-analysis-ica-c3",
+      "startTime": 27,
+      "endTime": 38,
+      "text": "Mastering Independent Component Analysis (ICA) directly improves model reliability, debugging speed, and real-world generalization across unsupervised learning workflows.",
+      "highlights": [
+        "Independent",
+        "Component",
+        "Analysis"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "independent-component-analysis-ica-c4",
+      "startTime": 38,
+      "endTime": 49,
+      "text": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM). Mathematical Explanation of FastICA Algorithm: Let there be n original source signals combined linearly into m observed mixed.",
+      "highlights": [
+        "margin"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
+    },
+    {
+      "id": "independent-component-analysis-ica-c5",
+      "startTime": 49,
+      "endTime": 60,
+      "text": "Use Independent Component Analysis (ICA) when when your unsupervised learning pipeline needs a structured, reproducible approach to Independent Component.",
+      "highlights": [
+        "Independent",
+        "Component",
+        "Analysis"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Independent Component Analysis (ICA) — Vector Alignment & Projection Sandbox",
+    "objective": "Rotate the input vector angle and scale principal stretch to see dot-product alignment and low-dimensional projection respond live.",
+    "interactionHint": "Slide vector angle θ and axis scale.",
+    "keyInsight": "Dot products measure directional agreement; projections preserve maximum variance along principal axes."
+  },
+  "flashcards": [
+    {
+      "id": "independent-component-analysis-ica-fc-1",
+      "lessonId": "independent-component-analysis-ica",
+      "frontQuestion": "What is the core purpose of Independent Component Analysis (ICA) in Unsupervised Learning?",
+      "promptHint": "Picture stretching space as you reason through Independent Component Analysis (ICA).",
+      "backTakeaway": "Blind Source Separation (BSS) refers to the process of separating signals when the source signals are unknown and the method of mixing is also unknown. FastICA is a widely used algorithm for solving this problem.",
+      "analogyCue": "Treat Independent Component Analysis (ICA) as a composable building block in the ML pipeline: inspect its inputs.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "independent-component-analysis-ica-fc-2",
+      "lessonId": "independent-component-analysis-ica",
+      "frontQuestion": "Key formula associated with Independent Component Analysis (ICA) (Gaussian Mixture Log-Likelihood)",
+      "promptHint": "Picture stretching space as you reason through Independent Component Analysis (ICA).",
+      "backTakeaway": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM).",
+      "analogyCue": "Treat Independent Component Analysis (ICA) as a composable building block in the ML pipeline: inspect its inputs.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "independent-component-analysis-ica-fc-3",
+      "lessonId": "independent-component-analysis-ica",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Independent Component Analysis (ICA)?",
+      "promptHint": "Picture stretching space as you reason through Independent Component Analysis (ICA).",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Independent Component Analysis (ICA) as a composable building block in the ML pipeline: inspect its inputs.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "diagramType": "valley-slope"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "independent-component-analysis-ica-q-1",
+      "lessonId": "independent-component-analysis-ica",
+      "scenario": "In a real unsupervised learning setting involving Independent Component Analysis (ICA), consider how the geometry behaves.",
+      "question": "Within Unsupervised Learning, what is the primary objective of Independent Component Analysis (ICA)?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Independent Component Analysis (ICA) systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Independent Component Analysis (ICA) strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 15,
+      "replayEnd": 27,
+      "replayLabel": "Independent Component Analysis (ICA) Intuition (0:15 – 0:27)"
+    },
+    {
+      "id": "independent-component-analysis-ica-q-2",
+      "lessonId": "independent-component-analysis-ica",
+      "scenario": "In a real unsupervised learning setting involving Independent Component Analysis (ICA), consider how the geometry behaves.",
+      "question": "When integrating Independent Component Analysis (ICA) into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 27,
+      "replayEnd": 38,
+      "replayLabel": "Independent Component Analysis (ICA) Intuition (0:27 – 0:38)"
+    },
+    {
+      "id": "independent-component-analysis-ica-q-3",
+      "lessonId": "independent-component-analysis-ica",
+      "scenario": "In a real unsupervised learning setting involving Independent Component Analysis (ICA), consider how the geometry behaves.",
+      "question": "In the core equation for Gaussian Mixture Log-Likelihood, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "replayStart": 38,
+      "replayEnd": 49,
+      "replayLabel": "Independent Component Analysis (ICA) Intuition (0:38 – 0:49)"
+    }
+  ],
+  "order": 129
+}

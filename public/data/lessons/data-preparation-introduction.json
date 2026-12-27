@@ -1,0 +1,176 @@
+{
+  "id": "data-preparation-introduction",
+  "moduleNumber": 4,
+  "moduleId": "data-preparation",
+  "moduleTitle": "Data Preparation",
+  "title": "Data Preparation Introduction",
+  "subtitle": "Deep offline guide to Data Preparation Introduction inside Module 4: Data Preparation.",
+  "domain": "Data Preparation",
+  "analogyTitle": "Balancing the Scales",
+  "analogySummary": "Treat Data Preparation Introduction as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its.",
+  "durationSeconds": 60,
+  "sandboxKind": "data-scaling",
+  "videoUrl": "videos/data-preparation-introduction.mp4",
+  "audioUrl": "audio/data-preparation-introduction.wav",
+  "coreEquation": {
+    "label": "Z-Score & Min-Max Feature Scaling",
+    "latex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+    "caption": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]."
+  },
+  "captions": [
+    {
+      "id": "data-preparation-introduction-c1",
+      "startTime": 0,
+      "endTime": 13,
+      "text": "Data preprocessing is the first step in any data analysis or machine learning pipeline. It involves cleaning, transforming and organizing raw data to ensure it is accurate, consistent and ready for modeling.",
+      "highlights": [
+        "Data"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "data-preparation-introduction-c2",
+      "startTime": 13,
+      "endTime": 24,
+      "text": "Treat Data Preparation Introduction as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Data",
+        "Preparation",
+        "Introduction"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
+    },
+    {
+      "id": "data-preparation-introduction-c3",
+      "startTime": 24,
+      "endTime": 35,
+      "text": "Mastering Data Preparation Introduction directly improves model reliability, debugging speed, and real-world generalization across data preparation workflows.",
+      "highlights": [
+        "Data",
+        "Preparation",
+        "Introduction"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "data-preparation-introduction-c4",
+      "startTime": 35,
+      "endTime": 49,
+      "text": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Step 1: Import Libraries & Load Dataset: We prepare the environment with libraries like pandas , numpy , scikit learn .",
+      "highlights": [
+        "Data",
+        "variance"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
+    },
+    {
+      "id": "data-preparation-introduction-c5",
+      "startTime": 49,
+      "endTime": 60,
+      "text": "Use Data Preparation Introduction when when your data preparation pipeline needs a structured, reproducible approach to Data Preparation Introduction.",
+      "highlights": [
+        "Data",
+        "Preparation",
+        "Introduction"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Data Preparation Introduction — Feature Scaling & Outlier Leverage Lab",
+    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier magnitude and scaling strength.",
+    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+  },
+  "flashcards": [
+    {
+      "id": "data-preparation-introduction-fc-1",
+      "lessonId": "data-preparation-introduction",
+      "frontQuestion": "What is the core purpose of Data Preparation Introduction in Data Preparation?",
+      "promptHint": "Picture balancing the scales as you reason through Data Preparation Introduction.",
+      "backTakeaway": "Data preprocessing is the first step in any data analysis or machine learning pipeline. It involves cleaning, transforming and organizing raw data to ensure it is accurate, consistent and ready for modeling.",
+      "analogyCue": "Treat Data Preparation Introduction as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "data-preparation-introduction-fc-2",
+      "lessonId": "data-preparation-introduction",
+      "frontQuestion": "Key formula associated with Data Preparation Introduction (Z-Score & Min-Max Feature Scaling)",
+      "promptHint": "Picture balancing the scales as you reason through Data Preparation Introduction.",
+      "backTakeaway": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Always fit on train split only.",
+      "analogyCue": "Treat Data Preparation Introduction as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "data-preparation-introduction-fc-3",
+      "lessonId": "data-preparation-introduction",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Data Preparation Introduction?",
+      "promptHint": "Picture balancing the scales as you reason through Data Preparation Introduction.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Data Preparation Introduction as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "step-size-bounce"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "data-preparation-introduction-q-1",
+      "lessonId": "data-preparation-introduction",
+      "scenario": "In a real data preparation setting involving Data Preparation Introduction, consider how the geometry behaves.",
+      "question": "Within Data Preparation, what is the primary objective of Data Preparation Introduction?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Data Preparation Introduction systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Data Preparation Introduction strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 13,
+      "replayEnd": 24,
+      "replayLabel": "Data Preparation Introduction Intuition (0:13 – 0:24)"
+    },
+    {
+      "id": "data-preparation-introduction-q-2",
+      "lessonId": "data-preparation-introduction",
+      "scenario": "In a real data preparation setting involving Data Preparation Introduction, consider how the geometry behaves.",
+      "question": "When integrating Data Preparation Introduction into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 24,
+      "replayEnd": 35,
+      "replayLabel": "Data Preparation Introduction Intuition (0:24 – 0:35)"
+    },
+    {
+      "id": "data-preparation-introduction-q-3",
+      "lessonId": "data-preparation-introduction",
+      "scenario": "In a real data preparation setting involving Data Preparation Introduction, consider how the geometry behaves.",
+      "question": "In the core equation for Z-Score & Min-Max Feature Scaling, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "replayStart": 35,
+      "replayEnd": 49,
+      "replayLabel": "Data Preparation Introduction Intuition (0:35 – 0:49)"
+    }
+  ],
+  "order": 38
+}

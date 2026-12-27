@@ -1,0 +1,166 @@
+{
+  "id": "bagging-and-boosting",
+  "moduleNumber": 6,
+  "moduleId": "supervised-learning",
+  "moduleTitle": "Supervised Learning",
+  "title": "Bagging and Boosting",
+  "subtitle": "Stage-wise additive ensemble fitting each new weak tree to the negative gradient (pseudo-residuals) of any differentiable loss.",
+  "domain": "Supervised Learning",
+  "analogyTitle": "Carving the Margin",
+  "analogySummary": "Think of golfing: your first swing gets near the green, your second corrects the remaining distance, and each short putt shrinks the leftover error.",
+  "durationSeconds": 60,
+  "sandboxKind": "decision-boundary",
+  "videoUrl": "videos/bagging-and-boosting.mp4",
+  "audioUrl": "audio/bagging-and-boosting.wav",
+  "coreEquation": {
+    "label": "Additive Function-Space Update",
+    "latex": "F_m(\\mathbf{x}) = F_{m-1}(\\mathbf{x}) + \\eta \\, h_m(\\mathbf{x})",
+    "caption": "Shrinkage learning rate eta controls how aggressively each new tree adjusts the ensemble."
+  },
+  "captions": [
+    {
+      "id": "bagging-and-boosting-c1",
+      "startTime": 0,
+      "endTime": 13,
+      "text": "Bagging and Boosting: Gradient Boosting builds shallow trees sequentially where each new tree predicts the negative gradient of the loss with respect to the current ensemble prediction, performing gradient descent in.",
+      "highlights": [
+        "Bagging",
+        "Boosting",
+        "gradient"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "bagging-and-boosting-c2",
+      "startTime": 13,
+      "endTime": 24,
+      "text": "Think of golfing: your first swing gets near the green, your second corrects the remaining distance, and each short putt shrinks the leftover error.",
+      "highlights": [
+        "golfing",
+        "second"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "F_m(\\mathbf{x}) = F_{m-1}(\\mathbf{x}) + \\eta \\, h_m(\\mathbf{x})"
+    },
+    {
+      "id": "bagging-and-boosting-c3",
+      "startTime": 24,
+      "endTime": 35,
+      "text": "Dominates structured tabular competitions and production systems (fraud detection, search ranking, demand forecasting, pricing) via XGBoost, LightGBM, and HistGradientBoosting.",
+      "highlights": [
+        "Boosting",
+        "gradient"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "bagging-and-boosting-c4",
+      "startTime": 35,
+      "endTime": 47,
+      "text": "Shrinkage learning rate eta controls how aggressively each new tree adjusts the ensemble. Reduces primarily bias (unlike Random Forest which reduces variance) by correcting prior errors step by step.",
+      "highlights": [
+        "variance",
+        "bias",
+        "prior"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "r_{i,m} = -\\left[\\frac{\\partial L(y_i, F(\\mathbf{x}_i))}{\\partial F(\\mathbf{x}_i)}\\right]_{F = F_{m-1}}"
+    },
+    {
+      "id": "bagging-and-boosting-c5",
+      "startTime": 47,
+      "endTime": 60,
+      "text": "Use Bagging and Boosting when structured tabular datasets where peak predictive accuracy is the goal Watch out for one classic pitfall: Using deep trees (max_depth=15) instead of shallow weak learners (max_depth=3..6).",
+      "highlights": [
+        "Bagging",
+        "Boosting"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Bagging and Boosting — Decision Boundary & Curvature Sandbox",
+    "objective": "Tune boundary flexibility and margin width to see how classifiers separate overlapping regions without chasing stray points.",
+    "interactionHint": "Slide boundary curvature and margin strictness.",
+    "keyInsight": "Wider margins generalize cleanly on unseen points, while overly twisted boundaries memorize isolated noise."
+  },
+  "flashcards": [
+    {
+      "id": "bagging-and-boosting-fc-1",
+      "lessonId": "bagging-and-boosting",
+      "frontQuestion": "What does each new tree fit in Gradient Boosting under MSE loss?",
+      "promptHint": "Picture carving the margin as you reason through Bagging and Boosting.",
+      "backTakeaway": "The residual r_i = y_i - F_{m-1}(x_i), which is the exact negative gradient of (1/2)(y - F)^2.",
+      "analogyCue": "Think of golfing: your first swing gets near the green, your second corrects the remaining distance, and each short.",
+      "equationLatex": "r_i = -\\frac{\\partial}{\\partial F}\\left[\\frac{1}{2}(y_i - F)^2\\right] = y_i - F",
+      "diagramType": "u-curve-complexity"
+    },
+    {
+      "id": "bagging-and-boosting-fc-2",
+      "lessonId": "bagging-and-boosting",
+      "frontQuestion": "What distinguishes XGBoost from classic Gradient Boosting?",
+      "promptHint": "Picture carving the margin as you reason through Bagging and Boosting.",
+      "backTakeaway": "Second-order Taylor approximation (gradients + Hessians), explicit L1/L2 leaf regularization, sparsity-aware split finding, and column subsampling.",
+      "analogyCue": "Think of golfing: your first swing gets near the green, your second corrects the remaining distance, and each short.",
+      "equationLatex": "F_m(\\mathbf{x}) = F_{m-1}(\\mathbf{x}) + \\eta \\, h_m(\\mathbf{x})",
+      "diagramType": "u-curve-complexity"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "bagging-and-boosting-q-1",
+      "lessonId": "bagging-and-boosting",
+      "scenario": "In a real supervised learning setting involving Bagging and Boosting, consider how the geometry behaves.",
+      "question": "How does Boosting differ fundamentally from Bagging (Random Forest)?",
+      "options": [
+        "Boosting trains trees sequentially so each tree corrects predecessors' errors, whereas Bagging trains trees independently in parallel",
+        "Boosting only works on linear models",
+        "Bagging requires gradient descent",
+        "Boosting cannot be used for regression"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sequential residual/gradient fitting targets bias reduction, while parallel bootstrap averaging targets variance reduction.",
+      "equationLatex": null,
+      "replayStart": 13,
+      "replayEnd": 24,
+      "replayLabel": "Bagging and Boosting Intuition (0:13 – 0:24)"
+    },
+    {
+      "id": "bagging-and-boosting-q-2",
+      "lessonId": "bagging-and-boosting",
+      "scenario": "In a real supervised learning setting involving Bagging and Boosting, consider how the geometry behaves.",
+      "question": "Under squared error loss L = 0.5*(y - F)^2, if true y = 10 and current ensemble prediction F = 7.5, what target does the next tree fit?",
+      "options": [
+        "-2.5",
+        "2.5",
+        "6.25",
+        "17.5"
+      ],
+      "correctIndex": 1,
+      "explanation": "The negative gradient is y - F = 10 - 7.5 = +2.5.",
+      "equationLatex": null,
+      "replayStart": 24,
+      "replayEnd": 35,
+      "replayLabel": "Bagging and Boosting Intuition (0:24 – 0:35)"
+    },
+    {
+      "id": "bagging-and-boosting-q-3",
+      "lessonId": "bagging-and-boosting",
+      "scenario": "In a real supervised learning setting involving Bagging and Boosting, consider how the geometry behaves.",
+      "question": "Why do Gradient Boosted Trees typically use shallow trees (max_depth 3-6) rather than full unpruned trees?",
+      "options": [
+        "Shallow trees act as low-variance weak learners so the ensemble builds complexity gradually without memorizing noise",
+        "Deep trees cannot compute gradients",
+        "XGBoost crashes above depth 6",
+        "Shallow trees are always linear"
+      ],
+      "correctIndex": 0,
+      "explanation": "Boosting sequentially reduces bias, so keeping each base tree shallow prevents rapid variance explosion.",
+      "equationLatex": null,
+      "replayStart": 35,
+      "replayEnd": 47,
+      "replayLabel": "Bagging and Boosting Intuition (0:35 – 0:47)"
+    }
+  ],
+  "order": 64
+}

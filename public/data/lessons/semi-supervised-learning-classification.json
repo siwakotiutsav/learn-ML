@@ -1,0 +1,178 @@
+{
+  "id": "semi-supervised-learning-classification",
+  "moduleNumber": 10,
+  "moduleId": "semi-self-supervised-learning",
+  "moduleTitle": "Semi-Supervised & Self-Supervised Learning",
+  "title": "Semi-Supervised Learning & Classification",
+  "subtitle": "Deep offline guide to Semi-Supervised Learning & Classification inside Module 10: Semi-Supervised & Self-Supervised Learning.",
+  "domain": "Semi-Supervised & Self-Supervised Learning",
+  "analogyTitle": "Stretching Space",
+  "analogySummary": "Treat Semi-Supervised Learning & Classification as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate.",
+  "durationSeconds": 57,
+  "sandboxKind": "linear-geometry",
+  "videoUrl": "videos/semi-supervised-learning-classification.mp4",
+  "audioUrl": "audio/semi-supervised-learning-classification.wav",
+  "coreEquation": {
+    "label": "Semi-Supervised Pseudo-Label Objective",
+    "latex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)",
+    "caption": "Combines supervised loss on labeled data with confidence-thresholded pseudo-labels on unlabeled data."
+  },
+  "captions": [
+    {
+      "id": "semi-supervised-learning-classification-c1",
+      "startTime": 0,
+      "endTime": 12,
+      "text": "Semi-supervised learning is a distinct machine learning approach that uses a small amount of labeled data along with a large amount of unlabeled data to improve model performance.",
+      "highlights": [
+        "Semi-Supervised",
+        "Learning"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "semi-supervised-learning-classification-c2",
+      "startTime": 12,
+      "endTime": 24,
+      "text": "Treat Semi-Supervised Learning & Classification as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Semi-Supervised",
+        "Learning",
+        "Classification"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)"
+    },
+    {
+      "id": "semi-supervised-learning-classification-c3",
+      "startTime": 24,
+      "endTime": 35,
+      "text": "Mastering Semi-Supervised Learning & Classification directly improves model reliability, debugging speed, and real-world generalization across semi-supervised & self-supervised learning workflows.",
+      "highlights": [
+        "Semi-Supervised",
+        "Learning",
+        "Classification"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "semi-supervised-learning-classification-c4",
+      "startTime": 35,
+      "endTime": 46,
+      "text": "Combines supervised loss on labeled data with confidence-thresholded pseudo-labels on unlabeled data. Working of Semi-Supervised Learning: • Self-Training : The model is first trained on labeled data.",
+      "highlights": [
+        "Semi-Supervised",
+        "Learning",
+        "threshold"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)"
+    },
+    {
+      "id": "semi-supervised-learning-classification-c5",
+      "startTime": 46,
+      "endTime": 57,
+      "text": "Use Semi-Supervised Learning & Classification when when your semi-supervised & self-supervised learning pipeline needs a structured, reproducible approach to.",
+      "highlights": [
+        "Semi-Supervised",
+        "Learning",
+        "Classification"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Semi-Supervised Learning & Classification — Vector Alignment & Projection Sandbox",
+    "objective": "Rotate the input vector angle and scale principal stretch to see dot-product alignment and low-dimensional projection respond live.",
+    "interactionHint": "Slide vector angle θ and axis scale.",
+    "keyInsight": "Dot products measure directional agreement; projections preserve maximum variance along principal axes."
+  },
+  "flashcards": [
+    {
+      "id": "semi-supervised-learning-classification-fc-1",
+      "lessonId": "semi-supervised-learning-classification",
+      "frontQuestion": "What is the core purpose of Semi-Supervised Learning & Classification in Semi-Supervised & Self-Supervised Learning?",
+      "promptHint": "Picture stretching space as you reason through Semi-Supervised Learning & Classification.",
+      "backTakeaway": "Semi-supervised learning is a distinct machine learning approach that uses a small amount of labeled data along with a large amount of unlabeled data to improve model performance.",
+      "analogyCue": "Treat Semi-Supervised Learning & Classification as a composable building block in the ML pipeline: inspect its inputs.",
+      "equationLatex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "semi-supervised-learning-classification-fc-2",
+      "lessonId": "semi-supervised-learning-classification",
+      "frontQuestion": "Key formula associated with Semi-Supervised Learning & Classification (Semi-Supervised Pseudo-Label Objective)",
+      "promptHint": "Picture stretching space as you reason through Semi-Supervised Learning & Classification.",
+      "backTakeaway": "Combines supervised loss on labeled data with confidence-thresholded pseudo-labels on unlabeled data.",
+      "analogyCue": "Treat Semi-Supervised Learning & Classification as a composable building block in the ML pipeline: inspect its inputs.",
+      "equationLatex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "semi-supervised-learning-classification-fc-3",
+      "lessonId": "semi-supervised-learning-classification",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Semi-Supervised Learning & Classification?",
+      "promptHint": "Picture stretching space as you reason through Semi-Supervised Learning & Classification.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Semi-Supervised Learning & Classification as a composable building block in the ML pipeline: inspect its inputs.",
+      "equationLatex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)",
+      "diagramType": "valley-slope"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "semi-supervised-learning-classification-q-1",
+      "lessonId": "semi-supervised-learning-classification",
+      "scenario": "In a real semi-supervised & self-supervised learning setting involving Semi-Supervised Learning & Classification, consider how the geometry behaves.",
+      "question": "Within Semi-Supervised & Self-Supervised Learning, what is the primary objective of Semi-Supervised Learning & Classification?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Semi-Supervised Learning & Classification systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Semi-Supervised Learning & Classification strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 12,
+      "replayEnd": 24,
+      "replayLabel": "Semi-Supervised Learning & Classification Intuition (0:12 – 0:24)"
+    },
+    {
+      "id": "semi-supervised-learning-classification-q-2",
+      "lessonId": "semi-supervised-learning-classification",
+      "scenario": "In a real semi-supervised & self-supervised learning setting involving Semi-Supervised Learning & Classification, consider how the geometry behaves.",
+      "question": "When integrating Semi-Supervised Learning & Classification into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 24,
+      "replayEnd": 35,
+      "replayLabel": "Semi-Supervised Learning & Classification Intuition (0:24 – 0:35)"
+    },
+    {
+      "id": "semi-supervised-learning-classification-q-3",
+      "lessonId": "semi-supervised-learning-classification",
+      "scenario": "In a real semi-supervised & self-supervised learning setting involving Semi-Supervised Learning & Classification, consider how the geometry behaves.",
+      "question": "In the core equation for Semi-Supervised Pseudo-Label Objective, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)",
+      "replayStart": 35,
+      "replayEnd": 46,
+      "replayLabel": "Semi-Supervised Learning & Classification Intuition (0:35 – 0:46)"
+    }
+  ],
+  "order": 151
+}

@@ -1,0 +1,171 @@
+{
+  "id": "cross-validation",
+  "moduleNumber": 7,
+  "moduleId": "model-evaluation-optimization",
+  "moduleTitle": "Model Evaluation & Optimization",
+  "title": "Cross-Validation",
+  "subtitle": "Deep offline guide to Cross-Validation inside Module 7: Model Evaluation & Optimization.",
+  "domain": "Model Evaluation & Optimization",
+  "analogyTitle": "The Decision Gate",
+  "analogySummary": "Treat Cross-Validation as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on.",
+  "durationSeconds": 56,
+  "sandboxKind": "evaluation-roc",
+  "videoUrl": "videos/cross-validation.mp4",
+  "audioUrl": "audio/cross-validation.wav",
+  "coreEquation": {
+    "label": "F1-Score & Bias-Variance Decomposition",
+    "latex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+    "caption": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise."
+  },
+  "captions": [
+    {
+      "id": "cross-validation-c1",
+      "startTime": 0,
+      "endTime": 12,
+      "text": "Cross-validation is a technique used to check how well a machine learning model performs on unseen data while preventing overfitting. It works by: • Splitting the dataset into several parts.",
+      "highlights": [
+        "Cross-Validation"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "cross-validation-c2",
+      "startTime": 12,
+      "endTime": 23,
+      "text": "Treat Cross-Validation as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Cross-Validation"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2"
+    },
+    {
+      "id": "cross-validation-c3",
+      "startTime": 23,
+      "endTime": 34,
+      "text": "Mastering Cross-Validation directly improves model reliability, debugging speed, and real-world generalization across model evaluation & optimization workflows.",
+      "highlights": [
+        "Cross-Validation"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "cross-validation-c4",
+      "startTime": 34,
+      "endTime": 45,
+      "text": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise. 1.",
+      "highlights": [
+        "variance",
+        "bias",
+        "noise"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2"
+    },
+    {
+      "id": "cross-validation-c5",
+      "startTime": 45,
+      "endTime": 56,
+      "text": "Use Cross-Validation when when your model evaluation & optimization pipeline needs a structured, reproducible approach to Cross-Validation.",
+      "highlights": [
+        "Cross-Validation"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Cross-Validation — Classification Threshold & ROC Tradeoff Lab",
+    "objective": "Move the decision threshold gate across overlapping class distributions and watch precision, recall, and ROC position respond instantly.",
+    "interactionHint": "Slide the decision threshold left or right.",
+    "keyInsight": "Lowering the gate catches more positives (higher recall) at the cost of extra false alarms (lower precision)."
+  },
+  "flashcards": [
+    {
+      "id": "cross-validation-fc-1",
+      "lessonId": "cross-validation",
+      "frontQuestion": "What is the core purpose of Cross-Validation in Model Evaluation & Optimization?",
+      "promptHint": "Picture the decision gate as you reason through Cross-Validation.",
+      "backTakeaway": "Cross-validation is a technique used to check how well a machine learning model performs on unseen data while preventing overfitting. It works by: • Splitting the dataset into several parts.",
+      "analogyCue": "Treat Cross-Validation as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "cross-validation-fc-2",
+      "lessonId": "cross-validation",
+      "frontQuestion": "Key formula associated with Cross-Validation (F1-Score & Bias-Variance Decomposition)",
+      "promptHint": "Picture the decision gate as you reason through Cross-Validation.",
+      "backTakeaway": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise.",
+      "analogyCue": "Treat Cross-Validation as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "cross-validation-fc-3",
+      "lessonId": "cross-validation",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Cross-Validation?",
+      "promptHint": "Picture the decision gate as you reason through Cross-Validation.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Cross-Validation as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "cross-validation-q-1",
+      "lessonId": "cross-validation",
+      "scenario": "In a real model evaluation & optimization setting involving Cross-Validation, consider how the geometry behaves.",
+      "question": "Within Model Evaluation & Optimization, what is the primary objective of Cross-Validation?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Cross-Validation systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cross-Validation strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 12,
+      "replayEnd": 23,
+      "replayLabel": "Cross-Validation Intuition (0:12 – 0:23)"
+    },
+    {
+      "id": "cross-validation-q-2",
+      "lessonId": "cross-validation",
+      "scenario": "In a real model evaluation & optimization setting involving Cross-Validation, consider how the geometry behaves.",
+      "question": "When integrating Cross-Validation into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 23,
+      "replayEnd": 34,
+      "replayLabel": "Cross-Validation Intuition (0:23 – 0:34)"
+    },
+    {
+      "id": "cross-validation-q-3",
+      "lessonId": "cross-validation",
+      "scenario": "In a real model evaluation & optimization setting involving Cross-Validation, consider how the geometry behaves.",
+      "question": "In the core equation for F1-Score & Bias-Variance Decomposition, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "replayStart": 34,
+      "replayEnd": 45,
+      "replayLabel": "Cross-Validation Intuition (0:34 – 0:45)"
+    }
+  ],
+  "order": 102
+}

@@ -1,0 +1,179 @@
+{
+  "id": "precision-recall-curve-ml",
+  "moduleNumber": 7,
+  "moduleId": "model-evaluation-optimization",
+  "moduleTitle": "Model Evaluation & Optimization",
+  "title": "Precision-Recall Curve - ML",
+  "subtitle": "Deep offline guide to Precision-Recall Curve - ML inside Module 7: Model Evaluation & Optimization.",
+  "domain": "Model Evaluation & Optimization",
+  "analogyTitle": "The Decision Gate",
+  "analogySummary": "Treat Precision-Recall Curve - ML as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its.",
+  "durationSeconds": 62,
+  "sandboxKind": "evaluation-roc",
+  "videoUrl": "videos/precision-recall-curve-ml.mp4",
+  "audioUrl": "audio/precision-recall-curve-ml.wav",
+  "coreEquation": {
+    "label": "F1-Score & Bias-Variance Decomposition",
+    "latex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+    "caption": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise."
+  },
+  "captions": [
+    {
+      "id": "precision-recall-curve-ml-c1",
+      "startTime": 0,
+      "endTime": 15,
+      "text": "Precision-Recall Curve (PR Curve) is a graphical representation that helps us understand how well a binary classification model is doing especially when the data is imbalanced which means when one class is more dominant than.",
+      "highlights": [
+        "Precision-Recall",
+        "Curve",
+        "precision"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "precision-recall-curve-ml-c2",
+      "startTime": 15,
+      "endTime": 27,
+      "text": "Treat Precision-Recall Curve - ML as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Precision-Recall",
+        "Curve",
+        "precision"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2"
+    },
+    {
+      "id": "precision-recall-curve-ml-c3",
+      "startTime": 27,
+      "endTime": 38,
+      "text": "Mastering Precision-Recall Curve - ML directly improves model reliability, debugging speed, and real-world generalization across model evaluation & optimization workflows.",
+      "highlights": [
+        "Precision-Recall",
+        "Curve",
+        "precision"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "precision-recall-curve-ml-c4",
+      "startTime": 38,
+      "endTime": 51,
+      "text": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise. Key Concepts of Precision and Recall: Before understanding the PR curve let’s understand:",
+      "highlights": [
+        "Curve",
+        "variance",
+        "bias"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2"
+    },
+    {
+      "id": "precision-recall-curve-ml-c5",
+      "startTime": 51,
+      "endTime": 62,
+      "text": "Use Precision-Recall Curve - ML when when your model evaluation & optimization pipeline needs a structured, reproducible approach to Precision-Recall.",
+      "highlights": [
+        "Precision-Recall",
+        "Curve",
+        "precision"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Precision-Recall Curve - ML — Classification Threshold & ROC Tradeoff Lab",
+    "objective": "Move the decision threshold gate across overlapping class distributions and watch precision, recall, and ROC position respond instantly.",
+    "interactionHint": "Slide the decision threshold left or right.",
+    "keyInsight": "Lowering the gate catches more positives (higher recall) at the cost of extra false alarms (lower precision)."
+  },
+  "flashcards": [
+    {
+      "id": "precision-recall-curve-ml-fc-1",
+      "lessonId": "precision-recall-curve-ml",
+      "frontQuestion": "What is the core purpose of Precision-Recall Curve - ML in Model Evaluation & Optimization?",
+      "promptHint": "Picture the decision gate as you reason through Precision-Recall Curve - ML.",
+      "backTakeaway": "Precision-Recall Curve (PR Curve) is a graphical representation that helps us understand how well a binary classification model is doing especially when the data is imbalanced which means when one class is more dominant.",
+      "analogyCue": "Treat Precision-Recall Curve - ML as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "precision-recall-curve-ml-fc-2",
+      "lessonId": "precision-recall-curve-ml",
+      "frontQuestion": "Key formula associated with Precision-Recall Curve - ML (F1-Score & Bias-Variance Decomposition)",
+      "promptHint": "Picture the decision gate as you reason through Precision-Recall Curve - ML.",
+      "backTakeaway": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise.",
+      "analogyCue": "Treat Precision-Recall Curve - ML as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "precision-recall-curve-ml-fc-3",
+      "lessonId": "precision-recall-curve-ml",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Precision-Recall Curve - ML?",
+      "promptHint": "Picture the decision gate as you reason through Precision-Recall Curve - ML.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Precision-Recall Curve - ML as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "precision-recall-curve-ml-q-1",
+      "lessonId": "precision-recall-curve-ml",
+      "scenario": "In a real model evaluation & optimization setting involving Precision-Recall Curve - ML, consider how the geometry behaves.",
+      "question": "Within Model Evaluation & Optimization, what is the primary objective of Precision-Recall Curve - ML?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Precision-Recall Curve - ML systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Precision-Recall Curve - ML strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 15,
+      "replayEnd": 27,
+      "replayLabel": "Precision-Recall Curve - ML Intuition (0:15 – 0:27)"
+    },
+    {
+      "id": "precision-recall-curve-ml-q-2",
+      "lessonId": "precision-recall-curve-ml",
+      "scenario": "In a real model evaluation & optimization setting involving Precision-Recall Curve - ML, consider how the geometry behaves.",
+      "question": "When integrating Precision-Recall Curve - ML into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 27,
+      "replayEnd": 38,
+      "replayLabel": "Precision-Recall Curve - ML Intuition (0:27 – 0:38)"
+    },
+    {
+      "id": "precision-recall-curve-ml-q-3",
+      "lessonId": "precision-recall-curve-ml",
+      "scenario": "In a real model evaluation & optimization setting involving Precision-Recall Curve - ML, consider how the geometry behaves.",
+      "question": "In the core equation for F1-Score & Bias-Variance Decomposition, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "replayStart": 38,
+      "replayEnd": 51,
+      "replayLabel": "Precision-Recall Curve - ML Intuition (0:38 – 0:51)"
+    }
+  ],
+  "order": 111
+}

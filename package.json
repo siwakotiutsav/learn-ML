@@ -1,7 +1,7 @@
 {
   "name": "machine-learning-by-utsav",
   "private": true,
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "Voice-first visual intuition studio for learning machine learning concepts.",
   "author": "Utsav Siwakoti",
   "homepage": "https://siwakotiutsav.github.io/learn-ML/",
@@ -15,9 +15,9 @@
     "build:desktop": "vite build --base=./",
     "preview": "vite preview",
     "electron:dev": "electron .",
-    "dist:win": "npm run build:desktop && electron-builder --win nsis --x64 --arm64 --config electron-builder.yml",
-    "dist:mac": "npm run build:desktop && electron-builder --mac dmg --universal --config electron-builder.yml",
-    "dist:linux": "npm run build:desktop && electron-builder --linux AppImage deb --x64 --config electron-builder.yml",
+    "dist:win": "npm run build:desktop && electron-builder --win nsis --x64 --arm64 --publish never --config electron-builder.yml",
+    "dist:mac": "npm run build:desktop && electron-builder --mac dmg --universal --publish never --config electron-builder.yml",
+    "dist:linux": "npm run build:desktop && electron-builder --linux AppImage deb --x64 --publish never --config electron-builder.yml",
     "android:sync": "npm run build:desktop && npx cap sync android"
   },
   "dependencies": {

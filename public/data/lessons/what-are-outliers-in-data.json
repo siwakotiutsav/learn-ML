@@ -1,0 +1,179 @@
+{
+  "id": "what-are-outliers-in-data",
+  "moduleNumber": 4,
+  "moduleId": "data-preparation",
+  "moduleTitle": "Data Preparation",
+  "title": "What are Outliers in Data?",
+  "subtitle": "Deep offline guide to What are Outliers in Data?",
+  "domain": "Data Preparation",
+  "analogyTitle": "Balancing the Scales",
+  "analogySummary": "Treat What are Outliers in Data?",
+  "durationSeconds": 59,
+  "sandboxKind": "data-scaling",
+  "videoUrl": "videos/what-are-outliers-in-data.mp4",
+  "audioUrl": "audio/what-are-outliers-in-data.wav",
+  "coreEquation": {
+    "label": "Z-Score & Min-Max Feature Scaling",
+    "latex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+    "caption": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]."
+  },
+  "captions": [
+    {
+      "id": "what-are-outliers-in-data-c1",
+      "startTime": 0,
+      "endTime": 14,
+      "text": "Outliers are data points that differ significantly from the rest of the dataset and do not follow the general pattern. They can occur due to errors, rare events or natural variability in data.",
+      "highlights": [
+        "Outliers",
+        "Data",
+        "outlier"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "what-are-outliers-in-data-c2",
+      "startTime": 14,
+      "endTime": 26,
+      "text": "Treat What are Outliers in Data? as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "What",
+        "Outliers",
+        "Data"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
+    },
+    {
+      "id": "what-are-outliers-in-data-c3",
+      "startTime": 26,
+      "endTime": 37,
+      "text": "Mastering What are Outliers in Data? directly improves model reliability, debugging speed, and real-world generalization across data preparation workflows.",
+      "highlights": [
+        "What",
+        "Outliers",
+        "Data"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "what-are-outliers-in-data-c4",
+      "startTime": 37,
+      "endTime": 48,
+      "text": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Why Outliers Occur: Outliers can occur due to a variety of reasons.",
+      "highlights": [
+        "Outliers",
+        "Data",
+        "variance"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
+    },
+    {
+      "id": "what-are-outliers-in-data-c5",
+      "startTime": 48,
+      "endTime": 59,
+      "text": "Use What are Outliers in Data? when when your data preparation pipeline needs a structured, reproducible approach to What are Outliers in Data?.",
+      "highlights": [
+        "What",
+        "Outliers",
+        "Data"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "What are Outliers in Data? — Feature Scaling & Outlier Leverage Lab",
+    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier magnitude and scaling strength.",
+    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+  },
+  "flashcards": [
+    {
+      "id": "what-are-outliers-in-data-fc-1",
+      "lessonId": "what-are-outliers-in-data",
+      "frontQuestion": "What is the core purpose of What are Outliers in Data? in Data Preparation?",
+      "promptHint": "Picture balancing the scales as you reason through What are Outliers in Data?.",
+      "backTakeaway": "Outliers are data points that differ significantly from the rest of the dataset and do not follow the general pattern. They can occur due to errors, rare events or natural variability in data.",
+      "analogyCue": "Treat What are Outliers in Data?",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "what-are-outliers-in-data-fc-2",
+      "lessonId": "what-are-outliers-in-data",
+      "frontQuestion": "Key formula associated with What are Outliers in Data? (Z-Score & Min-Max Feature Scaling)",
+      "promptHint": "Picture balancing the scales as you reason through What are Outliers in Data?.",
+      "backTakeaway": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Always fit on train split only.",
+      "analogyCue": "Treat What are Outliers in Data?",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "what-are-outliers-in-data-fc-3",
+      "lessonId": "what-are-outliers-in-data",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying What are Outliers in Data??",
+      "promptHint": "Picture balancing the scales as you reason through What are Outliers in Data?.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat What are Outliers in Data?",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "step-size-bounce"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "what-are-outliers-in-data-q-1",
+      "lessonId": "what-are-outliers-in-data",
+      "scenario": "In a real data preparation setting involving What are Outliers in Data?, consider how the geometry behaves.",
+      "question": "Within Data Preparation, what is the primary objective of What are Outliers in Data??",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply What are Outliers in Data? systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "What are Outliers in Data? strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 14,
+      "replayEnd": 26,
+      "replayLabel": "What are Outliers in Data? Intuition (0:14 – 0:26)"
+    },
+    {
+      "id": "what-are-outliers-in-data-q-2",
+      "lessonId": "what-are-outliers-in-data",
+      "scenario": "In a real data preparation setting involving What are Outliers in Data?, consider how the geometry behaves.",
+      "question": "When integrating What are Outliers in Data? into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 26,
+      "replayEnd": 37,
+      "replayLabel": "What are Outliers in Data? Intuition (0:26 – 0:37)"
+    },
+    {
+      "id": "what-are-outliers-in-data-q-3",
+      "lessonId": "what-are-outliers-in-data",
+      "scenario": "In a real data preparation setting involving What are Outliers in Data?, consider how the geometry behaves.",
+      "question": "In the core equation for Z-Score & Min-Max Feature Scaling, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "replayStart": 37,
+      "replayEnd": 48,
+      "replayLabel": "What are Outliers in Data? Intuition (0:37 – 0:48)"
+    }
+  ],
+  "order": 55
+}

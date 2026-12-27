@@ -1,0 +1,174 @@
+{
+  "id": "data-cleaning",
+  "moduleNumber": 4,
+  "moduleId": "data-preparation",
+  "moduleTitle": "Data Preparation",
+  "title": "Data Cleaning",
+  "subtitle": "Deep offline guide to Data Cleaning inside Module 4: Data Preparation.",
+  "domain": "Data Preparation",
+  "analogyTitle": "Balancing the Scales",
+  "analogySummary": "Treat Data Cleaning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on.",
+  "durationSeconds": 57,
+  "sandboxKind": "data-scaling",
+  "videoUrl": "videos/data-cleaning.mp4",
+  "audioUrl": "audio/data-cleaning.wav",
+  "coreEquation": {
+    "label": "Z-Score & Min-Max Feature Scaling",
+    "latex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+    "caption": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]."
+  },
+  "captions": [
+    {
+      "id": "data-cleaning-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Data cleaning is the process of preparing raw data by detecting and correcting errors so it can be effectively used for analysis.",
+      "highlights": [
+        "Data",
+        "Cleaning"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "data-cleaning-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat Data Cleaning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Data",
+        "Cleaning"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
+    },
+    {
+      "id": "data-cleaning-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering Data Cleaning directly improves model reliability, debugging speed, and real-world generalization across data preparation workflows.",
+      "highlights": [
+        "Data",
+        "Cleaning"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "data-cleaning-c4",
+      "startTime": 33,
+      "endTime": 46,
+      "text": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Common Data Anomalies: Data quality issues can arise from human errors, system failures or problems during data collection and.",
+      "highlights": [
+        "Data",
+        "variance"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
+    },
+    {
+      "id": "data-cleaning-c5",
+      "startTime": 46,
+      "endTime": 57,
+      "text": "Use Data Cleaning when when your data preparation pipeline needs a structured, reproducible approach to Data Cleaning.",
+      "highlights": [
+        "Data",
+        "Cleaning"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Data Cleaning — Feature Scaling & Outlier Leverage Lab",
+    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier magnitude and scaling strength.",
+    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+  },
+  "flashcards": [
+    {
+      "id": "data-cleaning-fc-1",
+      "lessonId": "data-cleaning",
+      "frontQuestion": "What is the core purpose of Data Cleaning in Data Preparation?",
+      "promptHint": "Picture balancing the scales as you reason through Data Cleaning.",
+      "backTakeaway": "Data cleaning is the process of preparing raw data by detecting and correcting errors so it can be effectively used for analysis.",
+      "analogyCue": "Treat Data Cleaning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "data-cleaning-fc-2",
+      "lessonId": "data-cleaning",
+      "frontQuestion": "Key formula associated with Data Cleaning (Z-Score & Min-Max Feature Scaling)",
+      "promptHint": "Picture balancing the scales as you reason through Data Cleaning.",
+      "backTakeaway": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Always fit on train split only.",
+      "analogyCue": "Treat Data Cleaning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "data-cleaning-fc-3",
+      "lessonId": "data-cleaning",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Data Cleaning?",
+      "promptHint": "Picture balancing the scales as you reason through Data Cleaning.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Data Cleaning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "step-size-bounce"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "data-cleaning-q-1",
+      "lessonId": "data-cleaning",
+      "scenario": "In a real data preparation setting involving Data Cleaning, consider how the geometry behaves.",
+      "question": "Within Data Preparation, what is the primary objective of Data Cleaning?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Data Cleaning systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Data Cleaning strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Data Cleaning Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "data-cleaning-q-2",
+      "lessonId": "data-cleaning",
+      "scenario": "In a real data preparation setting involving Data Cleaning, consider how the geometry behaves.",
+      "question": "When integrating Data Cleaning into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Data Cleaning Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "data-cleaning-q-3",
+      "lessonId": "data-cleaning",
+      "scenario": "In a real data preparation setting involving Data Cleaning, consider how the geometry behaves.",
+      "question": "In the core equation for Z-Score & Min-Max Feature Scaling, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "replayStart": 33,
+      "replayEnd": 46,
+      "replayLabel": "Data Cleaning Intuition (0:33 – 0:46)"
+    }
+  ],
+  "order": 37
+}

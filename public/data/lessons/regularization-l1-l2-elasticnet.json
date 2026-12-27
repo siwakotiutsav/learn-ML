@@ -1,0 +1,174 @@
+{
+  "id": "regularization-l1-l2-elasticnet",
+  "moduleNumber": 7,
+  "moduleId": "model-evaluation-optimization",
+  "moduleTitle": "Model Evaluation & Optimization",
+  "title": "Regularization (L1/L2/ElasticNet)",
+  "subtitle": "Deep offline guide to Regularization (L1/L2/ElasticNet) inside Module 7: Model Evaluation & Optimization.",
+  "domain": "Model Evaluation & Optimization",
+  "analogyTitle": "The Archery Target",
+  "analogySummary": "Treat Regularization (L1/L2/ElasticNet) as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its.",
+  "durationSeconds": 55,
+  "sandboxKind": "bias-variance",
+  "videoUrl": "videos/regularization-l1-l2-elasticnet.mp4",
+  "audioUrl": "audio/regularization-l1-l2-elasticnet.wav",
+  "coreEquation": {
+    "label": "F1-Score & Bias-Variance Decomposition",
+    "latex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+    "caption": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise."
+  },
+  "captions": [
+    {
+      "id": "regularization-l1-l2-elasticnet-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Regularization is a technique used in machine learning to prevent overfitting, which otherwise causes models to perform poorly on unseen data.",
+      "highlights": [
+        "Regularization"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "regularization-l1-l2-elasticnet-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat Regularization (L1/L2/ElasticNet) as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Regularization",
+        "L1/L2/ElasticNet"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2"
+    },
+    {
+      "id": "regularization-l1-l2-elasticnet-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering Regularization (L1/L2/ElasticNet) directly improves model reliability, debugging speed, and real-world generalization across model evaluation & optimization workflows.",
+      "highlights": [
+        "Regularization",
+        "L1/L2/ElasticNet"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "regularization-l1-l2-elasticnet-c4",
+      "startTime": 33,
+      "endTime": 44,
+      "text": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise.",
+      "highlights": [
+        "variance",
+        "bias",
+        "noise"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2"
+    },
+    {
+      "id": "regularization-l1-l2-elasticnet-c5",
+      "startTime": 44,
+      "endTime": 55,
+      "text": "Use Regularization (L1/L2/ElasticNet) when when your model evaluation & optimization pipeline needs a structured, reproducible approach to Regularization.",
+      "highlights": [
+        "Regularization",
+        "L1/L2/ElasticNet"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Regularization (L1/L2/ElasticNet) — Model Flexibility & Noise Sandbox",
+    "objective": "Slide model complexity from rigid line to high-degree curve and vary measurement noise to watch bias and variance trade off.",
+    "interactionHint": "Adjust complexity degree and noise σ.",
+    "keyInsight": "Too rigid misses the true pattern (high bias); too flexible memorizes random static (high variance)."
+  },
+  "flashcards": [
+    {
+      "id": "regularization-l1-l2-elasticnet-fc-1",
+      "lessonId": "regularization-l1-l2-elasticnet",
+      "frontQuestion": "What is the core purpose of Regularization (L1/L2/ElasticNet) in Model Evaluation & Optimization?",
+      "promptHint": "Picture the archery target as you reason through Regularization (L1/L2/ElasticNet).",
+      "backTakeaway": "Regularization is a technique used in machine learning to prevent overfitting, which otherwise causes models to perform poorly on unseen data.",
+      "analogyCue": "Treat Regularization (L1/L2/ElasticNet) as a composable building block in the ML pipeline: inspect its inputs, verify.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "u-curve-complexity"
+    },
+    {
+      "id": "regularization-l1-l2-elasticnet-fc-2",
+      "lessonId": "regularization-l1-l2-elasticnet",
+      "frontQuestion": "Key formula associated with Regularization (L1/L2/ElasticNet) (F1-Score & Bias-Variance Decomposition)",
+      "promptHint": "Picture the archery target as you reason through Regularization (L1/L2/ElasticNet).",
+      "backTakeaway": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise.",
+      "analogyCue": "Treat Regularization (L1/L2/ElasticNet) as a composable building block in the ML pipeline: inspect its inputs, verify.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "u-curve-complexity"
+    },
+    {
+      "id": "regularization-l1-l2-elasticnet-fc-3",
+      "lessonId": "regularization-l1-l2-elasticnet",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Regularization (L1/L2/ElasticNet)?",
+      "promptHint": "Picture the archery target as you reason through Regularization (L1/L2/ElasticNet).",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Regularization (L1/L2/ElasticNet) as a composable building block in the ML pipeline: inspect its inputs, verify.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "u-curve-complexity"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "regularization-l1-l2-elasticnet-q-1",
+      "lessonId": "regularization-l1-l2-elasticnet",
+      "scenario": "In a real model evaluation & optimization setting involving Regularization (L1/L2/ElasticNet), consider how the geometry behaves.",
+      "question": "Within Model Evaluation & Optimization, what is the primary objective of Regularization (L1/L2/ElasticNet)?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Regularization (L1/L2/ElasticNet) systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Regularization (L1/L2/ElasticNet) strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Regularization (L1/L2/ElasticNet) Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "regularization-l1-l2-elasticnet-q-2",
+      "lessonId": "regularization-l1-l2-elasticnet",
+      "scenario": "In a real model evaluation & optimization setting involving Regularization (L1/L2/ElasticNet), consider how the geometry behaves.",
+      "question": "When integrating Regularization (L1/L2/ElasticNet) into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Regularization (L1/L2/ElasticNet) Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "regularization-l1-l2-elasticnet-q-3",
+      "lessonId": "regularization-l1-l2-elasticnet",
+      "scenario": "In a real model evaluation & optimization setting involving Regularization (L1/L2/ElasticNet), consider how the geometry behaves.",
+      "question": "In the core equation for F1-Score & Bias-Variance Decomposition, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "replayStart": 33,
+      "replayEnd": 44,
+      "replayLabel": "Regularization (L1/L2/ElasticNet) Intuition (0:33 – 0:44)"
+    }
+  ],
+  "order": 113
+}

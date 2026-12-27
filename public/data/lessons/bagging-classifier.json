@@ -1,0 +1,173 @@
+{
+  "id": "bagging-classifier",
+  "moduleNumber": 6,
+  "moduleId": "supervised-learning",
+  "moduleTitle": "Supervised Learning",
+  "title": "Bagging Classifier",
+  "subtitle": "Deep offline guide to Bagging Classifier inside Module 6: Supervised Learning.",
+  "domain": "Supervised Learning",
+  "analogyTitle": "Carving the Margin",
+  "analogySummary": "Treat Bagging Classifier as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact.",
+  "durationSeconds": 55,
+  "sandboxKind": "decision-boundary",
+  "videoUrl": "videos/bagging-classifier.mp4",
+  "audioUrl": "audio/bagging-classifier.wav",
+  "coreEquation": {
+    "label": "Regularized Supervised Risk",
+    "latex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+    "caption": "Balances empirical data fit against structural complexity penalty Omega(theta)."
+  },
+  "captions": [
+    {
+      "id": "bagging-classifier-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Bagging or Bootstrap Aggregating, works by training multiple base models independently and in parallel on different random subsets of the training data.",
+      "highlights": [
+        "Bagging"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "bagging-classifier-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat Bagging Classifier as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Bagging",
+        "Classifier"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)"
+    },
+    {
+      "id": "bagging-classifier-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering Bagging Classifier directly improves model reliability, debugging speed, and real-world generalization across supervised learning workflows.",
+      "highlights": [
+        "Bagging",
+        "Classifier"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "bagging-classifier-c4",
+      "startTime": 33,
+      "endTime": 44,
+      "text": "Balances empirical data fit against structural complexity penalty Omega(theta). Working of Bagging Classifier: • Bootstrap Sampling : From the original dataset, multiple training subsets are created by.",
+      "highlights": [
+        "Bagging",
+        "Classifier"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)"
+    },
+    {
+      "id": "bagging-classifier-c5",
+      "startTime": 44,
+      "endTime": 55,
+      "text": "Use Bagging Classifier when when your supervised learning pipeline needs a structured, reproducible approach to Bagging Classifier.",
+      "highlights": [
+        "Bagging",
+        "Classifier"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Bagging Classifier — Decision Boundary & Curvature Sandbox",
+    "objective": "Tune boundary flexibility and margin width to see how classifiers separate overlapping regions without chasing stray points.",
+    "interactionHint": "Slide boundary curvature and margin strictness.",
+    "keyInsight": "Wider margins generalize cleanly on unseen points, while overly twisted boundaries memorize isolated noise."
+  },
+  "flashcards": [
+    {
+      "id": "bagging-classifier-fc-1",
+      "lessonId": "bagging-classifier",
+      "frontQuestion": "What is the core purpose of Bagging Classifier in Supervised Learning?",
+      "promptHint": "Picture carving the margin as you reason through Bagging Classifier.",
+      "backTakeaway": "Bagging or Bootstrap Aggregating, works by training multiple base models independently and in parallel on different random subsets of the training data.",
+      "analogyCue": "Treat Bagging Classifier as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "u-curve-complexity"
+    },
+    {
+      "id": "bagging-classifier-fc-2",
+      "lessonId": "bagging-classifier",
+      "frontQuestion": "Key formula associated with Bagging Classifier (Regularized Supervised Risk)",
+      "promptHint": "Picture carving the margin as you reason through Bagging Classifier.",
+      "backTakeaway": "Balances empirical data fit against structural complexity penalty Omega(theta).",
+      "analogyCue": "Treat Bagging Classifier as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "u-curve-complexity"
+    },
+    {
+      "id": "bagging-classifier-fc-3",
+      "lessonId": "bagging-classifier",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Bagging Classifier?",
+      "promptHint": "Picture carving the margin as you reason through Bagging Classifier.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Bagging Classifier as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "u-curve-complexity"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "bagging-classifier-q-1",
+      "lessonId": "bagging-classifier",
+      "scenario": "In a real supervised learning setting involving Bagging Classifier, consider how the geometry behaves.",
+      "question": "Within Supervised Learning, what is the primary objective of Bagging Classifier?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Bagging Classifier systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bagging Classifier strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Bagging Classifier Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "bagging-classifier-q-2",
+      "lessonId": "bagging-classifier",
+      "scenario": "In a real supervised learning setting involving Bagging Classifier, consider how the geometry behaves.",
+      "question": "When integrating Bagging Classifier into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Bagging Classifier Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "bagging-classifier-q-3",
+      "lessonId": "bagging-classifier",
+      "scenario": "In a real supervised learning setting involving Bagging Classifier, consider how the geometry behaves.",
+      "question": "In the core equation for Regularized Supervised Risk, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "replayStart": 33,
+      "replayEnd": 44,
+      "replayLabel": "Bagging Classifier Intuition (0:33 – 0:44)"
+    }
+  ],
+  "order": 65
+}

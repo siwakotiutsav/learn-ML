@@ -1,0 +1,170 @@
+{
+  "id": "advance-eda",
+  "moduleNumber": 5,
+  "moduleId": "exploratory-data-analysis",
+  "moduleTitle": "Exploratory Data Analysis",
+  "title": "Advance EDA",
+  "subtitle": "Deep offline guide to Advance EDA inside Module 5: Exploratory Data Analysis.",
+  "domain": "Exploratory Data Analysis",
+  "analogyTitle": "Balancing the Scales",
+  "analogySummary": "Treat Advance EDA as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on.",
+  "durationSeconds": 56,
+  "sandboxKind": "data-scaling",
+  "videoUrl": "videos/advance-eda.mp4",
+  "audioUrl": "audio/advance-eda.wav",
+  "coreEquation": {
+    "label": "Pearson Correlation Coefficient",
+    "latex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}",
+    "caption": "Measures linear association in [-1, +1]; invariant to positive affine scaling."
+  },
+  "captions": [
+    {
+      "id": "advance-eda-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Advanced Exploratory Data Analysis (EDA) helps in understanding the structure and characteristics of a dataset before applying machine learning models.",
+      "highlights": [
+        "Advance"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "advance-eda-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat Advance EDA as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Advance"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}"
+    },
+    {
+      "id": "advance-eda-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering Advance EDA directly improves model reliability, debugging speed, and real-world generalization across exploratory data analysis workflows.",
+      "highlights": [
+        "Advance"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "advance-eda-c4",
+      "startTime": 33,
+      "endTime": 45,
+      "text": "Measures linear association in [-1, +1]; invariant to positive affine scaling. Understanding the Basics of Descriptive Statistics: Descriptive statistics give us a clear picture of the distribution, spread.",
+      "highlights": [
+        "scaling",
+        "distribution"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}"
+    },
+    {
+      "id": "advance-eda-c5",
+      "startTime": 45,
+      "endTime": 56,
+      "text": "Use Advance EDA when when your exploratory data analysis pipeline needs a structured, reproducible approach to Advance EDA.",
+      "highlights": [
+        "Advance"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Advance EDA — Feature Scaling & Outlier Leverage Lab",
+    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier magnitude and scaling strength.",
+    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+  },
+  "flashcards": [
+    {
+      "id": "advance-eda-fc-1",
+      "lessonId": "advance-eda",
+      "frontQuestion": "What is the core purpose of Advance EDA in Exploratory Data Analysis?",
+      "promptHint": "Picture balancing the scales as you reason through Advance EDA.",
+      "backTakeaway": "Advanced Exploratory Data Analysis (EDA) helps in understanding the structure and characteristics of a dataset before applying machine learning models.",
+      "analogyCue": "Treat Advance EDA as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "advance-eda-fc-2",
+      "lessonId": "advance-eda",
+      "frontQuestion": "Key formula associated with Advance EDA (Pearson Correlation Coefficient)",
+      "promptHint": "Picture balancing the scales as you reason through Advance EDA.",
+      "backTakeaway": "Measures linear association in [-1, +1]; invariant to positive affine scaling.",
+      "analogyCue": "Treat Advance EDA as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "advance-eda-fc-3",
+      "lessonId": "advance-eda",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Advance EDA?",
+      "promptHint": "Picture balancing the scales as you reason through Advance EDA.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Advance EDA as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}",
+      "diagramType": "step-size-bounce"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "advance-eda-q-1",
+      "lessonId": "advance-eda",
+      "scenario": "In a real exploratory data analysis setting involving Advance EDA, consider how the geometry behaves.",
+      "question": "Within Exploratory Data Analysis, what is the primary objective of Advance EDA?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Advance EDA systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Advance EDA strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Advance EDA Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "advance-eda-q-2",
+      "lessonId": "advance-eda",
+      "scenario": "In a real exploratory data analysis setting involving Advance EDA, consider how the geometry behaves.",
+      "question": "When integrating Advance EDA into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Advance EDA Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "advance-eda-q-3",
+      "lessonId": "advance-eda",
+      "scenario": "In a real exploratory data analysis setting involving Advance EDA, consider how the geometry behaves.",
+      "question": "In the core equation for Pearson Correlation Coefficient, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}",
+      "replayStart": 33,
+      "replayEnd": 45,
+      "replayLabel": "Advance EDA Intuition (0:33 – 0:45)"
+    }
+  ],
+  "order": 57
+}

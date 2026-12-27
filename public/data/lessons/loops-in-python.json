@@ -1,0 +1,170 @@
+{
+  "id": "loops-in-python",
+  "moduleNumber": 2,
+  "moduleId": "python-for-ml",
+  "moduleTitle": "Python for ML",
+  "title": "Loops",
+  "subtitle": "Deep offline guide to Loops in Python inside Module 2: Python for ML.",
+  "domain": "Python for ML",
+  "analogyTitle": "The Living Pipeline",
+  "analogySummary": "Treat Loops in Python as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on.",
+  "durationSeconds": 62,
+  "sandboxKind": "ml-systems",
+  "videoUrl": "videos/loops-in-python.mp4",
+  "audioUrl": "audio/loops-in-python.wav",
+  "coreEquation": {
+    "label": "Vectorized Feature Standardization",
+    "latex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+    "caption": "NumPy broadcasts scalar mean and std across entire arrays in C-speed without Python loops."
+  },
+  "captions": [
+    {
+      "id": "loops-in-python-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Loops are used to execute a block of code repeatedly until a condition is met or all items in a sequence are processed.",
+      "highlights": [
+        "Loops"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "loops-in-python-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat Loops in Python as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Loops"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i"
+    },
+    {
+      "id": "loops-in-python-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering Loops in Python directly improves model reliability, debugging speed, and real-world generalization across python for ml workflows.",
+      "highlights": [
+        "Loops"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "loops-in-python-c4",
+      "startTime": 33,
+      "endTime": 47,
+      "text": "NumPy broadcasts scalar mean and std across entire arrays in C-speed without Python loops. For Loop: For loops is used to iterate over a sequence such as a list, tuple, string or range.",
+      "highlights": [
+        "Loops"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i"
+    },
+    {
+      "id": "loops-in-python-c5",
+      "startTime": 47,
+      "endTime": 62,
+      "text": "Use Loops when when your python for ml pipeline needs a structured, reproducible approach to Loops in Python. Watch out for one classic pitfall: Computing statistics across the full dataset prior to train/test splitting (data leakage).",
+      "highlights": [
+        "Loops",
+        "prior"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Loops — Data Drift & System Stability Lab",
+    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "interactionHint": "Slide distribution shift and refresh rate.",
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+  },
+  "flashcards": [
+    {
+      "id": "loops-in-python-fc-1",
+      "lessonId": "loops-in-python",
+      "frontQuestion": "What is the core purpose of Loops in Python in Python for ML?",
+      "promptHint": "Picture the living pipeline as you reason through Loops.",
+      "backTakeaway": "Loops are used to execute a block of code repeatedly until a condition is met or all items in a sequence are processed.",
+      "analogyCue": "Treat Loops in Python as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "loops-in-python-fc-2",
+      "lessonId": "loops-in-python",
+      "frontQuestion": "Key formula associated with Loops in Python (Vectorized Feature Standardization)",
+      "promptHint": "Picture the living pipeline as you reason through Loops.",
+      "backTakeaway": "NumPy broadcasts scalar mean and std across entire arrays in C-speed without Python loops.",
+      "analogyCue": "Treat Loops in Python as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "loops-in-python-fc-3",
+      "lessonId": "loops-in-python",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Loops in Python?",
+      "promptHint": "Picture the living pipeline as you reason through Loops.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Loops in Python as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "loops-in-python-q-1",
+      "lessonId": "loops-in-python",
+      "scenario": "In a real python for ml setting involving Loops, consider how the geometry behaves.",
+      "question": "Within Python for ML, what is the primary objective of Loops in Python?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Loops in Python systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Loops in Python strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Loops Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "loops-in-python-q-2",
+      "lessonId": "loops-in-python",
+      "scenario": "In a real python for ml setting involving Loops, consider how the geometry behaves.",
+      "question": "When integrating Loops in Python into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Loops Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "loops-in-python-q-3",
+      "lessonId": "loops-in-python",
+      "scenario": "In a real python for ml setting involving Loops, consider how the geometry behaves.",
+      "question": "In the core equation for Vectorized Feature Standardization, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+      "replayStart": 33,
+      "replayEnd": 47,
+      "replayLabel": "Loops Intuition (0:33 – 0:47)"
+    }
+  ],
+  "order": 6
+}

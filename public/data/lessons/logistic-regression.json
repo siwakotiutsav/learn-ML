@@ -1,0 +1,173 @@
+{
+  "id": "logistic-regression",
+  "moduleNumber": 6,
+  "moduleId": "supervised-learning",
+  "moduleTitle": "Supervised Learning",
+  "title": "Logistic Regression",
+  "subtitle": "Linear probabilistic binary classification using the sigmoid link function and log-loss (cross-entropy).",
+  "domain": "Supervised Learning",
+  "analogyTitle": "Carving the Margin",
+  "analogySummary": "Think of a linear scorekeeper that tallies evidence for vs.",
+  "durationSeconds": 56,
+  "sandboxKind": "decision-boundary",
+  "videoUrl": "videos/logistic-regression.mp4",
+  "audioUrl": "audio/logistic-regression.wav",
+  "coreEquation": {
+    "label": "Sigmoid Function",
+    "latex": "\\sigma(z) = \\frac{1}{1 + e^{-z}}, \\quad z = \\mathbf{w}^T\\mathbf{x} + b",
+    "caption": "Maps any real-valued logit z into a valid probability in (0, 1)."
+  },
+  "captions": [
+    {
+      "id": "logistic-regression-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Logistic Regression maps a linear score z = w^T x + b through the sigmoid function to output calibrated class probabilities P(y=1|x) in (0, 1).",
+      "highlights": [
+        "Logistic",
+        "Regression"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "logistic-regression-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Think of a linear scorekeeper that tallies evidence for vs. against a class, then squashes the total evidence through an S-curve into a probability.",
+      "highlights": [
+        "probability"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\sigma(z) = \\frac{1}{1 + e^{-z}}, \\quad z = \\mathbf{w}^T\\mathbf{x} + b"
+    },
+    {
+      "id": "logistic-regression-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Powers credit default risk, click-through-rate (CTR) prediction, spam filtering, and medical triage where well-calibrated probabilities matter.",
+      "highlights": [
+        "Powers",
+        "credit"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "logistic-regression-c4",
+      "startTime": 33,
+      "endTime": 45,
+      "text": "Maps any real-valued logit z into a valid probability in (0, 1). Models the log-odds (logit) as a linear function of features: log(p/(1-p)) = w^T x + b.",
+      "highlights": [
+        "probability",
+        "feature"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\mathcal{L}(\\mathbf{w}, b) = -\\frac{1}{m}\\sum_{i=1}^{m}\\Big[y^{(i)}\\log \\hat{p}^{(i)} + (1 - y^{(i)})\\log(1 - \\hat{p}^{(i)})\\Big]"
+    },
+    {
+      "id": "logistic-regression-c5",
+      "startTime": 45,
+      "endTime": 56,
+      "text": "Use Logistic Regression when binary or multiclass classification needing calibrated probabilities and interpretability.",
+      "highlights": [
+        "Logistic",
+        "Regression"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Logistic Regression — Decision Boundary & Curvature Sandbox",
+    "objective": "Tune boundary flexibility and margin width to see how classifiers separate overlapping regions without chasing stray points.",
+    "interactionHint": "Slide boundary curvature and margin strictness.",
+    "keyInsight": "Wider margins generalize cleanly on unseen points, while overly twisted boundaries memorize isolated noise."
+  },
+  "flashcards": [
+    {
+      "id": "logistic-regression-fc-1",
+      "lessonId": "logistic-regression",
+      "frontQuestion": "Why use Binary Cross-Entropy instead of MSE for Logistic Regression?",
+      "promptHint": "Picture carving the margin as you reason through Logistic Regression.",
+      "backTakeaway": "MSE composed with sigmoid is non-convex with flat plateaus (vanishing gradients), while BCE is strictly convex and penalizes confident wrong predictions exponentially.",
+      "analogyCue": "Think of a linear scorekeeper that tallies evidence for vs.",
+      "equationLatex": "\\mathcal{L} = -\\frac{1}{m}\\sum [y\\log\\hat{p} + (1-y)\\log(1-\\hat{p})]",
+      "diagramType": "u-curve-complexity"
+    },
+    {
+      "id": "logistic-regression-fc-2",
+      "lessonId": "logistic-regression",
+      "frontQuestion": "What happens to unregularized Logistic Regression weights when data is perfectly separable?",
+      "promptHint": "Picture carving the margin as you reason through Logistic Regression.",
+      "backTakeaway": "Weights diverge toward +/- infinity to push predicted probabilities ever closer to 0 and 1.",
+      "analogyCue": "Think of a linear scorekeeper that tallies evidence for vs.",
+      "equationLatex": "\\sigma(z) = \\frac{1}{1 + e^{-z}}, \\quad z = \\mathbf{w}^T\\mathbf{x} + b",
+      "diagramType": "u-curve-complexity"
+    },
+    {
+      "id": "logistic-regression-fc-3",
+      "lessonId": "logistic-regression",
+      "frontQuestion": "In scikit-learn LogisticRegression, does smaller C mean stronger or weaker regularization?",
+      "promptHint": "Picture carving the margin as you reason through Logistic Regression.",
+      "backTakeaway": "Stronger regularization, because C = 1 / lambda.",
+      "analogyCue": "Think of a linear scorekeeper that tallies evidence for vs.",
+      "equationLatex": "\\sigma(z) = \\frac{1}{1 + e^{-z}}, \\quad z = \\mathbf{w}^T\\mathbf{x} + b",
+      "diagramType": "u-curve-complexity"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "logistic-regression-q-1",
+      "lessonId": "logistic-regression",
+      "scenario": "In a real supervised learning setting involving Logistic Regression, consider how the geometry behaves.",
+      "question": "Why is Logistic Regression considered a classification algorithm despite its name?",
+      "options": [
+        "It outputs discrete integers directly",
+        "It models the probability of class membership via the logistic sigmoid and thresholds it",
+        "It uses k-means clustering internally",
+        "It cannot accept continuous input features"
+      ],
+      "correctIndex": 1,
+      "explanation": "It regresses on the continuous log-odds and passes them through the sigmoid to output class probabilities.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Logistic Regression Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "logistic-regression-q-2",
+      "lessonId": "logistic-regression",
+      "scenario": "In a real supervised learning setting involving Logistic Regression, consider how the geometry behaves.",
+      "question": "What is sigma(0) for the standard logistic sigmoid function?",
+      "options": [
+        "0.0",
+        "0.5",
+        "1.0",
+        "-1.0"
+      ],
+      "correctIndex": 1,
+      "explanation": "1 / (1 + e^0) = 1 / (1 + 1) = 0.5, which is why w^T x + b = 0 is the 50% decision boundary.",
+      "equationLatex": "\\sigma(0) = \\frac{1}{1 + e^{0}}",
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Logistic Regression Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "logistic-regression-q-3",
+      "lessonId": "logistic-regression",
+      "scenario": "In a real supervised learning setting involving Logistic Regression, consider how the geometry behaves.",
+      "question": "If feature x_1 has learned weight w_1 = 0.693 in Logistic Regression, increasing x_1 by 1 unit (holding others fixed) does what?",
+      "options": [
+        "Adds 0.693 to the predicted probability",
+        "Approximately doubles the odds p / (1 - p)",
+        "Cuts the log-loss in half",
+        "Shifts the decision threshold to 0.693"
+      ],
+      "correctIndex": 1,
+      "explanation": "Since log-odds increase by 0.693 ≈ ln(2), the odds multiply by exp(0.693) ≈ 2.0.",
+      "equationLatex": null,
+      "replayStart": 33,
+      "replayEnd": 45,
+      "replayLabel": "Logistic Regression Intuition (0:33 – 0:45)"
+    }
+  ],
+  "order": 82
+}

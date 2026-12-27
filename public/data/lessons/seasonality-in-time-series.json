@@ -1,0 +1,178 @@
+{
+  "id": "seasonality-in-time-series",
+  "moduleNumber": 11,
+  "moduleId": "time-series-forecasting",
+  "moduleTitle": "Time Series & Forecasting",
+  "title": "Seasonality in Time Series",
+  "subtitle": "Deep offline guide to Seasonality in Time Series inside Module 11: Time Series & Forecasting.",
+  "domain": "Time Series & Forecasting",
+  "analogyTitle": "Separating Tide from Ripples",
+  "analogySummary": "Treat Seasonality in Time Series as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream.",
+  "durationSeconds": 58,
+  "sandboxKind": "time-series",
+  "videoUrl": "videos/seasonality-in-time-series.mp4",
+  "audioUrl": "audio/seasonality-in-time-series.wav",
+  "coreEquation": {
+    "label": "Simple Exponential Smoothing",
+    "latex": "\\hat{y}_{t+1 \\mid t} = \\alpha y_t + (1 - \\alpha)\\hat{y}_{t \\mid t-1}, \\quad \\alpha \\in (0, 1)",
+    "caption": "Forecasts decay historical observations exponentially, giving highest weight to recent timesteps."
+  },
+  "captions": [
+    {
+      "id": "seasonality-in-time-series-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Time series analysis is a fundamental area of statistics and data science focused on understanding and forecasting patterns in sequential data.",
+      "highlights": [
+        "Time",
+        "Series"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "seasonality-in-time-series-c2",
+      "startTime": 11,
+      "endTime": 23,
+      "text": "Treat Seasonality in Time Series as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Seasonality",
+        "Time",
+        "Series"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\hat{y}_{t+1 \\mid t} = \\alpha y_t + (1 - \\alpha)\\hat{y}_{t \\mid t-1}, \\quad \\alpha \\in (0, 1)"
+    },
+    {
+      "id": "seasonality-in-time-series-c3",
+      "startTime": 23,
+      "endTime": 34,
+      "text": "Mastering Seasonality in Time Series directly improves model reliability, debugging speed, and real-world generalization across time series & forecasting workflows.",
+      "highlights": [
+        "Seasonality",
+        "Time",
+        "Series"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "seasonality-in-time-series-c4",
+      "startTime": 34,
+      "endTime": 47,
+      "text": "Forecasts decay historical observations exponentially, giving highest weight to recent timesteps. Why to Detect Seasonality in Time Series Data: There are certain specific reasons that are discussed below: • Pattern Detection .",
+      "highlights": [
+        "Seasonality",
+        "Time",
+        "Series"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\hat{y}_{t+1 \\mid t} = \\alpha y_t + (1 - \\alpha)\\hat{y}_{t \\mid t-1}, \\quad \\alpha \\in (0, 1)"
+    },
+    {
+      "id": "seasonality-in-time-series-c5",
+      "startTime": 47,
+      "endTime": 58,
+      "text": "Use Seasonality in Time Series when when your time series & forecasting pipeline needs a structured, reproducible approach to Seasonality in Time.",
+      "highlights": [
+        "Seasonality",
+        "Time",
+        "Series"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Seasonality in Time Series — Trend, Seasonality & Smoothing Lab",
+    "objective": "Adjust seasonal amplitude and smoothing window to separate long-term drift and repeating cycles from short-term random noise.",
+    "interactionHint": "Slide seasonality strength and smoothing factor.",
+    "keyInsight": "Forecasting works by decomposing a timeline into steady trend, repeating seasonal rhythm, and stationary residuals."
+  },
+  "flashcards": [
+    {
+      "id": "seasonality-in-time-series-fc-1",
+      "lessonId": "seasonality-in-time-series",
+      "frontQuestion": "What is the core purpose of Seasonality in Time Series in Time Series & Forecasting?",
+      "promptHint": "Picture separating tide from ripples as you reason through Seasonality in Time Series.",
+      "backTakeaway": "Time series analysis is a fundamental area of statistics and data science focused on understanding and forecasting patterns in sequential data.",
+      "analogyCue": "Treat Seasonality in Time Series as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\hat{y}_{t+1 \\mid t} = \\alpha y_t + (1 - \\alpha)\\hat{y}_{t \\mid t-1}, \\quad \\alpha \\in (0, 1)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "seasonality-in-time-series-fc-2",
+      "lessonId": "seasonality-in-time-series",
+      "frontQuestion": "Key formula associated with Seasonality in Time Series (Simple Exponential Smoothing)",
+      "promptHint": "Picture separating tide from ripples as you reason through Seasonality in Time Series.",
+      "backTakeaway": "Forecasts decay historical observations exponentially, giving highest weight to recent timesteps.",
+      "analogyCue": "Treat Seasonality in Time Series as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\hat{y}_{t+1 \\mid t} = \\alpha y_t + (1 - \\alpha)\\hat{y}_{t \\mid t-1}, \\quad \\alpha \\in (0, 1)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "seasonality-in-time-series-fc-3",
+      "lessonId": "seasonality-in-time-series",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Seasonality in Time Series?",
+      "promptHint": "Picture separating tide from ripples as you reason through Seasonality in Time Series.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Seasonality in Time Series as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\hat{y}_{t+1 \\mid t} = \\alpha y_t + (1 - \\alpha)\\hat{y}_{t \\mid t-1}, \\quad \\alpha \\in (0, 1)",
+      "diagramType": "valley-slope"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "seasonality-in-time-series-q-1",
+      "lessonId": "seasonality-in-time-series",
+      "scenario": "In a real time series & forecasting setting involving Seasonality in Time Series, consider how the geometry behaves.",
+      "question": "Within Time Series & Forecasting, what is the primary objective of Seasonality in Time Series?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Seasonality in Time Series systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Seasonality in Time Series strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 23,
+      "replayLabel": "Seasonality in Time Series Intuition (0:11 – 0:23)"
+    },
+    {
+      "id": "seasonality-in-time-series-q-2",
+      "lessonId": "seasonality-in-time-series",
+      "scenario": "In a real time series & forecasting setting involving Seasonality in Time Series, consider how the geometry behaves.",
+      "question": "When integrating Seasonality in Time Series into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 23,
+      "replayEnd": 34,
+      "replayLabel": "Seasonality in Time Series Intuition (0:23 – 0:34)"
+    },
+    {
+      "id": "seasonality-in-time-series-q-3",
+      "lessonId": "seasonality-in-time-series",
+      "scenario": "In a real time series & forecasting setting involving Seasonality in Time Series, consider how the geometry behaves.",
+      "question": "In the core equation for Simple Exponential Smoothing, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\hat{y}_{t+1 \\mid t} = \\alpha y_t + (1 - \\alpha)\\hat{y}_{t \\mid t-1}, \\quad \\alpha \\in (0, 1)",
+      "replayStart": 34,
+      "replayEnd": 47,
+      "replayLabel": "Seasonality in Time Series Intuition (0:34 – 0:47)"
+    }
+  ],
+  "order": 155
+}

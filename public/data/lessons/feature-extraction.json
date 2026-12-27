@@ -1,0 +1,175 @@
+{
+  "id": "feature-extraction",
+  "moduleNumber": 4,
+  "moduleId": "data-preparation",
+  "moduleTitle": "Data Preparation",
+  "title": "Feature Extraction",
+  "subtitle": "Deep offline guide to Feature Extraction inside Module 4: Data Preparation.",
+  "domain": "Data Preparation",
+  "analogyTitle": "Stretching Space",
+  "analogySummary": "Treat Feature Extraction as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact.",
+  "durationSeconds": 55,
+  "sandboxKind": "linear-geometry",
+  "videoUrl": "videos/feature-extraction.mp4",
+  "audioUrl": "audio/feature-extraction.wav",
+  "coreEquation": {
+    "label": "Z-Score & Min-Max Feature Scaling",
+    "latex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+    "caption": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]."
+  },
+  "captions": [
+    {
+      "id": "feature-extraction-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "This article focuses on basic feature extraction techniques in NLP to analyse the similarities between pieces of text.",
+      "highlights": [
+        "Feature",
+        "Extraction"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "feature-extraction-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat Feature Extraction as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Feature",
+        "Extraction"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
+    },
+    {
+      "id": "feature-extraction-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering Feature Extraction directly improves model reliability, debugging speed, and real-world generalization across data preparation workflows.",
+      "highlights": [
+        "Feature",
+        "Extraction"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "feature-extraction-c4",
+      "startTime": 33,
+      "endTime": 44,
+      "text": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Understand how Feature Extraction operates mathematically and algorithmically within Data Preparation.",
+      "highlights": [
+        "Feature",
+        "Extraction",
+        "variance"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
+    },
+    {
+      "id": "feature-extraction-c5",
+      "startTime": 44,
+      "endTime": 55,
+      "text": "Use Feature Extraction when when your data preparation pipeline needs a structured, reproducible approach to Feature Extraction.",
+      "highlights": [
+        "Feature",
+        "Extraction"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Feature Extraction — Vector Alignment & Projection Sandbox",
+    "objective": "Rotate the input vector angle and scale principal stretch to see dot-product alignment and low-dimensional projection respond live.",
+    "interactionHint": "Slide vector angle θ and axis scale.",
+    "keyInsight": "Dot products measure directional agreement; projections preserve maximum variance along principal axes."
+  },
+  "flashcards": [
+    {
+      "id": "feature-extraction-fc-1",
+      "lessonId": "feature-extraction",
+      "frontQuestion": "What is the core purpose of Feature Extraction in Data Preparation?",
+      "promptHint": "Picture stretching space as you reason through Feature Extraction.",
+      "backTakeaway": "This article focuses on basic feature extraction techniques in NLP to analyse the similarities between pieces of text.",
+      "analogyCue": "Treat Feature Extraction as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "feature-extraction-fc-2",
+      "lessonId": "feature-extraction",
+      "frontQuestion": "Key formula associated with Feature Extraction (Z-Score & Min-Max Feature Scaling)",
+      "promptHint": "Picture stretching space as you reason through Feature Extraction.",
+      "backTakeaway": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Always fit on train split only.",
+      "analogyCue": "Treat Feature Extraction as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "feature-extraction-fc-3",
+      "lessonId": "feature-extraction",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Feature Extraction?",
+      "promptHint": "Picture stretching space as you reason through Feature Extraction.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Feature Extraction as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "valley-slope"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "feature-extraction-q-1",
+      "lessonId": "feature-extraction",
+      "scenario": "In a real data preparation setting involving Feature Extraction, consider how the geometry behaves.",
+      "question": "Within Data Preparation, what is the primary objective of Feature Extraction?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Feature Extraction systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Feature Extraction strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Feature Extraction Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "feature-extraction-q-2",
+      "lessonId": "feature-extraction",
+      "scenario": "In a real data preparation setting involving Feature Extraction, consider how the geometry behaves.",
+      "question": "When integrating Feature Extraction into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Feature Extraction Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "feature-extraction-q-3",
+      "lessonId": "feature-extraction",
+      "scenario": "In a real data preparation setting involving Feature Extraction, consider how the geometry behaves.",
+      "question": "In the core equation for Z-Score & Min-Max Feature Scaling, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "replayStart": 33,
+      "replayEnd": 44,
+      "replayLabel": "Feature Extraction Intuition (0:33 – 0:44)"
+    }
+  ],
+  "order": 41
+}

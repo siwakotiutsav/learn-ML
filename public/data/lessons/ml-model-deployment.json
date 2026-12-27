@@ -1,0 +1,175 @@
+{
+  "id": "ml-model-deployment",
+  "moduleNumber": 12,
+  "moduleId": "deployment-mlops",
+  "moduleTitle": "Deployment & MLOps",
+  "title": "ML Model Deployment",
+  "subtitle": "Deep offline guide to ML Model Deployment inside Module 12: Deployment & MLOps.",
+  "domain": "Deployment & MLOps",
+  "analogyTitle": "The Living Pipeline",
+  "analogySummary": "Treat ML Model Deployment as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact.",
+  "durationSeconds": 57,
+  "sandboxKind": "ml-systems",
+  "videoUrl": "videos/ml-model-deployment.mp4",
+  "audioUrl": "audio/ml-model-deployment.wav",
+  "coreEquation": {
+    "label": "Population Stability Index (Data Drift)",
+    "latex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+    "caption": "Quantifies feature distribution drift between training and live production traffic (PSI > 0.25 signals significant shift)."
+  },
+  "captions": [
+    {
+      "id": "ml-model-deployment-c1",
+      "startTime": 0,
+      "endTime": 13,
+      "text": "Streamlit is an open-source Python library designed to make it easy for developers and data scientists to turn Python scripts into fully functional web applications without requiring any front-end development skills.",
+      "highlights": [
+        "Streamlit",
+        "open-source"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "ml-model-deployment-c2",
+      "startTime": 13,
+      "endTime": 24,
+      "text": "Treat ML Model Deployment as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Model",
+        "Deployment"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)"
+    },
+    {
+      "id": "ml-model-deployment-c3",
+      "startTime": 24,
+      "endTime": 35,
+      "text": "Mastering ML Model Deployment directly improves model reliability, debugging speed, and real-world generalization across deployment & mlops workflows.",
+      "highlights": [
+        "Model",
+        "Deployment"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "ml-model-deployment-c4",
+      "startTime": 35,
+      "endTime": 46,
+      "text": "Quantifies feature distribution drift between training and live production traffic (PSI > 0.25 signals significant shift).",
+      "highlights": [
+        "drift",
+        "feature",
+        "distribution"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)"
+    },
+    {
+      "id": "ml-model-deployment-c5",
+      "startTime": 46,
+      "endTime": 57,
+      "text": "Use ML Model Deployment when when your deployment & mlops pipeline needs a structured, reproducible approach to ML Model Deployment.",
+      "highlights": [
+        "Model",
+        "Deployment"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "ML Model Deployment — Data Drift & System Stability Lab",
+    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "interactionHint": "Slide distribution shift and refresh rate.",
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+  },
+  "flashcards": [
+    {
+      "id": "ml-model-deployment-fc-1",
+      "lessonId": "ml-model-deployment",
+      "frontQuestion": "What is the core purpose of ML Model Deployment in Deployment & MLOps?",
+      "promptHint": "Picture the living pipeline as you reason through ML Model Deployment.",
+      "backTakeaway": "Streamlit is an open-source Python library designed to make it easy for developers and data scientists to turn Python scripts into fully functional web applications without requiring any front-end development skills.",
+      "analogyCue": "Treat ML Model Deployment as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "ml-model-deployment-fc-2",
+      "lessonId": "ml-model-deployment",
+      "frontQuestion": "Key formula associated with ML Model Deployment (Population Stability Index (Data Drift))",
+      "promptHint": "Picture the living pipeline as you reason through ML Model Deployment.",
+      "backTakeaway": "Quantifies feature distribution drift between training and live production traffic (PSI > 0.25 signals significant shift).",
+      "analogyCue": "Treat ML Model Deployment as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "ml-model-deployment-fc-3",
+      "lessonId": "ml-model-deployment",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying ML Model Deployment?",
+      "promptHint": "Picture the living pipeline as you reason through ML Model Deployment.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat ML Model Deployment as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "ml-model-deployment-q-1",
+      "lessonId": "ml-model-deployment",
+      "scenario": "In a real deployment & mlops setting involving ML Model Deployment, consider how the geometry behaves.",
+      "question": "Within Deployment & MLOps, what is the primary objective of ML Model Deployment?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply ML Model Deployment systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "ML Model Deployment strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 13,
+      "replayEnd": 24,
+      "replayLabel": "ML Model Deployment Intuition (0:13 – 0:24)"
+    },
+    {
+      "id": "ml-model-deployment-q-2",
+      "lessonId": "ml-model-deployment",
+      "scenario": "In a real deployment & mlops setting involving ML Model Deployment, consider how the geometry behaves.",
+      "question": "When integrating ML Model Deployment into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 24,
+      "replayEnd": 35,
+      "replayLabel": "ML Model Deployment Intuition (0:24 – 0:35)"
+    },
+    {
+      "id": "ml-model-deployment-q-3",
+      "lessonId": "ml-model-deployment",
+      "scenario": "In a real deployment & mlops setting involving ML Model Deployment, consider how the geometry behaves.",
+      "question": "In the core equation for Population Stability Index (Data Drift), why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+      "replayStart": 35,
+      "replayEnd": 46,
+      "replayLabel": "ML Model Deployment Intuition (0:35 – 0:46)"
+    }
+  ],
+  "order": 165
+}

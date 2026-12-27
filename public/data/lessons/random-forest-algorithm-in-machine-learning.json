@@ -1,0 +1,165 @@
+{
+  "id": "random-forest-algorithm-in-machine-learning",
+  "moduleNumber": 6,
+  "moduleId": "supervised-learning",
+  "moduleTitle": "Supervised Learning",
+  "title": "Random Forest Algorithm in Machine Learning",
+  "subtitle": "Bagging ensemble of decorrelated Decision Trees reducing variance via bootstrap sampling and feature subsampling.",
+  "domain": "Supervised Learning",
+  "analogyTitle": "Carving the Margin",
+  "analogySummary": "A diverse committee of specialists who each saw slightly different cases and clues makes far fewer erratic mistakes than any single overconfident expert.",
+  "durationSeconds": 58,
+  "sandboxKind": "decision-boundary",
+  "videoUrl": "videos/random-forest-algorithm-in-machine-learning.mp4",
+  "audioUrl": "audio/random-forest-algorithm-in-machine-learning.wav",
+  "coreEquation": {
+    "label": "Ensemble Variance Reduction",
+    "latex": "\\operatorname{Var}\\!\\left(\\frac{1}{B}\\sum_{b=1}^{B} T_b(\\mathbf{x})\\right) = \\rho\\sigma^2 + \\frac{1 - \\rho}{B}\\sigma^2",
+    "caption": "Shows why lowering inter-tree correlation rho (via max_features) is critical even as B -> infinity."
+  },
+  "captions": [
+    {
+      "id": "random-forest-algorithm-in-machine-learning-c1",
+      "startTime": 0,
+      "endTime": 13,
+      "text": "Random Forest Algorithm in Machine Learning: Random Forest trains hundreds of deep Decision Trees on bootstrap samples while restricting each split to a random subset of features, then averages their predictions.",
+      "highlights": [
+        "Random",
+        "Forest",
+        "Algorithm"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "random-forest-algorithm-in-machine-learning-c2",
+      "startTime": 13,
+      "endTime": 24,
+      "text": "A diverse committee of specialists who each saw slightly different cases and clues makes far fewer erratic mistakes than any single overconfident expert.",
+      "highlights": [
+        "diverse",
+        "committee"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\operatorname{Var}\\!\\left(\\frac{1}{B}\\sum_{b=1}^{B} T_b(\\mathbf{x})\\right) = \\rho\\sigma^2 + \\frac{1 - \\rho}{B}\\sigma^2"
+    },
+    {
+      "id": "random-forest-algorithm-in-machine-learning-c3",
+      "startTime": 24,
+      "endTime": 35,
+      "text": "One of the most reliable off-the-shelf tabular models requiring minimal preprocessing, providing built-in out-of-bag (OOB) validation and feature importances.",
+      "highlights": [
+        "feature"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "random-forest-algorithm-in-machine-learning-c4",
+      "startTime": 35,
+      "endTime": 46,
+      "text": "Shows why lowering inter-tree correlation rho (via max_features) is critical even as B -> infinity. Bootstrap sampling (bagging) + random feature subsampling (max_features) decorrelates trees.",
+      "highlights": [
+        "Random",
+        "feature"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "P(\\text{sample } i \\notin \\text{bootstrap}_b) = \\left(1 - \\frac{1}{n}\\right)^n \\xrightarrow{n \\to \\infty} e^{-1} \\approx 0.368"
+    },
+    {
+      "id": "random-forest-algorithm-in-machine-learning-c5",
+      "startTime": 46,
+      "endTime": 58,
+      "text": "Use Random Forest Algorithm in Machine Learning when strong out-of-the-box tabular baseline Watch out for one classic pitfall: Expecting Random Forest Regressor to extrapolate trends beyond training target range.",
+      "highlights": [
+        "Random",
+        "Forest",
+        "Algorithm"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Random Forest Algorithm in Machine Learning — Decision Boundary & Curvature Sandbox",
+    "objective": "Tune boundary flexibility and margin width to see how classifiers separate overlapping regions without chasing stray points.",
+    "interactionHint": "Slide boundary curvature and margin strictness.",
+    "keyInsight": "Wider margins generalize cleanly on unseen points, while overly twisted boundaries memorize isolated noise."
+  },
+  "flashcards": [
+    {
+      "id": "random-forest-algorithm-in-machine-learning-fc-1",
+      "lessonId": "random-forest-algorithm-in-machine-learning",
+      "frontQuestion": "What are the two sources of randomness in Random Forest?",
+      "promptHint": "Picture carving the margin as you reason through Random Forest Algorithm in Machine Learning.",
+      "backTakeaway": "1) Bootstrap sampling of rows (bagging), and 2) Random subsampling of features (max_features) at each node split.",
+      "analogyCue": "A diverse committee of specialists who each saw slightly different cases and clues makes far fewer erratic mistakes.",
+      "equationLatex": "\\operatorname{Var}\\!\\left(\\frac{1}{B}\\sum_{b=1}^{B} T_b(\\mathbf{x})\\right) = \\rho\\sigma^2 + \\frac{1 - \\rho}{B}\\sigma^2",
+      "diagramType": "u-curve-complexity"
+    },
+    {
+      "id": "random-forest-algorithm-in-machine-learning-fc-2",
+      "lessonId": "random-forest-algorithm-in-machine-learning",
+      "frontQuestion": "What fraction of samples are Out-Of-Bag (OOB) for each bootstrap tree?",
+      "promptHint": "Picture carving the margin as you reason through Random Forest Algorithm in Machine Learning.",
+      "backTakeaway": "Approximately 1/e ≈ 36.8%.",
+      "analogyCue": "A diverse committee of specialists who each saw slightly different cases and clues makes far fewer erratic mistakes.",
+      "equationLatex": "(1 - 1/n)^n \\to e^{-1} \\approx 0.368",
+      "diagramType": "u-curve-complexity"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "random-forest-algorithm-in-machine-learning-q-1",
+      "lessonId": "random-forest-algorithm-in-machine-learning",
+      "scenario": "In a real supervised learning setting involving Random Forest Algorithm in Machine Learning, consider how the geometry behaves.",
+      "question": "How does Random Forest primarily improve over a single deep Decision Tree?",
+      "options": [
+        "By reducing bias to zero",
+        "By reducing variance through averaging decorrelated bootstrap trees",
+        "By converting splits into linear regressions",
+        "By eliminating the need for training labels"
+      ],
+      "correctIndex": 1,
+      "explanation": "Single deep trees have low bias and high variance; Random Forest averages many decorrelated trees to slash variance.",
+      "equationLatex": null,
+      "replayStart": 13,
+      "replayEnd": 24,
+      "replayLabel": "Random Forest Algorithm in Machine Learning Intuition (0:13 – 0:24)"
+    },
+    {
+      "id": "random-forest-algorithm-in-machine-learning-q-2",
+      "lessonId": "random-forest-algorithm-in-machine-learning",
+      "scenario": "In a real supervised learning setting involving Random Forest Algorithm in Machine Learning, consider how the geometry behaves.",
+      "question": "Why does Random Forest restrict each split to a random subset of features (max_features)?",
+      "options": [
+        "To prevent one dominant feature from making every tree look nearly identical (reduces inter-tree correlation rho)",
+        "Because decision trees can only read 3 features",
+        "To make the algorithm linearly separable",
+        "To enable extrapolation"
+      ],
+      "correctIndex": 0,
+      "explanation": "Without feature subsampling, strong predictors dominate top splits across all bootstrap trees, keeping rho high.",
+      "equationLatex": null,
+      "replayStart": 24,
+      "replayEnd": 35,
+      "replayLabel": "Random Forest Algorithm in Machine Learning Intuition (0:24 – 0:35)"
+    },
+    {
+      "id": "random-forest-algorithm-in-machine-learning-q-3",
+      "lessonId": "random-forest-algorithm-in-machine-learning",
+      "scenario": "In a real supervised learning setting involving Random Forest Algorithm in Machine Learning, consider how the geometry behaves.",
+      "question": "As the number of trees B approaches infinity in a Random Forest, what does the ensemble variance converge to?",
+      "options": [
+        "0",
+        "rho * sigma^2",
+        "sigma^2",
+        "B * sigma^2"
+      ],
+      "correctIndex": 1,
+      "explanation": "In rho*sigma^2 + ((1-rho)/B)*sigma^2, the second term vanishes as B -> infinity, leaving the correlation floor rho*sigma^2.",
+      "equationLatex": "\\lim_{B\\to\\infty}\\left(\\rho\\sigma^2 + \\frac{1-\\rho}{B}\\sigma^2\\right) = \\rho\\sigma^2",
+      "replayStart": 35,
+      "replayEnd": 46,
+      "replayLabel": "Random Forest Algorithm in Machine Learning Intuition (0:35 – 0:46)"
+    }
+  ],
+  "order": 91
+}

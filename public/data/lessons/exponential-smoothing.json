@@ -1,0 +1,175 @@
+{
+  "id": "exponential-smoothing",
+  "moduleNumber": 11,
+  "moduleId": "time-series-forecasting",
+  "moduleTitle": "Time Series & Forecasting",
+  "title": "Exponential Smoothing",
+  "subtitle": "Deep offline guide to Exponential Smoothing inside Module 11: Time Series & Forecasting.",
+  "domain": "Time Series & Forecasting",
+  "analogyTitle": "Separating Tide from Ripples",
+  "analogySummary": "Treat Exponential Smoothing as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream.",
+  "durationSeconds": 55,
+  "sandboxKind": "time-series",
+  "videoUrl": "videos/exponential-smoothing.mp4",
+  "audioUrl": "audio/exponential-smoothing.wav",
+  "coreEquation": {
+    "label": "Simple Exponential Smoothing",
+    "latex": "\\hat{y}_{t+1 \\mid t} = \\alpha y_t + (1 - \\alpha)\\hat{y}_{t \\mid t-1}, \\quad \\alpha \\in (0, 1)",
+    "caption": "Forecasts decay historical observations exponentially, giving highest weight to recent timesteps."
+  },
+  "captions": [
+    {
+      "id": "exponential-smoothing-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Exponential Smoothing is a statistical technique used to forecast future observations by assigning exponentially decreasing weights to past data points.",
+      "highlights": [
+        "Exponential",
+        "Smoothing",
+        "weight"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "exponential-smoothing-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat Exponential Smoothing as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Exponential",
+        "Smoothing"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\hat{y}_{t+1 \\mid t} = \\alpha y_t + (1 - \\alpha)\\hat{y}_{t \\mid t-1}, \\quad \\alpha \\in (0, 1)"
+    },
+    {
+      "id": "exponential-smoothing-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering Exponential Smoothing directly improves model reliability, debugging speed, and real-world generalization across time series & forecasting workflows.",
+      "highlights": [
+        "Exponential",
+        "Smoothing"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "exponential-smoothing-c4",
+      "startTime": 33,
+      "endTime": 44,
+      "text": "Forecasts decay historical observations exponentially, giving highest weight to recent timesteps. 1.",
+      "highlights": [
+        "Exponential",
+        "weight"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\hat{y}_{t+1 \\mid t} = \\alpha y_t + (1 - \\alpha)\\hat{y}_{t \\mid t-1}, \\quad \\alpha \\in (0, 1)"
+    },
+    {
+      "id": "exponential-smoothing-c5",
+      "startTime": 44,
+      "endTime": 55,
+      "text": "Use Exponential Smoothing when when your time series & forecasting pipeline needs a structured, reproducible approach to Exponential Smoothing.",
+      "highlights": [
+        "Exponential",
+        "Smoothing"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Exponential Smoothing — Trend, Seasonality & Smoothing Lab",
+    "objective": "Adjust seasonal amplitude and smoothing window to separate long-term drift and repeating cycles from short-term random noise.",
+    "interactionHint": "Slide seasonality strength and smoothing factor.",
+    "keyInsight": "Forecasting works by decomposing a timeline into steady trend, repeating seasonal rhythm, and stationary residuals."
+  },
+  "flashcards": [
+    {
+      "id": "exponential-smoothing-fc-1",
+      "lessonId": "exponential-smoothing",
+      "frontQuestion": "What is the core purpose of Exponential Smoothing in Time Series & Forecasting?",
+      "promptHint": "Picture separating tide from ripples as you reason through Exponential Smoothing.",
+      "backTakeaway": "Exponential Smoothing is a statistical technique used to forecast future observations by assigning exponentially decreasing weights to past data points.",
+      "analogyCue": "Treat Exponential Smoothing as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\hat{y}_{t+1 \\mid t} = \\alpha y_t + (1 - \\alpha)\\hat{y}_{t \\mid t-1}, \\quad \\alpha \\in (0, 1)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "exponential-smoothing-fc-2",
+      "lessonId": "exponential-smoothing",
+      "frontQuestion": "Key formula associated with Exponential Smoothing (Simple Exponential Smoothing)",
+      "promptHint": "Picture separating tide from ripples as you reason through Exponential Smoothing.",
+      "backTakeaway": "Forecasts decay historical observations exponentially, giving highest weight to recent timesteps.",
+      "analogyCue": "Treat Exponential Smoothing as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\hat{y}_{t+1 \\mid t} = \\alpha y_t + (1 - \\alpha)\\hat{y}_{t \\mid t-1}, \\quad \\alpha \\in (0, 1)",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "exponential-smoothing-fc-3",
+      "lessonId": "exponential-smoothing",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Exponential Smoothing?",
+      "promptHint": "Picture separating tide from ripples as you reason through Exponential Smoothing.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Exponential Smoothing as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\hat{y}_{t+1 \\mid t} = \\alpha y_t + (1 - \\alpha)\\hat{y}_{t \\mid t-1}, \\quad \\alpha \\in (0, 1)",
+      "diagramType": "valley-slope"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "exponential-smoothing-q-1",
+      "lessonId": "exponential-smoothing",
+      "scenario": "In a real time series & forecasting setting involving Exponential Smoothing, consider how the geometry behaves.",
+      "question": "Within Time Series & Forecasting, what is the primary objective of Exponential Smoothing?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Exponential Smoothing systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Exponential Smoothing strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Exponential Smoothing Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "exponential-smoothing-q-2",
+      "lessonId": "exponential-smoothing",
+      "scenario": "In a real time series & forecasting setting involving Exponential Smoothing, consider how the geometry behaves.",
+      "question": "When integrating Exponential Smoothing into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Exponential Smoothing Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "exponential-smoothing-q-3",
+      "lessonId": "exponential-smoothing",
+      "scenario": "In a real time series & forecasting setting involving Exponential Smoothing, consider how the geometry behaves.",
+      "question": "In the core equation for Simple Exponential Smoothing, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\hat{y}_{t+1 \\mid t} = \\alpha y_t + (1 - \\alpha)\\hat{y}_{t \\mid t-1}, \\quad \\alpha \\in (0, 1)",
+      "replayStart": 33,
+      "replayEnd": 44,
+      "replayLabel": "Exponential Smoothing Intuition (0:33 – 0:44)"
+    }
+  ],
+  "order": 153
+}

@@ -1,0 +1,174 @@
+{
+  "id": "unsupervised-learning",
+  "moduleNumber": 6,
+  "moduleId": "supervised-learning",
+  "moduleTitle": "Supervised Learning",
+  "title": "Unsupervised Learning",
+  "subtitle": "Deep offline guide to Unsupervised Learning inside Module 6: Supervised Learning.",
+  "domain": "Supervised Learning",
+  "analogyTitle": "Carving the Margin",
+  "analogySummary": "Treat Unsupervised Learning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream.",
+  "durationSeconds": 58,
+  "sandboxKind": "decision-boundary",
+  "videoUrl": "videos/unsupervised-learning.mp4",
+  "audioUrl": "audio/unsupervised-learning.wav",
+  "coreEquation": {
+    "label": "Regularized Supervised Risk",
+    "latex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+    "caption": "Balances empirical data fit against structural complexity penalty Omega(theta)."
+  },
+  "captions": [
+    {
+      "id": "unsupervised-learning-c1",
+      "startTime": 0,
+      "endTime": 14,
+      "text": "Unsupervised Learning is a type of machine learning where the model works without labelled data. It learns patterns on its own by grouping similar data points or finding hidden structures without any human intervention.",
+      "highlights": [
+        "Unsupervised",
+        "Learning"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "unsupervised-learning-c2",
+      "startTime": 14,
+      "endTime": 25,
+      "text": "Treat Unsupervised Learning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Unsupervised",
+        "Learning"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)"
+    },
+    {
+      "id": "unsupervised-learning-c3",
+      "startTime": 25,
+      "endTime": 36,
+      "text": "Mastering Unsupervised Learning directly improves model reliability, debugging speed, and real-world generalization across supervised learning workflows.",
+      "highlights": [
+        "Unsupervised",
+        "Learning"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "unsupervised-learning-c4",
+      "startTime": 36,
+      "endTime": 47,
+      "text": "Balances empirical data fit against structural complexity penalty Omega(theta). Working of Unsupervised Learning: The working of unsupervised machine learning can be explained in these steps:",
+      "highlights": [
+        "Unsupervised",
+        "Learning"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)"
+    },
+    {
+      "id": "unsupervised-learning-c5",
+      "startTime": 47,
+      "endTime": 58,
+      "text": "Use Unsupervised Learning when when your supervised learning pipeline needs a structured, reproducible approach to Unsupervised Learning.",
+      "highlights": [
+        "Unsupervised",
+        "Learning"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Unsupervised Learning — Decision Boundary & Curvature Sandbox",
+    "objective": "Tune boundary flexibility and margin width to see how classifiers separate overlapping regions without chasing stray points.",
+    "interactionHint": "Slide boundary curvature and margin strictness.",
+    "keyInsight": "Wider margins generalize cleanly on unseen points, while overly twisted boundaries memorize isolated noise."
+  },
+  "flashcards": [
+    {
+      "id": "unsupervised-learning-fc-1",
+      "lessonId": "unsupervised-learning",
+      "frontQuestion": "What is the core purpose of Unsupervised Learning in Supervised Learning?",
+      "promptHint": "Picture carving the margin as you reason through Unsupervised Learning.",
+      "backTakeaway": "Unsupervised Learning is a type of machine learning where the model works without labelled data. It learns patterns on its own by grouping similar data points or finding hidden structures without any human intervention.",
+      "analogyCue": "Treat Unsupervised Learning as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "u-curve-complexity"
+    },
+    {
+      "id": "unsupervised-learning-fc-2",
+      "lessonId": "unsupervised-learning",
+      "frontQuestion": "Key formula associated with Unsupervised Learning (Regularized Supervised Risk)",
+      "promptHint": "Picture carving the margin as you reason through Unsupervised Learning.",
+      "backTakeaway": "Balances empirical data fit against structural complexity penalty Omega(theta).",
+      "analogyCue": "Treat Unsupervised Learning as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "u-curve-complexity"
+    },
+    {
+      "id": "unsupervised-learning-fc-3",
+      "lessonId": "unsupervised-learning",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Unsupervised Learning?",
+      "promptHint": "Picture carving the margin as you reason through Unsupervised Learning.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Unsupervised Learning as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "diagramType": "u-curve-complexity"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "unsupervised-learning-q-1",
+      "lessonId": "unsupervised-learning",
+      "scenario": "In a real supervised learning setting involving Unsupervised Learning, consider how the geometry behaves.",
+      "question": "Within Supervised Learning, what is the primary objective of Unsupervised Learning?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Unsupervised Learning systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Unsupervised Learning strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 14,
+      "replayEnd": 25,
+      "replayLabel": "Unsupervised Learning Intuition (0:14 – 0:25)"
+    },
+    {
+      "id": "unsupervised-learning-q-2",
+      "lessonId": "unsupervised-learning",
+      "scenario": "In a real supervised learning setting involving Unsupervised Learning, consider how the geometry behaves.",
+      "question": "When integrating Unsupervised Learning into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 25,
+      "replayEnd": 36,
+      "replayLabel": "Unsupervised Learning Intuition (0:25 – 0:36)"
+    },
+    {
+      "id": "unsupervised-learning-q-3",
+      "lessonId": "unsupervised-learning",
+      "scenario": "In a real supervised learning setting involving Unsupervised Learning, consider how the geometry behaves.",
+      "question": "In the core equation for Regularized Supervised Risk, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
+      "replayStart": 36,
+      "replayEnd": 47,
+      "replayLabel": "Unsupervised Learning Intuition (0:36 – 0:47)"
+    }
+  ],
+  "order": 96
+}

@@ -32,10 +32,21 @@ Built in a minimalist monochrome aesthetic inspired by [siwakotiutsav.com.np](ht
 3. **Active Recall:** Visual flip flashcards featuring clean conceptual diagrams and KaTeX equations.
 4. **Reinforce:** Scenario-based quizzes driven by a local **SM-2 spaced-repetition engine** (`localStorage`). Missing a scenario provides a **Replay exact explanation** button that jumps directly to the matching narration timestamp and reschedules the concept sooner.
 
-### Starter Lessons
-1. **Gradient Descent** — Foggy valley physical analogy, interactive loss landscape, draggable marble, tangent slope indicator, and learning rate ($\eta$) sandbox.
-2. **Bias-Variance Tradeoff** — Archery target dispersion analogy, real-time least-squares polynomial degree (`1`–`9`) curve fitting, and measurement noise ($\sigma$) control.
-3. **Attention Mechanism** — Dynamic spotlight analogy, interactive Query–Key alignment beams, context switching, Softmax temperature ($\tau$) slider, and live attention weight matrix.
+### Complete 13-Module Curriculum (170 Lessons)
+Every lesson across all 13 machine learning modules is migrated into the 4-stage intuition format with 12 domain-matched interactive geometric sandboxes:
+1. **ML Fundamentals** (4 lessons)
+2. **Python & Scientific Foundations** (18 conceptual intuition lessons)
+3. **Mathematics for ML** (14 lessons — including flagship *Gradient Descent*)
+4. **Data Preparation** (20 lessons)
+5. **Exploratory Data Analysis** (6 lessons)
+6. **Supervised Learning** (35 lessons)
+7. **Model Evaluation & Optimization** (18 lessons — including flagship *Bias-Variance Tradeoff*)
+8. **Unsupervised Learning** (21 lessons)
+9. **Reinforcement Learning** (11 lessons)
+10. **Semi-Supervised & Self-Supervised Learning** (4 lessons — including flagship *Attention Mechanism*)
+11. **Time Series & Forecasting** (5 lessons)
+12. **Deployment & MLOps** (11 lessons)
+13. **Projects & Practice** (3 conceptual lessons)
 
 ---
 

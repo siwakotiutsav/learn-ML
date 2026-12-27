@@ -1,0 +1,176 @@
+{
+  "id": "multiple-linear-regression",
+  "moduleNumber": 6,
+  "moduleId": "supervised-learning",
+  "moduleTitle": "Supervised Learning",
+  "title": "Multiple Linear Regression",
+  "subtitle": "Modeling continuous outcomes as a linear combination of input features via Ordinary Least Squares.",
+  "domain": "Supervised Learning",
+  "analogyTitle": "Carving the Margin",
+  "analogySummary": "Imagine springs connecting every data point vertically to a rigid plank; the least-squares line is the exact resting equilibrium of those springs.",
+  "durationSeconds": 56,
+  "sandboxKind": "decision-boundary",
+  "videoUrl": "videos/multiple-linear-regression.mp4",
+  "audioUrl": "audio/multiple-linear-regression.wav",
+  "coreEquation": {
+    "label": "Linear Hypothesis",
+    "latex": "\\hat{y} = \\mathbf{w}^T \\mathbf{x} + b = \\sum_{j=1}^{d} w_j x_j + b",
+    "caption": "Computes predicted continuous target from feature vector x, weights w, and intercept b."
+  },
+  "captions": [
+    {
+      "id": "multiple-linear-regression-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Multiple Linear Regression: Linear Regression fits the hyperplane that minimizes the sum of squared vertical residuals between predicted values and observed targets.",
+      "highlights": [
+        "Multiple",
+        "Linear",
+        "Regression"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "multiple-linear-regression-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Imagine springs connecting every data point vertically to a rigid plank; the least-squares line is the exact resting equilibrium of those springs.",
+      "highlights": [
+        "Imagine",
+        "springs"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\hat{y} = \\mathbf{w}^T \\mathbf{x} + b = \\sum_{j=1}^{d} w_j x_j + b"
+    },
+    {
+      "id": "multiple-linear-regression-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Used across real-estate valuation, demand forecasting, pricing elasticity, and as an interpretable baseline before reaching for nonlinear models.",
+      "highlights": [
+        "Linear"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "multiple-linear-regression-c4",
+      "startTime": 33,
+      "endTime": 44,
+      "text": "Computes predicted continuous target from feature vector x, weights w, and intercept b. Predictions are a weighted linear sum of features plus an intercept bias.",
+      "highlights": [
+        "Linear",
+        "bias",
+        "vector"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "J(\\mathbf{w}, b) = \\frac{1}{m}\\sum_{i=1}^{m} \\left(\\hat{y}^{(i)} - y^{(i)}\\right)^2"
+    },
+    {
+      "id": "multiple-linear-regression-c5",
+      "startTime": 44,
+      "endTime": 56,
+      "text": "Use Multiple Linear Regression when continuous target with roughly linear feature relationships. Watch out for one classic pitfall: Using raw unscaled features with gradient descent causes slow zig-zagging convergence.",
+      "highlights": [
+        "Multiple",
+        "Linear",
+        "Regression"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Multiple Linear Regression — Decision Boundary & Curvature Sandbox",
+    "objective": "Tune boundary flexibility and margin width to see how classifiers separate overlapping regions without chasing stray points.",
+    "interactionHint": "Slide boundary curvature and margin strictness.",
+    "keyInsight": "Wider margins generalize cleanly on unseen points, while overly twisted boundaries memorize isolated noise."
+  },
+  "flashcards": [
+    {
+      "id": "multiple-linear-regression-fc-1",
+      "lessonId": "multiple-linear-regression",
+      "frontQuestion": "What probabilistic assumption makes OLS equivalent to MLE?",
+      "promptHint": "Picture carving the margin as you reason through Multiple Linear Regression.",
+      "backTakeaway": "Additive i.i.d. Gaussian noise with zero mean and constant variance: y = w^T x + epsilon, epsilon ~ N(0, sigma^2).",
+      "analogyCue": "Imagine springs connecting every data point vertically to a rigid plank; the least-squares line is the exact resting.",
+      "equationLatex": "y \\mid \\mathbf{x} \\sim \\mathcal{N}(\\mathbf{w}^T\\mathbf{x} + b,\\, \\sigma^2)",
+      "diagramType": "u-curve-complexity"
+    },
+    {
+      "id": "multiple-linear-regression-fc-2",
+      "lessonId": "multiple-linear-regression",
+      "frontQuestion": "Why can the Normal Equation fail in practice?",
+      "promptHint": "Picture carving the margin as you reason through Multiple Linear Regression.",
+      "backTakeaway": "When features are collinear (X^T X is singular) or d is very large (inverting a d x d matrix costs O(d^3)).",
+      "analogyCue": "Imagine springs connecting every data point vertically to a rigid plank; the least-squares line is the exact resting.",
+      "equationLatex": "\\hat{\\mathbf{w}} = (\\mathbf{X}^T\\mathbf{X})^{-1}\\mathbf{X}^T\\mathbf{y}",
+      "diagramType": "u-curve-complexity"
+    },
+    {
+      "id": "multiple-linear-regression-fc-3",
+      "lessonId": "multiple-linear-regression",
+      "frontQuestion": "How do outliers affect Linear Regression?",
+      "promptHint": "Picture carving the margin as you reason through Multiple Linear Regression.",
+      "backTakeaway": "Because MSE squares residuals, a single far outlier exerts huge leverage and pulls the regression line toward it.",
+      "analogyCue": "Imagine springs connecting every data point vertically to a rigid plank; the least-squares line is the exact resting.",
+      "equationLatex": "\\hat{y} = \\mathbf{w}^T \\mathbf{x} + b = \\sum_{j=1}^{d} w_j x_j + b",
+      "diagramType": "u-curve-complexity"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "multiple-linear-regression-q-1",
+      "lessonId": "multiple-linear-regression",
+      "scenario": "In a real supervised learning setting involving Multiple Linear Regression, consider how the geometry behaves.",
+      "question": "What quantity does Ordinary Least Squares (OLS) Linear Regression minimize?",
+      "options": [
+        "Sum of absolute residuals",
+        "Sum of squared vertical residuals between y and y_hat",
+        "Maximum perpendicular distance to the hyperplane",
+        "Cross-entropy between predicted and true labels"
+      ],
+      "correctIndex": 1,
+      "explanation": "OLS minimizes sum((y_i - y_hat_i)^2), giving a smooth convex objective with a unique minimum.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Multiple Linear Regression Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "multiple-linear-regression-q-2",
+      "lessonId": "multiple-linear-regression",
+      "scenario": "In a real supervised learning setting involving Multiple Linear Regression, consider how the geometry behaves.",
+      "question": "If we double every feature value in X without changing y, what happens to the optimal slope weights w (ignoring regularization)?",
+      "options": [
+        "They double",
+        "They are cut in half",
+        "They stay identical",
+        "The intercept doubles"
+      ],
+      "correctIndex": 1,
+      "explanation": "Since w^T (2x) = (w/2)^T (2x) preserves predictions y_hat, halving w keeps every prediction unchanged.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Multiple Linear Regression Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "multiple-linear-regression-q-3",
+      "lessonId": "multiple-linear-regression",
+      "scenario": "In a real supervised learning setting involving Multiple Linear Regression, consider how the geometry behaves.",
+      "question": "Why does the Normal Equation become unstable when two features are nearly identical (x2 ≈ x1)?",
+      "options": [
+        "The MSE loss becomes non-convex",
+        "X^T X becomes nearly singular (ill-conditioned) with tiny eigenvalues",
+        "The intercept diverges to infinity",
+        "Gradient descent cannot compute partial derivatives"
+      ],
+      "correctIndex": 1,
+      "explanation": "Collinear columns make X^T X rank-deficient or ill-conditioned, causing its inverse to amplify noise massively.",
+      "equationLatex": "\\kappa(\\mathbf{X}^T\\mathbf{X}) = \\frac{\\lambda_{\\max}}{\\lambda_{\\min}} \\gg 1",
+      "replayStart": 33,
+      "replayEnd": 44,
+      "replayLabel": "Multiple Linear Regression Intuition (0:33 – 0:44)"
+    }
+  ],
+  "order": 86
+}

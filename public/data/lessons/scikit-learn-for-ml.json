@@ -1,0 +1,169 @@
+{
+  "id": "scikit-learn-for-ml",
+  "moduleNumber": 2,
+  "moduleId": "python-for-ml",
+  "moduleTitle": "Python for ML",
+  "title": "Scikit-learn for ML",
+  "subtitle": "Deep offline guide to Scikit-learn for ML inside Module 2: Python for ML.",
+  "domain": "Python for ML",
+  "analogyTitle": "The Living Pipeline",
+  "analogySummary": "Treat Scikit-learn for ML as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact.",
+  "durationSeconds": 57,
+  "sandboxKind": "ml-systems",
+  "videoUrl": "videos/scikit-learn-for-ml.mp4",
+  "audioUrl": "audio/scikit-learn-for-ml.wav",
+  "coreEquation": {
+    "label": "Vectorized Feature Standardization",
+    "latex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+    "caption": "NumPy broadcasts scalar mean and std across entire arrays in C-speed without Python loops."
+  },
+  "captions": [
+    {
+      "id": "scikit-learn-for-ml-c1",
+      "startTime": 0,
+      "endTime": 13,
+      "text": "Scikit-learn is an open-source Python library that simplifies the process of building machine learning models. It offers a clean and consistent interface that helps both beginners and experienced users work efficiently.",
+      "highlights": [
+        "Scikit-learn"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "scikit-learn-for-ml-c2",
+      "startTime": 13,
+      "endTime": 24,
+      "text": "Treat Scikit-learn for ML as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Scikit-learn"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i"
+    },
+    {
+      "id": "scikit-learn-for-ml-c3",
+      "startTime": 24,
+      "endTime": 35,
+      "text": "Mastering Scikit-learn for ML directly improves model reliability, debugging speed, and real-world generalization across python for ml workflows.",
+      "highlights": [
+        "Scikit-learn"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "scikit-learn-for-ml-c4",
+      "startTime": 35,
+      "endTime": 46,
+      "text": "NumPy broadcasts scalar mean and std across entire arrays in C-speed without Python loops. Installing and Using: Scikit-learn requires Python 3.8+ along with NumPy and SciPy.",
+      "highlights": [
+        "Scikit-learn"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i"
+    },
+    {
+      "id": "scikit-learn-for-ml-c5",
+      "startTime": 46,
+      "endTime": 57,
+      "text": "Use Scikit-learn for ML when when your python for ml pipeline needs a structured, reproducible approach to Scikit-learn for ML.",
+      "highlights": [
+        "Scikit-learn"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Scikit-learn for ML — Data Drift & System Stability Lab",
+    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "interactionHint": "Slide distribution shift and refresh rate.",
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+  },
+  "flashcards": [
+    {
+      "id": "scikit-learn-for-ml-fc-1",
+      "lessonId": "scikit-learn-for-ml",
+      "frontQuestion": "What is the core purpose of Scikit-learn for ML in Python for ML?",
+      "promptHint": "Picture the living pipeline as you reason through Scikit-learn for ML.",
+      "backTakeaway": "Scikit-learn is an open-source Python library that simplifies the process of building machine learning models. It offers a clean and consistent interface that helps both beginners and experienced users work efficiently.",
+      "analogyCue": "Treat Scikit-learn for ML as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "scikit-learn-for-ml-fc-2",
+      "lessonId": "scikit-learn-for-ml",
+      "frontQuestion": "Key formula associated with Scikit-learn for ML (Vectorized Feature Standardization)",
+      "promptHint": "Picture the living pipeline as you reason through Scikit-learn for ML.",
+      "backTakeaway": "NumPy broadcasts scalar mean and std across entire arrays in C-speed without Python loops.",
+      "analogyCue": "Treat Scikit-learn for ML as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "scikit-learn-for-ml-fc-3",
+      "lessonId": "scikit-learn-for-ml",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Scikit-learn for ML?",
+      "promptHint": "Picture the living pipeline as you reason through Scikit-learn for ML.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Scikit-learn for ML as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "scikit-learn-for-ml-q-1",
+      "lessonId": "scikit-learn-for-ml",
+      "scenario": "In a real python for ml setting involving Scikit-learn for ML, consider how the geometry behaves.",
+      "question": "Within Python for ML, what is the primary objective of Scikit-learn for ML?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Scikit-learn for ML systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Scikit-learn for ML strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 13,
+      "replayEnd": 24,
+      "replayLabel": "Scikit-learn for ML Intuition (0:13 – 0:24)"
+    },
+    {
+      "id": "scikit-learn-for-ml-q-2",
+      "lessonId": "scikit-learn-for-ml",
+      "scenario": "In a real python for ml setting involving Scikit-learn for ML, consider how the geometry behaves.",
+      "question": "When integrating Scikit-learn for ML into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 24,
+      "replayEnd": 35,
+      "replayLabel": "Scikit-learn for ML Intuition (0:24 – 0:35)"
+    },
+    {
+      "id": "scikit-learn-for-ml-q-3",
+      "lessonId": "scikit-learn-for-ml",
+      "scenario": "In a real python for ml setting involving Scikit-learn for ML, consider how the geometry behaves.",
+      "question": "In the core equation for Vectorized Feature Standardization, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+      "replayStart": 35,
+      "replayEnd": 46,
+      "replayLabel": "Scikit-learn for ML Intuition (0:35 – 0:46)"
+    }
+  ],
+  "order": 20
+}

@@ -1,0 +1,179 @@
+{
+  "id": "end-to-end-mlops-pipeline",
+  "moduleNumber": 12,
+  "moduleId": "deployment-mlops",
+  "moduleTitle": "Deployment & MLOps",
+  "title": "End-to-End MLOps Pipeline",
+  "subtitle": "Deep offline guide to End-to-End MLOps Pipeline inside Module 12: Deployment & MLOps.",
+  "domain": "Deployment & MLOps",
+  "analogyTitle": "The Living Pipeline",
+  "analogySummary": "Treat End-to-End MLOps Pipeline as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream.",
+  "durationSeconds": 56,
+  "sandboxKind": "ml-systems",
+  "videoUrl": "videos/end-to-end-mlops-pipeline.mp4",
+  "audioUrl": "audio/end-to-end-mlops-pipeline.wav",
+  "coreEquation": {
+    "label": "Population Stability Index (Data Drift)",
+    "latex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+    "caption": "Quantifies feature distribution drift between training and live production traffic (PSI > 0.25 signals significant shift)."
+  },
+  "captions": [
+    {
+      "id": "end-to-end-mlops-pipeline-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "End-to-End MLOps Pipeline is a core concept in Deployment & MLOps that enables reliable, reproducible machine learning pipelines and rigorous generalization.",
+      "highlights": [
+        "End-to-End",
+        "MLOps",
+        "Pipeline"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "end-to-end-mlops-pipeline-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat End-to-End MLOps Pipeline as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "End-to-End",
+        "MLOps",
+        "Pipeline"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)"
+    },
+    {
+      "id": "end-to-end-mlops-pipeline-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering End-to-End MLOps Pipeline directly improves model reliability, debugging speed, and real-world generalization across deployment & mlops workflows.",
+      "highlights": [
+        "End-to-End",
+        "MLOps",
+        "Pipeline"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "end-to-end-mlops-pipeline-c4",
+      "startTime": 33,
+      "endTime": 45,
+      "text": "Quantifies feature distribution drift between training and live production traffic (PSI > 0.25 signals significant shift). Understand how End-to-End MLOps Pipeline operates mathematically and algorithmically within Deployment & MLOps.",
+      "highlights": [
+        "End-to-End",
+        "MLOps",
+        "Pipeline"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)"
+    },
+    {
+      "id": "end-to-end-mlops-pipeline-c5",
+      "startTime": 45,
+      "endTime": 56,
+      "text": "Use End-to-End MLOps Pipeline when when your deployment & mlops pipeline needs a structured, reproducible approach to End-to-End MLOps Pipeline.",
+      "highlights": [
+        "End-to-End",
+        "MLOps",
+        "Pipeline"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "End-to-End MLOps Pipeline — Data Drift & System Stability Lab",
+    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "interactionHint": "Slide distribution shift and refresh rate.",
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+  },
+  "flashcards": [
+    {
+      "id": "end-to-end-mlops-pipeline-fc-1",
+      "lessonId": "end-to-end-mlops-pipeline",
+      "frontQuestion": "What is the core purpose of End-to-End MLOps Pipeline in Deployment & MLOps?",
+      "promptHint": "Picture the living pipeline as you reason through End-to-End MLOps Pipeline.",
+      "backTakeaway": "End-to-End MLOps Pipeline is a core concept in Deployment & MLOps that enables reliable, reproducible machine learning pipelines and rigorous generalization.",
+      "analogyCue": "Treat End-to-End MLOps Pipeline as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "end-to-end-mlops-pipeline-fc-2",
+      "lessonId": "end-to-end-mlops-pipeline",
+      "frontQuestion": "Key formula associated with End-to-End MLOps Pipeline (Population Stability Index (Data Drift))",
+      "promptHint": "Picture the living pipeline as you reason through End-to-End MLOps Pipeline.",
+      "backTakeaway": "Quantifies feature distribution drift between training and live production traffic (PSI > 0.25 signals significant shift).",
+      "analogyCue": "Treat End-to-End MLOps Pipeline as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "end-to-end-mlops-pipeline-fc-3",
+      "lessonId": "end-to-end-mlops-pipeline",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying End-to-End MLOps Pipeline?",
+      "promptHint": "Picture the living pipeline as you reason through End-to-End MLOps Pipeline.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat End-to-End MLOps Pipeline as a composable building block in the ML pipeline: inspect its inputs, verify its.",
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "end-to-end-mlops-pipeline-q-1",
+      "lessonId": "end-to-end-mlops-pipeline",
+      "scenario": "In a real deployment & mlops setting involving End-to-End MLOps Pipeline, consider how the geometry behaves.",
+      "question": "Within Deployment & MLOps, what is the primary objective of End-to-End MLOps Pipeline?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply End-to-End MLOps Pipeline systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "End-to-End MLOps Pipeline strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "End-to-End MLOps Pipeline Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "end-to-end-mlops-pipeline-q-2",
+      "lessonId": "end-to-end-mlops-pipeline",
+      "scenario": "In a real deployment & mlops setting involving End-to-End MLOps Pipeline, consider how the geometry behaves.",
+      "question": "When integrating End-to-End MLOps Pipeline into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "End-to-End MLOps Pipeline Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "end-to-end-mlops-pipeline-q-3",
+      "lessonId": "end-to-end-mlops-pipeline",
+      "scenario": "In a real deployment & mlops setting involving End-to-End MLOps Pipeline, consider how the geometry behaves.",
+      "question": "In the core equation for Population Stability Index (Data Drift), why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
+      "replayStart": 33,
+      "replayEnd": 45,
+      "replayLabel": "End-to-End MLOps Pipeline Intuition (0:33 – 0:45)"
+    }
+  ],
+  "order": 160
+}

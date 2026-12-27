@@ -1,0 +1,176 @@
+{
+  "id": "feature-selection",
+  "moduleNumber": 4,
+  "moduleId": "data-preparation",
+  "moduleTitle": "Data Preparation",
+  "title": "Feature Selection",
+  "subtitle": "Deep offline guide to Feature Selection inside Module 4: Data Preparation.",
+  "domain": "Data Preparation",
+  "analogyTitle": "Balancing the Scales",
+  "analogySummary": "Treat Feature Selection as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact.",
+  "durationSeconds": 59,
+  "sandboxKind": "data-scaling",
+  "videoUrl": "videos/feature-selection.mp4",
+  "audioUrl": "audio/feature-selection.wav",
+  "coreEquation": {
+    "label": "Z-Score & Min-Max Feature Scaling",
+    "latex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+    "caption": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]."
+  },
+  "captions": [
+    {
+      "id": "feature-selection-c1",
+      "startTime": 0,
+      "endTime": 13,
+      "text": "Feature selection is the process of choosing only the most useful input features for a machine learning model. It helps improve model performance, reduces noise and makes results easier to understand.",
+      "highlights": [
+        "Feature",
+        "Selection",
+        "noise"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "feature-selection-c2",
+      "startTime": 13,
+      "endTime": 24,
+      "text": "Treat Feature Selection as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Feature",
+        "Selection"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
+    },
+    {
+      "id": "feature-selection-c3",
+      "startTime": 24,
+      "endTime": 35,
+      "text": "Mastering Feature Selection directly improves model reliability, debugging speed, and real-world generalization across data preparation workflows.",
+      "highlights": [
+        "Feature",
+        "Selection"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "feature-selection-c4",
+      "startTime": 35,
+      "endTime": 48,
+      "text": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Need of Feature Selection: Feature selection methods are essential in data science and machine learning for several key reasons.",
+      "highlights": [
+        "Feature",
+        "Selection",
+        "variance"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
+    },
+    {
+      "id": "feature-selection-c5",
+      "startTime": 48,
+      "endTime": 59,
+      "text": "Use Feature Selection when when your data preparation pipeline needs a structured, reproducible approach to Feature Selection.",
+      "highlights": [
+        "Feature",
+        "Selection"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Feature Selection — Feature Scaling & Outlier Leverage Lab",
+    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier magnitude and scaling strength.",
+    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+  },
+  "flashcards": [
+    {
+      "id": "feature-selection-fc-1",
+      "lessonId": "feature-selection",
+      "frontQuestion": "What is the core purpose of Feature Selection in Data Preparation?",
+      "promptHint": "Picture balancing the scales as you reason through Feature Selection.",
+      "backTakeaway": "Feature selection is the process of choosing only the most useful input features for a machine learning model. It helps improve model performance, reduces noise and makes results easier to understand.",
+      "analogyCue": "Treat Feature Selection as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "feature-selection-fc-2",
+      "lessonId": "feature-selection",
+      "frontQuestion": "Key formula associated with Feature Selection (Z-Score & Min-Max Feature Scaling)",
+      "promptHint": "Picture balancing the scales as you reason through Feature Selection.",
+      "backTakeaway": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Always fit on train split only.",
+      "analogyCue": "Treat Feature Selection as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "feature-selection-fc-3",
+      "lessonId": "feature-selection",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Feature Selection?",
+      "promptHint": "Picture balancing the scales as you reason through Feature Selection.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Feature Selection as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "step-size-bounce"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "feature-selection-q-1",
+      "lessonId": "feature-selection",
+      "scenario": "In a real data preparation setting involving Feature Selection, consider how the geometry behaves.",
+      "question": "Within Data Preparation, what is the primary objective of Feature Selection?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Feature Selection systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Feature Selection strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 13,
+      "replayEnd": 24,
+      "replayLabel": "Feature Selection Intuition (0:13 – 0:24)"
+    },
+    {
+      "id": "feature-selection-q-2",
+      "lessonId": "feature-selection",
+      "scenario": "In a real data preparation setting involving Feature Selection, consider how the geometry behaves.",
+      "question": "When integrating Feature Selection into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 24,
+      "replayEnd": 35,
+      "replayLabel": "Feature Selection Intuition (0:24 – 0:35)"
+    },
+    {
+      "id": "feature-selection-q-3",
+      "lessonId": "feature-selection",
+      "scenario": "In a real data preparation setting involving Feature Selection, consider how the geometry behaves.",
+      "question": "In the core equation for Z-Score & Min-Max Feature Scaling, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "replayStart": 35,
+      "replayEnd": 48,
+      "replayLabel": "Feature Selection Intuition (0:35 – 0:48)"
+    }
+  ],
+  "order": 43
+}

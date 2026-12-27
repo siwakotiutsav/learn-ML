@@ -1,0 +1,165 @@
+{
+  "id": "major-kernel-functions-in-support-vector-machine-svm",
+  "moduleNumber": 6,
+  "moduleId": "supervised-learning",
+  "moduleTitle": "Supervised Learning",
+  "title": "Major Kernel Functions in Support Vector Machine (SVM)",
+  "subtitle": "Maximum-margin hyperplane classification and nonlinear separation via the Kernel Trick.",
+  "domain": "Supervised Learning",
+  "analogyTitle": "Stretching Space",
+  "analogySummary": "Think of laying the widest possible paved road between two neighborhoods; only the houses right along the curb (support vectors) determine where the road.",
+  "durationSeconds": 61,
+  "sandboxKind": "linear-geometry",
+  "videoUrl": "videos/major-kernel-functions-in-support-vector-machine-svm.mp4",
+  "audioUrl": "audio/major-kernel-functions-in-support-vector-machine-svm.wav",
+  "coreEquation": {
+    "label": "Soft-Margin Primal (Hinge Loss)",
+    "latex": "\\min_{\\mathbf{w}, b} \\frac{1}{2}\\|\\mathbf{w}\\|_2^2 + C \\sum_{i=1}^{m} \\max\\big(0,\\, 1 - y^{(i)}(\\mathbf{w}^T\\mathbf{x}^{(i)} + b)\\big)",
+    "caption": "Balances L2 margin maximization against hinge penalties for margin violations."
+  },
+  "captions": [
+    {
+      "id": "major-kernel-functions-in-support-vector-machine-svm-c1",
+      "startTime": 0,
+      "endTime": 13,
+      "text": "Major Kernel Functions in Support Vector Machine (SVM): Support Vector Machines find the separating hyperplane with the widest possible geometric margin between classes, depending only on the critical boundary points called.",
+      "highlights": [
+        "Major",
+        "Kernel",
+        "Functions"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "major-kernel-functions-in-support-vector-machine-svm-c2",
+      "startTime": 13,
+      "endTime": 24,
+      "text": "Think of laying the widest possible paved road between two neighborhoods; only the houses right along the curb (support vectors) determine where the road sits.",
+      "highlights": [
+        "Support",
+        "Vector"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\min_{\\mathbf{w}, b} \\frac{1}{2}\\|\\mathbf{w}\\|_2^2 + C \\sum_{i=1}^{m} \\max\\big(0,\\, 1 - y^{(i)}(\\mathbf{w}^T\\mathbf{x}^{(i)} + b)\\big)"
+    },
+    {
+      "id": "major-kernel-functions-in-support-vector-machine-svm-c3",
+      "startTime": 24,
+      "endTime": 35,
+      "text": "Excels on high-dimensional, moderate-sized datasets (bioinformatics, gene expression, text, small-sample vision features) where margin maximization guards against overfitting.",
+      "highlights": [
+        "margin",
+        "feature"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "major-kernel-functions-in-support-vector-machine-svm-c4",
+      "startTime": 35,
+      "endTime": 46,
+      "text": "Balances L2 margin maximization against hinge penalties for margin violations. Maximizing margin 2/||w|| is equivalent to minimizing (1/2)||w||^2 subject to margin constraints.",
+      "highlights": [
+        "margin"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "K(\\mathbf{x}, \\mathbf{x}') = \\exp\\left(-\\gamma \\|\\mathbf{x} - \\mathbf{x}'\\|_2^2\\right)"
+    },
+    {
+      "id": "major-kernel-functions-in-support-vector-machine-svm-c5",
+      "startTime": 46,
+      "endTime": 61,
+      "text": "Use Major Kernel Functions in Support Vector Machine (SVM) when small-to-medium datasets with clear margin or complex nonlinear geometry Watch out for one classic pitfall: Running kernel SVC on > 50,000 rows (O(n^2) to O(n^3) training.",
+      "highlights": [
+        "Major",
+        "Kernel",
+        "Functions"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Major Kernel Functions in Support Vector Machine (SVM) — Vector Alignment & Projection Sandbox",
+    "objective": "Rotate the input vector angle and scale principal stretch to see dot-product alignment and low-dimensional projection respond live.",
+    "interactionHint": "Slide vector angle θ and axis scale.",
+    "keyInsight": "Dot products measure directional agreement; projections preserve maximum variance along principal axes."
+  },
+  "flashcards": [
+    {
+      "id": "major-kernel-functions-in-support-vector-machine-svm-fc-1",
+      "lessonId": "major-kernel-functions-in-support-vector-machine-svm",
+      "frontQuestion": "What is the geometric margin width of a linear SVM?",
+      "promptHint": "Picture stretching space as you reason through Major Kernel Functions in Support Vector Machine (SVM).",
+      "backTakeaway": "2 / ||w||_2, so minimizing (1/2)||w||_2^2 maximizes the margin.",
+      "analogyCue": "Think of laying the widest possible paved road between two neighborhoods; only the houses right along the curb (support.",
+      "equationLatex": "\\text{Margin} = \\frac{2}{\\|\\mathbf{w}\\|_2}",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "major-kernel-functions-in-support-vector-machine-svm-fc-2",
+      "lessonId": "major-kernel-functions-in-support-vector-machine-svm",
+      "frontQuestion": "How does increasing gamma in an RBF SVM affect bias and variance?",
+      "promptHint": "Picture stretching space as you reason through Major Kernel Functions in Support Vector Machine (SVM).",
+      "backTakeaway": "Larger gamma shrinks each support vector's radius of influence, decreasing bias and increasing variance (overfitting risk).",
+      "analogyCue": "Think of laying the widest possible paved road between two neighborhoods; only the houses right along the curb (support.",
+      "equationLatex": "\\min_{\\mathbf{w}, b} \\frac{1}{2}\\|\\mathbf{w}\\|_2^2 + C \\sum_{i=1}^{m} \\max\\big(0,\\, 1 - y^{(i)}(\\mathbf{w}^T\\mathbf{x}^{(i)} + b)\\big)",
+      "diagramType": "valley-slope"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "major-kernel-functions-in-support-vector-machine-svm-q-1",
+      "lessonId": "major-kernel-functions-in-support-vector-machine-svm",
+      "scenario": "In a real supervised learning setting involving Major Kernel Functions in Support Vector Machine (SVM), consider how the geometry behaves.",
+      "question": "Which training points determine the final hyperplane in a hard-margin SVM?",
+      "options": [
+        "All training points equally",
+        "Only the support vectors lying closest to the decision boundary",
+        "Only the class centroids",
+        "The points farthest from the boundary"
+      ],
+      "correctIndex": 1,
+      "explanation": "Moving or removing non-support-vector points outside the margin does not change the optimal hyperplane at all.",
+      "equationLatex": null,
+      "replayStart": 13,
+      "replayEnd": 24,
+      "replayLabel": "Major Kernel Functions in Support Vector Machine (SVM) Intuition (0:13 – 0:24)"
+    },
+    {
+      "id": "major-kernel-functions-in-support-vector-machine-svm-q-2",
+      "lessonId": "major-kernel-functions-in-support-vector-machine-svm",
+      "scenario": "In a real supervised learning setting involving Major Kernel Functions in Support Vector Machine (SVM), consider how the geometry behaves.",
+      "question": "What does the Kernel Trick allow an SVM to do?",
+      "options": [
+        "Skip feature scaling",
+        "Compute inner products in high-dimensional feature spaces without explicitly materializing the transformed coordinates",
+        "Train in O(1) time",
+        "Eliminate all hyperparameters"
+      ],
+      "correctIndex": 1,
+      "explanation": "K(x, x') = <phi(x), phi(x')> evaluates dot products directly in input space, even for infinite-dimensional RBF maps.",
+      "equationLatex": null,
+      "replayStart": 24,
+      "replayEnd": 35,
+      "replayLabel": "Major Kernel Functions in Support Vector Machine (SVM) Intuition (0:24 – 0:35)"
+    },
+    {
+      "id": "major-kernel-functions-in-support-vector-machine-svm-q-3",
+      "lessonId": "major-kernel-functions-in-support-vector-machine-svm",
+      "scenario": "In a real supervised learning setting involving Major Kernel Functions in Support Vector Machine (SVM), consider how the geometry behaves.",
+      "question": "If a training sample has y_i = +1 and raw decision score w^T x_i + b = 1.4, what is its Hinge Loss?",
+      "options": [
+        "1.4",
+        "0.4",
+        "0.0",
+        "-0.4"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hinge loss = max(0, 1 - y_i * f(x_i)) = max(0, 1 - 1.4) = 0.0 because it lies safely beyond the margin.",
+      "equationLatex": "\\max(0,\\, 1 - 1 \\cdot 1.4) = 0",
+      "replayStart": 35,
+      "replayEnd": 46,
+      "replayLabel": "Major Kernel Functions in Support Vector Machine (SVM) Intuition (0:35 – 0:46)"
+    }
+  ],
+  "order": 83
+}

@@ -1,0 +1,170 @@
+{
+  "id": "self-training",
+  "moduleNumber": 10,
+  "moduleId": "semi-self-supervised-learning",
+  "moduleTitle": "Semi-Supervised & Self-Supervised Learning",
+  "title": "Self-Training",
+  "subtitle": "Deep offline guide to Self-Training inside Module 10: Semi-Supervised & Self-Supervised Learning.",
+  "domain": "Semi-Supervised & Self-Supervised Learning",
+  "analogyTitle": "The Living Pipeline",
+  "analogySummary": "Treat Self-Training as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on.",
+  "durationSeconds": 55,
+  "sandboxKind": "ml-systems",
+  "videoUrl": "videos/self-training.mp4",
+  "audioUrl": "audio/self-training.wav",
+  "coreEquation": {
+    "label": "Semi-Supervised Pseudo-Label Objective",
+    "latex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)",
+    "caption": "Combines supervised loss on labeled data with confidence-thresholded pseudo-labels on unlabeled data."
+  },
+  "captions": [
+    {
+      "id": "self-training-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Self-Training is a core concept in Semi-Supervised & Self-Supervised Learning that enables reliable, reproducible machine learning pipelines and rigorous generalization.",
+      "highlights": [
+        "Self-Training"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "self-training-c2",
+      "startTime": 11,
+      "endTime": 22,
+      "text": "Treat Self-Training as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Self-Training"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)"
+    },
+    {
+      "id": "self-training-c3",
+      "startTime": 22,
+      "endTime": 33,
+      "text": "Mastering Self-Training directly improves model reliability, debugging speed, and real-world generalization across semi-supervised & self-supervised learning workflows.",
+      "highlights": [
+        "Self-Training"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "self-training-c4",
+      "startTime": 33,
+      "endTime": 44,
+      "text": "Combines supervised loss on labeled data with confidence-thresholded pseudo-labels on unlabeled data. Understand how Self-Training operates mathematically and algorithmically within Semi-Supervised & Self-Supervised Learning.",
+      "highlights": [
+        "Self-Training",
+        "threshold"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)"
+    },
+    {
+      "id": "self-training-c5",
+      "startTime": 44,
+      "endTime": 55,
+      "text": "Use Self-Training when when your semi-supervised & self-supervised learning pipeline needs a structured, reproducible approach to.",
+      "highlights": [
+        "Self-Training"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Self-Training — Data Drift & System Stability Lab",
+    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "interactionHint": "Slide distribution shift and refresh rate.",
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+  },
+  "flashcards": [
+    {
+      "id": "self-training-fc-1",
+      "lessonId": "self-training",
+      "frontQuestion": "What is the core purpose of Self-Training in Semi-Supervised & Self-Supervised Learning?",
+      "promptHint": "Picture the living pipeline as you reason through Self-Training.",
+      "backTakeaway": "Self-Training is a core concept in Semi-Supervised & Self-Supervised Learning that enables reliable, reproducible machine learning pipelines and rigorous generalization.",
+      "analogyCue": "Treat Self-Training as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "self-training-fc-2",
+      "lessonId": "self-training",
+      "frontQuestion": "Key formula associated with Self-Training (Semi-Supervised Pseudo-Label Objective)",
+      "promptHint": "Picture the living pipeline as you reason through Self-Training.",
+      "backTakeaway": "Combines supervised loss on labeled data with confidence-thresholded pseudo-labels on unlabeled data.",
+      "analogyCue": "Treat Self-Training as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "self-training-fc-3",
+      "lessonId": "self-training",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Self-Training?",
+      "promptHint": "Picture the living pipeline as you reason through Self-Training.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Self-Training as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+      "equationLatex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "self-training-q-1",
+      "lessonId": "self-training",
+      "scenario": "In a real semi-supervised & self-supervised learning setting involving Self-Training, consider how the geometry behaves.",
+      "question": "Within Semi-Supervised & Self-Supervised Learning, what is the primary objective of Self-Training?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Self-Training systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Self-Training strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 22,
+      "replayLabel": "Self-Training Intuition (0:11 – 0:22)"
+    },
+    {
+      "id": "self-training-q-2",
+      "lessonId": "self-training",
+      "scenario": "In a real semi-supervised & self-supervised learning setting involving Self-Training, consider how the geometry behaves.",
+      "question": "When integrating Self-Training into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 22,
+      "replayEnd": 33,
+      "replayLabel": "Self-Training Intuition (0:22 – 0:33)"
+    },
+    {
+      "id": "self-training-q-3",
+      "lessonId": "self-training",
+      "scenario": "In a real semi-supervised & self-supervised learning setting involving Self-Training, consider how the geometry behaves.",
+      "question": "In the core equation for Semi-Supervised Pseudo-Label Objective, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "\\mathcal{L} = \\mathcal{L}_{\\text{sup}}(\\mathcal{D}_L) + \\lambda_u \\sum_{u \\in \\mathcal{D}_U} \\mathbb{I}(\\max_c p_u \\ge \\tau)\\,\\mathcal{L}_{\\text{ce}}(p_u, \\hat{y}_u)",
+      "replayStart": 33,
+      "replayEnd": 44,
+      "replayLabel": "Self-Training Intuition (0:33 – 0:44)"
+    }
+  ],
+  "order": 150
+}

@@ -1,0 +1,166 @@
+{
+  "id": "principal-component-analysis-pca",
+  "moduleNumber": 8,
+  "moduleId": "unsupervised-learning",
+  "moduleTitle": "Unsupervised Learning",
+  "title": "Principal Component Analysis (PCA)",
+  "subtitle": "Orthogonal linear dimensionality reduction projecting data onto directions of maximum variance via eigendecomposition / SVD.",
+  "domain": "Unsupervised Learning",
+  "analogyTitle": "Stretching Space",
+  "analogySummary": "Imagine photographing a 3D pancake from the angle where it looks widest and flattest rather than edge-on — you keep almost all its shape information in 2D.",
+  "durationSeconds": 57,
+  "sandboxKind": "linear-geometry",
+  "videoUrl": "videos/principal-component-analysis-pca.mp4",
+  "audioUrl": "audio/principal-component-analysis-pca.wav",
+  "coreEquation": {
+    "label": "Covariance Eigenproblem",
+    "latex": "\\boldsymbol{\\Sigma} \\mathbf{v}_k = \\lambda_k \\mathbf{v}_k, \\quad \\boldsymbol{\\Sigma} = \\frac{1}{n-1}\\mathbf{X}_c^T \\mathbf{X}_c",
+    "caption": "Eigenvector v_k gives the k-th principal direction; eigenvalue lambda_k equals the variance along v_k."
+  },
+  "captions": [
+    {
+      "id": "principal-component-analysis-pca-c1",
+      "startTime": 0,
+      "endTime": 13,
+      "text": "Principal Component Analysis (PCA): PCA rotates the coordinate axes so the first axis (PC1) captures the largest possible variance, the second (PC2) captures the largest remaining orthogonal variance, and dropping minor axes.",
+      "highlights": [
+        "Principal",
+        "Component",
+        "Analysis"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "principal-component-analysis-pca-c2",
+      "startTime": 13,
+      "endTime": 24,
+      "text": "Imagine photographing a 3D pancake from the angle where it looks widest and flattest rather than edge-on — you keep almost all its shape information in 2D.",
+      "highlights": [
+        "Imagine",
+        "photographing"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "\\boldsymbol{\\Sigma} \\mathbf{v}_k = \\lambda_k \\mathbf{v}_k, \\quad \\boldsymbol{\\Sigma} = \\frac{1}{n-1}\\mathbf{X}_c^T \\mathbf{X}_c"
+    },
+    {
+      "id": "principal-component-analysis-pca-c3",
+      "startTime": 24,
+      "endTime": 35,
+      "text": "Used for high-dimensional visualization, noise filtering, speedups for downstream models, multicollinearity removal, and eigenfaces/spectral compression.",
+      "highlights": [
+        "noise"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "principal-component-analysis-pca-c4",
+      "startTime": 35,
+      "endTime": 46,
+      "text": "Eigenvector v_k gives the k-th principal direction; eigenvalue lambda_k equals the variance along v_k. Maximizing projected variance is mathematically equivalent to minimizing squared reconstruction error.",
+      "highlights": [
+        "Principal",
+        "variance",
+        "vector"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "\\text{EVR}_k = \\frac{\\lambda_k}{\\sum_{j=1}^{d} \\lambda_j}"
+    },
+    {
+      "id": "principal-component-analysis-pca-c5",
+      "startTime": 46,
+      "endTime": 57,
+      "text": "Use Principal Component Analysis (PCA) when linear compression & decorrelation Watch out for one classic pitfall: Fitting PCA on combined train+test data (causes leakage).",
+      "highlights": [
+        "Principal",
+        "Component",
+        "Analysis"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Principal Component Analysis (PCA) — Vector Alignment & Projection Sandbox",
+    "objective": "Rotate the input vector angle and scale principal stretch to see dot-product alignment and low-dimensional projection respond live.",
+    "interactionHint": "Slide vector angle θ and axis scale.",
+    "keyInsight": "Dot products measure directional agreement; projections preserve maximum variance along principal axes."
+  },
+  "flashcards": [
+    {
+      "id": "principal-component-analysis-pca-fc-1",
+      "lessonId": "principal-component-analysis-pca",
+      "frontQuestion": "Are PCA principal components always orthogonal to each other?",
+      "promptHint": "Picture stretching space as you reason through Principal Component Analysis (PCA).",
+      "backTakeaway": "Yes — the covariance matrix is real symmetric, so its eigenvectors form an orthogonal basis.",
+      "analogyCue": "Imagine photographing a 3D pancake from the angle where it looks widest and flattest rather than edge-on — you keep.",
+      "equationLatex": "\\boldsymbol{\\Sigma} \\mathbf{v}_k = \\lambda_k \\mathbf{v}_k, \\quad \\boldsymbol{\\Sigma} = \\frac{1}{n-1}\\mathbf{X}_c^T \\mathbf{X}_c",
+      "diagramType": "valley-slope"
+    },
+    {
+      "id": "principal-component-analysis-pca-fc-2",
+      "lessonId": "principal-component-analysis-pca",
+      "frontQuestion": "Does PCA guarantee the top components are the most predictive of target y?",
+      "promptHint": "Picture stretching space as you reason through Principal Component Analysis (PCA).",
+      "backTakeaway": "No — PCA is unsupervised and maximizes input variance, which may not align with class-separating directions (unlike LDA).",
+      "analogyCue": "Imagine photographing a 3D pancake from the angle where it looks widest and flattest rather than edge-on — you keep.",
+      "equationLatex": "\\boldsymbol{\\Sigma} \\mathbf{v}_k = \\lambda_k \\mathbf{v}_k, \\quad \\boldsymbol{\\Sigma} = \\frac{1}{n-1}\\mathbf{X}_c^T \\mathbf{X}_c",
+      "diagramType": "valley-slope"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "principal-component-analysis-pca-q-1",
+      "lessonId": "principal-component-analysis-pca",
+      "scenario": "In a real unsupervised learning setting involving Principal Component Analysis (PCA), consider how the geometry behaves.",
+      "question": "What objective does Principal Component Analysis optimize?",
+      "options": [
+        "Maximizes class separation using labels y",
+        "Finds orthogonal axes capturing maximum variance (equivalently minimizing squared reconstruction error)",
+        "Minimizes L1 distance between clusters",
+        "Maximizes statistical independence of non-Gaussian sources"
+      ],
+      "correctIndex": 1,
+      "explanation": "PCA projects onto the top eigenvectors of the covariance matrix, maximizing variance and minimizing MSE reconstruction.",
+      "equationLatex": null,
+      "replayStart": 13,
+      "replayEnd": 24,
+      "replayLabel": "Principal Component Analysis (PCA) Intuition (0:13 – 0:24)"
+    },
+    {
+      "id": "principal-component-analysis-pca-q-2",
+      "lessonId": "principal-component-analysis-pca",
+      "scenario": "In a real unsupervised learning setting involving Principal Component Analysis (PCA), consider how the geometry behaves.",
+      "question": "Why should you usually standardize features before PCA?",
+      "options": [
+        "PCA fails if values are positive",
+        "A feature measured in millimeters instead of meters has 1,000,000x larger variance and would unfairly hijack PC1",
+        "Standardization makes all eigenvalues equal to 1",
+        "SVD only accepts integers"
+      ],
+      "correctIndex": 1,
+      "explanation": "PCA is variance-driven, so unscaled large-unit features completely dominate the top principal components.",
+      "equationLatex": null,
+      "replayStart": 24,
+      "replayEnd": 35,
+      "replayLabel": "Principal Component Analysis (PCA) Intuition (0:24 – 0:35)"
+    },
+    {
+      "id": "principal-component-analysis-pca-q-3",
+      "lessonId": "principal-component-analysis-pca",
+      "scenario": "In a real unsupervised learning setting involving Principal Component Analysis (PCA), consider how the geometry behaves.",
+      "question": "If a 3D dataset has covariance eigenvalues [6.0, 3.0, 1.0], what percentage of variance do the first 2 components capture?",
+      "options": [
+        "60%",
+        "90%",
+        "30%",
+        "100%"
+      ],
+      "correctIndex": 1,
+      "explanation": "(6.0 + 3.0) / (6.0 + 3.0 + 1.0) = 9 / 10 = 90%.",
+      "equationLatex": "\\frac{6 + 3}{6 + 3 + 1} = 0.90",
+      "replayStart": 35,
+      "replayEnd": 46,
+      "replayLabel": "Principal Component Analysis (PCA) Intuition (0:35 – 0:46)"
+    }
+  ],
+  "order": 135
+}

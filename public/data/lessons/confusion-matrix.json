@@ -1,0 +1,175 @@
+{
+  "id": "confusion-matrix",
+  "moduleNumber": 7,
+  "moduleId": "model-evaluation-optimization",
+  "moduleTitle": "Model Evaluation & Optimization",
+  "title": "Confusion Matrix",
+  "subtitle": "Deep offline guide to Confusion Matrix inside Module 7: Model Evaluation & Optimization.",
+  "domain": "Model Evaluation & Optimization",
+  "analogyTitle": "The Decision Gate",
+  "analogySummary": "Treat Confusion Matrix as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on.",
+  "durationSeconds": 59,
+  "sandboxKind": "evaluation-roc",
+  "videoUrl": "videos/confusion-matrix.mp4",
+  "audioUrl": "audio/confusion-matrix.wav",
+  "coreEquation": {
+    "label": "F1-Score & Bias-Variance Decomposition",
+    "latex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+    "caption": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise."
+  },
+  "captions": [
+    {
+      "id": "confusion-matrix-c1",
+      "startTime": 0,
+      "endTime": 15,
+      "text": "Confusion matrix is a simple table used to measure how well a classification model is performing. It compares the predictions made by the model with the actual results and shows where the model was right or wrong.",
+      "highlights": [
+        "Confusion",
+        "Matrix"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "confusion-matrix-c2",
+      "startTime": 15,
+      "endTime": 26,
+      "text": "Treat Confusion Matrix as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Confusion",
+        "Matrix"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2"
+    },
+    {
+      "id": "confusion-matrix-c3",
+      "startTime": 26,
+      "endTime": 37,
+      "text": "Mastering Confusion Matrix directly improves model reliability, debugging speed, and real-world generalization across model evaluation & optimization workflows.",
+      "highlights": [
+        "Confusion",
+        "Matrix"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "confusion-matrix-c4",
+      "startTime": 37,
+      "endTime": 48,
+      "text": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise. 1.",
+      "highlights": [
+        "variance",
+        "bias",
+        "noise"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2"
+    },
+    {
+      "id": "confusion-matrix-c5",
+      "startTime": 48,
+      "endTime": 59,
+      "text": "Use Confusion Matrix when when your model evaluation & optimization pipeline needs a structured, reproducible approach to Confusion Matrix.",
+      "highlights": [
+        "Confusion",
+        "Matrix"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Confusion Matrix — Classification Threshold & ROC Tradeoff Lab",
+    "objective": "Move the decision threshold gate across overlapping class distributions and watch precision, recall, and ROC position respond instantly.",
+    "interactionHint": "Slide the decision threshold left or right.",
+    "keyInsight": "Lowering the gate catches more positives (higher recall) at the cost of extra false alarms (lower precision)."
+  },
+  "flashcards": [
+    {
+      "id": "confusion-matrix-fc-1",
+      "lessonId": "confusion-matrix",
+      "frontQuestion": "What is the core purpose of Confusion Matrix in Model Evaluation & Optimization?",
+      "promptHint": "Picture the decision gate as you reason through Confusion Matrix.",
+      "backTakeaway": "Confusion matrix is a simple table used to measure how well a classification model is performing. It compares the predictions made by the model with the actual results and shows where the model was right or wrong.",
+      "analogyCue": "Treat Confusion Matrix as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "confusion-matrix-fc-2",
+      "lessonId": "confusion-matrix",
+      "frontQuestion": "Key formula associated with Confusion Matrix (F1-Score & Bias-Variance Decomposition)",
+      "promptHint": "Picture the decision gate as you reason through Confusion Matrix.",
+      "backTakeaway": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise.",
+      "analogyCue": "Treat Confusion Matrix as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "confusion-matrix-fc-3",
+      "lessonId": "confusion-matrix",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Confusion Matrix?",
+      "promptHint": "Picture the decision gate as you reason through Confusion Matrix.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Confusion Matrix as a composable building block in the ML pipeline: inspect its inputs, verify its invariants.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "confusion-matrix-q-1",
+      "lessonId": "confusion-matrix",
+      "scenario": "In a real model evaluation & optimization setting involving Confusion Matrix, consider how the geometry behaves.",
+      "question": "Within Model Evaluation & Optimization, what is the primary objective of Confusion Matrix?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Confusion Matrix systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Confusion Matrix strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 15,
+      "replayEnd": 26,
+      "replayLabel": "Confusion Matrix Intuition (0:15 – 0:26)"
+    },
+    {
+      "id": "confusion-matrix-q-2",
+      "lessonId": "confusion-matrix",
+      "scenario": "In a real model evaluation & optimization setting involving Confusion Matrix, consider how the geometry behaves.",
+      "question": "When integrating Confusion Matrix into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 26,
+      "replayEnd": 37,
+      "replayLabel": "Confusion Matrix Intuition (0:26 – 0:37)"
+    },
+    {
+      "id": "confusion-matrix-q-3",
+      "lessonId": "confusion-matrix",
+      "scenario": "In a real model evaluation & optimization setting involving Confusion Matrix, consider how the geometry behaves.",
+      "question": "In the core equation for F1-Score & Bias-Variance Decomposition, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
+      "replayStart": 37,
+      "replayEnd": 48,
+      "replayLabel": "Confusion Matrix Intuition (0:37 – 0:48)"
+    }
+  ],
+  "order": 101
+}

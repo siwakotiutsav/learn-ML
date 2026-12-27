@@ -1,0 +1,179 @@
+{
+  "id": "k-fold-cross-validation-in-machine-learning",
+  "moduleNumber": 4,
+  "moduleId": "data-preparation",
+  "moduleTitle": "Data Preparation",
+  "title": "K- Fold Cross Validation in Machine Learning",
+  "subtitle": "Deep offline guide to K- Fold Cross Validation in Machine Learning inside Module 4: Data Preparation.",
+  "domain": "Data Preparation",
+  "analogyTitle": "The Decision Gate",
+  "analogySummary": "Treat K- Fold Cross Validation in Machine Learning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+  "durationSeconds": 58,
+  "sandboxKind": "evaluation-roc",
+  "videoUrl": "videos/k-fold-cross-validation-in-machine-learning.mp4",
+  "audioUrl": "audio/k-fold-cross-validation-in-machine-learning.wav",
+  "coreEquation": {
+    "label": "Z-Score & Min-Max Feature Scaling",
+    "latex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+    "caption": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]."
+  },
+  "captions": [
+    {
+      "id": "k-fold-cross-validation-in-machine-learning-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "K-Fold Cross Validation is a statistical technique to measure the performance of a machine learning model by dividing the dataset into K subsets of equal size (folds).",
+      "highlights": [
+        "Fold",
+        "Cross",
+        "Validation"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "k-fold-cross-validation-in-machine-learning-c2",
+      "startTime": 11,
+      "endTime": 24,
+      "text": "Treat K- Fold Cross Validation in Machine Learning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Fold",
+        "Cross",
+        "Validation"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
+    },
+    {
+      "id": "k-fold-cross-validation-in-machine-learning-c3",
+      "startTime": 24,
+      "endTime": 35,
+      "text": "Mastering K- Fold Cross Validation in Machine Learning directly improves model reliability, debugging speed, and real-world generalization across data preparation workflows.",
+      "highlights": [
+        "Fold",
+        "Cross",
+        "Validation"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "k-fold-cross-validation-in-machine-learning-c4",
+      "startTime": 35,
+      "endTime": 47,
+      "text": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. What is Cross Validation: Cross-validation serves multiple purposes: • Avoids Overfitting : Ensures that the model does not.",
+      "highlights": [
+        "Cross",
+        "Validation",
+        "variance"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
+    },
+    {
+      "id": "k-fold-cross-validation-in-machine-learning-c5",
+      "startTime": 47,
+      "endTime": 58,
+      "text": "Use K- Fold Cross Validation in Machine Learning when when your data preparation pipeline needs a structured, reproducible approach to K- Fold Cross Validation in.",
+      "highlights": [
+        "Fold",
+        "Cross",
+        "Validation"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "K- Fold Cross Validation in Machine Learning — Classification Threshold & ROC Tradeoff Lab",
+    "objective": "Move the decision threshold gate across overlapping class distributions and watch precision, recall, and ROC position respond instantly.",
+    "interactionHint": "Slide the decision threshold left or right.",
+    "keyInsight": "Lowering the gate catches more positives (higher recall) at the cost of extra false alarms (lower precision)."
+  },
+  "flashcards": [
+    {
+      "id": "k-fold-cross-validation-in-machine-learning-fc-1",
+      "lessonId": "k-fold-cross-validation-in-machine-learning",
+      "frontQuestion": "What is the core purpose of K- Fold Cross Validation in Machine Learning in Data Preparation?",
+      "promptHint": "Picture the decision gate as you reason through K- Fold Cross Validation in Machine Learning.",
+      "backTakeaway": "K-Fold Cross Validation is a statistical technique to measure the performance of a machine learning model by dividing the dataset into K subsets of equal size (folds).",
+      "analogyCue": "Treat K- Fold Cross Validation in Machine Learning as a composable building block in the ML pipeline: inspect its.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "k-fold-cross-validation-in-machine-learning-fc-2",
+      "lessonId": "k-fold-cross-validation-in-machine-learning",
+      "frontQuestion": "Key formula associated with K- Fold Cross Validation in Machine Learning (Z-Score & Min-Max Feature Scaling)",
+      "promptHint": "Picture the decision gate as you reason through K- Fold Cross Validation in Machine Learning.",
+      "backTakeaway": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Always fit on train split only.",
+      "analogyCue": "Treat K- Fold Cross Validation in Machine Learning as a composable building block in the ML pipeline: inspect its.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "k-fold-cross-validation-in-machine-learning-fc-3",
+      "lessonId": "k-fold-cross-validation-in-machine-learning",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying K- Fold Cross Validation in Machine Learning?",
+      "promptHint": "Picture the decision gate as you reason through K- Fold Cross Validation in Machine Learning.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat K- Fold Cross Validation in Machine Learning as a composable building block in the ML pipeline: inspect its.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "k-fold-cross-validation-in-machine-learning-q-1",
+      "lessonId": "k-fold-cross-validation-in-machine-learning",
+      "scenario": "In a real data preparation setting involving K- Fold Cross Validation in Machine Learning, consider how the geometry behaves.",
+      "question": "Within Data Preparation, what is the primary objective of K- Fold Cross Validation in Machine Learning?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply K- Fold Cross Validation in Machine Learning systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "K- Fold Cross Validation in Machine Learning strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 24,
+      "replayLabel": "K- Fold Cross Validation in Machine Learning Intuition (0:11 – 0:24)"
+    },
+    {
+      "id": "k-fold-cross-validation-in-machine-learning-q-2",
+      "lessonId": "k-fold-cross-validation-in-machine-learning",
+      "scenario": "In a real data preparation setting involving K- Fold Cross Validation in Machine Learning, consider how the geometry behaves.",
+      "question": "When integrating K- Fold Cross Validation in Machine Learning into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 24,
+      "replayEnd": 35,
+      "replayLabel": "K- Fold Cross Validation in Machine Learning Intuition (0:24 – 0:35)"
+    },
+    {
+      "id": "k-fold-cross-validation-in-machine-learning-q-3",
+      "lessonId": "k-fold-cross-validation-in-machine-learning",
+      "scenario": "In a real data preparation setting involving K- Fold Cross Validation in Machine Learning, consider how the geometry behaves.",
+      "question": "In the core equation for Z-Score & Min-Max Feature Scaling, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "replayStart": 35,
+      "replayEnd": 47,
+      "replayLabel": "K- Fold Cross Validation in Machine Learning Intuition (0:35 – 0:47)"
+    }
+  ],
+  "order": 49
+}

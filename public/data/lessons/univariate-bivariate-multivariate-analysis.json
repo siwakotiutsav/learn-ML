@@ -1,0 +1,177 @@
+{
+  "id": "univariate-bivariate-multivariate-analysis",
+  "moduleNumber": 5,
+  "moduleId": "exploratory-data-analysis",
+  "moduleTitle": "Exploratory Data Analysis",
+  "title": "Univariate, Bivariate & Multivariate Analysis",
+  "subtitle": "Deep offline guide to Univariate, Bivariate & Multivariate Analysis inside Module 5: Exploratory Data Analysis.",
+  "domain": "Exploratory Data Analysis",
+  "analogyTitle": "Balancing the Scales",
+  "analogySummary": "Treat Univariate, Bivariate & Multivariate Analysis as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
+  "durationSeconds": 56,
+  "sandboxKind": "data-scaling",
+  "videoUrl": "videos/univariate-bivariate-multivariate-analysis.mp4",
+  "audioUrl": "audio/univariate-bivariate-multivariate-analysis.wav",
+  "coreEquation": {
+    "label": "Pearson Correlation Coefficient",
+    "latex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}",
+    "caption": "Measures linear association in [-1, +1]; invariant to positive affine scaling."
+  },
+  "captions": [
+    {
+      "id": "univariate-bivariate-multivariate-analysis-c1",
+      "startTime": 0,
+      "endTime": 11,
+      "text": "Depending on the number of variables under consideration, data analysis can be categorized into three main types: Univariate, Bivariate and Multivariate.",
+      "highlights": [
+        "Univariate",
+        "Bivariate",
+        "Multivariate"
+      ],
+      "visualPhase": 0
+    },
+    {
+      "id": "univariate-bivariate-multivariate-analysis-c2",
+      "startTime": 11,
+      "endTime": 23,
+      "text": "Treat Univariate, Bivariate & Multivariate Analysis as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
+      "highlights": [
+        "Univariate",
+        "Bivariate",
+        "Multivariate"
+      ],
+      "visualPhase": 1,
+      "equationLatex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}"
+    },
+    {
+      "id": "univariate-bivariate-multivariate-analysis-c3",
+      "startTime": 23,
+      "endTime": 34,
+      "text": "Mastering Univariate, Bivariate & Multivariate Analysis directly improves model reliability, debugging speed, and real-world generalization across exploratory data analysis workflows.",
+      "highlights": [
+        "Univariate",
+        "Bivariate",
+        "Multivariate"
+      ],
+      "visualPhase": 2
+    },
+    {
+      "id": "univariate-bivariate-multivariate-analysis-c4",
+      "startTime": 34,
+      "endTime": 45,
+      "text": "Measures linear association in [-1, +1]; invariant to positive affine scaling. 1.",
+      "highlights": [
+        "scaling"
+      ],
+      "visualPhase": 3,
+      "equationLatex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}"
+    },
+    {
+      "id": "univariate-bivariate-multivariate-analysis-c5",
+      "startTime": 45,
+      "endTime": 56,
+      "text": "Use Univariate, Bivariate & Multivariate Analysis when when your exploratory data analysis pipeline needs a structured, reproducible approach to Univariate, Bivariate &.",
+      "highlights": [
+        "Univariate",
+        "Bivariate",
+        "Multivariate"
+      ],
+      "visualPhase": 3
+    }
+  ],
+  "sandbox": {
+    "title": "Univariate, Bivariate & Multivariate Analysis — Feature Scaling & Outlier Leverage Lab",
+    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier magnitude and scaling strength.",
+    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+  },
+  "flashcards": [
+    {
+      "id": "univariate-bivariate-multivariate-analysis-fc-1",
+      "lessonId": "univariate-bivariate-multivariate-analysis",
+      "frontQuestion": "What is the core purpose of Univariate, Bivariate & Multivariate Analysis in Exploratory Data Analysis?",
+      "promptHint": "Picture balancing the scales as you reason through Univariate, Bivariate & Multivariate Analysis.",
+      "backTakeaway": "Depending on the number of variables under consideration, data analysis can be categorized into three main types: Univariate, Bivariate and Multivariate.",
+      "analogyCue": "Treat Univariate, Bivariate & Multivariate Analysis as a composable building block in the ML pipeline: inspect its.",
+      "equationLatex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "univariate-bivariate-multivariate-analysis-fc-2",
+      "lessonId": "univariate-bivariate-multivariate-analysis",
+      "frontQuestion": "Key formula associated with Univariate, Bivariate & Multivariate Analysis (Pearson Correlation Coefficient)",
+      "promptHint": "Picture balancing the scales as you reason through Univariate, Bivariate & Multivariate Analysis.",
+      "backTakeaway": "Measures linear association in [-1, +1]; invariant to positive affine scaling.",
+      "analogyCue": "Treat Univariate, Bivariate & Multivariate Analysis as a composable building block in the ML pipeline: inspect its.",
+      "equationLatex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}",
+      "diagramType": "step-size-bounce"
+    },
+    {
+      "id": "univariate-bivariate-multivariate-analysis-fc-3",
+      "lessonId": "univariate-bivariate-multivariate-analysis",
+      "frontQuestion": "What is the #1 pitfall to avoid when applying Univariate, Bivariate & Multivariate Analysis?",
+      "promptHint": "Picture balancing the scales as you reason through Univariate, Bivariate & Multivariate Analysis.",
+      "backTakeaway": "Fitting data-dependent transforms or parameters on combined train+test data, causing silent data leakage.",
+      "analogyCue": "Treat Univariate, Bivariate & Multivariate Analysis as a composable building block in the ML pipeline: inspect its.",
+      "equationLatex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}",
+      "diagramType": "step-size-bounce"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "univariate-bivariate-multivariate-analysis-q-1",
+      "lessonId": "univariate-bivariate-multivariate-analysis",
+      "scenario": "In a real exploratory data analysis setting involving Univariate, Bivariate & Multivariate Analysis, consider how the geometry behaves.",
+      "question": "Within Exploratory Data Analysis, what is the primary objective of Univariate, Bivariate & Multivariate Analysis?",
+      "options": [
+        "To intentionally memorize training noise for 100% training score",
+        "To apply Univariate, Bivariate & Multivariate Analysis systematically so downstream models generalize reliably to unseen data",
+        "To eliminate the need for validation sets",
+        "To randomize feature schemas at inference time"
+      ],
+      "correctIndex": 1,
+      "explanation": "Univariate, Bivariate & Multivariate Analysis strengthens generalization and pipeline reliability across unseen data.",
+      "equationLatex": null,
+      "replayStart": 11,
+      "replayEnd": 23,
+      "replayLabel": "Univariate, Bivariate & Multivariate Analysis Intuition (0:11 – 0:23)"
+    },
+    {
+      "id": "univariate-bivariate-multivariate-analysis-q-2",
+      "lessonId": "univariate-bivariate-multivariate-analysis",
+      "scenario": "In a real exploratory data analysis setting involving Univariate, Bivariate & Multivariate Analysis, consider how the geometry behaves.",
+      "question": "When integrating Univariate, Bivariate & Multivariate Analysis into a supervised ML pipeline, where should data-dependent parameters be fitted?",
+      "options": [
+        "On the combined train + test dataset before splitting",
+        "Only on the test set",
+        "Strictly on the training fold, then applied via .transform()/.predict() to validation and test data",
+        "Randomly without inspecting the data"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "equationLatex": null,
+      "replayStart": 23,
+      "replayEnd": 34,
+      "replayLabel": "Univariate, Bivariate & Multivariate Analysis Intuition (0:23 – 0:34)"
+    },
+    {
+      "id": "univariate-bivariate-multivariate-analysis-q-3",
+      "lessonId": "univariate-bivariate-multivariate-analysis",
+      "scenario": "In a real exploratory data analysis setting involving Univariate, Bivariate & Multivariate Analysis, consider how the geometry behaves.",
+      "question": "In the core equation for Pearson Correlation Coefficient, why is empirical validation paired with complexity control?",
+      "options": [
+        "Training error alone underestimates true out-of-sample error as model flexibility increases",
+        "Validation error is always strictly smaller than training error",
+        "Complexity penalties force all weights to infinity",
+        "Formulas only apply when n = 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "equationLatex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}",
+      "replayStart": 34,
+      "replayEnd": 45,
+      "replayLabel": "Univariate, Bivariate & Multivariate Analysis Intuition (0:34 – 0:45)"
+    }
+  ],
+  "order": 62
+}
