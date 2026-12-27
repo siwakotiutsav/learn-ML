@@ -1,32 +1,19 @@
-# Flutter / Dart build & tool outputs
-.dart_tool/
-.flutter-plugins
-.flutter-plugins-dependencies
-.packages
-.pub-cache/
-.pub/
-build/
-coverage/
-doc/api/
+# Dependencies & build outputs
+node_modules/
+dist/
+dist-electron/
+release/
+.vite/
+*.tsbuildinfo
 
-# Android build outputs & signing secrets
+# Native Android Gradle build outputs & signing secrets
+android/.gradle/
+android/build/
+android/app/build/
 android/local.properties
 android/key.properties
 android/**/*.jks
 android/**/*.keystore
-android/**/google-services.json
-android/.gradle/
-android/captures/
-android/gradlew
-android/gradlew.bat
-
-# Windows build outputs
-windows/flutter/ephemeral/
-*.exe
-*.msi
-*.msix
-*.appx
-*.pdb
 
 # Environment variables & secrets
 .env
@@ -36,30 +23,16 @@ windows/flutter/ephemeral/
 *.p12
 secrets/
 
-# IDE & Editor files
+# IDE & OS files
 .idea/
 .vscode/
-*.iml
-*.ipr
-*.iws
 *.swp
-*.swo
 *~
 .DS_Store
 Thumbs.db
 
-# Temporary scrape caches & Python artifacts
-tools/scraper/cache/
-tools/scraper/raw/
-tools/scraper/__pycache__/
-tools/scraper/.venv/
+# Python artifacts
 **/__pycache__/
 *.pyc
 *.pyo
-.pytest_cache/
-
-# Web Studio (React + Vite + TypeScript)
-web/node_modules/
-web/dist/
-web/.vite/
-*.tsbuildinfo
+.venv/

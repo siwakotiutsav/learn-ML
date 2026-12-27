@@ -1,36 +1,70 @@
-# ML Mastery (`v3.0.0`)
+# Machine Learning by Utsav
 
-Learn Machine Learning like learning a brand-new language — warm, playful, tactile, and **100% offline-first** on **Android (phones & tablets)** and **Windows (ARM64 & x64)**.
+A voice-first, visual intuition studio for learning core machine learning concepts through spoken physical analogies, interactive geometric sandboxes, visual flashcards, and SM-2 spaced repetition.
 
----
-
-## Direct Downloads (`v3.0.0`)
-
-Public compiled releases are published directly to [`siwakotiutsav/ml-mastery-releases`](https://github.com/siwakotiutsav/ml-mastery-releases/releases/latest) (zero tokens required; this source repository remains 100% private):
-
-| Platform | Package | Direct Download | Checksums |
-| :--- | :--- | :--- | :--- |
-| **Android** | Universal APK (Phones & Tablets — Recommended) | [Download `ml-mastery-android-universal.apk`](https://github.com/siwakotiutsav/ml-mastery-releases/releases/latest/download/ml-mastery-android-universal.apk) | [SHA256SUMS.txt](https://github.com/siwakotiutsav/ml-mastery-releases/releases/latest/download/SHA256SUMS.txt) |
-| **Windows ARM64** | Portable Desktop ZIP (Snapdragon / Surface ARM) | [Download `ml-mastery-windows-arm64.zip`](https://github.com/siwakotiutsav/ml-mastery-releases/releases/latest/download/ml-mastery-windows-arm64.zip) | [SHA256SUMS.txt](https://github.com/siwakotiutsav/ml-mastery-releases/releases/latest/download/SHA256SUMS.txt) |
-| **Windows x64** | Portable Desktop ZIP (Intel / AMD 64-bit) | [Download `ml-mastery-windows-x64.zip`](https://github.com/siwakotiutsav/ml-mastery-releases/releases/latest/download/ml-mastery-windows-x64.zip) | [SHA256SUMS.txt](https://github.com/siwakotiutsav/ml-mastery-releases/releases/latest/download/SHA256SUMS.txt) |
-
-> **Quick Install:** On Android, tap the `.apk` to install. On Windows, extract the `.zip` and launch `ml_mastery.exe`. Move progress offline across your Windows PC, Android tablet, and Android phone anytime via **Settings → Export / Import Progress (`.json`)** with SHA-256 verification.
+Built in a minimalist monochrome aesthetic inspired by [siwakotiutsav.com.np](https://siwakotiutsav.com.np) — **Pitch Black** (`#000000`) by default with a **Pure White** (`#FFFFFF`) light mode toggle.
 
 ---
 
-## What's New in `v3.0.0`
+## Live Web App & Native Installers
 
-- **Warm Duolingo-Style Theme, Typography & Game-Map Skill Tree:** Vibrant Emerald Green (`#22C55E` with `#16A34A` 3D depth), playful unit color cycle (`Sky Blue`, `Purple`, `Amber`, `Teal`), Coral Red feedback (`#EF4444`), deep-navy dark mode & crisp light mode, 3D raised buttons, **"Continue where you left off"** banner, and **"Practice Weak Concepts"** quick-drill pill.
-- **Joyful Emerald-Teal App Icon & Animated `MLMascot`:** Friendly robot-owl / neural spark emblem on a vibrant emerald-to-teal gradient across all Android launcher icons (`mipmap-*` + adaptive icons) and Windows `.ico`, paired with our animated companion **Byte** featuring 4 reactive moods (`idle`, `happy`, `encouraging`, `celebrating`).
-- **Teach-Inside-the-Quiz + Mistake Review Loop:** Bite-sized Micro-Teach speech bubbles interleaved with immediate playful checks (Tap-to-Build, Fill-in-the-Blank, Match Pairs, True/False) and a Final Mini-Quiz. Any missed question is automatically re-queued at the end of the lesson so you finish with 100% understanding!
-- **Mid-Lesson Progress Checkpointing (SQLite):** Every step is saved immediately to SQLite (and on app backgrounding). Re-opening an in-progress lesson resumes right where you left off (`"Resumed at Step X of Y"`), with a `"Restart Lesson"` menu option and automatic scroll back to your active unit.
-- **Zero-Token In-App Updater:** Check for updates anonymously against public `siwakotiutsav/ml-mastery-releases` (manual by default, with an optional "Check on launch when online" toggle) — live download progress bar, Android APK installer launch, and Windows ZIP download with zero tokens stored inside the app.
+- **Interactive Web App (GitHub Pages):** https://siwakotiutsav.github.io/learn-ML/
+- **Latest GitHub Release (All Platforms):** https://github.com/siwakotiutsav/learn-ML/releases/latest
+
+| Platform | Package Format | Download |
+| :--- | :--- | :--- |
+| **Web** | Instant Browser App (GitHub Pages) | [Open Web App](https://siwakotiutsav.github.io/learn-ML/) |
+| **Windows (x64 & ARM64)** | Native NSIS Installer (`.exe`) | [Download from Latest Release](https://github.com/siwakotiutsav/learn-ML/releases/latest) |
+| **macOS (Apple Silicon & Intel)** | Universal Disk Image (`.dmg`) | [Download from Latest Release](https://github.com/siwakotiutsav/learn-ML/releases/latest) |
+| **Linux (x64)** | `.AppImage` & `.deb` Installer | [Download from Latest Release](https://github.com/siwakotiutsav/learn-ML/releases/latest) |
+| **Android (Phones & Tablets)** | Native Package (`.apk` & `.aab`) | [Download `Machine-Learning-by-Utsav-Android.apk`](https://github.com/siwakotiutsav/learn-ML/releases/latest/download/Machine-Learning-by-Utsav-Android.apk) |
+
+> Checksums for every release artifact are published alongside the installers in `SHA256SUMS.txt` on the [latest release page](https://github.com/siwakotiutsav/learn-ML/releases/latest).
 
 ---
 
-## Core Offline Engine & Privacy Guarantee
+## Learning Philosophy & 4-Stage Loop
 
-- **Zero accounts, zero login, zero ads, zero hearts/lives limits, zero paywalls, zero Firebase, zero cloud sync.**
-- **13 Unlocked ML Units (169 Offline Lessons):** Deep offline **Guidebooks** (LaTeX via `flutter_math_fork` + dual From-Scratch NumPy & Scikit-Learn examples), collapsible SQLite **Per-Lesson Scratchpads**, and a **Cheat Sheet** button mid-lesson.
-- **Adaptive Learning Core:** SM-2 Spaced Repetition (`Again / Hard / Good / Easy`), dynamic 0–100% mastery with forgetting decay, synthesized offline `.wav` sound effects, haptics, and an auto-populated **26-Algorithm Comparison Matrix**.
-- **Local SQLite + SHA-256 Backups:** Persisted locally via `sqflite` (Android) and `sqflite_common_ffi` + native `sqlite3` (Windows x64 & ARM64).
+**Machine Learning by Utsav** focuses strictly on physical and geometric understanding—no syntax trivia, no code editors, and no artificial streaks:
+
+1. **Listen & Watch:** Concise 1–3 minute spoken explanations paired with timestamp-synced captions, subtle audio waveforms, playback speed controls (`0.75x`, `1x`, `1.25x`, `1.5x`), **Replay 10s**, and hybrid video/live-SVG visuals.
+2. **Explore:** Direct manipulation sandboxes where dragging points or tuning parameters updates the underlying math and geometry in real time.
+3. **Active Recall:** Visual flip flashcards featuring clean conceptual diagrams and KaTeX equations.
+4. **Reinforce:** Scenario-based quizzes driven by a local **SM-2 spaced-repetition engine** (`localStorage`). Missing a scenario provides a **Replay exact explanation** button that jumps directly to the matching narration timestamp and reschedules the concept sooner.
+
+### Starter Lessons
+1. **Gradient Descent** — Foggy valley physical analogy, interactive loss landscape, draggable marble, tangent slope indicator, and learning rate ($\eta$) sandbox.
+2. **Bias-Variance Tradeoff** — Archery target dispersion analogy, real-time least-squares polynomial degree (`1`–`9`) curve fitting, and measurement noise ($\sigma$) control.
+3. **Attention Mechanism** — Dynamic spotlight analogy, interactive Query–Key alignment beams, context switching, Softmax temperature ($\tau$) slider, and live attention weight matrix.
+
+---
+
+## Local Audio & Drop-In Video Pipeline
+
+- **Sherpa-ONNX Local Voiceover:** Place pre-generated `.wav` or `.mp3` narrations in `public/audio/<lesson-id>.wav`. When no local audio file is present, the player automatically falls back to browser speech synthesis synced to the exact same timestamps.
+- **Prebuilt Lesson Clips:** Place optional `.mp4` clips in `public/videos/<lesson-id>.mp4` to play before transitioning into the interactive sandbox.
+- **Media Generator Script:** Use `scripts/generate_lesson.py` to synthesize local Sherpa-ONNX (Kokoro or Piper) audio and render pitch-black Manim animations directly into `public/audio/` and `public/videos/`.
+
+---
+
+## Development
+
+```bash
+# Install dependencies
+npm install
+
+# Run local web studio
+npm run dev
+
+# Typecheck & production build
+npm run typecheck
+npm run build
+
+# Build native installers locally
+npm run dist:win      # Windows NSIS .exe installers
+npm run dist:mac      # macOS universal .dmg
+npm run dist:linux    # Linux .AppImage & .deb
+npm run android:sync  # Sync dist/ into Capacitor Android project
+```
+
+All source code, web deployments, and native releases live inside this single repository (`siwakotiutsav/learn-ML`).

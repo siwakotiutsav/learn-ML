@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Machine Learning by Utsav</string>
+    <string name="title_activity_main">Machine Learning by Utsav</string>
+    <string name="package_name">np.com.siwakotiutsav.mlbyutsav</string>
+    <string name="custom_url_scheme">np.com.siwakotiutsav.mlbyutsav</string>
+</resources>

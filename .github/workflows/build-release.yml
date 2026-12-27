@@ -1,4 +1,4 @@
-name: Build & Release ML Mastery (Android + Windows x64/ARM64)
+name: Build & Release Machine Learning by Utsav (Multi-Platform Installers)
 
 on:
   push:
@@ -12,139 +12,158 @@ permissions:
   contents: write
 
 jobs:
-  analyze-and-test:
-    name: Analyze & Unit/Widget Tests
+  verify-web:
+    name: Verify TypeScript & Web Build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
+      - uses: actions/setup-node@v4
         with:
-          channel: stable
-          cache: true
+          node-version: 22
+          cache: npm
       - name: Install dependencies
-        run: flutter pub get
-      - name: Static analysis
-        run: flutter analyze
-      - name: Run full test suite
-        run: flutter test --reporter expanded
+        run: npm ci
+      - name: TypeScript typecheck
+        run: npm run typecheck
+      - name: Production Vite build
+        run: npm run build:desktop
 
-  build-android-apk:
-    name: Build Android Universal APK
-    needs: analyze-and-test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: "17"
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-      - name: Install dependencies
-        run: flutter pub get
-      - name: Build Universal Release APK
-        run: flutter build apk --release
-      - name: Prepare Android release artifact
-        run: |
-          mkdir -p dist/android
-          cp build/app/outputs/flutter-apk/app-release.apk dist/android/ml-mastery-android-universal.apk
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ml-mastery-android-universal
-          path: dist/android/ml-mastery-android-universal.apk
-
-  build-windows-x64:
-    name: Build Windows x64 Desktop
-    needs: analyze-and-test
+  build-windows:
+    name: Build Windows NSIS Installers (.exe)
+    needs: verify-web
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
+      - uses: actions/setup-node@v4
         with:
-          channel: stable
-          cache: true
+          node-version: 22
+          cache: npm
       - name: Install dependencies
-        run: flutter pub get
-      - name: Build Windows x64 Release
-        run: flutter build windows --release
-      - name: Package Windows x64 Portable Zip
+        run: npm ci
+      - name: Build Windows x64 & ARM64 NSIS .exe Installers
+        run: npm run dist:win
+      - name: Collect Windows installers
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path dist/windows-x64 | Out-Null
-          Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath dist/windows-x64/ml-mastery-windows-x64.zip -Force
+          New-Item -ItemType Directory -Force -Path dist-release | Out-Null
+          Get-ChildItem -Path release -Filter "*.exe" | ForEach-Object {
+            Copy-Item $_.FullName -Destination dist-release/
+          }
+          Get-ChildItem dist-release
       - uses: actions/upload-artifact@v4
         with:
-          name: ml-mastery-windows-x64
-          path: dist/windows-x64/ml-mastery-windows-x64.zip
+          name: windows-installers
+          path: dist-release/*.exe
 
-  build-windows-arm64:
-    name: Build Windows ARM64 Desktop
-    needs: analyze-and-test
-    runs-on: windows-11-arm
-    env:
-      FLUTTER_HOST_ARCH: arm64
+  build-macos:
+    name: Build macOS Universal Installer (.dmg)
+    needs: verify-web
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install native Windows ARM64 Flutter SDK (stable)
-        shell: pwsh
-        run: |
-          git clone --depth 1 --branch stable https://github.com/flutter/flutter.git C:\flutter
-          Add-Content -Path $env:GITHUB_PATH -Value "C:\flutter\bin"
-          C:\flutter\bin\flutter.bat --version
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
       - name: Install dependencies
-        run: flutter pub get
-      - name: Build Windows ARM64 Release
-        run: flutter build windows --release
-      - name: Package Windows ARM64 Portable Zip
-        shell: pwsh
+        run: npm ci
+      - name: Build macOS Universal DMG
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+        run: npm run dist:mac
+      - name: Collect macOS DMG
         run: |
-          New-Item -ItemType Directory -Force -Path dist/windows-arm64 | Out-Null
-          $releaseDir = "build/windows/arm64/runner/Release"
-          if (-not (Test-Path $releaseDir)) {
-            throw "Expected native ARM64 release directory not found: $releaseDir"
-          }
-          Compress-Archive -Path "$releaseDir/*" -DestinationPath dist/windows-arm64/ml-mastery-windows-arm64.zip -Force
+          mkdir -p dist-release
+          cp release/*.dmg dist-release/
+          ls -lh dist-release
       - uses: actions/upload-artifact@v4
         with:
-          name: ml-mastery-windows-arm64
-          path: dist/windows-arm64/ml-mastery-windows-arm64.zip
+          name: macos-installer
+          path: dist-release/*.dmg
+
+  build-linux:
+    name: Build Linux Installers (.AppImage & .deb)
+    needs: verify-web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build Linux AppImage & Debian package
+        run: npm run dist:linux
+      - name: Collect Linux packages
+        run: |
+          mkdir -p dist-release
+          cp release/*.AppImage dist-release/
+          cp release/*.deb dist-release/
+          ls -lh dist-release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-installers
+          path: |
+            dist-release/*.AppImage
+            dist-release/*.deb
+
+  build-android:
+    name: Build Android Phone & Tablet Package (.apk & .aab)
+    needs: verify-web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: android-actions/setup-android@v3
+      - name: Install dependencies & sync Capacitor Android
+        run: |
+          npm ci
+          npm run android:sync
+      - name: Build Android Release APK & AAB
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease bundleRelease
+      - name: Prepare Android release packages
+        run: |
+          mkdir -p dist-release
+          cp android/app/build/outputs/apk/release/app-release.apk dist-release/Machine-Learning-by-Utsav-Android.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab dist-release/Machine-Learning-by-Utsav-Android.aab
+          ls -lh dist-release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-packages
+          path: |
+            dist-release/Machine-Learning-by-Utsav-Android.apk
+            dist-release/Machine-Learning-by-Utsav-Android.aab
 
   release:
-    name: Publish Tag Release to Public Releases Repo
+    name: Publish GitHub Release (Main Repository)
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [build-android-apk, build-windows-x64, build-windows-arm64]
+    needs: [build-windows, build-macos, build-linux, build-android]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
           path: release-artifacts
           merge-multiple: true
-      - name: Generate unified SHA256SUMS.txt
+      - name: Generate SHA256SUMS.txt
         run: |
           cd release-artifacts
-          sha256sum ml-mastery-android-universal.apk ml-mastery-windows-arm64.zip ml-mastery-windows-x64.zip > SHA256SUMS.txt
+          sha256sum * > SHA256SUMS.txt
           ls -lh
-      - name: Publish binaries to siwakotiutsav/ml-mastery-releases
+      - name: Publish Release to Main Repository
         uses: softprops/action-gh-release@v2
         with:
-          repository: siwakotiutsav/ml-mastery-releases
-          token: ${{ secrets.RELEASE_REPO_TOKEN }}
-          tag_name: ${{ github.ref_name }}
-          name: ML Mastery ${{ github.ref_name }}
-          generate_release_notes: false
-          body: |
-            ## ML Mastery ${{ github.ref_name }}
-
-            Direct offline installers for **Android (phones & tablets)** and **Windows (ARM64 & x64)**:
-
-            - **Android (Universal APK):** `ml-mastery-android-universal.apk`
-            - **Windows ARM64 (Portable ZIP):** `ml-mastery-windows-arm64.zip`
-            - **Windows x64 (Portable ZIP):** `ml-mastery-windows-x64.zip`
-            - **Checksums:** `SHA256SUMS.txt`
+          name: Machine Learning by Utsav ${{ github.ref_name }}
+          generate_release_notes: true
           files: |
-            release-artifacts/ml-mastery-android-universal.apk
-            release-artifacts/ml-mastery-windows-arm64.zip
-            release-artifacts/ml-mastery-windows-x64.zip
-            release-artifacts/SHA256SUMS.txt
+            release-artifacts/*

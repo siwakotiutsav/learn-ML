@@ -1,0 +1,57 @@
+appId: np.com.siwakotiutsav.mlbyutsav
+productName: Machine Learning by Utsav
+copyright: Copyright © 2026 Utsav Siwakoti
+
+directories:
+  output: release
+  buildResources: build-resources
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - build-resources/icon.png
+  - package.json
+
+win:
+  icon: build-resources/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+        - arm64
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Machine Learning by Utsav
+  artifactName: Machine-Learning-by-Utsav-Setup-${version}-${arch}.exe
+
+mac:
+  icon: build-resources/icon.png
+  category: public.app-category.education
+  target:
+    - target: dmg
+      arch:
+        - universal
+  artifactName: Machine-Learning-by-Utsav-${version}-macOS-universal.dmg
+
+dmg:
+  title: Machine Learning by Utsav
+  window:
+    width: 540
+    height: 380
+
+linux:
+  icon: build-resources/icon.png
+  category: Education
+  maintainer: Utsav Siwakoti <https://siwakotiutsav.com.np>
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  artifactName: Machine-Learning-by-Utsav-${version}-Linux-${arch}.${ext}

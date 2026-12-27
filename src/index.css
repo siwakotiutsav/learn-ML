@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  :root,
+  html[data-theme="dark"] {
+    --bg: #000000;
+    --surface: #0f0f0f;
+    --surface-elevated: #141414;
+    --surface-subtle: #1a1a1a;
+    --canvas-bg: #050505;
+    --fg: #f5f5f5;
+    --fg-muted: #a3a3a3;
+    --fg-faint: #737373;
+    --border: rgba(255, 255, 255, 0.12);
+    --border-strong: rgba(255, 255, 255, 0.24);
+    --accent: #ffffff;
+    --accent-fg: #000000;
+    --accent-blue: #3b82f6;
+    --accent-blue-soft: rgba(59, 130, 246, 0.16);
+    --series-primary: #f5f5f5;
+    --series-secondary: #8a8a8a;
+    --series-grid: rgba(255, 255, 255, 0.08);
+    --series-axis: rgba(255, 255, 255, 0.22);
+    --ok: #22c55e;
+    --ok-soft: rgba(34, 197, 94, 0.14);
+    --warn: #f59e0b;
+    --warn-soft: rgba(245, 158, 11, 0.14);
+    --danger: #ef4444;
+    --danger-soft: rgba(239, 68, 68, 0.14);
+    --ring-track: rgba(255, 255, 255, 0.12);
+    --slider-track: rgba(255, 255, 255, 0.18);
+    color-scheme: dark;
+  }
+
+  html[data-theme="light"] {
+    --bg: #ffffff;
+    --surface: #f7f7f7;
+    --surface-elevated: #ffffff;
+    --surface-subtle: #eeeeee;
+    --canvas-bg: #fafafa;
+    --fg: #111111;
+    --fg-muted: #525252;
+    --fg-faint: #737373;
+    --border: #e5e5e5;
+    --border-strong: #c7c7c7;
+    --accent: #111111;
+    --accent-fg: #ffffff;
+    --accent-blue: #0051ba;
+    --accent-blue-soft: rgba(0, 81, 186, 0.1);
+    --series-primary: #111111;
+    --series-secondary: #737373;
+    --series-grid: rgba(0, 0, 0, 0.07);
+    --series-axis: rgba(0, 0, 0, 0.22);
+    --ok: #15803d;
+    --ok-soft: rgba(21, 128, 61, 0.1);
+    --warn: #b45309;
+    --warn-soft: rgba(180, 83, 9, 0.1);
+    --danger: #dc2626;
+    --danger-soft: rgba(220, 38, 38, 0.1);
+    --ring-track: rgba(0, 0, 0, 0.1);
+    --slider-track: rgba(0, 0, 0, 0.16);
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100%;
+    overflow-x: hidden;
+    transition: background-color 180ms ease, color 180ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: "Newsreader", Georgia, "Times New Roman", serif;
+    letter-spacing: -0.015em;
+  }
+
+  code,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+.studio-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 160ms ease, background-color 180ms ease;
+}
+
+.studio-card-elevated {
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border);
+  transition: border-color 160ms ease, background-color 180ms ease;
+}
+
+.studio-card-interactive:hover {
+  border-color: var(--border-strong);
+}
+
+.studio-btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  border: 1px solid var(--accent);
+  transition: opacity 150ms ease, transform 120ms ease;
+}
+
+.studio-btn-primary:hover {
+  opacity: 0.88;
+}
+
+.studio-btn-primary:active {
+  transform: scale(0.985);
+}
+
+.studio-btn-secondary {
+  background-color: var(--surface-elevated);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.studio-btn-secondary:hover {
+  border-color: var(--border-strong);
+  background-color: var(--surface-subtle);
+}
+
+/* Monochrome-first range sliders with touch-friendly hit areas */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--slider-track);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 140ms ease;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  cursor: pointer;
+}
+
+/* Theme-adaptive KaTeX rendering */
+.katex {
+  color: var(--fg);
+  font-size: 1.06em;
+}
+
+.katex-display {
+  margin: 0.35rem 0;
+}
+
+/* 3D flip card utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
