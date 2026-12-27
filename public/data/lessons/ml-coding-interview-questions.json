@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "ml-coding-interview-questions-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "To excel in data science coding interviews, it's essential to master a variety of questions that test your programming skills and understanding of data science concepts.",
@@ -32,6 +33,7 @@
     },
     {
       "id": "ml-coding-interview-questions-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 23,
       "text": "Treat ML Coding Interview Questions as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -45,6 +47,7 @@
     },
     {
       "id": "ml-coding-interview-questions-c3",
+      "label": "Why It Matters",
       "startTime": 23,
       "endTime": 34,
       "text": "Mastering ML Coding Interview Questions directly improves model reliability, debugging speed, and real-world generalization across projects & practice workflows.",
@@ -57,18 +60,17 @@
     },
     {
       "id": "ml-coding-interview-questions-c4",
+      "label": "Core Mechanics",
       "startTime": 34,
       "endTime": 45,
       "text": "Estimates out-of-sample production performance while ensuring all preprocessing lives strictly inside each fold. 1.",
-      "highlights": [
-        "Estimates",
-        "out-of-sample"
-      ],
+      "highlights": [],
       "visualPhase": 3,
       "equationLatex": "\\widehat{\\text{Err}}_{\\text{CV}} = \\frac{1}{K}\\sum_{k=1}^{K} \\mathcal{L}\\big(\\hat{f}^{(-k)}(\\mathbf{X}_k),\\, \\mathbf{y}_k\\big)"
     },
     {
       "id": "ml-coding-interview-questions-c5",
+      "label": "Key Pitfall",
       "startTime": 45,
       "endTime": 56,
       "text": "Use ML Coding Interview Questions when when your projects & practice pipeline needs a structured, reproducible approach to ML Coding Interview Questions.",
@@ -82,9 +84,9 @@
   ],
   "sandbox": {
     "title": "ML Coding Interview Questions — Data Drift & System Stability Lab",
-    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "objective": "Increase real-world distribution drift and adjust retraining cadence to see how model accuracy decays until refreshed.",
     "interactionHint": "Slide distribution shift and refresh rate.",
-    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously monitored."
   },
   "flashcards": [
     {
@@ -122,6 +124,8 @@
     {
       "id": "ml-coding-interview-questions-q-1",
       "lessonId": "ml-coding-interview-questions",
+      "difficulty": "foundational",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real projects & practice setting involving ML Coding Interview Questions, consider how the geometry behaves.",
       "question": "Within Projects & Practice, what is the primary objective of ML Coding Interview Questions?",
       "options": [
@@ -132,14 +136,21 @@
       ],
       "correctIndex": 1,
       "explanation": "ML Coding Interview Questions strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 23,
-      "replayLabel": "ML Coding Interview Questions Intuition (0:11 – 0:23)"
+      "replayLabel": "Physical Analogy (0:11 – 0:23)"
     },
     {
       "id": "ml-coding-interview-questions-q-2",
       "lessonId": "ml-coding-interview-questions",
+      "difficulty": "intermediate",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real projects & practice setting involving ML Coding Interview Questions, consider how the geometry behaves.",
       "question": "When integrating ML Coding Interview Questions into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -150,14 +161,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 23,
       "replayEnd": 34,
-      "replayLabel": "ML Coding Interview Questions Intuition (0:23 – 0:34)"
+      "replayLabel": "Why It Matters (0:23 – 0:34)"
     },
     {
       "id": "ml-coding-interview-questions-q-3",
       "lessonId": "ml-coding-interview-questions",
+      "difficulty": "advanced",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real projects & practice setting involving ML Coding Interview Questions, consider how the geometry behaves.",
       "question": "In the core equation for End-to-End Cross-Validated Generalization Error, why is empirical validation paired with complexity control?",
       "options": [
@@ -168,11 +186,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "\\widehat{\\text{Err}}_{\\text{CV}} = \\frac{1}{K}\\sum_{k=1}^{K} \\mathcal{L}\\big(\\hat{f}^{(-k)}(\\mathbf{X}_k),\\, \\mathbf{y}_k\\big)",
       "replayStart": 34,
       "replayEnd": 45,
-      "replayLabel": "ML Coding Interview Questions Intuition (0:34 – 0:45)"
+      "replayLabel": "Core Mechanics (0:34 – 0:45)"
     }
   ],
-  "order": 169
+  "stageNumber": 5,
+  "stageId": "modern-ai-systems",
+  "stageTitle": "Stage 5 — Modern AI, Reinforcement Learning & Systems",
+  "orderIndex": 170,
+  "order": 170,
+  "prerequisites": [
+    "end-to-end-mlops-pipeline",
+    "bias-variance-tradeoff"
+  ]
 }

@@ -20,57 +20,62 @@
   "captions": [
     {
       "id": "basic-probability-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 17,
       "text": "Probability is a number between 0 and 1 that measures how likely an event is to happen. A probability of 0 means the event is impossible, 1 means it is certain, and values in between show how likely it is.",
       "highlights": [
-        "Probability"
+        "probability"
       ],
       "visualPhase": 0
     },
     {
       "id": "basic-probability-c2",
+      "label": "Physical Analogy",
       "startTime": 17,
       "endTime": 28,
       "text": "Treat Basic Probability as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
       "highlights": [
-        "Basic",
-        "Probability"
+        "probability",
+        "Basic"
       ],
       "visualPhase": 1,
       "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)"
     },
     {
       "id": "basic-probability-c3",
+      "label": "Why It Matters",
       "startTime": 28,
       "endTime": 39,
       "text": "Mastering Basic Probability directly improves model reliability, debugging speed, and real-world generalization across mathematics for ml workflows.",
       "highlights": [
-        "Basic",
-        "Probability"
+        "probability",
+        "Basic"
       ],
       "visualPhase": 2
     },
     {
       "id": "basic-probability-c4",
+      "label": "Core Mechanics",
       "startTime": 39,
       "endTime": 54,
       "text": "Probabilistic inference updates beliefs via Bayes' rule; continuous optimization follows the negative gradient. Examples of Probability: What are the chances of the following events when we pick a random number from 1 to 10 ?",
       "highlights": [
-        "Probability",
-        "gradient"
+        "gradient",
+        "probability"
       ],
       "visualPhase": 3,
       "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)"
     },
     {
       "id": "basic-probability-c5",
+      "label": "Key Pitfall",
       "startTime": 54,
       "endTime": 65,
       "text": "Use Basic Probability when when your mathematics for ml pipeline needs a structured, reproducible approach to Basic Probability.",
       "highlights": [
-        "Basic",
-        "Probability"
+        "probability",
+        "Basic"
       ],
       "visualPhase": 3
     }
@@ -117,6 +122,8 @@
     {
       "id": "basic-probability-q-1",
       "lessonId": "basic-probability",
+      "difficulty": "foundational",
+      "errorTag": "probability-bayes-intuition",
       "scenario": "In a real mathematics for ml setting involving Basic Probability, consider how the geometry behaves.",
       "question": "Within Mathematics for ML, what is the primary objective of Basic Probability?",
       "options": [
@@ -127,14 +134,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Basic Probability strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 17,
       "replayEnd": 28,
-      "replayLabel": "Basic Probability Intuition (0:17 – 0:28)"
+      "replayLabel": "Physical Analogy (0:17 – 0:28)"
     },
     {
       "id": "basic-probability-q-2",
       "lessonId": "basic-probability",
+      "difficulty": "intermediate",
+      "errorTag": "probability-bayes-intuition",
       "scenario": "In a real mathematics for ml setting involving Basic Probability, consider how the geometry behaves.",
       "question": "When integrating Basic Probability into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -145,14 +159,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 28,
       "replayEnd": 39,
-      "replayLabel": "Basic Probability Intuition (0:28 – 0:39)"
+      "replayLabel": "Why It Matters (0:28 – 0:39)"
     },
     {
       "id": "basic-probability-q-3",
       "lessonId": "basic-probability",
+      "difficulty": "advanced",
+      "errorTag": "probability-bayes-intuition",
       "scenario": "In a real mathematics for ml setting involving Basic Probability, consider how the geometry behaves.",
       "question": "In the core equation for Bayes' Theorem & Gradient Step, why is empirical validation paired with complexity control?",
       "options": [
@@ -163,11 +184,23 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
       "replayStart": 39,
       "replayEnd": 54,
-      "replayLabel": "Basic Probability Intuition (0:39 – 0:54)"
+      "replayLabel": "Core Mechanics (0:39 – 0:54)"
     }
   ],
-  "order": 24
+  "stageNumber": 1,
+  "stageId": "foundations",
+  "stageTitle": "Stage 1 — Foundations",
+  "orderIndex": 27,
+  "order": 27,
+  "prerequisites": [
+    "introduction-to-machine-learning"
+  ]
 }

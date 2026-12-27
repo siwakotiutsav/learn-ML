@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "k-fold-cross-validation-in-machine-learning-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "K-Fold Cross Validation is a statistical technique to measure the performance of a machine learning model by dividing the dataset into K subsets of equal size (folds).",
@@ -32,6 +33,7 @@
     },
     {
       "id": "k-fold-cross-validation-in-machine-learning-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 24,
       "text": "Treat K- Fold Cross Validation in Machine Learning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -45,6 +47,7 @@
     },
     {
       "id": "k-fold-cross-validation-in-machine-learning-c3",
+      "label": "Why It Matters",
       "startTime": 24,
       "endTime": 35,
       "text": "Mastering K- Fold Cross Validation in Machine Learning directly improves model reliability, debugging speed, and real-world generalization across data preparation workflows.",
@@ -57,19 +60,20 @@
     },
     {
       "id": "k-fold-cross-validation-in-machine-learning-c4",
+      "label": "Core Mechanics",
       "startTime": 35,
       "endTime": 47,
       "text": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. What is Cross Validation: Cross-validation serves multiple purposes: • Avoids Overfitting : Ensures that the model does not.",
       "highlights": [
-        "Cross",
-        "Validation",
-        "variance"
+        "variance",
+        "overfitting"
       ],
       "visualPhase": 3,
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
     },
     {
       "id": "k-fold-cross-validation-in-machine-learning-c5",
+      "label": "Key Pitfall",
       "startTime": 47,
       "endTime": 58,
       "text": "Use K- Fold Cross Validation in Machine Learning when when your data preparation pipeline needs a structured, reproducible approach to K- Fold Cross Validation in.",
@@ -123,6 +127,8 @@
     {
       "id": "k-fold-cross-validation-in-machine-learning-q-1",
       "lessonId": "k-fold-cross-validation-in-machine-learning",
+      "difficulty": "foundational",
+      "errorTag": "evaluation-roc-intuition",
       "scenario": "In a real data preparation setting involving K- Fold Cross Validation in Machine Learning, consider how the geometry behaves.",
       "question": "Within Data Preparation, what is the primary objective of K- Fold Cross Validation in Machine Learning?",
       "options": [
@@ -133,14 +139,21 @@
       ],
       "correctIndex": 1,
       "explanation": "K- Fold Cross Validation in Machine Learning strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 24,
-      "replayLabel": "K- Fold Cross Validation in Machine Learning Intuition (0:11 – 0:24)"
+      "replayLabel": "Physical Analogy (0:11 – 0:24)"
     },
     {
       "id": "k-fold-cross-validation-in-machine-learning-q-2",
       "lessonId": "k-fold-cross-validation-in-machine-learning",
+      "difficulty": "intermediate",
+      "errorTag": "evaluation-roc-intuition",
       "scenario": "In a real data preparation setting involving K- Fold Cross Validation in Machine Learning, consider how the geometry behaves.",
       "question": "When integrating K- Fold Cross Validation in Machine Learning into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -151,14 +164,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 24,
       "replayEnd": 35,
-      "replayLabel": "K- Fold Cross Validation in Machine Learning Intuition (0:24 – 0:35)"
+      "replayLabel": "Why It Matters (0:24 – 0:35)"
     },
     {
       "id": "k-fold-cross-validation-in-machine-learning-q-3",
       "lessonId": "k-fold-cross-validation-in-machine-learning",
+      "difficulty": "advanced",
+      "errorTag": "evaluation-roc-intuition",
       "scenario": "In a real data preparation setting involving K- Fold Cross Validation in Machine Learning, consider how the geometry behaves.",
       "question": "In the core equation for Z-Score & Min-Max Feature Scaling, why is empirical validation paired with complexity control?",
       "options": [
@@ -169,11 +189,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
       "replayStart": 35,
       "replayEnd": 47,
-      "replayLabel": "K- Fold Cross Validation in Machine Learning Intuition (0:35 – 0:47)"
+      "replayLabel": "Core Mechanics (0:35 – 0:47)"
     }
   ],
-  "order": 49
+  "stageNumber": 2,
+  "stageId": "core-optimization",
+  "stageTitle": "Stage 2 — Core Optimization & Learning",
+  "orderIndex": 60,
+  "order": 60,
+  "prerequisites": [
+    "feature-scaling",
+    "machine-learning-workflow"
+  ]
 }

@@ -20,18 +20,20 @@
   "captions": [
     {
       "id": "what-is-lasso-regression-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Lasso Regression (Least Absolute Shrinkage and Selection Operator) is a linear regression technique with L1 regularization that improves model generalization by adding a penalty.",
       "highlights": [
+        "regularization",
         "Lasso",
-        "Regression",
-        "regularization"
+        "Regression"
       ],
       "visualPhase": 0
     },
     {
       "id": "what-is-lasso-regression-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 23,
       "text": "Treat What is Lasso Regression as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -45,6 +47,7 @@
     },
     {
       "id": "what-is-lasso-regression-c3",
+      "label": "Why It Matters",
       "startTime": 23,
       "endTime": 34,
       "text": "Mastering What is Lasso Regression directly improves model reliability, debugging speed, and real-world generalization across model evaluation & optimization workflows.",
@@ -57,6 +60,7 @@
     },
     {
       "id": "what-is-lasso-regression-c4",
+      "label": "Core Mechanics",
       "startTime": 34,
       "endTime": 45,
       "text": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise.",
@@ -70,6 +74,7 @@
     },
     {
       "id": "what-is-lasso-regression-c5",
+      "label": "Key Pitfall",
       "startTime": 45,
       "endTime": 56,
       "text": "Use What is Lasso Regression when when your model evaluation & optimization pipeline needs a structured, reproducible approach to What is Lasso.",
@@ -123,6 +128,8 @@
     {
       "id": "what-is-lasso-regression-q-1",
       "lessonId": "what-is-lasso-regression",
+      "difficulty": "foundational",
+      "errorTag": "bias-variance-intuition",
       "scenario": "In a real model evaluation & optimization setting involving What is Lasso Regression, consider how the geometry behaves.",
       "question": "Within Model Evaluation & Optimization, what is the primary objective of What is Lasso Regression?",
       "options": [
@@ -133,14 +140,21 @@
       ],
       "correctIndex": 1,
       "explanation": "What is Lasso Regression strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 23,
-      "replayLabel": "What is Lasso Regression Intuition (0:11 – 0:23)"
+      "replayLabel": "Physical Analogy (0:11 – 0:23)"
     },
     {
       "id": "what-is-lasso-regression-q-2",
       "lessonId": "what-is-lasso-regression",
+      "difficulty": "intermediate",
+      "errorTag": "bias-variance-intuition",
       "scenario": "In a real model evaluation & optimization setting involving What is Lasso Regression, consider how the geometry behaves.",
       "question": "When integrating What is Lasso Regression into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -151,14 +165,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 23,
       "replayEnd": 34,
-      "replayLabel": "What is Lasso Regression Intuition (0:23 – 0:34)"
+      "replayLabel": "Why It Matters (0:23 – 0:34)"
     },
     {
       "id": "what-is-lasso-regression-q-3",
       "lessonId": "what-is-lasso-regression",
+      "difficulty": "advanced",
+      "errorTag": "bias-variance-intuition",
       "scenario": "In a real model evaluation & optimization setting involving What is Lasso Regression, consider how the geometry behaves.",
       "question": "In the core equation for F1-Score & Bias-Variance Decomposition, why is empirical validation paired with complexity control?",
       "options": [
@@ -169,11 +190,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
       "replayStart": 34,
       "replayEnd": 45,
-      "replayLabel": "What is Lasso Regression Intuition (0:34 – 0:45)"
+      "replayLabel": "Core Mechanics (0:34 – 0:45)"
     }
   ],
-  "order": 115
+  "stageNumber": 2,
+  "stageId": "core-optimization",
+  "stageTitle": "Stage 2 — Core Optimization & Learning",
+  "orderIndex": 66,
+  "order": 66,
+  "prerequisites": [
+    "bias-variance-tradeoff",
+    "gradient-descent"
+  ]
 }

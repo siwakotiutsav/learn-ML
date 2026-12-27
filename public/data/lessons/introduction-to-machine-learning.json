@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "introduction-to-machine-learning-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 12,
       "text": "Machine Learning (ML) is a branch of Artificial Intelligence that enables computers to learn from data and make predictions or decisions without being explicitly programmed for every task.",
@@ -31,6 +32,7 @@
     },
     {
       "id": "introduction-to-machine-learning-c2",
+      "label": "Physical Analogy",
       "startTime": 12,
       "endTime": 24,
       "text": "Treat Introduction to Machine Learning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -44,6 +46,7 @@
     },
     {
       "id": "introduction-to-machine-learning-c3",
+      "label": "Why It Matters",
       "startTime": 24,
       "endTime": 35,
       "text": "Mastering Introduction to Machine Learning directly improves model reliability, debugging speed, and real-world generalization across ml fundamentals workflows.",
@@ -56,6 +59,7 @@
     },
     {
       "id": "introduction-to-machine-learning-c4",
+      "label": "Core Mechanics",
       "startTime": 35,
       "endTime": 50,
       "text": "Core ML principle: choose a hypothesis f minimizing average loss on observed training data. Module 1: ML Fundamentals: This section introduces the core concepts of machine learning and explains how ML relates to AI and.",
@@ -68,6 +72,7 @@
     },
     {
       "id": "introduction-to-machine-learning-c5",
+      "label": "Key Pitfall",
       "startTime": 50,
       "endTime": 61,
       "text": "Use Introduction to Machine Learning when when your ml fundamentals pipeline needs a structured, reproducible approach to Introduction to Machine Learning.",
@@ -81,9 +86,9 @@
   ],
   "sandbox": {
     "title": "Introduction to Machine Learning — Data Drift & System Stability Lab",
-    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "objective": "Increase real-world distribution drift and adjust retraining cadence to see how model accuracy decays until refreshed.",
     "interactionHint": "Slide distribution shift and refresh rate.",
-    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously monitored."
   },
   "flashcards": [
     {
@@ -121,6 +126,8 @@
     {
       "id": "introduction-to-machine-learning-q-1",
       "lessonId": "introduction-to-machine-learning",
+      "difficulty": "foundational",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real ml fundamentals setting involving Introduction to Machine Learning, consider how the geometry behaves.",
       "question": "Within ML Fundamentals, what is the primary objective of Introduction to Machine Learning?",
       "options": [
@@ -131,14 +138,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Introduction to Machine Learning strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 12,
       "replayEnd": 24,
-      "replayLabel": "Introduction to Machine Learning Intuition (0:12 – 0:24)"
+      "replayLabel": "Physical Analogy (0:12 – 0:24)"
     },
     {
       "id": "introduction-to-machine-learning-q-2",
       "lessonId": "introduction-to-machine-learning",
+      "difficulty": "intermediate",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real ml fundamentals setting involving Introduction to Machine Learning, consider how the geometry behaves.",
       "question": "When integrating Introduction to Machine Learning into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -149,14 +163,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 24,
       "replayEnd": 35,
-      "replayLabel": "Introduction to Machine Learning Intuition (0:24 – 0:35)"
+      "replayLabel": "Why It Matters (0:24 – 0:35)"
     },
     {
       "id": "introduction-to-machine-learning-q-3",
       "lessonId": "introduction-to-machine-learning",
+      "difficulty": "advanced",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real ml fundamentals setting involving Introduction to Machine Learning, consider how the geometry behaves.",
       "question": "In the core equation for Empirical Risk Minimization, why is empirical validation paired with complexity control?",
       "options": [
@@ -167,11 +188,21 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "\\hat{f} = \\arg\\min_{f \\in \\mathcal{H}} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}\\big(f(\\mathbf{x}^{(i)}),\\, y^{(i)}\\big)",
       "replayStart": 35,
       "replayEnd": 50,
-      "replayLabel": "Introduction to Machine Learning Intuition (0:35 – 0:50)"
+      "replayLabel": "Core Mechanics (0:35 – 0:50)"
     }
   ],
-  "order": 3
+  "stageNumber": 1,
+  "stageId": "foundations",
+  "stageTitle": "Stage 1 — Foundations",
+  "orderIndex": 1,
+  "order": 1,
+  "prerequisites": []
 }

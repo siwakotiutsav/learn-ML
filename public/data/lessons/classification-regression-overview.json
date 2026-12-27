@@ -20,17 +20,16 @@
   "captions": [
     {
       "id": "classification-regression-overview-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Supervised learning is a type of machine learning where a model learns from labelled data, meaning each input has a correct output.",
-      "highlights": [
-        "Supervised",
-        "learning"
-      ],
+      "highlights": [],
       "visualPhase": 0
     },
     {
       "id": "classification-regression-overview-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 23,
       "text": "Treat Classification & Regression Overview as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -44,6 +43,7 @@
     },
     {
       "id": "classification-regression-overview-c3",
+      "label": "Why It Matters",
       "startTime": 23,
       "endTime": 34,
       "text": "Mastering Classification & Regression Overview directly improves model reliability, debugging speed, and real-world generalization across supervised learning workflows.",
@@ -56,6 +56,7 @@
     },
     {
       "id": "classification-regression-overview-c4",
+      "label": "Core Mechanics",
       "startTime": 34,
       "endTime": 46,
       "text": "Balances empirical data fit against structural complexity penalty Omega(theta). Types of Supervised Learning: Now, Supervised learning can be applied to two main types of problems: • Classification : Where the.",
@@ -67,6 +68,7 @@
     },
     {
       "id": "classification-regression-overview-c5",
+      "label": "Key Pitfall",
       "startTime": 46,
       "endTime": 57,
       "text": "Use Classification & Regression Overview when when your supervised learning pipeline needs a structured, reproducible approach to Classification & Regression.",
@@ -120,6 +122,8 @@
     {
       "id": "classification-regression-overview-q-1",
       "lessonId": "classification-regression-overview",
+      "difficulty": "foundational",
+      "errorTag": "linear-geometry-intuition",
       "scenario": "In a real supervised learning setting involving Classification & Regression Overview, consider how the geometry behaves.",
       "question": "Within Supervised Learning, what is the primary objective of Classification & Regression Overview?",
       "options": [
@@ -130,14 +134,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Classification & Regression Overview strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 23,
-      "replayLabel": "Classification & Regression Overview Intuition (0:11 – 0:23)"
+      "replayLabel": "Physical Analogy (0:11 – 0:23)"
     },
     {
       "id": "classification-regression-overview-q-2",
       "lessonId": "classification-regression-overview",
+      "difficulty": "intermediate",
+      "errorTag": "linear-geometry-intuition",
       "scenario": "In a real supervised learning setting involving Classification & Regression Overview, consider how the geometry behaves.",
       "question": "When integrating Classification & Regression Overview into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -148,14 +159,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 23,
       "replayEnd": 34,
-      "replayLabel": "Classification & Regression Overview Intuition (0:23 – 0:34)"
+      "replayLabel": "Why It Matters (0:23 – 0:34)"
     },
     {
       "id": "classification-regression-overview-q-3",
       "lessonId": "classification-regression-overview",
+      "difficulty": "advanced",
+      "errorTag": "linear-geometry-intuition",
       "scenario": "In a real supervised learning setting involving Classification & Regression Overview, consider how the geometry behaves.",
       "question": "In the core equation for Regularized Supervised Risk, why is empirical validation paired with complexity control?",
       "options": [
@@ -166,11 +184,25 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
       "replayStart": 34,
       "replayEnd": 46,
-      "replayLabel": "Classification & Regression Overview Intuition (0:34 – 0:46)"
+      "replayLabel": "Core Mechanics (0:34 – 0:46)"
     }
   ],
-  "order": 67
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 78,
+  "order": 78,
+  "prerequisites": [
+    "gradient-descent",
+    "linear-equations",
+    "regression-metrics-mae-mse-rmse-r"
+  ]
 }

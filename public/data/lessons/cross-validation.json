@@ -20,16 +20,19 @@
   "captions": [
     {
       "id": "cross-validation-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 12,
       "text": "Cross-validation is a technique used to check how well a machine learning model performs on unseen data while preventing overfitting. It works by: • Splitting the dataset into several parts.",
       "highlights": [
+        "overfitting",
         "Cross-Validation"
       ],
       "visualPhase": 0
     },
     {
       "id": "cross-validation-c2",
+      "label": "Physical Analogy",
       "startTime": 12,
       "endTime": 23,
       "text": "Treat Cross-Validation as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -41,6 +44,7 @@
     },
     {
       "id": "cross-validation-c3",
+      "label": "Why It Matters",
       "startTime": 23,
       "endTime": 34,
       "text": "Mastering Cross-Validation directly improves model reliability, debugging speed, and real-world generalization across model evaluation & optimization workflows.",
@@ -51,6 +55,7 @@
     },
     {
       "id": "cross-validation-c4",
+      "label": "Core Mechanics",
       "startTime": 34,
       "endTime": 45,
       "text": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise. 1.",
@@ -64,6 +69,7 @@
     },
     {
       "id": "cross-validation-c5",
+      "label": "Key Pitfall",
       "startTime": 45,
       "endTime": 56,
       "text": "Use Cross-Validation when when your model evaluation & optimization pipeline needs a structured, reproducible approach to Cross-Validation.",
@@ -115,6 +121,8 @@
     {
       "id": "cross-validation-q-1",
       "lessonId": "cross-validation",
+      "difficulty": "foundational",
+      "errorTag": "evaluation-roc-intuition",
       "scenario": "In a real model evaluation & optimization setting involving Cross-Validation, consider how the geometry behaves.",
       "question": "Within Model Evaluation & Optimization, what is the primary objective of Cross-Validation?",
       "options": [
@@ -125,14 +133,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Cross-Validation strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 12,
       "replayEnd": 23,
-      "replayLabel": "Cross-Validation Intuition (0:12 – 0:23)"
+      "replayLabel": "Physical Analogy (0:12 – 0:23)"
     },
     {
       "id": "cross-validation-q-2",
       "lessonId": "cross-validation",
+      "difficulty": "intermediate",
+      "errorTag": "evaluation-roc-intuition",
       "scenario": "In a real model evaluation & optimization setting involving Cross-Validation, consider how the geometry behaves.",
       "question": "When integrating Cross-Validation into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -143,14 +158,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 23,
       "replayEnd": 34,
-      "replayLabel": "Cross-Validation Intuition (0:23 – 0:34)"
+      "replayLabel": "Why It Matters (0:23 – 0:34)"
     },
     {
       "id": "cross-validation-q-3",
       "lessonId": "cross-validation",
+      "difficulty": "advanced",
+      "errorTag": "evaluation-roc-intuition",
       "scenario": "In a real model evaluation & optimization setting involving Cross-Validation, consider how the geometry behaves.",
       "question": "In the core equation for F1-Score & Bias-Variance Decomposition, why is empirical validation paired with complexity control?",
       "options": [
@@ -161,11 +183,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
       "replayStart": 34,
       "replayEnd": 45,
-      "replayLabel": "Cross-Validation Intuition (0:34 – 0:45)"
+      "replayLabel": "Core Mechanics (0:34 – 0:45)"
     }
   ],
-  "order": 102
+  "stageNumber": 2,
+  "stageId": "core-optimization",
+  "stageTitle": "Stage 2 — Core Optimization & Learning",
+  "orderIndex": 59,
+  "order": 59,
+  "prerequisites": [
+    "feature-scaling",
+    "machine-learning-workflow"
+  ]
 }

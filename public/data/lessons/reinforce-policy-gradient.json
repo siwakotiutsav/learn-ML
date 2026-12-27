@@ -20,68 +20,70 @@
   "captions": [
     {
       "id": "reinforce-policy-gradient-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Policy Gradient Methods address these challenges by directly optimizing the policy instead of estimating value functions.",
       "highlights": [
-        "Policy",
-        "Gradient"
+        "gradient",
+        "policy"
       ],
       "visualPhase": 0
     },
     {
       "id": "reinforce-policy-gradient-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 22,
       "text": "Treat REINFORCE Policy Gradient as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
       "highlights": [
-        "REINFORCE",
-        "Policy",
-        "Gradient"
+        "gradient",
+        "policy"
       ],
       "visualPhase": 1,
       "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]"
     },
     {
       "id": "reinforce-policy-gradient-c3",
+      "label": "Why It Matters",
       "startTime": 22,
       "endTime": 33,
       "text": "Mastering REINFORCE Policy Gradient directly improves model reliability, debugging speed, and real-world generalization across reinforcement learning workflows.",
       "highlights": [
-        "REINFORCE",
-        "Policy",
-        "Gradient"
+        "gradient",
+        "policy"
       ],
       "visualPhase": 2
     },
     {
       "id": "reinforce-policy-gradient-c4",
+      "label": "Core Mechanics",
       "startTime": 33,
       "endTime": 44,
       "text": "Value methods recurse via Bellman equations; policy gradients shift action probabilities proportional to advantage A(s, a).",
       "highlights": [
-        "Policy",
-        "Gradient"
+        "gradient",
+        "policy"
       ],
       "visualPhase": 3,
       "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]"
     },
     {
       "id": "reinforce-policy-gradient-c5",
+      "label": "Key Pitfall",
       "startTime": 44,
       "endTime": 55,
       "text": "Use REINFORCE Policy Gradient when when your reinforcement learning pipeline needs a structured, reproducible approach to REINFORCE Policy Gradient.",
       "highlights": [
-        "REINFORCE",
-        "Policy",
-        "Gradient"
+        "gradient",
+        "policy"
       ],
       "visualPhase": 3
     }
   ],
   "sandbox": {
     "title": "REINFORCE Policy Gradient — Loss Landscape & Step Size Sandbox",
-    "objective": "Drag the marble along the loss curve or tune the learning rate η to see smooth convergence versus slope overshooting.",
+    "objective": "Drag the marble along the loss curve or tune learning rate η to see smooth convergence versus slope overshooting.",
     "interactionHint": "Drag the marble horizontally and adjust η.",
     "keyInsight": "Update distance equals step size multiplied by local slope; near a minimum, flattening slopes act as a natural brake."
   },
@@ -121,6 +123,8 @@
     {
       "id": "reinforce-policy-gradient-q-1",
       "lessonId": "reinforce-policy-gradient",
+      "difficulty": "foundational",
+      "errorTag": "gradient-descent-intuition",
       "scenario": "In a real reinforcement learning setting involving REINFORCE Policy Gradient, consider how the geometry behaves.",
       "question": "Within Reinforcement Learning, what is the primary objective of REINFORCE Policy Gradient?",
       "options": [
@@ -131,14 +135,21 @@
       ],
       "correctIndex": 1,
       "explanation": "REINFORCE Policy Gradient strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 22,
-      "replayLabel": "REINFORCE Policy Gradient Intuition (0:11 – 0:22)"
+      "replayLabel": "Physical Analogy (0:11 – 0:22)"
     },
     {
       "id": "reinforce-policy-gradient-q-2",
       "lessonId": "reinforce-policy-gradient",
+      "difficulty": "intermediate",
+      "errorTag": "gradient-descent-intuition",
       "scenario": "In a real reinforcement learning setting involving REINFORCE Policy Gradient, consider how the geometry behaves.",
       "question": "When integrating REINFORCE Policy Gradient into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -149,14 +160,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 22,
       "replayEnd": 33,
-      "replayLabel": "REINFORCE Policy Gradient Intuition (0:22 – 0:33)"
+      "replayLabel": "Why It Matters (0:22 – 0:33)"
     },
     {
       "id": "reinforce-policy-gradient-q-3",
       "lessonId": "reinforce-policy-gradient",
+      "difficulty": "advanced",
+      "errorTag": "gradient-descent-intuition",
       "scenario": "In a real reinforcement learning setting involving REINFORCE Policy Gradient, consider how the geometry behaves.",
       "question": "In the core equation for Bellman Expectation & Policy Gradient, why is empirical validation paired with complexity control?",
       "options": [
@@ -167,11 +185,23 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]",
       "replayStart": 33,
       "replayEnd": 44,
-      "replayLabel": "REINFORCE Policy Gradient Intuition (0:33 – 0:44)"
+      "replayLabel": "Core Mechanics (0:33 – 0:44)"
     }
   ],
-  "order": 144
+  "stageNumber": 5,
+  "stageId": "modern-ai-systems",
+  "stageTitle": "Stage 5 — Modern AI, Reinforcement Learning & Systems",
+  "orderIndex": 154,
+  "order": 154,
+  "prerequisites": [
+    "bellman-equation-2"
+  ]
 }

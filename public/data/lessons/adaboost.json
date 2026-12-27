@@ -20,29 +20,29 @@
   "captions": [
     {
       "id": "adaboost-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 13,
       "text": "AdaBoost: Gradient Boosting builds shallow trees sequentially where each new tree predicts the negative gradient of the loss with respect to the current ensemble prediction, performing gradient descent in function space.",
       "highlights": [
-        "AdaBoost",
-        "gradient"
+        "gradient",
+        "AdaBoost"
       ],
       "visualPhase": 0
     },
     {
       "id": "adaboost-c2",
+      "label": "Physical Analogy",
       "startTime": 13,
       "endTime": 24,
       "text": "Think of golfing: your first swing gets near the green, your second corrects the remaining distance, and each short putt shrinks the leftover error.",
-      "highlights": [
-        "golfing",
-        "second"
-      ],
+      "highlights": [],
       "visualPhase": 1,
       "equationLatex": "F_m(\\mathbf{x}) = F_{m-1}(\\mathbf{x}) + \\eta \\, h_m(\\mathbf{x})"
     },
     {
       "id": "adaboost-c3",
+      "label": "Why It Matters",
       "startTime": 24,
       "endTime": 35,
       "text": "Dominates structured tabular competitions and production systems (fraud detection, search ranking, demand forecasting, pricing) via XGBoost, LightGBM, and HistGradientBoosting.",
@@ -53,6 +53,7 @@
     },
     {
       "id": "adaboost-c4",
+      "label": "Core Mechanics",
       "startTime": 35,
       "endTime": 47,
       "text": "Shrinkage learning rate eta controls how aggressively each new tree adjusts the ensemble. Reduces primarily bias (unlike Random Forest which reduces variance) by correcting prior errors step by step.",
@@ -66,9 +67,10 @@
     },
     {
       "id": "adaboost-c5",
+      "label": "Key Pitfall",
       "startTime": 47,
       "endTime": 59,
-      "text": "Use AdaBoost when structured tabular datasets where peak predictive accuracy is the goal Watch out for one classic pitfall: Using deep trees (max_depth=15) instead of shallow weak learners (max_depth=3..6).",
+      "text": "Use AdaBoost when structured tabular datasets where peak predictive accuracy is the goal. Watch out for one classic pitfall: Using deep trees (max_depth=15) instead of shallow weak learners (max_depth=3..6).",
       "highlights": [
         "AdaBoost"
       ],
@@ -107,6 +109,8 @@
     {
       "id": "adaboost-q-1",
       "lessonId": "adaboost",
+      "difficulty": "foundational",
+      "errorTag": "decision-boundary-intuition",
       "scenario": "In a real supervised learning setting involving AdaBoost, consider how the geometry behaves.",
       "question": "How does Boosting differ fundamentally from Bagging (Random Forest)?",
       "options": [
@@ -117,14 +121,21 @@
       ],
       "correctIndex": 0,
       "explanation": "Sequential residual/gradient fitting targets bias reduction, while parallel bootstrap averaging targets variance reduction.",
+      "wrongOptionExplanations": {
+        "1": "Gradient Boosting most commonly uses shallow decision trees.",
+        "2": "Bagging fits trees independently on bootstrap samples without gradients.",
+        "3": "Gradient Boosting excels at both regression and classification."
+      },
       "equationLatex": null,
       "replayStart": 13,
       "replayEnd": 24,
-      "replayLabel": "AdaBoost Intuition (0:13 – 0:24)"
+      "replayLabel": "Physical Analogy (0:13 – 0:24)"
     },
     {
       "id": "adaboost-q-2",
       "lessonId": "adaboost",
+      "difficulty": "intermediate",
+      "errorTag": "decision-boundary-intuition",
       "scenario": "In a real supervised learning setting involving AdaBoost, consider how the geometry behaves.",
       "question": "Under squared error loss L = 0.5*(y - F)^2, if true y = 10 and current ensemble prediction F = 7.5, what target does the next tree fit?",
       "options": [
@@ -135,14 +146,21 @@
       ],
       "correctIndex": 1,
       "explanation": "The negative gradient is y - F = 10 - 7.5 = +2.5.",
+      "wrongOptionExplanations": {
+        "0": "-2.5 is the positive gradient (F - y), not the negative gradient.",
+        "2": "6.25 is the squared error, not the residual.",
+        "3": "17.5 is y + F."
+      },
       "equationLatex": null,
       "replayStart": 24,
       "replayEnd": 35,
-      "replayLabel": "AdaBoost Intuition (0:24 – 0:35)"
+      "replayLabel": "Why It Matters (0:24 – 0:35)"
     },
     {
       "id": "adaboost-q-3",
       "lessonId": "adaboost",
+      "difficulty": "advanced",
+      "errorTag": "decision-boundary-intuition",
       "scenario": "In a real supervised learning setting involving AdaBoost, consider how the geometry behaves.",
       "question": "Why do Gradient Boosted Trees typically use shallow trees (max_depth 3-6) rather than full unpruned trees?",
       "options": [
@@ -153,11 +171,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Boosting sequentially reduces bias, so keeping each base tree shallow prevents rapid variance explosion.",
+      "wrongOptionExplanations": {
+        "1": "Gradients are computed from loss, independent of tree depth.",
+        "2": "XGBoost supports arbitrary depths, though deep trees overfit.",
+        "3": "Depth-3 trees still capture 3-way nonlinear feature interactions."
+      },
       "equationLatex": null,
       "replayStart": 35,
       "replayEnd": 47,
-      "replayLabel": "AdaBoost Intuition (0:35 – 0:47)"
+      "replayLabel": "Core Mechanics (0:35 – 0:47)"
     }
   ],
-  "order": 63
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 108,
+  "order": 108,
+  "prerequisites": [
+    "decision-tree-in-machine-learning",
+    "bias-variance-tradeoff"
+  ]
 }

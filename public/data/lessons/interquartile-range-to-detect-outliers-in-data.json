@@ -20,72 +20,76 @@
   "captions": [
     {
       "id": "interquartile-range-to-detect-outliers-in-data-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Outliers are observations that deviate significantly from the overall pattern of a dataset and this deviation can lead to poor results in analysis.",
       "highlights": [
+        "outlier",
         "Outliers",
-        "Data",
-        "outlier"
+        "Data"
       ],
       "visualPhase": 0
     },
     {
       "id": "interquartile-range-to-detect-outliers-in-data-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 24,
       "text": "Treat Interquartile Range to Detect Outliers in Data as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
       "highlights": [
+        "outlier",
         "Interquartile",
-        "Range",
-        "Detect"
+        "Range"
       ],
       "visualPhase": 1,
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
     },
     {
       "id": "interquartile-range-to-detect-outliers-in-data-c3",
+      "label": "Why It Matters",
       "startTime": 24,
       "endTime": 35,
       "text": "Mastering Interquartile Range to Detect Outliers in Data directly improves model reliability, debugging speed, and real-world generalization across data preparation workflows.",
       "highlights": [
+        "outlier",
         "Interquartile",
-        "Range",
-        "Detect"
+        "Range"
       ],
       "visualPhase": 2
     },
     {
       "id": "interquartile-range-to-detect-outliers-in-data-c4",
+      "label": "Core Mechanics",
       "startTime": 35,
       "endTime": 47,
       "text": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Understand how Interquartile Range to Detect Outliers in Data operates mathematically and algorithmically within Data Preparation.",
       "highlights": [
-        "Interquartile",
-        "Range",
-        "Detect"
+        "variance",
+        "outlier"
       ],
       "visualPhase": 3,
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
     },
     {
       "id": "interquartile-range-to-detect-outliers-in-data-c5",
+      "label": "Key Pitfall",
       "startTime": 47,
       "endTime": 58,
       "text": "Use Interquartile Range to Detect Outliers in Data when when your data preparation pipeline needs a structured, reproducible approach to Interquartile Range to Detect.",
       "highlights": [
+        "outlier",
         "Interquartile",
-        "Range",
-        "Detect"
+        "Range"
       ],
       "visualPhase": 3
     }
   ],
   "sandbox": {
     "title": "Interquartile Range to Detect Outliers in Data — Feature Scaling & Outlier Leverage Lab",
-    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
-    "interactionHint": "Drag outlier magnitude and scaling strength.",
-    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+    "objective": "Adjust outlier pull and toggle robust scaling to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier distance and toggle robust scaling.",
+    "keyInsight": "Without consistent scaling and outlier control, large-scale features dominate distance and slope calculations."
   },
   "flashcards": [
     {
@@ -123,6 +127,8 @@
     {
       "id": "interquartile-range-to-detect-outliers-in-data-q-1",
       "lessonId": "interquartile-range-to-detect-outliers-in-data",
+      "difficulty": "foundational",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Interquartile Range to Detect Outliers in Data, consider how the geometry behaves.",
       "question": "Within Data Preparation, what is the primary objective of Interquartile Range to Detect Outliers in Data?",
       "options": [
@@ -133,14 +139,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Interquartile Range to Detect Outliers in Data strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 24,
-      "replayLabel": "Interquartile Range to Detect Outliers in Data Intuition (0:11 – 0:24)"
+      "replayLabel": "Physical Analogy (0:11 – 0:24)"
     },
     {
       "id": "interquartile-range-to-detect-outliers-in-data-q-2",
       "lessonId": "interquartile-range-to-detect-outliers-in-data",
+      "difficulty": "intermediate",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Interquartile Range to Detect Outliers in Data, consider how the geometry behaves.",
       "question": "When integrating Interquartile Range to Detect Outliers in Data into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -151,14 +164,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 24,
       "replayEnd": 35,
-      "replayLabel": "Interquartile Range to Detect Outliers in Data Intuition (0:24 – 0:35)"
+      "replayLabel": "Why It Matters (0:24 – 0:35)"
     },
     {
       "id": "interquartile-range-to-detect-outliers-in-data-q-3",
       "lessonId": "interquartile-range-to-detect-outliers-in-data",
+      "difficulty": "advanced",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Interquartile Range to Detect Outliers in Data, consider how the geometry behaves.",
       "question": "In the core equation for Z-Score & Min-Max Feature Scaling, why is empirical validation paired with complexity control?",
       "options": [
@@ -169,11 +189,23 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
       "replayStart": 35,
       "replayEnd": 47,
-      "replayLabel": "Interquartile Range to Detect Outliers in Data Intuition (0:35 – 0:47)"
+      "replayLabel": "Core Mechanics (0:35 – 0:47)"
     }
   ],
-  "order": 48
+  "stageNumber": 1,
+  "stageId": "foundations",
+  "stageTitle": "Stage 1 — Foundations",
+  "orderIndex": 41,
+  "order": 41,
+  "prerequisites": [
+    "descriptive-statistics"
+  ]
 }

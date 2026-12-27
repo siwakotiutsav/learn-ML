@@ -20,30 +20,30 @@
   "captions": [
     {
       "id": "random-forest-regression-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 12,
       "text": "Random Forest Regression: Random Forest trains hundreds of deep Decision Trees on bootstrap samples while restricting each split to a random subset of features, then averages their predictions.",
       "highlights": [
+        "feature",
         "Random",
-        "Forest",
-        "Regression"
+        "Forest"
       ],
       "visualPhase": 0
     },
     {
       "id": "random-forest-regression-c2",
+      "label": "Physical Analogy",
       "startTime": 12,
       "endTime": 23,
       "text": "A diverse committee of specialists who each saw slightly different cases and clues makes far fewer erratic mistakes than any single overconfident expert.",
-      "highlights": [
-        "diverse",
-        "committee"
-      ],
+      "highlights": [],
       "visualPhase": 1,
       "equationLatex": "\\operatorname{Var}\\!\\left(\\frac{1}{B}\\sum_{b=1}^{B} T_b(\\mathbf{x})\\right) = \\rho\\sigma^2 + \\frac{1 - \\rho}{B}\\sigma^2"
     },
     {
       "id": "random-forest-regression-c3",
+      "label": "Why It Matters",
       "startTime": 23,
       "endTime": 34,
       "text": "One of the most reliable off-the-shelf tabular models requiring minimal preprocessing, providing built-in out-of-bag (OOB) validation and feature importances.",
@@ -54,25 +54,27 @@
     },
     {
       "id": "random-forest-regression-c4",
+      "label": "Core Mechanics",
       "startTime": 34,
       "endTime": 45,
       "text": "Shows why lowering inter-tree correlation rho (via max_features) is critical even as B -> infinity. Bootstrap sampling (bagging) + random feature subsampling (max_features) decorrelates trees.",
       "highlights": [
-        "Random",
-        "feature"
+        "feature",
+        "Random"
       ],
       "visualPhase": 3,
       "equationLatex": "P(\\text{sample } i \\notin \\text{bootstrap}_b) = \\left(1 - \\frac{1}{n}\\right)^n \\xrightarrow{n \\to \\infty} e^{-1} \\approx 0.368"
     },
     {
       "id": "random-forest-regression-c5",
+      "label": "Key Pitfall",
       "startTime": 45,
       "endTime": 56,
-      "text": "Use Random Forest Regression when strong out-of-the-box tabular baseline Watch out for one classic pitfall: Expecting Random Forest Regressor to extrapolate trends beyond training target range.",
+      "text": "Use Random Forest Regression when strong out-of-the-box tabular baseline. Watch out for one classic pitfall: Expecting Random Forest Regressor to extrapolate trends beyond training target range.",
       "highlights": [
+        "trend",
         "Random",
-        "Forest",
-        "Regression"
+        "Forest"
       ],
       "visualPhase": 3
     }
@@ -109,6 +111,8 @@
     {
       "id": "random-forest-regression-q-1",
       "lessonId": "random-forest-regression",
+      "difficulty": "foundational",
+      "errorTag": "decision-boundary-intuition",
       "scenario": "In a real supervised learning setting involving Random Forest Regression, consider how the geometry behaves.",
       "question": "How does Random Forest primarily improve over a single deep Decision Tree?",
       "options": [
@@ -119,14 +123,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Single deep trees have low bias and high variance; Random Forest averages many decorrelated trees to slash variance.",
+      "wrongOptionExplanations": {
+        "0": "Single deep trees already have very low bias.",
+        "2": "Each base learner is still a standard decision tree.",
+        "3": "Random Forest is supervised and requires labels."
+      },
       "equationLatex": null,
       "replayStart": 12,
       "replayEnd": 23,
-      "replayLabel": "Random Forest Regression Intuition (0:12 – 0:23)"
+      "replayLabel": "Physical Analogy (0:12 – 0:23)"
     },
     {
       "id": "random-forest-regression-q-2",
       "lessonId": "random-forest-regression",
+      "difficulty": "intermediate",
+      "errorTag": "decision-boundary-intuition",
       "scenario": "In a real supervised learning setting involving Random Forest Regression, consider how the geometry behaves.",
       "question": "Why does Random Forest restrict each split to a random subset of features (max_features)?",
       "options": [
@@ -137,14 +148,21 @@
       ],
       "correctIndex": 0,
       "explanation": "Without feature subsampling, strong predictors dominate top splits across all bootstrap trees, keeping rho high.",
+      "wrongOptionExplanations": {
+        "1": "Decision trees can inspect arbitrarily many features.",
+        "2": "Trees remain axis-aligned nonlinear partitions.",
+        "3": "Feature subsampling does not enable regression extrapolation."
+      },
       "equationLatex": null,
       "replayStart": 23,
       "replayEnd": 34,
-      "replayLabel": "Random Forest Regression Intuition (0:23 – 0:34)"
+      "replayLabel": "Why It Matters (0:23 – 0:34)"
     },
     {
       "id": "random-forest-regression-q-3",
       "lessonId": "random-forest-regression",
+      "difficulty": "advanced",
+      "errorTag": "decision-boundary-intuition",
       "scenario": "In a real supervised learning setting involving Random Forest Regression, consider how the geometry behaves.",
       "question": "As the number of trees B approaches infinity in a Random Forest, what does the ensemble variance converge to?",
       "options": [
@@ -155,11 +173,24 @@
       ],
       "correctIndex": 1,
       "explanation": "In rho*sigma^2 + ((1-rho)/B)*sigma^2, the second term vanishes as B -> infinity, leaving the correlation floor rho*sigma^2.",
+      "wrongOptionExplanations": {
+        "0": "Variance reaches 0 only if trees were completely uncorrelated (rho = 0).",
+        "2": "sigma^2 is the variance of a single tree.",
+        "3": "Averaging reduces variance, never multiplies it by B."
+      },
       "equationLatex": "\\lim_{B\\to\\infty}\\left(\\rho\\sigma^2 + \\frac{1-\\rho}{B}\\sigma^2\\right) = \\rho\\sigma^2",
       "replayStart": 34,
       "replayEnd": 45,
-      "replayLabel": "Random Forest Regression Intuition (0:34 – 0:45)"
+      "replayLabel": "Core Mechanics (0:34 – 0:45)"
     }
   ],
-  "order": 92
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 106,
+  "order": 106,
+  "prerequisites": [
+    "decision-tree-in-machine-learning",
+    "bias-variance-tradeoff"
+  ]
 }

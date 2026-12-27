@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "arima-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "ARIMA(p, d, q) achieves stationarity by differencing the series d times, then predicts future values from p past values (AR) and q past forecast errors (MA).",
@@ -30,6 +31,7 @@
     },
     {
       "id": "arima-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 22,
       "text": "First flatten the uphill slope (I), then combine momentum from recent values (AR) with shock-corrections from recent surprises (MA).",
@@ -41,32 +43,29 @@
     },
     {
       "id": "arima-c3",
+      "label": "Why It Matters",
       "startTime": 22,
       "endTime": 33,
       "text": "Cornerstone of macroeconomic forecasting, energy load planning, retail demand, and financial volatility baselines.",
-      "highlights": [
-        "Cornerstone",
-        "macroeconomic"
-      ],
+      "highlights": [],
       "visualPhase": 2
     },
     {
       "id": "arima-c4",
+      "label": "Core Mechanics",
       "startTime": 33,
       "endTime": 44,
       "text": "Combines autoregressive polynomial phi(B), differencing (1-B)^d, and moving-average polynomial theta(B). AR(p): regresses on p lagged observations; order suggested by PACF cutoff.",
-      "highlights": [
-        "Combines",
-        "autoregressive"
-      ],
+      "highlights": [],
       "visualPhase": 3,
       "equationLatex": "y'_t = y_t - y_{t-1}"
     },
     {
       "id": "arima-c5",
+      "label": "Key Pitfall",
       "startTime": 44,
       "endTime": 56,
-      "text": "Use ARIMA when univariate short-to-medium horizon series with linear temporal dynamics Watch out for one classic pitfall: Using random shuffled K-Fold CV on time series instead of expanding/rolling TimeSeriesSplit.",
+      "text": "Use ARIMA when univariate short-to-medium horizon series with linear temporal dynamics. Watch out for one classic pitfall: Using random shuffled K-Fold CV on time series instead of expanding/rolling TimeSeriesSplit.",
       "highlights": [
         "ARIMA"
       ],
@@ -75,7 +74,7 @@
   ],
   "sandbox": {
     "title": "ARIMA — Trend, Seasonality & Smoothing Lab",
-    "objective": "Adjust seasonal amplitude and smoothing window to separate long-term drift and repeating cycles from short-term random noise.",
+    "objective": "Adjust seasonal amplitude and smoothing factor to separate long-term drift and repeating cycles from short-term random noise.",
     "interactionHint": "Slide seasonality strength and smoothing factor.",
     "keyInsight": "Forecasting works by decomposing a timeline into steady trend, repeating seasonal rhythm, and stationary residuals."
   },
@@ -105,6 +104,8 @@
     {
       "id": "arima-q-1",
       "lessonId": "arima",
+      "difficulty": "foundational",
+      "errorTag": "time-series-intuition",
       "scenario": "In a real time series & forecasting setting involving ARIMA, consider how the geometry behaves.",
       "question": "What is the purpose of the 'I' (Integrated / d) component in ARIMA(p, d, q)?",
       "options": [
@@ -115,14 +116,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Differencing removes trend/unit-root non-stationarity so AR and MA parameters remain stable over time.",
+      "wrongOptionExplanations": {
+        "0": "Normalization does not remove a trend.",
+        "2": "Seasonality is modeled by SARIMA's seasonal terms.",
+        "3": "Missing values must be imputed before differencing."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 22,
-      "replayLabel": "ARIMA Intuition (0:11 – 0:22)"
+      "replayLabel": "Physical Analogy (0:11 – 0:22)"
     },
     {
       "id": "arima-q-2",
       "lessonId": "arima",
+      "difficulty": "intermediate",
+      "errorTag": "time-series-intuition",
       "scenario": "In a real time series & forecasting setting involving ARIMA, consider how the geometry behaves.",
       "question": "Why is random 5-fold cross-validation invalid for time series forecasting?",
       "options": [
@@ -133,14 +141,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Shuffling breaks temporal causality; always use chronological walk-forward validation (TimeSeriesSplit).",
+      "wrongOptionExplanations": {
+        "0": "Runtime is not the issue; data leakage is.",
+        "2": "Any number of expanding chronological splits can be used.",
+        "3": "Past values of the series predict future target values."
+      },
       "equationLatex": null,
       "replayStart": 22,
       "replayEnd": 33,
-      "replayLabel": "ARIMA Intuition (0:22 – 0:33)"
+      "replayLabel": "Why It Matters (0:22 – 0:33)"
     },
     {
       "id": "arima-q-3",
       "lessonId": "arima",
+      "difficulty": "advanced",
+      "errorTag": "time-series-intuition",
       "scenario": "In a real time series & forecasting setting involving ARIMA, consider how the geometry behaves.",
       "question": "In Box-Jenkins identification, a sharp cutoff after lag 2 in PACF with a slowly decaying ACF suggests which model?",
       "options": [
@@ -151,11 +166,24 @@
       ],
       "correctIndex": 1,
       "explanation": "AR(p) exhibits a PACF cutoff at lag p and geometric ACF decay; MA(q) shows the reverse (ACF cutoff at lag q).",
+      "wrongOptionExplanations": {
+        "0": "MA(2) cuts off sharply in ACF at lag 2, not PACF.",
+        "2": "A random walk is non-stationary (d=1) with slow ACF decay.",
+        "3": "White noise has near-zero spikes at all lags > 0."
+      },
       "equationLatex": null,
       "replayStart": 33,
       "replayEnd": 44,
-      "replayLabel": "ARIMA Intuition (0:33 – 0:44)"
+      "replayLabel": "Core Mechanics (0:33 – 0:44)"
     }
   ],
-  "order": 152
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 139,
+  "order": 139,
+  "prerequisites": [
+    "linear-regression",
+    "correlation-analysis"
+  ]
 }

@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "handling-imbalanced-data-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 13,
       "text": "In Machine Learning and Data Science we often come across a term called , generally happens when observations in one of the class are much higher or lower than the other classes.",
@@ -30,6 +31,7 @@
     },
     {
       "id": "handling-imbalanced-data-c2",
+      "label": "Physical Analogy",
       "startTime": 13,
       "endTime": 24,
       "text": "Treat Handling Imbalanced Data as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -43,6 +45,7 @@
     },
     {
       "id": "handling-imbalanced-data-c3",
+      "label": "Why It Matters",
       "startTime": 24,
       "endTime": 35,
       "text": "Mastering Handling Imbalanced Data directly improves model reliability, debugging speed, and real-world generalization across data preparation workflows.",
@@ -55,18 +58,20 @@
     },
     {
       "id": "handling-imbalanced-data-c4",
+      "label": "Core Mechanics",
       "startTime": 35,
       "endTime": 47,
       "text": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. SMOTE (Synthetic Minority Oversampling Technique) - Oversampling: SMOTE (synthetic minority oversampling technique) is one of the.",
       "highlights": [
-        "Data",
-        "variance"
+        "variance",
+        "Data"
       ],
       "visualPhase": 3,
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
     },
     {
       "id": "handling-imbalanced-data-c5",
+      "label": "Key Pitfall",
       "startTime": 47,
       "endTime": 58,
       "text": "Use Handling Imbalanced Data when when your data preparation pipeline needs a structured, reproducible approach to Handling Imbalanced Data.",
@@ -80,9 +85,9 @@
   ],
   "sandbox": {
     "title": "Handling Imbalanced Data — Feature Scaling & Outlier Leverage Lab",
-    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
-    "interactionHint": "Drag outlier magnitude and scaling strength.",
-    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+    "objective": "Adjust outlier pull and toggle robust scaling to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier distance and toggle robust scaling.",
+    "keyInsight": "Without consistent scaling and outlier control, large-scale features dominate distance and slope calculations."
   },
   "flashcards": [
     {
@@ -120,6 +125,8 @@
     {
       "id": "handling-imbalanced-data-q-1",
       "lessonId": "handling-imbalanced-data",
+      "difficulty": "foundational",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Handling Imbalanced Data, consider how the geometry behaves.",
       "question": "Within Data Preparation, what is the primary objective of Handling Imbalanced Data?",
       "options": [
@@ -130,14 +137,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Handling Imbalanced Data strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 13,
       "replayEnd": 24,
-      "replayLabel": "Handling Imbalanced Data Intuition (0:13 – 0:24)"
+      "replayLabel": "Physical Analogy (0:13 – 0:24)"
     },
     {
       "id": "handling-imbalanced-data-q-2",
       "lessonId": "handling-imbalanced-data",
+      "difficulty": "intermediate",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Handling Imbalanced Data, consider how the geometry behaves.",
       "question": "When integrating Handling Imbalanced Data into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -148,14 +162,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 24,
       "replayEnd": 35,
-      "replayLabel": "Handling Imbalanced Data Intuition (0:24 – 0:35)"
+      "replayLabel": "Why It Matters (0:24 – 0:35)"
     },
     {
       "id": "handling-imbalanced-data-q-3",
       "lessonId": "handling-imbalanced-data",
+      "difficulty": "advanced",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Handling Imbalanced Data, consider how the geometry behaves.",
       "question": "In the core equation for Z-Score & Min-Max Feature Scaling, why is empirical validation paired with complexity control?",
       "options": [
@@ -166,11 +187,23 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
       "replayStart": 35,
       "replayEnd": 47,
-      "replayLabel": "Handling Imbalanced Data Intuition (0:35 – 0:47)"
+      "replayLabel": "Core Mechanics (0:35 – 0:47)"
     }
   ],
-  "order": 45
+  "stageNumber": 1,
+  "stageId": "foundations",
+  "stageTitle": "Stage 1 — Foundations",
+  "orderIndex": 49,
+  "order": 49,
+  "prerequisites": [
+    "data-cleaning"
+  ]
 }

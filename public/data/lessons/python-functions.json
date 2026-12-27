@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "python-functions-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 13,
       "text": "Python functions are reusable blocks of code used to perform a specific task. They help organize programs into smaller sections and execute the same logic whenever needed by calling the function.",
@@ -31,6 +32,7 @@
     },
     {
       "id": "python-functions-c2",
+      "label": "Physical Analogy",
       "startTime": 13,
       "endTime": 24,
       "text": "Treat Python Functions as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -43,6 +45,7 @@
     },
     {
       "id": "python-functions-c3",
+      "label": "Why It Matters",
       "startTime": 24,
       "endTime": 35,
       "text": "Mastering Python Functions directly improves model reliability, debugging speed, and real-world generalization across python for ml workflows.",
@@ -54,6 +57,7 @@
     },
     {
       "id": "python-functions-c4",
+      "label": "Core Mechanics",
       "startTime": 35,
       "endTime": 46,
       "text": "NumPy broadcasts scalar mean and std across entire arrays in C-speed without Python loops. Defining a Function: A function can be defined using def keyword .",
@@ -65,6 +69,7 @@
     },
     {
       "id": "python-functions-c5",
+      "label": "Key Pitfall",
       "startTime": 46,
       "endTime": 57,
       "text": "Use Python Functions when when your python for ml pipeline needs a structured, reproducible approach to Python Functions.",
@@ -77,9 +82,9 @@
   ],
   "sandbox": {
     "title": "Python Functions — Data Drift & System Stability Lab",
-    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "objective": "Increase real-world distribution drift and adjust retraining cadence to see how model accuracy decays until refreshed.",
     "interactionHint": "Slide distribution shift and refresh rate.",
-    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously monitored."
   },
   "flashcards": [
     {
@@ -117,6 +122,8 @@
     {
       "id": "python-functions-q-1",
       "lessonId": "python-functions",
+      "difficulty": "foundational",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real python for ml setting involving Python Functions, consider how the geometry behaves.",
       "question": "Within Python for ML, what is the primary objective of Python Functions?",
       "options": [
@@ -127,14 +134,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Python Functions strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 13,
       "replayEnd": 24,
-      "replayLabel": "Python Functions Intuition (0:13 – 0:24)"
+      "replayLabel": "Physical Analogy (0:13 – 0:24)"
     },
     {
       "id": "python-functions-q-2",
       "lessonId": "python-functions",
+      "difficulty": "intermediate",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real python for ml setting involving Python Functions, consider how the geometry behaves.",
       "question": "When integrating Python Functions into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -145,14 +159,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 24,
       "replayEnd": 35,
-      "replayLabel": "Python Functions Intuition (0:24 – 0:35)"
+      "replayLabel": "Why It Matters (0:24 – 0:35)"
     },
     {
       "id": "python-functions-q-3",
       "lessonId": "python-functions",
+      "difficulty": "advanced",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real python for ml setting involving Python Functions, consider how the geometry behaves.",
       "question": "In the core equation for Vectorized Feature Standardization, why is empirical validation paired with complexity control?",
       "options": [
@@ -163,11 +184,23 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
       "replayStart": 35,
       "replayEnd": 46,
-      "replayLabel": "Python Functions Intuition (0:35 – 0:46)"
+      "replayLabel": "Core Mechanics (0:35 – 0:46)"
     }
   ],
-  "order": 15
+  "stageNumber": 1,
+  "stageId": "foundations",
+  "stageTitle": "Stage 1 — Foundations",
+  "orderIndex": 11,
+  "order": 11,
+  "prerequisites": [
+    "introduction-to-machine-learning"
+  ]
 }

@@ -20,43 +20,47 @@
   "captions": [
     {
       "id": "hierarchical-agglomerative-clustering-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Hierarchical Clustering is an unsupervised learning technique that groups data into a hierarchy of clusters based on similarity.",
       "highlights": [
+        "cluster",
         "Hierarchical",
-        "Clustering",
-        "cluster"
+        "Clustering"
       ],
       "visualPhase": 0
     },
     {
       "id": "hierarchical-agglomerative-clustering-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 23,
       "text": "Treat Hierarchical & Agglomerative Clustering as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
       "highlights": [
+        "cluster",
         "Hierarchical",
-        "Agglomerative",
-        "Clustering"
+        "Agglomerative"
       ],
       "visualPhase": 1,
       "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
     },
     {
       "id": "hierarchical-agglomerative-clustering-c3",
+      "label": "Why It Matters",
       "startTime": 23,
       "endTime": 34,
       "text": "Mastering Hierarchical & Agglomerative Clustering directly improves model reliability, debugging speed, and real-world generalization across unsupervised learning workflows.",
       "highlights": [
+        "cluster",
         "Hierarchical",
-        "Agglomerative",
-        "Clustering"
+        "Agglomerative"
       ],
       "visualPhase": 2
     },
     {
       "id": "hierarchical-agglomerative-clustering-c4",
+      "label": "Core Mechanics",
       "startTime": 34,
       "endTime": 45,
       "text": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM). Dendrogram: A dendrogram is like a family tree for clusters.",
@@ -69,13 +73,14 @@
     },
     {
       "id": "hierarchical-agglomerative-clustering-c5",
+      "label": "Key Pitfall",
       "startTime": 45,
       "endTime": 56,
       "text": "Use Hierarchical & Agglomerative Clustering when when your unsupervised learning pipeline needs a structured, reproducible approach to Hierarchical & Agglomerative.",
       "highlights": [
+        "cluster",
         "Hierarchical",
-        "Agglomerative",
-        "Clustering"
+        "Agglomerative"
       ],
       "visualPhase": 3
     }
@@ -122,6 +127,8 @@
     {
       "id": "hierarchical-agglomerative-clustering-q-1",
       "lessonId": "hierarchical-agglomerative-clustering",
+      "difficulty": "foundational",
+      "errorTag": "linear-geometry-intuition",
       "scenario": "In a real unsupervised learning setting involving Hierarchical & Agglomerative Clustering, consider how the geometry behaves.",
       "question": "Within Unsupervised Learning, what is the primary objective of Hierarchical & Agglomerative Clustering?",
       "options": [
@@ -132,14 +139,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Hierarchical & Agglomerative Clustering strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 23,
-      "replayLabel": "Hierarchical & Agglomerative Clustering Intuition (0:11 – 0:23)"
+      "replayLabel": "Physical Analogy (0:11 – 0:23)"
     },
     {
       "id": "hierarchical-agglomerative-clustering-q-2",
       "lessonId": "hierarchical-agglomerative-clustering",
+      "difficulty": "intermediate",
+      "errorTag": "linear-geometry-intuition",
       "scenario": "In a real unsupervised learning setting involving Hierarchical & Agglomerative Clustering, consider how the geometry behaves.",
       "question": "When integrating Hierarchical & Agglomerative Clustering into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -150,14 +164,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 23,
       "replayEnd": 34,
-      "replayLabel": "Hierarchical & Agglomerative Clustering Intuition (0:23 – 0:34)"
+      "replayLabel": "Why It Matters (0:23 – 0:34)"
     },
     {
       "id": "hierarchical-agglomerative-clustering-q-3",
       "lessonId": "hierarchical-agglomerative-clustering",
+      "difficulty": "advanced",
+      "errorTag": "linear-geometry-intuition",
       "scenario": "In a real unsupervised learning setting involving Hierarchical & Agglomerative Clustering, consider how the geometry behaves.",
       "question": "In the core equation for Gaussian Mixture Log-Likelihood, why is empirical validation paired with complexity control?",
       "options": [
@@ -168,11 +189,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
       "replayStart": 34,
       "replayEnd": 45,
-      "replayLabel": "Hierarchical & Agglomerative Clustering Intuition (0:34 – 0:45)"
+      "replayLabel": "Core Mechanics (0:34 – 0:45)"
     }
   ],
-  "order": 127
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 117,
+  "order": 117,
+  "prerequisites": [
+    "feature-scaling",
+    "probability-distributions"
+  ]
 }

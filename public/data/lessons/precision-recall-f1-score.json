@@ -20,42 +20,44 @@
   "captions": [
     {
       "id": "precision-recall-f1-score-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 14,
       "text": "F1 Score is a metric used to evaluate the performance of a classification model. It combines precision and recall into a single value and is especially useful when the dataset has imbalanced classes.",
       "highlights": [
-        "Precision",
-        "Recall"
+        "precision",
+        "recall"
       ],
       "visualPhase": 0
     },
     {
       "id": "precision-recall-f1-score-c2",
+      "label": "Physical Analogy",
       "startTime": 14,
       "endTime": 26,
       "text": "Treat Precision, Recall & F1-Score as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
       "highlights": [
-        "Precision",
-        "Recall",
-        "F1-Score"
+        "precision",
+        "recall"
       ],
       "visualPhase": 1,
       "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2"
     },
     {
       "id": "precision-recall-f1-score-c3",
+      "label": "Why It Matters",
       "startTime": 26,
       "endTime": 37,
       "text": "Mastering Precision, Recall & F1-Score directly improves model reliability, debugging speed, and real-world generalization across model evaluation & optimization workflows.",
       "highlights": [
-        "Precision",
-        "Recall",
-        "F1-Score"
+        "precision",
+        "recall"
       ],
       "visualPhase": 2
     },
     {
       "id": "precision-recall-f1-score-c4",
+      "label": "Core Mechanics",
       "startTime": 37,
       "endTime": 48,
       "text": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise. 1.",
@@ -69,13 +71,13 @@
     },
     {
       "id": "precision-recall-f1-score-c5",
+      "label": "Key Pitfall",
       "startTime": 48,
       "endTime": 59,
       "text": "Use Precision, Recall & F1-Score when when your model evaluation & optimization pipeline needs a structured, reproducible approach to Precision, Recall.",
       "highlights": [
-        "Precision",
-        "Recall",
-        "F1-Score"
+        "precision",
+        "recall"
       ],
       "visualPhase": 3
     }
@@ -122,6 +124,8 @@
     {
       "id": "precision-recall-f1-score-q-1",
       "lessonId": "precision-recall-f1-score",
+      "difficulty": "foundational",
+      "errorTag": "evaluation-roc-intuition",
       "scenario": "In a real model evaluation & optimization setting involving Precision, Recall & F1-Score, consider how the geometry behaves.",
       "question": "Within Model Evaluation & Optimization, what is the primary objective of Precision, Recall & F1-Score?",
       "options": [
@@ -132,14 +136,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Precision, Recall & F1-Score strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 14,
       "replayEnd": 26,
-      "replayLabel": "Precision, Recall & F1-Score Intuition (0:14 – 0:26)"
+      "replayLabel": "Physical Analogy (0:14 – 0:26)"
     },
     {
       "id": "precision-recall-f1-score-q-2",
       "lessonId": "precision-recall-f1-score",
+      "difficulty": "intermediate",
+      "errorTag": "evaluation-roc-intuition",
       "scenario": "In a real model evaluation & optimization setting involving Precision, Recall & F1-Score, consider how the geometry behaves.",
       "question": "When integrating Precision, Recall & F1-Score into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -150,14 +161,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 26,
       "replayEnd": 37,
-      "replayLabel": "Precision, Recall & F1-Score Intuition (0:26 – 0:37)"
+      "replayLabel": "Why It Matters (0:26 – 0:37)"
     },
     {
       "id": "precision-recall-f1-score-q-3",
       "lessonId": "precision-recall-f1-score",
+      "difficulty": "advanced",
+      "errorTag": "evaluation-roc-intuition",
       "scenario": "In a real model evaluation & optimization setting involving Precision, Recall & F1-Score, consider how the geometry behaves.",
       "question": "In the core equation for F1-Score & Bias-Variance Decomposition, why is empirical validation paired with complexity control?",
       "options": [
@@ -168,11 +186,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
       "replayStart": 37,
       "replayEnd": 48,
-      "replayLabel": "Precision, Recall & F1-Score Intuition (0:37 – 0:48)"
+      "replayLabel": "Core Mechanics (0:37 – 0:48)"
     }
   ],
-  "order": 110
+  "stageNumber": 2,
+  "stageId": "core-optimization",
+  "stageTitle": "Stage 2 — Core Optimization & Learning",
+  "orderIndex": 70,
+  "order": 70,
+  "prerequisites": [
+    "splitting-data-train-val-test",
+    "basic-probability"
+  ]
 }

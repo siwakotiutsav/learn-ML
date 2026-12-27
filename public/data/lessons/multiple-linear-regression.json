@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "multiple-linear-regression-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Multiple Linear Regression: Linear Regression fits the hyperplane that minimizes the sum of squared vertical residuals between predicted values and observed targets.",
@@ -32,18 +33,17 @@
     },
     {
       "id": "multiple-linear-regression-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 22,
       "text": "Imagine springs connecting every data point vertically to a rigid plank; the least-squares line is the exact resting equilibrium of those springs.",
-      "highlights": [
-        "Imagine",
-        "springs"
-      ],
+      "highlights": [],
       "visualPhase": 1,
       "equationLatex": "\\hat{y} = \\mathbf{w}^T \\mathbf{x} + b = \\sum_{j=1}^{d} w_j x_j + b"
     },
     {
       "id": "multiple-linear-regression-c3",
+      "label": "Why It Matters",
       "startTime": 22,
       "endTime": 33,
       "text": "Used across real-estate valuation, demand forecasting, pricing elasticity, and as an interpretable baseline before reaching for nonlinear models.",
@@ -54,26 +54,27 @@
     },
     {
       "id": "multiple-linear-regression-c4",
+      "label": "Core Mechanics",
       "startTime": 33,
       "endTime": 44,
       "text": "Computes predicted continuous target from feature vector x, weights w, and intercept b. Predictions are a weighted linear sum of features plus an intercept bias.",
       "highlights": [
-        "Linear",
         "bias",
-        "vector"
+        "vector",
+        "feature"
       ],
       "visualPhase": 3,
       "equationLatex": "J(\\mathbf{w}, b) = \\frac{1}{m}\\sum_{i=1}^{m} \\left(\\hat{y}^{(i)} - y^{(i)}\\right)^2"
     },
     {
       "id": "multiple-linear-regression-c5",
+      "label": "Key Pitfall",
       "startTime": 44,
       "endTime": 56,
       "text": "Use Multiple Linear Regression when continuous target with roughly linear feature relationships. Watch out for one classic pitfall: Using raw unscaled features with gradient descent causes slow zig-zagging convergence.",
       "highlights": [
-        "Multiple",
-        "Linear",
-        "Regression"
+        "gradient",
+        "feature"
       ],
       "visualPhase": 3
     }
@@ -120,6 +121,8 @@
     {
       "id": "multiple-linear-regression-q-1",
       "lessonId": "multiple-linear-regression",
+      "difficulty": "foundational",
+      "errorTag": "decision-boundary-intuition",
       "scenario": "In a real supervised learning setting involving Multiple Linear Regression, consider how the geometry behaves.",
       "question": "What quantity does Ordinary Least Squares (OLS) Linear Regression minimize?",
       "options": [
@@ -130,14 +133,21 @@
       ],
       "correctIndex": 1,
       "explanation": "OLS minimizes sum((y_i - y_hat_i)^2), giving a smooth convex objective with a unique minimum.",
+      "wrongOptionExplanations": {
+        "0": "Sum of absolute residuals corresponds to L1/LAD regression, not OLS.",
+        "2": "Perpendicular distance is minimized by Total Least Squares / PCA, not standard OLS.",
+        "3": "Cross-entropy is a classification loss (e.g., Logistic Regression)."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 22,
-      "replayLabel": "Multiple Linear Regression Intuition (0:11 – 0:22)"
+      "replayLabel": "Physical Analogy (0:11 – 0:22)"
     },
     {
       "id": "multiple-linear-regression-q-2",
       "lessonId": "multiple-linear-regression",
+      "difficulty": "intermediate",
+      "errorTag": "decision-boundary-intuition",
       "scenario": "In a real supervised learning setting involving Multiple Linear Regression, consider how the geometry behaves.",
       "question": "If we double every feature value in X without changing y, what happens to the optimal slope weights w (ignoring regularization)?",
       "options": [
@@ -148,14 +158,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Since w^T (2x) = (w/2)^T (2x) preserves predictions y_hat, halving w keeps every prediction unchanged.",
+      "wrongOptionExplanations": {
+        "0": "Doubling w would quadruple w^T x.",
+        "2": "Unchanged weights would double the predicted slope.",
+        "3": "The intercept b absorbs constant shifts, not multiplicative scaling of x."
+      },
       "equationLatex": null,
       "replayStart": 22,
       "replayEnd": 33,
-      "replayLabel": "Multiple Linear Regression Intuition (0:22 – 0:33)"
+      "replayLabel": "Why It Matters (0:22 – 0:33)"
     },
     {
       "id": "multiple-linear-regression-q-3",
       "lessonId": "multiple-linear-regression",
+      "difficulty": "advanced",
+      "errorTag": "decision-boundary-intuition",
       "scenario": "In a real supervised learning setting involving Multiple Linear Regression, consider how the geometry behaves.",
       "question": "Why does the Normal Equation become unstable when two features are nearly identical (x2 ≈ x1)?",
       "options": [
@@ -166,11 +183,25 @@
       ],
       "correctIndex": 1,
       "explanation": "Collinear columns make X^T X rank-deficient or ill-conditioned, causing its inverse to amplify noise massively.",
+      "wrongOptionExplanations": {
+        "0": "MSE is always convex (positive semidefinite Hessian), even with collinearity.",
+        "2": "Collinearity inflates variance of correlated weights, not necessarily only the intercept.",
+        "3": "Gradients remain well-defined; the matrix inversion is what blows up."
+      },
       "equationLatex": "\\kappa(\\mathbf{X}^T\\mathbf{X}) = \\frac{\\lambda_{\\max}}{\\lambda_{\\min}} \\gg 1",
       "replayStart": 33,
       "replayEnd": 44,
-      "replayLabel": "Multiple Linear Regression Intuition (0:33 – 0:44)"
+      "replayLabel": "Core Mechanics (0:33 – 0:44)"
     }
   ],
-  "order": 86
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 82,
+  "order": 82,
+  "prerequisites": [
+    "gradient-descent",
+    "linear-equations",
+    "regression-metrics-mae-mse-rmse-r"
+  ]
 }

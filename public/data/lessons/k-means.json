@@ -20,11 +20,11 @@
   "captions": [
     {
       "id": "k-means-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 12,
       "text": "K-Means++: K-Means partitions unlabeled data into K spherical clusters by alternating between assigning each point to its nearest centroid and moving each centroid to the mean of its assigned points.",
       "highlights": [
-        "K-Means++",
         "cluster",
         "centroid"
       ],
@@ -32,18 +32,17 @@
     },
     {
       "id": "k-means-c2",
+      "label": "Physical Analogy",
       "startTime": 12,
       "endTime": 25,
       "text": "Place K magnets on a floor of metal marbles; each marble snaps to the nearest magnet, then slide each magnet to the center of mass of its marbles until nothing moves.",
-      "highlights": [
-        "magnets",
-        "marbles"
-      ],
+      "highlights": [],
       "visualPhase": 1,
       "equationLatex": "J = \\sum_{k=1}^{K} \\sum_{\\mathbf{x}_i \\in C_k} \\|\\mathbf{x}_i - \\boldsymbol{\\mu}_k\\|_2^2"
     },
     {
       "id": "k-means-c3",
+      "label": "Why It Matters",
       "startTime": 25,
       "endTime": 36,
       "text": "Widely used for customer segmentation, color quantization, document topic grouping, and vector quantization in search indexes.",
@@ -54,6 +53,7 @@
     },
     {
       "id": "k-means-c4",
+      "label": "Core Mechanics",
       "startTime": 36,
       "endTime": 47,
       "text": "Sum of squared distances from every sample to its assigned cluster centroid. Minimizes Within-Cluster Sum of Squares (WCSS / Inertia) via Lloyd's alternating minimization.",
@@ -66,19 +66,20 @@
     },
     {
       "id": "k-means-c5",
+      "label": "Key Pitfall",
       "startTime": 47,
       "endTime": 60,
-      "text": "Use K-Means++ when large datasets needing fast O(n K d) spherical clustering Watch out for one classic pitfall: Choosing K strictly by minimum inertia (inertia always drops to 0 when K=n!).",
+      "text": "Use K-Means++ when large datasets needing fast O(n K d) spherical clustering. Watch out for one classic pitfall: Choosing K strictly by minimum inertia (inertia always drops to 0 when K=n!).",
       "highlights": [
-        "K-Means++",
-        "cluster"
+        "cluster",
+        "minimum"
       ],
       "visualPhase": 3
     }
   ],
   "sandbox": {
     "title": "K-Means++ — Cluster Cohesion & Radius Sandbox",
-    "objective": "Adjust cluster count K and neighborhood radius to observe how unlabeled points self-organize into cohesive geometric groups.",
+    "objective": "Adjust cluster count K and dispersion to observe how unlabeled points self-organize into cohesive geometric groups.",
     "interactionHint": "Tune number of groups K and spread.",
     "keyInsight": "Unsupervised grouping discovers hidden geometric structure by balancing tight internal cohesion with clear separation."
   },
@@ -108,6 +109,8 @@
     {
       "id": "k-means-q-1",
       "lessonId": "k-means",
+      "difficulty": "foundational",
+      "errorTag": "clustering-centroids-intuition",
       "scenario": "In a real unsupervised learning setting involving K-Means++, consider how the geometry behaves.",
       "question": "What are the two alternating steps of Lloyd's K-Means algorithm?",
       "options": [
@@ -118,14 +121,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Assignment minimizes WCSS for fixed centroids; mean update minimizes WCSS for fixed assignments.",
+      "wrongOptionExplanations": {
+        "0": "Eigenvalue decomposition is PCA, not K-Means.",
+        "2": "Merging closest clusters is Agglomerative Hierarchical Clustering.",
+        "3": "Softmax gradients belong to classification networks."
+      },
       "equationLatex": null,
       "replayStart": 12,
       "replayEnd": 25,
-      "replayLabel": "K-Means++ Intuition (0:12 – 0:25)"
+      "replayLabel": "Physical Analogy (0:12 – 0:25)"
     },
     {
       "id": "k-means-q-2",
       "lessonId": "k-means",
+      "difficulty": "intermediate",
+      "errorTag": "clustering-centroids-intuition",
       "scenario": "In a real unsupervised learning setting involving K-Means++, consider how the geometry behaves.",
       "question": "Why does K-Means fail on two concentric circles?",
       "options": [
@@ -136,14 +146,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Nearest-centroid decision regions are linear half-space intersections (convex Voronoi cells).",
+      "wrongOptionExplanations": {
+        "0": "K-Means is unsupervised.",
+        "2": "K-Means works in any dimension d.",
+        "3": "Inertia is a sum of squares, always >= 0."
+      },
       "equationLatex": null,
       "replayStart": 25,
       "replayEnd": 36,
-      "replayLabel": "K-Means++ Intuition (0:25 – 0:36)"
+      "replayLabel": "Why It Matters (0:25 – 0:36)"
     },
     {
       "id": "k-means-q-3",
       "lessonId": "k-means",
+      "difficulty": "advanced",
+      "errorTag": "clustering-centroids-intuition",
       "scenario": "In a real unsupervised learning setting involving K-Means++, consider how the geometry behaves.",
       "question": "What happens to K-Means inertia when K equals the number of unique data points n?",
       "options": [
@@ -154,11 +171,24 @@
       ],
       "correctIndex": 2,
       "explanation": "Every point becomes its own centroid at distance 0, giving inertia = 0.0 (complete overfitting).",
+      "wrongOptionExplanations": {
+        "0": "Inertia decreases as K increases.",
+        "1": "It reaches exact 0.0, not 1.0.",
+        "3": "Total variance occurs at K = 1, not K = n."
+      },
       "equationLatex": null,
       "replayStart": 36,
       "replayEnd": 47,
-      "replayLabel": "K-Means++ Intuition (0:36 – 0:47)"
+      "replayLabel": "Core Mechanics (0:36 – 0:47)"
     }
   ],
-  "order": 131
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 116,
+  "order": 116,
+  "prerequisites": [
+    "feature-scaling",
+    "probability-distributions"
+  ]
 }

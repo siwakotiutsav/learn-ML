@@ -20,18 +20,19 @@
   "captions": [
     {
       "id": "bayes-theorem-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Bayes' Theorem is a formula used to determine the conditional probability of an event based on prior knowledge and new evidence.",
       "highlights": [
-        "Bayes",
-        "Theorem",
-        "probability"
+        "probability",
+        "prior"
       ],
       "visualPhase": 0
     },
     {
       "id": "bayes-theorem-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 22,
       "text": "Treat Bayes' Theorem as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -44,6 +45,7 @@
     },
     {
       "id": "bayes-theorem-c3",
+      "label": "Why It Matters",
       "startTime": 22,
       "endTime": 33,
       "text": "Mastering Bayes' Theorem directly improves model reliability, debugging speed, and real-world generalization across mathematics for ml workflows.",
@@ -55,18 +57,20 @@
     },
     {
       "id": "bayes-theorem-c4",
+      "label": "Core Mechanics",
       "startTime": 33,
       "endTime": 44,
       "text": "Probabilistic inference updates beliefs via Bayes' rule; continuous optimization follows the negative gradient.",
       "highlights": [
-        "Bayes",
-        "gradient"
+        "gradient",
+        "Bayes"
       ],
       "visualPhase": 3,
       "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)"
     },
     {
       "id": "bayes-theorem-c5",
+      "label": "Key Pitfall",
       "startTime": 44,
       "endTime": 55,
       "text": "Use Bayes' Theorem when when your mathematics for ml pipeline needs a structured, reproducible approach to Bayes' Theorem.",
@@ -119,6 +123,8 @@
     {
       "id": "bayes-theorem-q-1",
       "lessonId": "bayes-theorem",
+      "difficulty": "foundational",
+      "errorTag": "probability-bayes-intuition",
       "scenario": "In a real mathematics for ml setting involving Bayes' Theorem, consider how the geometry behaves.",
       "question": "Within Mathematics for ML, what is the primary objective of Bayes' Theorem?",
       "options": [
@@ -129,14 +135,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Bayes' Theorem strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 22,
-      "replayLabel": "Bayes' Theorem Intuition (0:11 – 0:22)"
+      "replayLabel": "Physical Analogy (0:11 – 0:22)"
     },
     {
       "id": "bayes-theorem-q-2",
       "lessonId": "bayes-theorem",
+      "difficulty": "intermediate",
+      "errorTag": "probability-bayes-intuition",
       "scenario": "In a real mathematics for ml setting involving Bayes' Theorem, consider how the geometry behaves.",
       "question": "When integrating Bayes' Theorem into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -147,14 +160,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 22,
       "replayEnd": 33,
-      "replayLabel": "Bayes' Theorem Intuition (0:22 – 0:33)"
+      "replayLabel": "Why It Matters (0:22 – 0:33)"
     },
     {
       "id": "bayes-theorem-q-3",
       "lessonId": "bayes-theorem",
+      "difficulty": "advanced",
+      "errorTag": "probability-bayes-intuition",
       "scenario": "In a real mathematics for ml setting involving Bayes' Theorem, consider how the geometry behaves.",
       "question": "In the core equation for Bayes' Theorem & Gradient Step, why is empirical validation paired with complexity control?",
       "options": [
@@ -165,11 +185,23 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
       "replayStart": 33,
       "replayEnd": 44,
-      "replayLabel": "Bayes' Theorem Intuition (0:33 – 0:44)"
+      "replayLabel": "Core Mechanics (0:33 – 0:44)"
     }
   ],
-  "order": 25
+  "stageNumber": 1,
+  "stageId": "foundations",
+  "stageTitle": "Stage 1 — Foundations",
+  "orderIndex": 29,
+  "order": 29,
+  "prerequisites": [
+    "introduction-to-machine-learning"
+  ]
 }

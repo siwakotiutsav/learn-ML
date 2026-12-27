@@ -20,17 +20,16 @@
   "captions": [
     {
       "id": "introduction-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 13,
       "text": "Machine Learning is a technique that allows computers to learn from data and make decisions without explicit programming. It works by identifying patterns in data and using them to make predictions.",
-      "highlights": [
-        "Machine",
-        "Learning"
-      ],
+      "highlights": [],
       "visualPhase": 0
     },
     {
       "id": "introduction-c2",
+      "label": "Physical Analogy",
       "startTime": 13,
       "endTime": 24,
       "text": "Treat Introduction as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -42,6 +41,7 @@
     },
     {
       "id": "introduction-c3",
+      "label": "Why It Matters",
       "startTime": 24,
       "endTime": 35,
       "text": "Mastering Introduction directly improves model reliability, debugging speed, and real-world generalization across ml fundamentals workflows.",
@@ -52,18 +52,17 @@
     },
     {
       "id": "introduction-c4",
+      "label": "Core Mechanics",
       "startTime": 35,
       "endTime": 48,
       "text": "Core ML principle: choose a hypothesis f minimizing average loss on observed training data. Real-World Example: If you frequently watch action movies on Netflix, Machine Learning can identify this preference and suggest.",
-      "highlights": [
-        "principle",
-        "choose"
-      ],
+      "highlights": [],
       "visualPhase": 3,
       "equationLatex": "\\hat{f} = \\arg\\min_{f \\in \\mathcal{H}} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}\\big(f(\\mathbf{x}^{(i)}),\\, y^{(i)}\\big)"
     },
     {
       "id": "introduction-c5",
+      "label": "Key Pitfall",
       "startTime": 48,
       "endTime": 59,
       "text": "Use Introduction when when your ml fundamentals pipeline needs a structured, reproducible approach to Introduction.",
@@ -75,9 +74,9 @@
   ],
   "sandbox": {
     "title": "Introduction — Data Drift & System Stability Lab",
-    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "objective": "Increase real-world distribution drift and adjust retraining cadence to see how model accuracy decays until refreshed.",
     "interactionHint": "Slide distribution shift and refresh rate.",
-    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously monitored."
   },
   "flashcards": [
     {
@@ -115,6 +114,8 @@
     {
       "id": "introduction-q-1",
       "lessonId": "introduction",
+      "difficulty": "foundational",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real ml fundamentals setting involving Introduction, consider how the geometry behaves.",
       "question": "Within ML Fundamentals, what is the primary objective of Introduction?",
       "options": [
@@ -125,14 +126,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Introduction strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 13,
       "replayEnd": 24,
-      "replayLabel": "Introduction Intuition (0:13 – 0:24)"
+      "replayLabel": "Physical Analogy (0:13 – 0:24)"
     },
     {
       "id": "introduction-q-2",
       "lessonId": "introduction",
+      "difficulty": "intermediate",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real ml fundamentals setting involving Introduction, consider how the geometry behaves.",
       "question": "When integrating Introduction into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -143,14 +151,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 24,
       "replayEnd": 35,
-      "replayLabel": "Introduction Intuition (0:24 – 0:35)"
+      "replayLabel": "Why It Matters (0:24 – 0:35)"
     },
     {
       "id": "introduction-q-3",
       "lessonId": "introduction",
+      "difficulty": "advanced",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real ml fundamentals setting involving Introduction, consider how the geometry behaves.",
       "question": "In the core equation for Empirical Risk Minimization, why is empirical validation paired with complexity control?",
       "options": [
@@ -161,11 +176,23 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "\\hat{f} = \\arg\\min_{f \\in \\mathcal{H}} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}\\big(f(\\mathbf{x}^{(i)}),\\, y^{(i)}\\big)",
       "replayStart": 35,
       "replayEnd": 48,
-      "replayLabel": "Introduction Intuition (0:35 – 0:48)"
+      "replayLabel": "Core Mechanics (0:35 – 0:48)"
     }
   ],
-  "order": 2
+  "stageNumber": 1,
+  "stageId": "foundations",
+  "stageTitle": "Stage 1 — Foundations",
+  "orderIndex": 2,
+  "order": 2,
+  "prerequisites": [
+    "introduction-to-machine-learning"
+  ]
 }

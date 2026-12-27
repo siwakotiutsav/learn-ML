@@ -20,17 +20,19 @@
   "captions": [
     {
       "id": "sarsa-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 15,
       "text": "SARSA: Q-Learning learns a lookup table (or neural net) Q(s, a) predicting the total discounted future reward of taking action a in state s and acting optimally thereafter, without needing a model of environment transitions.",
       "highlights": [
-        "SARSA",
-        "reward"
+        "reward",
+        "SARSA"
       ],
       "visualPhase": 0
     },
     {
       "id": "sarsa-c2",
+      "label": "Physical Analogy",
       "startTime": 15,
       "endTime": 30,
       "text": "Every time you step from room s to room s', you revise your mental map of how good that door was by comparing what you expected against the immediate reward plus the best door out of s'.",
@@ -42,17 +44,16 @@
     },
     {
       "id": "sarsa-c3",
+      "label": "Why It Matters",
       "startTime": 30,
       "endTime": 41,
       "text": "Foundation of Atari-playing Deep Q-Networks (DQN), robotic control, inventory/routing optimization, and game AI.",
-      "highlights": [
-        "Foundation",
-        "Atari-playing"
-      ],
+      "highlights": [],
       "visualPhase": 2
     },
     {
       "id": "sarsa-c4",
+      "label": "Core Mechanics",
       "startTime": 41,
       "endTime": 52,
       "text": "Moves Q(s, a) toward the bootstrapped Bellman optimality target at step size alpha. Off-policy: learns the optimal greedy policy max_a' Q(s', a') while exploring via epsilon-greedy.",
@@ -64,9 +65,10 @@
     },
     {
       "id": "sarsa-c5",
+      "label": "Key Pitfall",
       "startTime": 52,
       "endTime": 63,
-      "text": "Use SARSA when model-free discrete-action sequential decision problems Watch out for one classic pitfall: Forgetting to set terminal-state bootstrap term to 0.",
+      "text": "Use SARSA when model-free discrete-action sequential decision problems. Watch out for one classic pitfall: Forgetting to set terminal-state bootstrap term to 0.",
       "highlights": [
         "SARSA"
       ],
@@ -74,9 +76,9 @@
     }
   ],
   "sandbox": {
-    "title": "SARSA — Discount Horizon & Exploration Lab",
-    "objective": "Adjust discount factor γ (patience) and exploration rate ε to see how an agent values distant goals versus immediate rewards.",
-    "interactionHint": "Slide patience γ and exploration ε.",
+    "title": "SARSA — Discount Horizon & Value Grid Lab",
+    "objective": "Adjust discount factor γ (patience) to see how an agent values distant goals versus immediate rewards across a gridworld.",
+    "interactionHint": "Slide patience γ to see value propagation.",
     "keyInsight": "Low γ creates short-sighted greed; high γ propagates distant goal rewards backward across every state."
   },
   "flashcards": [
@@ -105,6 +107,8 @@
     {
       "id": "sarsa-q-1",
       "lessonId": "sarsa",
+      "difficulty": "foundational",
+      "errorTag": "rl-policy-intuition",
       "scenario": "In a real reinforcement learning setting involving SARSA, consider how the geometry behaves.",
       "question": "Why is Q-Learning called 'model-free'?",
       "options": [
@@ -115,14 +119,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Unlike Value Iteration, Q-Learning never requires the environment's transition matrix or reward function upfront.",
+      "wrongOptionExplanations": {
+        "0": "The Q-table (or neural network weights) are its parameters.",
+        "2": "Observed rewards directly drive every TD update.",
+        "3": "Q-values are indexed by both state and action."
+      },
       "equationLatex": null,
       "replayStart": 15,
       "replayEnd": 30,
-      "replayLabel": "SARSA Intuition (0:15 – 0:30)"
+      "replayLabel": "Physical Analogy (0:15 – 0:30)"
     },
     {
       "id": "sarsa-q-2",
       "lessonId": "sarsa",
+      "difficulty": "intermediate",
+      "errorTag": "rl-policy-intuition",
       "scenario": "In a real reinforcement learning setting involving SARSA, consider how the geometry behaves.",
       "question": "What happens when discount factor gamma = 0 in Q-Learning?",
       "options": [
@@ -133,14 +144,21 @@
       ],
       "correctIndex": 0,
       "explanation": "Setting gamma = 0 zeros out gamma * max Q(s', a'), leaving only immediate reward r.",
+      "wrongOptionExplanations": {
+        "1": "That occurs as gamma -> 1.",
+        "2": "gamma = 0 keeps Q bounded by immediate rewards.",
+        "3": "Exploration is controlled by epsilon, not gamma."
+      },
       "equationLatex": null,
       "replayStart": 30,
       "replayEnd": 41,
-      "replayLabel": "SARSA Intuition (0:30 – 0:41)"
+      "replayLabel": "Why It Matters (0:30 – 0:41)"
     },
     {
       "id": "sarsa-q-3",
       "lessonId": "sarsa",
+      "difficulty": "advanced",
+      "errorTag": "rl-policy-intuition",
       "scenario": "In a real reinforcement learning setting involving SARSA, consider how the geometry behaves.",
       "question": "In the Cliff Walking environment with epsilon-greedy exploration, how do Q-Learning and SARSA behave differently?",
       "options": [
@@ -151,11 +169,23 @@
       ],
       "correctIndex": 0,
       "explanation": "SARSA accounts for its own epsilon-random slips during updates, preferring the safe detour; Q-Learning assumes optimal greedy execution.",
+      "wrongOptionExplanations": {
+        "1": "During epsilon-greedy training, Q-Learning actually falls off more because it hugs the cliff.",
+        "2": "On-policy vs off-policy creates distinct policies under exploration.",
+        "3": "Q-Learning converges to the true optimal deterministic path."
+      },
       "equationLatex": null,
       "replayStart": 41,
       "replayEnd": 52,
-      "replayLabel": "SARSA Intuition (0:41 – 0:52)"
+      "replayLabel": "Core Mechanics (0:41 – 0:52)"
     }
   ],
-  "order": 146
+  "stageNumber": 5,
+  "stageId": "modern-ai-systems",
+  "stageTitle": "Stage 5 — Modern AI, Reinforcement Learning & Systems",
+  "orderIndex": 151,
+  "order": 151,
+  "prerequisites": [
+    "bellman-equation-2"
+  ]
 }

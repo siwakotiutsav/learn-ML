@@ -6,6 +6,7 @@ import {
   Download,
   LayoutGrid,
   Moon,
+  Settings2,
   Sun,
 } from 'lucide-react';
 import type {
@@ -19,31 +20,46 @@ import type {
 } from './types/lesson';
 import {
   flattenLessons,
+  getAdjacentLessons,
+  getLessonSummaryMap,
   loadCurriculumIndex,
   loadLessonById,
   loadMediaManifest,
 } from './lib/curriculum';
 import {
-  getDueReviewItems,
-  getModuleMastery,
-  loadSrsStore,
-  markLessonStageComplete,
-  recordSrsReview,
+  buildAdaptiveSessionQueue,
+  createEmptyAdaptiveStore,
+  getStageMasteryPercent,
+  loadAdaptiveStore,
+  markAdaptiveStageComplete,
+  recordAdaptiveAttempt,
+  saveAdaptiveStore,
+  type AdaptiveAttemptResult,
+  type AdaptiveStore,
   type ReviewQuality,
-  type SrsStore,
-} from './lib/srs';
+} from './lib/adaptiveEngine';
+import {
+  refreshVoiceStatus,
+  subscribeVoiceStatus,
+  type VoiceRuntimeStatus,
+} from './lib/voiceManager';
 import { applyTheme, loadInitialTheme, type AppTheme } from './lib/theme';
 import { LessonPlayer } from './components/player/LessonPlayer';
 import { RELEASES_URL, ReviewDashboard } from './components/review/ReviewDashboard';
+import { VoiceSettingsScreen } from './components/settings/VoiceSettingsScreen';
+
+type ActiveView = 'dashboard' | 'lesson' | 'settings';
 
 export function App() {
   const [theme, setTheme] = useState<AppTheme>(() => loadInitialTheme());
-  const [srsStore, setSrsStore] = useState<SrsStore>(() => loadSrsStore());
+  const [adaptiveStore, setAdaptiveStore] = useState<AdaptiveStore>(() => loadAdaptiveStore());
   const [curriculum, setCurriculum] = useState<CurriculumIndex | null>(null);
   const [mediaManifest, setMediaManifest] = useState<MediaManifest>({ audio: [], videos: [] });
+  const [voiceStatus, setVoiceStatus] = useState<VoiceRuntimeStatus | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 
-  const [selectedModuleNumber, setSelectedModuleNumber] = useState<number | null>(null);
+  const [view, setView] = useState<ActiveView>('dashboard');
+  const [selectedStageNumber, setSelectedStageNumber] = useState<number | null>(null);
   const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
   const [loadingLesson, setLoadingLesson] = useState<boolean>(false);
   const [initialStage, setInitialStage] = useState<LessonStage>('intuition');
@@ -51,6 +67,12 @@ export function App() {
   useEffect(() => {
     applyTheme(theme);
   }, [theme]);
+
+  useEffect(() => {
+    const unsub = subscribeVoiceStatus(setVoiceStatus);
+    void refreshVoiceStatus().catch(() => {});
+    return unsub;
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -69,6 +91,28 @@ export function App() {
     };
   }, []);
 
+  const allLessons = useMemo(
+    () => (curriculum ? flattenLessons(curriculum) : []),
+    [curriculum],
+  );
+  const lessonMap = useMemo(
+    () => (curriculum ? getLessonSummaryMap(curriculum) : new Map()),
+    [curriculum],
+  );
+  const adaptiveQueue = useMemo(
+    () => buildAdaptiveSessionQueue(allLessons, adaptiveStore, new Date(), 5),
+    [allLessons, adaptiveStore],
+  );
+  const nextAdaptiveItem = adaptiveQueue[0];
+
+  const adjacent = useMemo(
+    () =>
+      curriculum && activeLesson
+        ? getAdjacentLessons(curriculum, activeLesson.id)
+        : { prev: null, next: null },
+    [curriculum, activeLesson],
+  );
+
   const toggleTheme = useCallback(() => {
     setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
   }, []);
@@ -76,6 +120,7 @@ export function App() {
   const handleOpenLesson = useCallback((id: LessonId, stage: LessonStage = 'intuition') => {
     setLoadingLesson(true);
     setInitialStage(stage);
+    setView('lesson');
     loadLessonById(id)
       .then((lesson) => {
         setActiveLesson(lesson);
@@ -88,45 +133,58 @@ export function App() {
       });
   }, []);
 
-  const handleRateFlashcard = useCallback((card: VisualFlashcard, quality: ReviewQuality) => {
-    setSrsStore((prev) =>
-      recordSrsReview(prev, {
-        id: card.id,
-        lessonId: card.lessonId,
-        kind: 'flashcard',
-        quality,
-      }),
-    );
-  }, []);
+  const handleRateFlashcard = useCallback(
+    (card: VisualFlashcard, quality: ReviewQuality) => {
+      setAdaptiveStore((prev) => {
+        const res = recordAdaptiveAttempt(prev, {
+          id: card.id,
+          lessonId: card.lessonId,
+          kind: 'flashcard',
+          quality,
+          responseMs: quality === 5 ? 4500 : quality === 4 ? 7500 : 12000,
+          errorTag: quality === 1 ? 'flashcard-recall-lapse' : undefined,
+          lessonMap,
+        });
+        return res.store;
+      });
+    },
+    [lessonMap],
+  );
 
-  const handleRecordQuiz = useCallback((q: ScenarioQuizQuestion, quality: ReviewQuality) => {
-    setSrsStore((prev) =>
-      recordSrsReview(prev, {
+  const handleRecordQuiz = useCallback(
+    (
+      q: ScenarioQuizQuestion,
+      quality: ReviewQuality,
+      responseMs: number,
+    ): AdaptiveAttemptResult => {
+      const result = recordAdaptiveAttempt(adaptiveStore, {
         id: q.id,
         lessonId: q.lessonId,
         kind: 'quiz',
         quality,
-      }),
-    );
-  }, []);
+        responseMs,
+        errorTag: q.errorTag,
+        lessonMap,
+      });
+      setAdaptiveStore(result.store);
+      return result;
+    },
+    [adaptiveStore, lessonMap],
+  );
 
   const handleCompleteStage = useCallback(
     (stage: LessonStage) => {
       if (!activeLesson) return;
-      setSrsStore((prev) => markLessonStageComplete(prev, activeLesson.id, stage));
+      setAdaptiveStore((prev) => markAdaptiveStageComplete(prev, activeLesson.id, stage));
     },
     [activeLesson],
   );
 
-  const allLessons = useMemo(
-    () => (curriculum ? flattenLessons(curriculum) : []),
-    [curriculum],
-  );
-  const dueItems = useMemo(
-    () => getDueReviewItems(allLessons, srsStore),
-    [allLessons, srsStore],
-  );
-  const nextDue = dueItems[0];
+  const handleResetAdaptiveProgress = useCallback(() => {
+    const empty = createEmptyAdaptiveStore();
+    saveAdaptiveStore(empty);
+    setAdaptiveStore(empty);
+  }, []);
 
   return (
     <div className="flex min-h-screen" style={{ backgroundColor: 'var(--bg)', color: 'var(--fg)' }}>
@@ -139,8 +197,8 @@ export function App() {
           <button
             type="button"
             onClick={() => {
-              setActiveLesson(null);
-              setSelectedModuleNumber(null);
+              setView('dashboard');
+              setSelectedStageNumber(null);
             }}
             className="flex items-center gap-3 px-1 text-left"
           >
@@ -168,18 +226,24 @@ export function App() {
             <button
               type="button"
               onClick={() => {
-                setActiveLesson(null);
-                setSelectedModuleNumber(null);
+                setView('dashboard');
+                setSelectedStageNumber(null);
               }}
               className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition"
               style={{
-                backgroundColor: !activeLesson && selectedModuleNumber === null ? 'var(--surface-subtle)' : 'transparent',
-                color: !activeLesson && selectedModuleNumber === null ? 'var(--fg)' : 'var(--fg-muted)',
+                backgroundColor:
+                  view === 'dashboard' && selectedStageNumber === null
+                    ? 'var(--surface-subtle)'
+                    : 'transparent',
+                color:
+                  view === 'dashboard' && selectedStageNumber === null
+                    ? 'var(--fg)'
+                    : 'var(--fg-muted)',
               }}
             >
               <span className="inline-flex items-center gap-2.5">
                 <LayoutGrid className="h-4 w-4" />
-                Dashboard
+                Roadmap
               </span>
               {curriculum && (
                 <span
@@ -191,58 +255,66 @@ export function App() {
               )}
             </button>
 
-            {nextDue && (
+            {nextAdaptiveItem && (
               <button
                 type="button"
                 onClick={() =>
-                  handleOpenLesson(
-                    nextDue.lessonId,
-                    nextDue.kind === 'flashcard' ? 'recall' : 'reinforce',
-                  )
+                  handleOpenLesson(nextAdaptiveItem.lessonId, nextAdaptiveItem.targetStage)
                 }
                 className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition"
                 style={{ color: 'var(--fg-muted)' }}
               >
                 <Compass className="h-4 w-4" />
-                Next Due Review
+                Adaptive Session
               </button>
             )}
+
+            <button
+              type="button"
+              onClick={() => setView('settings')}
+              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition"
+              style={{
+                backgroundColor: view === 'settings' ? 'var(--surface-subtle)' : 'transparent',
+                color: view === 'settings' ? 'var(--fg)' : 'var(--fg-muted)',
+              }}
+            >
+              <Settings2 className="h-4 w-4" />
+              Voice &amp; Models
+            </button>
           </nav>
 
-          {/* All 13 Curriculum Modules */}
+          {/* 5 Strict Progressive Curriculum Stages */}
           {curriculum && (
             <div className="flex min-h-0 flex-1 flex-col border-t pt-3" style={{ borderColor: 'var(--border)' }}>
               <div
                 className="mb-1.5 px-3 text-[11px] font-semibold tracking-wider uppercase"
                 style={{ color: 'var(--fg-faint)' }}
               >
-                13 Modules
+                5 Progressive Stages
               </div>
-              <div className="flex-1 space-y-0.5 overflow-y-auto pr-1">
-                {curriculum.modules.map((mod) => {
+              <div className="flex-1 space-y-1 overflow-y-auto pr-1">
+                {curriculum.stages.map((st) => {
                   const isActive =
-                    (!activeLesson && selectedModuleNumber === mod.moduleNumber) ||
-                    activeLesson?.moduleNumber === mod.moduleNumber;
-                  const modMastery = getModuleMastery(mod.lessons, srsStore);
+                    (view === 'dashboard' && selectedStageNumber === st.stageNumber) ||
+                    (view === 'lesson' && activeLesson?.stageNumber === st.stageNumber);
+                  const stMastery = getStageMasteryPercent(st.lessons, adaptiveStore);
                   return (
                     <button
-                      key={mod.moduleId}
+                      key={st.stageId}
                       type="button"
                       onClick={() => {
-                        setActiveLesson(null);
-                        setSelectedModuleNumber(mod.moduleNumber);
+                        setView('dashboard');
+                        setSelectedStageNumber(st.stageNumber);
                       }}
-                      className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium transition"
+                      className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium transition"
                       style={{
                         backgroundColor: isActive ? 'var(--surface-subtle)' : 'transparent',
                         color: isActive ? 'var(--fg)' : 'var(--fg-muted)',
                       }}
                     >
-                      <span className="truncate">
-                        {String(mod.moduleNumber).padStart(2, '0')}. {mod.title}
-                      </span>
+                      <span className="truncate">{st.title.replace(/^Stage \d+ — /, `${st.stageNumber}. `)}</span>
                       <span className="shrink-0 font-mono text-[10.5px] opacity-75">
-                        {modMastery > 0 ? `${modMastery}%` : mod.lessons.length}
+                        {stMastery > 0 ? `${stMastery}%` : st.lessons.length}
                       </span>
                     </button>
                   );
@@ -288,7 +360,7 @@ export function App() {
         >
           <button
             type="button"
-            onClick={() => setActiveLesson(null)}
+            onClick={() => setView('dashboard')}
             className="flex items-center gap-2.5 text-left"
           >
             <span
@@ -334,12 +406,26 @@ export function App() {
                 style={{ borderColor: 'var(--border-strong)', borderTopColor: 'var(--fg)' }}
               />
               <p className="text-xs font-medium" style={{ color: 'var(--fg-muted)' }}>
-                {loadingLesson ? 'Loading intuition studio...' : 'Loading 13-module curriculum...'}
+                {loadingLesson ? 'Loading intuition studio...' : 'Loading progressive curriculum...'}
               </p>
             </div>
           ) : (
             <AnimatePresence mode="wait">
-              {activeLesson ? (
+              {view === 'settings' ? (
+                <motion.div
+                  key="settings-voice"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <VoiceSettingsScreen
+                    adaptiveStore={adaptiveStore}
+                    totalLessons={curriculum.totalLessons}
+                    onResetAdaptiveProgress={handleResetAdaptiveProgress}
+                  />
+                </motion.div>
+              ) : view === 'lesson' && activeLesson ? (
                 <motion.div
                   key={`lesson-${activeLesson.id}`}
                   initial={{ opacity: 0, y: 10 }}
@@ -349,13 +435,19 @@ export function App() {
                 >
                   <LessonPlayer
                     lesson={activeLesson}
+                    totalLessons={curriculum.totalLessons}
+                    prevLesson={adjacent.prev}
+                    nextLesson={adjacent.next}
+                    lessonMap={lessonMap}
                     mediaManifest={mediaManifest}
                     initialStage={initialStage}
-                    srsStore={srsStore}
+                    adaptiveStore={adaptiveStore}
                     onRateFlashcard={handleRateFlashcard}
                     onRecordQuiz={handleRecordQuiz}
                     onCompleteStage={handleCompleteStage}
-                    onBackToDashboard={() => setActiveLesson(null)}
+                    onNavigateLesson={handleOpenLesson}
+                    onOpenVoiceSettings={() => setView('settings')}
+                    onBackToDashboard={() => setView('dashboard')}
                   />
                 </motion.div>
               ) : (
@@ -368,10 +460,12 @@ export function App() {
                 >
                   <ReviewDashboard
                     curriculum={curriculum}
-                    selectedModuleNumber={selectedModuleNumber}
-                    onSelectModuleNumber={setSelectedModuleNumber}
-                    srsStore={srsStore}
+                    selectedStageNumber={selectedStageNumber}
+                    onSelectStageNumber={setSelectedStageNumber}
+                    adaptiveStore={adaptiveStore}
+                    voiceStatus={voiceStatus}
                     onOpenLesson={handleOpenLesson}
+                    onOpenVoiceSettings={() => setView('settings')}
                   />
                 </motion.div>
               )}
@@ -391,19 +485,24 @@ export function App() {
         >
           <button
             type="button"
-            onClick={() => setActiveLesson(null)}
+            onClick={() => setView('dashboard')}
             className="flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-lg text-[11px] font-medium"
-            style={{ color: !activeLesson ? 'var(--fg)' : 'var(--fg-muted)' }}
+            style={{ color: view === 'dashboard' ? 'var(--fg)' : 'var(--fg-muted)' }}
           >
             <LayoutGrid className="h-4 w-4" />
-            Home
+            Roadmap
           </button>
 
           <button
             type="button"
-            onClick={() => handleOpenLesson(activeLesson?.id ?? 'gradient-descent', 'intuition')}
+            onClick={() =>
+              handleOpenLesson(
+                activeLesson?.id ?? nextAdaptiveItem?.lessonId ?? 'introduction-to-machine-learning',
+                'intuition',
+              )
+            }
             className="flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-lg text-[11px] font-medium"
-            style={{ color: activeLesson ? 'var(--fg)' : 'var(--fg-muted)' }}
+            style={{ color: view === 'lesson' ? 'var(--fg)' : 'var(--fg-muted)' }}
           >
             <BookOpen className="h-4 w-4" />
             Lesson
@@ -413,25 +512,25 @@ export function App() {
             type="button"
             onClick={() =>
               handleOpenLesson(
-                nextDue?.lessonId ?? 'gradient-descent',
-                nextDue?.kind === 'flashcard' ? 'recall' : 'reinforce',
+                nextAdaptiveItem?.lessonId ?? 'gradient-descent',
+                nextAdaptiveItem?.targetStage ?? 'reinforce',
               )
             }
             className="flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-lg text-[11px] font-medium"
             style={{ color: 'var(--fg-muted)' }}
           >
             <Compass className="h-4 w-4" />
-            Review
+            Adaptive
           </button>
 
           <button
             type="button"
-            onClick={toggleTheme}
+            onClick={() => setView('settings')}
             className="flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-lg text-[11px] font-medium"
-            style={{ color: 'var(--fg-muted)' }}
+            style={{ color: view === 'settings' ? 'var(--fg)' : 'var(--fg-muted)' }}
           >
-            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            {theme === 'dark' ? 'White' : 'Black'}
+            <Settings2 className="h-4 w-4" />
+            Voice
           </button>
         </nav>
       </div>

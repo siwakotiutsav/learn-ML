@@ -1,8 +1,11 @@
 const path = require('node:path');
-const { app, BrowserWindow, shell } = require('electron');
+const { app, BrowserWindow, ipcMain, shell } = require('electron');
+const sherpa = require('./sherpaBridge.cjs');
 
 const APP_TITLE = 'Machine Learning by Utsav';
 const isDev = Boolean(process.env.VITE_DEV_SERVER_URL);
+
+let mainWin = null;
 
 function createMainWindow() {
   const win = new BrowserWindow({
@@ -22,6 +25,8 @@ function createMainWindow() {
     },
   });
 
+  mainWin = win;
+
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith('https://') || url.startsWith('http://')) {
       shell.openExternal(url);
@@ -36,9 +41,26 @@ function createMainWindow() {
   }
 }
 
+function registerSherpaIpc() {
+  ipcMain.handle('sherpa:getStatus', () => sherpa.getStatus());
+  ipcMain.handle('sherpa:downloadModel', (_evt, params) =>
+    sherpa.downloadModel(params, (progress) => {
+      if (mainWin && !mainWin.isDestroyed()) {
+        mainWin.webContents.send('sherpa:downloadProgress', progress);
+      }
+    }),
+  );
+  ipcMain.handle('sherpa:importLocalModel', (_evt, params) => sherpa.importLocalModel(params));
+  ipcMain.handle('sherpa:setActiveModel', (_evt, modelId) => sherpa.setActiveModel(modelId));
+  ipcMain.handle('sherpa:deleteModel', (_evt, modelId) => sherpa.deleteModel(modelId));
+  ipcMain.handle('sherpa:clearAudioCache', () => sherpa.clearAudioCache());
+  ipcMain.handle('sherpa:synthesizeSegment', (_evt, params) => sherpa.synthesizeSegment(params));
+}
+
 app.setName(APP_TITLE);
 
 app.whenReady().then(() => {
+  registerSherpaIpc();
   createMainWindow();
 
   app.on('activate', () => {

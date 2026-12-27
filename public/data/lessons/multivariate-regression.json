@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "multivariate-regression-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Multivariate Regression is a technique used when we need to predict more than one output variable at the same time.",
@@ -31,6 +32,7 @@
     },
     {
       "id": "multivariate-regression-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 22,
       "text": "Treat Multivariate Regression as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -43,6 +45,7 @@
     },
     {
       "id": "multivariate-regression-c3",
+      "label": "Why It Matters",
       "startTime": 22,
       "endTime": 33,
       "text": "Mastering Multivariate Regression directly improves model reliability, debugging speed, and real-world generalization across supervised learning workflows.",
@@ -54,19 +57,21 @@
     },
     {
       "id": "multivariate-regression-c4",
+      "label": "Core Mechanics",
       "startTime": 33,
       "endTime": 44,
       "text": "Balances empirical data fit against structural complexity penalty Omega(theta). Architecture: To clearly understand multivariate regression, let’s first recall simple linear regression .",
       "highlights": [
+        "recall",
         "Multivariate",
-        "Regression",
-        "recall"
+        "Regression"
       ],
       "visualPhase": 3,
       "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)"
     },
     {
       "id": "multivariate-regression-c5",
+      "label": "Key Pitfall",
       "startTime": 44,
       "endTime": 55,
       "text": "Use Multivariate Regression when when your supervised learning pipeline needs a structured, reproducible approach to Multivariate Regression.",
@@ -119,6 +124,8 @@
     {
       "id": "multivariate-regression-q-1",
       "lessonId": "multivariate-regression",
+      "difficulty": "foundational",
+      "errorTag": "decision-boundary-intuition",
       "scenario": "In a real supervised learning setting involving Multivariate Regression, consider how the geometry behaves.",
       "question": "Within Supervised Learning, what is the primary objective of Multivariate Regression?",
       "options": [
@@ -129,14 +136,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Multivariate Regression strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 22,
-      "replayLabel": "Multivariate Regression Intuition (0:11 – 0:22)"
+      "replayLabel": "Physical Analogy (0:11 – 0:22)"
     },
     {
       "id": "multivariate-regression-q-2",
       "lessonId": "multivariate-regression",
+      "difficulty": "intermediate",
+      "errorTag": "decision-boundary-intuition",
       "scenario": "In a real supervised learning setting involving Multivariate Regression, consider how the geometry behaves.",
       "question": "When integrating Multivariate Regression into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -147,14 +161,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 22,
       "replayEnd": 33,
-      "replayLabel": "Multivariate Regression Intuition (0:22 – 0:33)"
+      "replayLabel": "Why It Matters (0:22 – 0:33)"
     },
     {
       "id": "multivariate-regression-q-3",
       "lessonId": "multivariate-regression",
+      "difficulty": "advanced",
+      "errorTag": "decision-boundary-intuition",
       "scenario": "In a real supervised learning setting involving Multivariate Regression, consider how the geometry behaves.",
       "question": "In the core equation for Regularized Supervised Risk, why is empirical validation paired with complexity control?",
       "options": [
@@ -165,11 +186,25 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
       "replayStart": 33,
       "replayEnd": 44,
-      "replayLabel": "Multivariate Regression Intuition (0:33 – 0:44)"
+      "replayLabel": "Core Mechanics (0:33 – 0:44)"
     }
   ],
-  "order": 87
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 83,
+  "order": 83,
+  "prerequisites": [
+    "gradient-descent",
+    "linear-equations",
+    "regression-metrics-mae-mse-rmse-r"
+  ]
 }

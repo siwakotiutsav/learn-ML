@@ -20,18 +20,20 @@
   "captions": [
     {
       "id": "bellman-equation-2-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 17,
       "text": "The Bellman Equation is a formula used in reinforcement learning to calculate the value of a state. It says that the value of a state is equal to the reward received now plus the expected value of the next state.",
       "highlights": [
+        "reward",
         "Bellman",
-        "Equation",
-        "reward"
+        "Equation"
       ],
       "visualPhase": 0
     },
     {
       "id": "bellman-equation-2-c2",
+      "label": "Physical Analogy",
       "startTime": 17,
       "endTime": 28,
       "text": "Treat Bellman Equation as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -44,6 +46,7 @@
     },
     {
       "id": "bellman-equation-2-c3",
+      "label": "Why It Matters",
       "startTime": 28,
       "endTime": 39,
       "text": "Mastering Bellman Equation directly improves model reliability, debugging speed, and real-world generalization across reinforcement learning workflows.",
@@ -55,19 +58,20 @@
     },
     {
       "id": "bellman-equation-2-c4",
+      "label": "Core Mechanics",
       "startTime": 39,
       "endTime": 50,
       "text": "Value methods recurse via Bellman equations; policy gradients shift action probabilities proportional to advantage A(s, a). 1.",
       "highlights": [
-        "Bellman",
-        "Equation",
-        "gradient"
+        "gradient",
+        "policy"
       ],
       "visualPhase": 3,
       "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]"
     },
     {
       "id": "bellman-equation-2-c5",
+      "label": "Key Pitfall",
       "startTime": 50,
       "endTime": 61,
       "text": "Use Bellman Equation when when your reinforcement learning pipeline needs a structured, reproducible approach to Bellman Equation.",
@@ -79,9 +83,9 @@
     }
   ],
   "sandbox": {
-    "title": "Bellman Equation — Discount Horizon & Exploration Lab",
-    "objective": "Adjust discount factor γ (patience) and exploration rate ε to see how an agent values distant goals versus immediate rewards.",
-    "interactionHint": "Slide patience γ and exploration ε.",
+    "title": "Bellman Equation — Discount Horizon & Value Grid Lab",
+    "objective": "Adjust discount factor γ (patience) to see how an agent values distant goals versus immediate rewards across a gridworld.",
+    "interactionHint": "Slide patience γ to see value propagation.",
     "keyInsight": "Low γ creates short-sighted greed; high γ propagates distant goal rewards backward across every state."
   },
   "flashcards": [
@@ -120,6 +124,8 @@
     {
       "id": "bellman-equation-2-q-1",
       "lessonId": "bellman-equation-2",
+      "difficulty": "foundational",
+      "errorTag": "rl-policy-intuition",
       "scenario": "In a real reinforcement learning setting involving Bellman Equation, consider how the geometry behaves.",
       "question": "Within Reinforcement Learning, what is the primary objective of Bellman Equation?",
       "options": [
@@ -130,14 +136,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Bellman Equation strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 17,
       "replayEnd": 28,
-      "replayLabel": "Bellman Equation Intuition (0:17 – 0:28)"
+      "replayLabel": "Physical Analogy (0:17 – 0:28)"
     },
     {
       "id": "bellman-equation-2-q-2",
       "lessonId": "bellman-equation-2",
+      "difficulty": "intermediate",
+      "errorTag": "rl-policy-intuition",
       "scenario": "In a real reinforcement learning setting involving Bellman Equation, consider how the geometry behaves.",
       "question": "When integrating Bellman Equation into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -148,14 +161,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 28,
       "replayEnd": 39,
-      "replayLabel": "Bellman Equation Intuition (0:28 – 0:39)"
+      "replayLabel": "Why It Matters (0:28 – 0:39)"
     },
     {
       "id": "bellman-equation-2-q-3",
       "lessonId": "bellman-equation-2",
+      "difficulty": "advanced",
+      "errorTag": "rl-policy-intuition",
       "scenario": "In a real reinforcement learning setting involving Bellman Equation, consider how the geometry behaves.",
       "question": "In the core equation for Bellman Expectation & Policy Gradient, why is empirical validation paired with complexity control?",
       "options": [
@@ -166,11 +186,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]",
       "replayStart": 39,
       "replayEnd": 50,
-      "replayLabel": "Bellman Equation Intuition (0:39 – 0:50)"
+      "replayLabel": "Core Mechanics (0:39 – 0:50)"
     }
   ],
-  "order": 139
+  "stageNumber": 5,
+  "stageId": "modern-ai-systems",
+  "stageTitle": "Stage 5 — Modern AI, Reinforcement Learning & Systems",
+  "orderIndex": 147,
+  "order": 147,
+  "prerequisites": [
+    "basic-probability",
+    "gradient-descent"
+  ]
 }

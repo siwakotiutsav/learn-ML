@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "streamlit-for-ml-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Streamlit is an open-source Python framework used to build interactive web applications for data science, machine learning and AI.",
@@ -30,6 +31,7 @@
     },
     {
       "id": "streamlit-for-ml-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 22,
       "text": "Treat Streamlit for ML as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -41,6 +43,7 @@
     },
     {
       "id": "streamlit-for-ml-c3",
+      "label": "Why It Matters",
       "startTime": 22,
       "endTime": 33,
       "text": "Mastering Streamlit for ML directly improves model reliability, debugging speed, and real-world generalization across deployment & mlops workflows.",
@@ -51,19 +54,21 @@
     },
     {
       "id": "streamlit-for-ml-c4",
+      "label": "Core Mechanics",
       "startTime": 33,
       "endTime": 45,
       "text": "Quantifies feature distribution drift between training and live production traffic (PSI > 0.25 signals significant shift). Installation: Before using Streamlit, make sure Python and pip are installed on your system.",
       "highlights": [
-        "Streamlit",
         "drift",
-        "feature"
+        "feature",
+        "distribution"
       ],
       "visualPhase": 3,
       "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)"
     },
     {
       "id": "streamlit-for-ml-c5",
+      "label": "Key Pitfall",
       "startTime": 45,
       "endTime": 56,
       "text": "Use Streamlit for ML when when your deployment & mlops pipeline needs a structured, reproducible approach to Streamlit for ML.",
@@ -75,9 +80,9 @@
   ],
   "sandbox": {
     "title": "Streamlit for ML — Data Drift & System Stability Lab",
-    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "objective": "Increase real-world distribution drift and adjust retraining cadence to see how model accuracy decays until refreshed.",
     "interactionHint": "Slide distribution shift and refresh rate.",
-    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously monitored."
   },
   "flashcards": [
     {
@@ -115,6 +120,8 @@
     {
       "id": "streamlit-for-ml-q-1",
       "lessonId": "streamlit-for-ml",
+      "difficulty": "foundational",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real deployment & mlops setting involving Streamlit for ML, consider how the geometry behaves.",
       "question": "Within Deployment & MLOps, what is the primary objective of Streamlit for ML?",
       "options": [
@@ -125,14 +132,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Streamlit for ML strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 22,
-      "replayLabel": "Streamlit for ML Intuition (0:11 – 0:22)"
+      "replayLabel": "Physical Analogy (0:11 – 0:22)"
     },
     {
       "id": "streamlit-for-ml-q-2",
       "lessonId": "streamlit-for-ml",
+      "difficulty": "intermediate",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real deployment & mlops setting involving Streamlit for ML, consider how the geometry behaves.",
       "question": "When integrating Streamlit for ML into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -143,14 +157,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 22,
       "replayEnd": 33,
-      "replayLabel": "Streamlit for ML Intuition (0:22 – 0:33)"
+      "replayLabel": "Why It Matters (0:22 – 0:33)"
     },
     {
       "id": "streamlit-for-ml-q-3",
       "lessonId": "streamlit-for-ml",
+      "difficulty": "advanced",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real deployment & mlops setting involving Streamlit for ML, consider how the geometry behaves.",
       "question": "In the core equation for Population Stability Index (Data Drift), why is empirical validation paired with complexity control?",
       "options": [
@@ -161,11 +182,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
       "replayStart": 33,
       "replayEnd": 45,
-      "replayLabel": "Streamlit for ML Intuition (0:33 – 0:45)"
+      "replayLabel": "Core Mechanics (0:33 – 0:45)"
     }
   ],
-  "order": 167
+  "stageNumber": 5,
+  "stageId": "modern-ai-systems",
+  "stageTitle": "Stage 5 — Modern AI, Reinforcement Learning & Systems",
+  "orderIndex": 162,
+  "order": 162,
+  "prerequisites": [
+    "model-selection",
+    "machine-learning-workflow"
+  ]
 }

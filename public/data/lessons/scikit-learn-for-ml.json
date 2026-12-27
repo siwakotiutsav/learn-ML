@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "scikit-learn-for-ml-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 13,
       "text": "Scikit-learn is an open-source Python library that simplifies the process of building machine learning models. It offers a clean and consistent interface that helps both beginners and experienced users work efficiently.",
@@ -30,6 +31,7 @@
     },
     {
       "id": "scikit-learn-for-ml-c2",
+      "label": "Physical Analogy",
       "startTime": 13,
       "endTime": 24,
       "text": "Treat Scikit-learn for ML as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -41,6 +43,7 @@
     },
     {
       "id": "scikit-learn-for-ml-c3",
+      "label": "Why It Matters",
       "startTime": 24,
       "endTime": 35,
       "text": "Mastering Scikit-learn for ML directly improves model reliability, debugging speed, and real-world generalization across python for ml workflows.",
@@ -51,6 +54,7 @@
     },
     {
       "id": "scikit-learn-for-ml-c4",
+      "label": "Core Mechanics",
       "startTime": 35,
       "endTime": 46,
       "text": "NumPy broadcasts scalar mean and std across entire arrays in C-speed without Python loops. Installing and Using: Scikit-learn requires Python 3.8+ along with NumPy and SciPy.",
@@ -62,6 +66,7 @@
     },
     {
       "id": "scikit-learn-for-ml-c5",
+      "label": "Key Pitfall",
       "startTime": 46,
       "endTime": 57,
       "text": "Use Scikit-learn for ML when when your python for ml pipeline needs a structured, reproducible approach to Scikit-learn for ML.",
@@ -73,9 +78,9 @@
   ],
   "sandbox": {
     "title": "Scikit-learn for ML — Data Drift & System Stability Lab",
-    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "objective": "Increase real-world distribution drift and adjust retraining cadence to see how model accuracy decays until refreshed.",
     "interactionHint": "Slide distribution shift and refresh rate.",
-    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously monitored."
   },
   "flashcards": [
     {
@@ -113,6 +118,8 @@
     {
       "id": "scikit-learn-for-ml-q-1",
       "lessonId": "scikit-learn-for-ml",
+      "difficulty": "foundational",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real python for ml setting involving Scikit-learn for ML, consider how the geometry behaves.",
       "question": "Within Python for ML, what is the primary objective of Scikit-learn for ML?",
       "options": [
@@ -123,14 +130,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Scikit-learn for ML strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 13,
       "replayEnd": 24,
-      "replayLabel": "Scikit-learn for ML Intuition (0:13 – 0:24)"
+      "replayLabel": "Physical Analogy (0:13 – 0:24)"
     },
     {
       "id": "scikit-learn-for-ml-q-2",
       "lessonId": "scikit-learn-for-ml",
+      "difficulty": "intermediate",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real python for ml setting involving Scikit-learn for ML, consider how the geometry behaves.",
       "question": "When integrating Scikit-learn for ML into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -141,14 +155,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 24,
       "replayEnd": 35,
-      "replayLabel": "Scikit-learn for ML Intuition (0:24 – 0:35)"
+      "replayLabel": "Why It Matters (0:24 – 0:35)"
     },
     {
       "id": "scikit-learn-for-ml-q-3",
       "lessonId": "scikit-learn-for-ml",
+      "difficulty": "advanced",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real python for ml setting involving Scikit-learn for ML, consider how the geometry behaves.",
       "question": "In the core equation for Vectorized Feature Standardization, why is empirical validation paired with complexity control?",
       "options": [
@@ -159,11 +180,23 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
       "replayStart": 35,
       "replayEnd": 46,
-      "replayLabel": "Scikit-learn for ML Intuition (0:35 – 0:46)"
+      "replayLabel": "Core Mechanics (0:35 – 0:46)"
     }
   ],
-  "order": 20
+  "stageNumber": 1,
+  "stageId": "foundations",
+  "stageTitle": "Stage 1 — Foundations",
+  "orderIndex": 22,
+  "order": 22,
+  "prerequisites": [
+    "machine-learning-workflow"
+  ]
 }

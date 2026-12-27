@@ -10,6 +10,7 @@ release/
 android/.gradle/
 android/build/
 android/app/build/
+android/app/libs/*.aar
 android/local.properties
 android/key.properties
 android/**/*.jks

@@ -20,23 +20,24 @@
   "captions": [
     {
       "id": "feature-selection-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 13,
       "text": "Feature selection is the process of choosing only the most useful input features for a machine learning model. It helps improve model performance, reduces noise and makes results easier to understand.",
       "highlights": [
-        "Feature",
-        "Selection",
-        "noise"
+        "noise",
+        "feature"
       ],
       "visualPhase": 0
     },
     {
       "id": "feature-selection-c2",
+      "label": "Physical Analogy",
       "startTime": 13,
       "endTime": 24,
       "text": "Treat Feature Selection as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
       "highlights": [
-        "Feature",
+        "feature",
         "Selection"
       ],
       "visualPhase": 1,
@@ -44,35 +45,37 @@
     },
     {
       "id": "feature-selection-c3",
+      "label": "Why It Matters",
       "startTime": 24,
       "endTime": 35,
       "text": "Mastering Feature Selection directly improves model reliability, debugging speed, and real-world generalization across data preparation workflows.",
       "highlights": [
-        "Feature",
+        "feature",
         "Selection"
       ],
       "visualPhase": 2
     },
     {
       "id": "feature-selection-c4",
+      "label": "Core Mechanics",
       "startTime": 35,
       "endTime": 48,
       "text": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Need of Feature Selection: Feature selection methods are essential in data science and machine learning for several key reasons.",
       "highlights": [
-        "Feature",
-        "Selection",
-        "variance"
+        "variance",
+        "feature"
       ],
       "visualPhase": 3,
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
     },
     {
       "id": "feature-selection-c5",
+      "label": "Key Pitfall",
       "startTime": 48,
       "endTime": 59,
       "text": "Use Feature Selection when when your data preparation pipeline needs a structured, reproducible approach to Feature Selection.",
       "highlights": [
-        "Feature",
+        "feature",
         "Selection"
       ],
       "visualPhase": 3
@@ -80,9 +83,9 @@
   ],
   "sandbox": {
     "title": "Feature Selection — Feature Scaling & Outlier Leverage Lab",
-    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
-    "interactionHint": "Drag outlier magnitude and scaling strength.",
-    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+    "objective": "Adjust outlier pull and toggle robust scaling to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier distance and toggle robust scaling.",
+    "keyInsight": "Without consistent scaling and outlier control, large-scale features dominate distance and slope calculations."
   },
   "flashcards": [
     {
@@ -120,6 +123,8 @@
     {
       "id": "feature-selection-q-1",
       "lessonId": "feature-selection",
+      "difficulty": "foundational",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Feature Selection, consider how the geometry behaves.",
       "question": "Within Data Preparation, what is the primary objective of Feature Selection?",
       "options": [
@@ -130,14 +135,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Feature Selection strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 13,
       "replayEnd": 24,
-      "replayLabel": "Feature Selection Intuition (0:13 – 0:24)"
+      "replayLabel": "Physical Analogy (0:13 – 0:24)"
     },
     {
       "id": "feature-selection-q-2",
       "lessonId": "feature-selection",
+      "difficulty": "intermediate",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Feature Selection, consider how the geometry behaves.",
       "question": "When integrating Feature Selection into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -148,14 +160,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 24,
       "replayEnd": 35,
-      "replayLabel": "Feature Selection Intuition (0:24 – 0:35)"
+      "replayLabel": "Why It Matters (0:24 – 0:35)"
     },
     {
       "id": "feature-selection-q-3",
       "lessonId": "feature-selection",
+      "difficulty": "advanced",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Feature Selection, consider how the geometry behaves.",
       "question": "In the core equation for Z-Score & Min-Max Feature Scaling, why is empirical validation paired with complexity control?",
       "options": [
@@ -166,11 +185,23 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
       "replayStart": 35,
       "replayEnd": 48,
-      "replayLabel": "Feature Selection Intuition (0:35 – 0:48)"
+      "replayLabel": "Core Mechanics (0:35 – 0:48)"
     }
   ],
-  "order": 43
+  "stageNumber": 1,
+  "stageId": "foundations",
+  "stageTitle": "Stage 1 — Foundations",
+  "orderIndex": 45,
+  "order": 45,
+  "prerequisites": [
+    "data-cleaning"
+  ]
 }

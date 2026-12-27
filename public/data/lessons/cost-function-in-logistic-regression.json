@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "cost-function-in-logistic-regression-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 12,
       "text": "Cost function in Logistic Regression: Logistic Regression maps a linear score z = w^T x + b through the sigmoid function to output calibrated class probabilities P(y=1|x) in (0, 1).",
@@ -32,6 +33,7 @@
     },
     {
       "id": "cost-function-in-logistic-regression-c2",
+      "label": "Physical Analogy",
       "startTime": 12,
       "endTime": 23,
       "text": "Think of a linear scorekeeper that tallies evidence for vs. against a class, then squashes the total evidence through an S-curve into a probability.",
@@ -43,22 +45,20 @@
     },
     {
       "id": "cost-function-in-logistic-regression-c3",
+      "label": "Why It Matters",
       "startTime": 23,
       "endTime": 34,
       "text": "Powers credit default risk, click-through-rate (CTR) prediction, spam filtering, and medical triage where well-calibrated probabilities matter.",
-      "highlights": [
-        "Powers",
-        "credit"
-      ],
+      "highlights": [],
       "visualPhase": 2
     },
     {
       "id": "cost-function-in-logistic-regression-c4",
+      "label": "Core Mechanics",
       "startTime": 34,
       "endTime": 46,
       "text": "Maps any real-valued logit z into a valid probability in (0, 1). Models the log-odds (logit) as a linear function of features: log(p/(1-p)) = w^T x + b.",
       "highlights": [
-        "function",
         "probability",
         "feature"
       ],
@@ -67,6 +67,7 @@
     },
     {
       "id": "cost-function-in-logistic-regression-c5",
+      "label": "Key Pitfall",
       "startTime": 46,
       "endTime": 57,
       "text": "Use Cost function in Logistic Regression when binary or multiclass classification needing calibrated probabilities and interpretability.",
@@ -120,6 +121,8 @@
     {
       "id": "cost-function-in-logistic-regression-q-1",
       "lessonId": "cost-function-in-logistic-regression",
+      "difficulty": "foundational",
+      "errorTag": "decision-boundary-intuition",
       "scenario": "In a real supervised learning setting involving Cost function in Logistic Regression, consider how the geometry behaves.",
       "question": "Why is Logistic Regression considered a classification algorithm despite its name?",
       "options": [
@@ -130,14 +133,21 @@
       ],
       "correctIndex": 1,
       "explanation": "It regresses on the continuous log-odds and passes them through the sigmoid to output class probabilities.",
+      "wrongOptionExplanations": {
+        "0": "Raw output is a continuous probability in (0,1), later thresholded to a class.",
+        "2": "Logistic Regression is purely supervised and does not use clustering.",
+        "3": "It readily accepts both continuous and encoded categorical features."
+      },
       "equationLatex": null,
       "replayStart": 12,
       "replayEnd": 23,
-      "replayLabel": "Cost function in Logistic Regression Intuition (0:12 – 0:23)"
+      "replayLabel": "Physical Analogy (0:12 – 0:23)"
     },
     {
       "id": "cost-function-in-logistic-regression-q-2",
       "lessonId": "cost-function-in-logistic-regression",
+      "difficulty": "intermediate",
+      "errorTag": "decision-boundary-intuition",
       "scenario": "In a real supervised learning setting involving Cost function in Logistic Regression, consider how the geometry behaves.",
       "question": "What is sigma(0) for the standard logistic sigmoid function?",
       "options": [
@@ -148,14 +158,21 @@
       ],
       "correctIndex": 1,
       "explanation": "1 / (1 + e^0) = 1 / (1 + 1) = 0.5, which is why w^T x + b = 0 is the 50% decision boundary.",
+      "wrongOptionExplanations": {
+        "0": "Sigmoid approaches 0 only as z -> -infinity.",
+        "2": "Sigmoid approaches 1 only as z -> +infinity.",
+        "3": "Sigmoid is strictly positive in (0, 1)."
+      },
       "equationLatex": "\\sigma(0) = \\frac{1}{1 + e^{0}}",
       "replayStart": 23,
       "replayEnd": 34,
-      "replayLabel": "Cost function in Logistic Regression Intuition (0:23 – 0:34)"
+      "replayLabel": "Why It Matters (0:23 – 0:34)"
     },
     {
       "id": "cost-function-in-logistic-regression-q-3",
       "lessonId": "cost-function-in-logistic-regression",
+      "difficulty": "advanced",
+      "errorTag": "decision-boundary-intuition",
       "scenario": "In a real supervised learning setting involving Cost function in Logistic Regression, consider how the geometry behaves.",
       "question": "If feature x_1 has learned weight w_1 = 0.693 in Logistic Regression, increasing x_1 by 1 unit (holding others fixed) does what?",
       "options": [
@@ -166,11 +183,25 @@
       ],
       "correctIndex": 1,
       "explanation": "Since log-odds increase by 0.693 ≈ ln(2), the odds multiply by exp(0.693) ≈ 2.0.",
+      "wrongOptionExplanations": {
+        "0": "The effect on probability is nonlinear; the linear change is in log-odds.",
+        "2": "Loss depends on true labels across all samples, not just one weight.",
+        "3": "The decision threshold is chosen independently of weights."
+      },
       "equationLatex": null,
       "replayStart": 34,
       "replayEnd": 46,
-      "replayLabel": "Cost function in Logistic Regression Intuition (0:34 – 0:46)"
+      "replayLabel": "Core Mechanics (0:34 – 0:46)"
     }
   ],
-  "order": 69
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 88,
+  "order": 88,
+  "prerequisites": [
+    "linear-regression",
+    "basic-probability",
+    "confusion-matrix"
+  ]
 }

@@ -20,22 +20,24 @@
   "captions": [
     {
       "id": "feature-engineering-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Feature Engineering is the process of selecting, creating or modifying features like input variables or data to help machine learning models learn patterns more effectively.",
       "highlights": [
-        "Feature",
+        "feature",
         "Engineering"
       ],
       "visualPhase": 0
     },
     {
       "id": "feature-engineering-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 22,
       "text": "Treat Feature Engineering as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
       "highlights": [
-        "Feature",
+        "feature",
         "Engineering"
       ],
       "visualPhase": 1,
@@ -43,35 +45,37 @@
     },
     {
       "id": "feature-engineering-c3",
+      "label": "Why It Matters",
       "startTime": 22,
       "endTime": 33,
       "text": "Mastering Feature Engineering directly improves model reliability, debugging speed, and real-world generalization across data preparation workflows.",
       "highlights": [
-        "Feature",
+        "feature",
         "Engineering"
       ],
       "visualPhase": 2
     },
     {
       "id": "feature-engineering-c4",
+      "label": "Core Mechanics",
       "startTime": 33,
       "endTime": 46,
       "text": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Importance of Feature Engineering: • Improve accuracy : Choosing the right features helps the model learn better, leading to more.",
       "highlights": [
-        "Feature",
-        "Engineering",
-        "variance"
+        "variance",
+        "feature"
       ],
       "visualPhase": 3,
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
     },
     {
       "id": "feature-engineering-c5",
+      "label": "Key Pitfall",
       "startTime": 46,
       "endTime": 57,
       "text": "Use Feature Engineering when when your data preparation pipeline needs a structured, reproducible approach to Feature Engineering.",
       "highlights": [
-        "Feature",
+        "feature",
         "Engineering"
       ],
       "visualPhase": 3
@@ -79,9 +83,9 @@
   ],
   "sandbox": {
     "title": "Feature Engineering — Feature Scaling & Outlier Leverage Lab",
-    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
-    "interactionHint": "Drag outlier magnitude and scaling strength.",
-    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+    "objective": "Adjust outlier pull and toggle robust scaling to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier distance and toggle robust scaling.",
+    "keyInsight": "Without consistent scaling and outlier control, large-scale features dominate distance and slope calculations."
   },
   "flashcards": [
     {
@@ -119,6 +123,8 @@
     {
       "id": "feature-engineering-q-1",
       "lessonId": "feature-engineering",
+      "difficulty": "foundational",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Feature Engineering, consider how the geometry behaves.",
       "question": "Within Data Preparation, what is the primary objective of Feature Engineering?",
       "options": [
@@ -129,14 +135,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Feature Engineering strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 22,
-      "replayLabel": "Feature Engineering Intuition (0:11 – 0:22)"
+      "replayLabel": "Physical Analogy (0:11 – 0:22)"
     },
     {
       "id": "feature-engineering-q-2",
       "lessonId": "feature-engineering",
+      "difficulty": "intermediate",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Feature Engineering, consider how the geometry behaves.",
       "question": "When integrating Feature Engineering into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -147,14 +160,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 22,
       "replayEnd": 33,
-      "replayLabel": "Feature Engineering Intuition (0:22 – 0:33)"
+      "replayLabel": "Why It Matters (0:22 – 0:33)"
     },
     {
       "id": "feature-engineering-q-3",
       "lessonId": "feature-engineering",
+      "difficulty": "advanced",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Feature Engineering, consider how the geometry behaves.",
       "question": "In the core equation for Z-Score & Min-Max Feature Scaling, why is empirical validation paired with complexity control?",
       "options": [
@@ -165,11 +185,23 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
       "replayStart": 33,
       "replayEnd": 46,
-      "replayLabel": "Feature Engineering Intuition (0:33 – 0:46)"
+      "replayLabel": "Core Mechanics (0:33 – 0:46)"
     }
   ],
-  "order": 40
+  "stageNumber": 1,
+  "stageId": "foundations",
+  "stageTitle": "Stage 1 — Foundations",
+  "orderIndex": 44,
+  "order": 44,
+  "prerequisites": [
+    "data-cleaning"
+  ]
 }

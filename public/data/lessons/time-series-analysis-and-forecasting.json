@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "time-series-analysis-and-forecasting-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 14,
       "text": "To understand how data changes over time, Time Series Analysis and Forecasting are used, which help track past patterns and predict future values. It is widely used in finance, weather, sales and sensor data.",
@@ -32,6 +33,7 @@
     },
     {
       "id": "time-series-analysis-and-forecasting-c2",
+      "label": "Physical Analogy",
       "startTime": 14,
       "endTime": 26,
       "text": "Treat Time Series Analysis and Forecasting as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -45,6 +47,7 @@
     },
     {
       "id": "time-series-analysis-and-forecasting-c3",
+      "label": "Why It Matters",
       "startTime": 26,
       "endTime": 37,
       "text": "Mastering Time Series Analysis and Forecasting directly improves model reliability, debugging speed, and real-world generalization across data preparation workflows.",
@@ -57,19 +60,20 @@
     },
     {
       "id": "time-series-analysis-and-forecasting-c4",
+      "label": "Core Mechanics",
       "startTime": 37,
       "endTime": 49,
       "text": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Importance of Time Series Analysis: • Predicting Future Trends: Helps forecast outcomes like demand, revenue or stock prices.",
       "highlights": [
-        "Time",
-        "Series",
-        "Analysis"
+        "variance",
+        "trend"
       ],
       "visualPhase": 3,
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
     },
     {
       "id": "time-series-analysis-and-forecasting-c5",
+      "label": "Key Pitfall",
       "startTime": 49,
       "endTime": 60,
       "text": "Use Time Series Analysis and Forecasting when when your data preparation pipeline needs a structured, reproducible approach to Time Series Analysis and.",
@@ -83,7 +87,7 @@
   ],
   "sandbox": {
     "title": "Time Series Analysis and Forecasting — Trend, Seasonality & Smoothing Lab",
-    "objective": "Adjust seasonal amplitude and smoothing window to separate long-term drift and repeating cycles from short-term random noise.",
+    "objective": "Adjust seasonal amplitude and smoothing factor to separate long-term drift and repeating cycles from short-term random noise.",
     "interactionHint": "Slide seasonality strength and smoothing factor.",
     "keyInsight": "Forecasting works by decomposing a timeline into steady trend, repeating seasonal rhythm, and stationary residuals."
   },
@@ -123,6 +127,8 @@
     {
       "id": "time-series-analysis-and-forecasting-q-1",
       "lessonId": "time-series-analysis-and-forecasting",
+      "difficulty": "foundational",
+      "errorTag": "time-series-intuition",
       "scenario": "In a real data preparation setting involving Time Series Analysis and Forecasting, consider how the geometry behaves.",
       "question": "Within Data Preparation, what is the primary objective of Time Series Analysis and Forecasting?",
       "options": [
@@ -133,14 +139,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Time Series Analysis and Forecasting strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 14,
       "replayEnd": 26,
-      "replayLabel": "Time Series Analysis and Forecasting Intuition (0:14 – 0:26)"
+      "replayLabel": "Physical Analogy (0:14 – 0:26)"
     },
     {
       "id": "time-series-analysis-and-forecasting-q-2",
       "lessonId": "time-series-analysis-and-forecasting",
+      "difficulty": "intermediate",
+      "errorTag": "time-series-intuition",
       "scenario": "In a real data preparation setting involving Time Series Analysis and Forecasting, consider how the geometry behaves.",
       "question": "When integrating Time Series Analysis and Forecasting into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -151,14 +164,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 26,
       "replayEnd": 37,
-      "replayLabel": "Time Series Analysis and Forecasting Intuition (0:26 – 0:37)"
+      "replayLabel": "Why It Matters (0:26 – 0:37)"
     },
     {
       "id": "time-series-analysis-and-forecasting-q-3",
       "lessonId": "time-series-analysis-and-forecasting",
+      "difficulty": "advanced",
+      "errorTag": "time-series-intuition",
       "scenario": "In a real data preparation setting involving Time Series Analysis and Forecasting, consider how the geometry behaves.",
       "question": "In the core equation for Z-Score & Min-Max Feature Scaling, why is empirical validation paired with complexity control?",
       "options": [
@@ -169,11 +189,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
       "replayStart": 37,
       "replayEnd": 49,
-      "replayLabel": "Time Series Analysis and Forecasting Intuition (0:37 – 0:49)"
+      "replayLabel": "Core Mechanics (0:37 – 0:49)"
     }
   ],
-  "order": 53
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 135,
+  "order": 135,
+  "prerequisites": [
+    "linear-regression",
+    "correlation-analysis"
+  ]
 }

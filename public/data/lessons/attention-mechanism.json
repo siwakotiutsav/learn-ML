@@ -2,10 +2,10 @@
   "id": "attention-mechanism",
   "moduleNumber": 10,
   "moduleId": "semi-supervised-and-self-supervised-learning",
-  "moduleTitle": "Semi-Supervised & Self-Supervised Learning",
+  "moduleTitle": "Modern AI & Representation Geometry",
   "title": "Attention Mechanism",
   "subtitle": "Dynamic context spotlights that align queries against keys across a sequence.",
-  "domain": "Semi-Supervised & Self-Supervised Learning",
+  "domain": "Modern AI & Representation Geometry",
   "analogyTitle": "The Dynamic Spotlight",
   "analogySummary": "Every word aims a flashlight (Query) across the sequence for matching tags (Keys), then blends the information (Values) of the words it illuminates.",
   "durationSeconds": 76,
@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "at-c1",
+      "label": "Context Puzzle",
       "startTime": 0,
       "endTime": 15,
       "text": "Read this sentence: \"The trophy did not fit in the suitcase because it was too big.\" How did your mind immediately know \"it\" refers to the trophy and not the suitcase?",
@@ -32,6 +33,7 @@
     },
     {
       "id": "at-c2",
+      "label": "Direct Spotlight",
       "startTime": 15,
       "endTime": 31,
       "text": "Earlier sequence models read word by word through a narrow memory bottleneck, fading on distant clues. Attention instead lets every word shine a direct spotlight across the entire sentence.",
@@ -44,6 +46,7 @@
     },
     {
       "id": "at-c3",
+      "label": "Query, Key & Value",
       "startTime": 31,
       "endTime": 47,
       "text": "Each word plays three geometric roles: a Query asking \"what context do I need?\", a Key advertising \"what do I contain?\", and a Value carrying the meaning to blend.",
@@ -57,6 +60,7 @@
     },
     {
       "id": "at-c4",
+      "label": "Dot Product & Softmax",
       "startTime": 47,
       "endTime": 62,
       "text": "When a Query vector aligns closely with a Key vector, their dot product grows large. Softmax converts those raw scores into spotlight percentages that sum cleanly to one hundred percent.",
@@ -70,6 +74,7 @@
     },
     {
       "id": "at-c5",
+      "label": "Blending Values",
       "startTime": 62,
       "endTime": 76,
       "text": "Finally, the word computes a weighted blend of Value vectors using those spotlight shares. Now \"it\" absorbs the geometry of \"trophy\" and \"big\"—meaning emerges directly from context.",
@@ -114,6 +119,8 @@
     {
       "id": "at-q-1",
       "lessonId": "attention-mechanism",
+      "difficulty": "foundational",
+      "errorTag": "dynamic-context-weights",
       "scenario": "We flip the ending of the sentence from \"...because it was too big\" to \"...because it was too small\".",
       "question": "How does self-attention dynamically respond for the pronoun \"it\"?",
       "options": [
@@ -124,13 +131,20 @@
       ],
       "correctIndex": 0,
       "explanation": "Self-attention computes fresh Query-Key alignments for every sentence, letting context dynamically redirect which words contribute meaning to \"it\".",
+      "wrongOptionExplanations": {
+        "1": "Attention weights are computed dynamically from the input tokens—never frozen to one word.",
+        "2": "Uniform averaging ignores relevance; dot-product alignment concentrates weight on matching keys.",
+        "3": "Attention attends across all positions in parallel without erasing earlier words."
+      },
       "replayStart": 0,
       "replayEnd": 15,
-      "replayLabel": "Context Resolution & The Trophy Example (0:00 – 0:15)"
+      "replayLabel": "Context Puzzle (0:00 – 0:15)"
     },
     {
       "id": "at-q-2",
       "lessonId": "attention-mechanism",
+      "difficulty": "intermediate",
+      "errorTag": "softmax-temperature-sharpness",
       "scenario": "You lower the Softmax temperature τ close to zero (making the scaled scores very sharp).",
       "question": "What happens geometrically to the spotlight beams leaving a Query token?",
       "options": [
@@ -141,14 +155,21 @@
       ],
       "correctIndex": 0,
       "explanation": "Low temperature amplifies score gaps before exponentiation, collapsing Softmax onto the winning Key; high temperature flattens weights into an even blend.",
+      "wrongOptionExplanations": {
+        "1": "Spreading uniformly happens when temperature is very HIGH, not near zero.",
+        "2": "Softmax always exponentiates scores, so weights remain strictly positive and sum to 1.",
+        "3": "Values are still blended—just with nearly 100% weight on one winning Key."
+      },
       "equationLatex": "\\tau \\to 0^+ \\implies \\text{softmax}(s/\\tau) \\to \\text{one-hot argmax}",
       "replayStart": 47,
       "replayEnd": 62,
-      "replayLabel": "Dot Products & Softmax Spotlight Weights (0:47 – 1:02)"
+      "replayLabel": "Dot Product & Softmax (0:47 – 1:02)"
     },
     {
       "id": "at-q-3",
       "lessonId": "attention-mechanism",
+      "difficulty": "advanced",
+      "errorTag": "dot-product-long-range",
       "scenario": "Two words sit 500 tokens apart in a long document, yet one directly resolves an ambiguous pronoun in the other.",
       "question": "Why does self-attention connect them cleanly compared to step-by-step recurrent models?",
       "options": [
@@ -159,10 +180,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Instead of passing compressed state through a 500-step chain, attention computes direct dot-product bridges across the full sequence in parallel.",
+      "wrongOptionExplanations": {
+        "1": "Compressing into one fixed state vector is the sequential bottleneck that attention eliminates.",
+        "2": "Self-attention compares every pair of positions directly, not just neighbors.",
+        "3": "Positional encodings preserve word order alongside direct dot-product matching."
+      },
       "replayStart": 15,
       "replayEnd": 31,
-      "replayLabel": "Breaking the Sequential Memory Bottleneck (0:15 – 0:31)"
+      "replayLabel": "Direct Spotlight Across Space (0:15 – 0:31)"
     }
   ],
-  "order": 148
+  "stageNumber": 5,
+  "stageId": "modern-ai-systems",
+  "stageTitle": "Stage 5 — Modern AI, Reinforcement Learning & Systems",
+  "orderIndex": 145,
+  "order": 145,
+  "prerequisites": [
+    "dot-product",
+    "softmax-activation-function-in-neural-networks",
+    "self-supervised-learning"
+  ]
 }

@@ -20,17 +20,16 @@
   "captions": [
     {
       "id": "eda-introduction-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 12,
       "text": "Exploratory Data Analysis (EDA) is an important step in data analysis where we explore, summarize, and visualize data to understand its structure, detect patterns, identify anomalies, test assumptions, and check.",
-      "highlights": [
-        "Exploratory",
-        "Analysis"
-      ],
+      "highlights": [],
       "visualPhase": 0
     },
     {
       "id": "eda-introduction-c2",
+      "label": "Physical Analogy",
       "startTime": 12,
       "endTime": 23,
       "text": "Treat EDA Introduction as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -42,6 +41,7 @@
     },
     {
       "id": "eda-introduction-c3",
+      "label": "Why It Matters",
       "startTime": 23,
       "endTime": 34,
       "text": "Mastering EDA Introduction directly improves model reliability, debugging speed, and real-world generalization across exploratory data analysis workflows.",
@@ -52,6 +52,7 @@
     },
     {
       "id": "eda-introduction-c4",
+      "label": "Core Mechanics",
       "startTime": 34,
       "endTime": 46,
       "text": "Measures linear association in [-1, +1]; invariant to positive affine scaling. Importance: • Provides a clear understanding of the dataset, including the number of features, data types and data distribution.",
@@ -65,6 +66,7 @@
     },
     {
       "id": "eda-introduction-c5",
+      "label": "Key Pitfall",
       "startTime": 46,
       "endTime": 57,
       "text": "Use EDA Introduction when when your exploratory data analysis pipeline needs a structured, reproducible approach to EDA Introduction.",
@@ -76,9 +78,9 @@
   ],
   "sandbox": {
     "title": "EDA Introduction — Feature Scaling & Outlier Leverage Lab",
-    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
-    "interactionHint": "Drag outlier magnitude and scaling strength.",
-    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+    "objective": "Adjust outlier pull and toggle robust scaling to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier distance and toggle robust scaling.",
+    "keyInsight": "Without consistent scaling and outlier control, large-scale features dominate distance and slope calculations."
   },
   "flashcards": [
     {
@@ -116,6 +118,8 @@
     {
       "id": "eda-introduction-q-1",
       "lessonId": "eda-introduction",
+      "difficulty": "foundational",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real exploratory data analysis setting involving EDA Introduction, consider how the geometry behaves.",
       "question": "Within Exploratory Data Analysis, what is the primary objective of EDA Introduction?",
       "options": [
@@ -126,14 +130,21 @@
       ],
       "correctIndex": 1,
       "explanation": "EDA Introduction strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 12,
       "replayEnd": 23,
-      "replayLabel": "EDA Introduction Intuition (0:12 – 0:23)"
+      "replayLabel": "Physical Analogy (0:12 – 0:23)"
     },
     {
       "id": "eda-introduction-q-2",
       "lessonId": "eda-introduction",
+      "difficulty": "intermediate",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real exploratory data analysis setting involving EDA Introduction, consider how the geometry behaves.",
       "question": "When integrating EDA Introduction into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -144,14 +155,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 23,
       "replayEnd": 34,
-      "replayLabel": "EDA Introduction Intuition (0:23 – 0:34)"
+      "replayLabel": "Why It Matters (0:23 – 0:34)"
     },
     {
       "id": "eda-introduction-q-3",
       "lessonId": "eda-introduction",
+      "difficulty": "advanced",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real exploratory data analysis setting involving EDA Introduction, consider how the geometry behaves.",
       "question": "In the core equation for Pearson Correlation Coefficient, why is empirical validation paired with complexity control?",
       "options": [
@@ -162,11 +180,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}",
       "replayStart": 34,
       "replayEnd": 46,
-      "replayLabel": "EDA Introduction Intuition (0:34 – 0:46)"
+      "replayLabel": "Core Mechanics (0:34 – 0:46)"
     }
   ],
-  "order": 61
+  "stageNumber": 1,
+  "stageId": "foundations",
+  "stageTitle": "Stage 1 — Foundations",
+  "orderIndex": 50,
+  "order": 50,
+  "prerequisites": [
+    "descriptive-statistics",
+    "data-cleaning"
+  ]
 }

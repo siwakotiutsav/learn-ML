@@ -125,6 +125,13 @@ jobs:
       - name: Accept preinstalled Android SDK licenses
         run: |
           yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+      - name: Download native Sherpa-ONNX Android AAR (arm64-v8a & armeabi-v7a)
+        run: |
+          mkdir -p android/app/libs
+          curl -fL --retry 3 --retry-delay 5 \
+            -o android/app/libs/sherpa-onnx-1.13.8.aar \
+            https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.8/sherpa-onnx-1.13.8.aar
+          ls -lh android/app/libs/sherpa-onnx-1.13.8.aar
       - name: Install dependencies & sync Capacitor Android
         run: |
           npm ci
@@ -134,12 +141,16 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease bundleRelease
-      - name: Prepare Android release packages
+      - name: Prepare & inspect Android offline release packages
         run: |
           mkdir -p dist-release
           cp android/app/build/outputs/apk/release/app-release.apk dist-release/Machine-Learning-by-Utsav-Android.apk
           cp android/app/build/outputs/bundle/release/app-release.aab dist-release/Machine-Learning-by-Utsav-Android.aab
           ls -lh dist-release
+          echo "=== Bundled native .so libraries in APK ==="
+          unzip -l dist-release/Machine-Learning-by-Utsav-Android.apk | grep '\.so$' || true
+          echo "=== Bundled offline lessons count in APK ==="
+          unzip -l dist-release/Machine-Learning-by-Utsav-Android.apk | grep 'assets/public/data/lessons/.*\.json$' | wc -l
       - uses: actions/upload-artifact@v4
         with:
           name: android-packages

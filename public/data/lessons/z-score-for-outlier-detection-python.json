@@ -20,24 +20,26 @@
   "captions": [
     {
       "id": "z-score-for-outlier-detection-python-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 15,
       "text": "Outlier detection is an important task in data as identifying outliers can help us to understand the data better and improve the accuracy of our models. One common technique for detecting outliers is Z score .",
       "highlights": [
+        "outlier",
         "score",
-        "Outlier",
         "Detection"
       ],
       "visualPhase": 0
     },
     {
       "id": "z-score-for-outlier-detection-python-c2",
+      "label": "Physical Analogy",
       "startTime": 15,
       "endTime": 28,
       "text": "Treat Z score for Outlier Detection - Python as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
       "highlights": [
+        "outlier",
         "score",
-        "Outlier",
         "Detection"
       ],
       "visualPhase": 1,
@@ -45,36 +47,39 @@
     },
     {
       "id": "z-score-for-outlier-detection-python-c3",
+      "label": "Why It Matters",
       "startTime": 28,
       "endTime": 39,
       "text": "Mastering Z score for Outlier Detection - Python directly improves model reliability, debugging speed, and real-world generalization across data preparation workflows.",
       "highlights": [
+        "outlier",
         "score",
-        "Outlier",
         "Detection"
       ],
       "visualPhase": 2
     },
     {
       "id": "z-score-for-outlier-detection-python-c4",
+      "label": "Core Mechanics",
       "startTime": 39,
       "endTime": 54,
-      "text": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Z-Score Formula:: • X = Value of the data point • μ = Mean of the data • σ = Standard deviation of the data",
+      "text": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Z-Score Formula:: • X = Value of the data point • μ = Mean of the data • σ = Standard deviation of the data.",
       "highlights": [
-        "score",
-        "variance"
+        "variance",
+        "score"
       ],
       "visualPhase": 3,
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
     },
     {
       "id": "z-score-for-outlier-detection-python-c5",
+      "label": "Key Pitfall",
       "startTime": 54,
       "endTime": 65,
       "text": "Use Z score for Outlier Detection when when your data preparation pipeline needs a structured, reproducible approach to Z score for Outlier Detection -.",
       "highlights": [
+        "outlier",
         "score",
-        "Outlier",
         "Detection"
       ],
       "visualPhase": 3
@@ -82,9 +87,9 @@
   ],
   "sandbox": {
     "title": "Z score for Outlier Detection — Feature Scaling & Outlier Leverage Lab",
-    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
-    "interactionHint": "Drag outlier magnitude and scaling strength.",
-    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+    "objective": "Adjust outlier pull and toggle robust scaling to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier distance and toggle robust scaling.",
+    "keyInsight": "Without consistent scaling and outlier control, large-scale features dominate distance and slope calculations."
   },
   "flashcards": [
     {
@@ -122,6 +127,8 @@
     {
       "id": "z-score-for-outlier-detection-python-q-1",
       "lessonId": "z-score-for-outlier-detection-python",
+      "difficulty": "foundational",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Z score for Outlier Detection, consider how the geometry behaves.",
       "question": "Within Data Preparation, what is the primary objective of Z score for Outlier Detection - Python?",
       "options": [
@@ -132,14 +139,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Z score for Outlier Detection - Python strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 15,
       "replayEnd": 28,
-      "replayLabel": "Z score for Outlier Detection Intuition (0:15 – 0:28)"
+      "replayLabel": "Physical Analogy (0:15 – 0:28)"
     },
     {
       "id": "z-score-for-outlier-detection-python-q-2",
       "lessonId": "z-score-for-outlier-detection-python",
+      "difficulty": "intermediate",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Z score for Outlier Detection, consider how the geometry behaves.",
       "question": "When integrating Z score for Outlier Detection - Python into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -150,14 +164,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 28,
       "replayEnd": 39,
-      "replayLabel": "Z score for Outlier Detection Intuition (0:28 – 0:39)"
+      "replayLabel": "Why It Matters (0:28 – 0:39)"
     },
     {
       "id": "z-score-for-outlier-detection-python-q-3",
       "lessonId": "z-score-for-outlier-detection-python",
+      "difficulty": "advanced",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Z score for Outlier Detection, consider how the geometry behaves.",
       "question": "In the core equation for Z-Score & Min-Max Feature Scaling, why is empirical validation paired with complexity control?",
       "options": [
@@ -168,11 +189,23 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
       "replayStart": 39,
       "replayEnd": 54,
-      "replayLabel": "Z score for Outlier Detection Intuition (0:39 – 0:54)"
+      "replayLabel": "Core Mechanics (0:39 – 0:54)"
     }
   ],
-  "order": 56
+  "stageNumber": 1,
+  "stageId": "foundations",
+  "stageTitle": "Stage 1 — Foundations",
+  "orderIndex": 42,
+  "order": 42,
+  "prerequisites": [
+    "descriptive-statistics"
+  ]
 }

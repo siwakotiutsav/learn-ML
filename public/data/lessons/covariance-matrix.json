@@ -20,63 +20,65 @@
   "captions": [
     {
       "id": "covariance-matrix-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "A covariance matrix is a type of matrix used to describe the covariance values between two items in a random vector.",
       "highlights": [
-        "Covariance",
-        "Matrix",
-        "variance"
+        "variance",
+        "vector",
+        "matrix"
       ],
       "visualPhase": 0
     },
     {
       "id": "covariance-matrix-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 22,
       "text": "Treat Covariance Matrix as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
       "highlights": [
-        "Covariance",
-        "Matrix",
-        "variance"
+        "variance",
+        "matrix"
       ],
       "visualPhase": 1,
       "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
     },
     {
       "id": "covariance-matrix-c3",
+      "label": "Why It Matters",
       "startTime": 22,
       "endTime": 33,
       "text": "Mastering Covariance Matrix directly improves model reliability, debugging speed, and real-world generalization across unsupervised learning workflows.",
       "highlights": [
-        "Covariance",
-        "Matrix",
-        "variance"
+        "variance",
+        "matrix"
       ],
       "visualPhase": 2
     },
     {
       "id": "covariance-matrix-c4",
+      "label": "Core Mechanics",
       "startTime": 33,
       "endTime": 44,
       "text": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM). Mathematical Definition: The variance -covariance matrix is a square matrix with diagonal elements that represent the variance.",
       "highlights": [
-        "Covariance",
-        "Matrix",
-        "variance"
+        "variance",
+        "margin",
+        "matrix"
       ],
       "visualPhase": 3,
       "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
     },
     {
       "id": "covariance-matrix-c5",
+      "label": "Key Pitfall",
       "startTime": 44,
       "endTime": 55,
       "text": "Use Covariance Matrix when when your unsupervised learning pipeline needs a structured, reproducible approach to Covariance Matrix.",
       "highlights": [
-        "Covariance",
-        "Matrix",
-        "variance"
+        "variance",
+        "matrix"
       ],
       "visualPhase": 3
     }
@@ -123,6 +125,8 @@
     {
       "id": "covariance-matrix-q-1",
       "lessonId": "covariance-matrix",
+      "difficulty": "foundational",
+      "errorTag": "linear-geometry-intuition",
       "scenario": "In a real unsupervised learning setting involving Covariance Matrix, consider how the geometry behaves.",
       "question": "Within Unsupervised Learning, what is the primary objective of Covariance Matrix?",
       "options": [
@@ -133,14 +137,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Covariance Matrix strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 22,
-      "replayLabel": "Covariance Matrix Intuition (0:11 – 0:22)"
+      "replayLabel": "Physical Analogy (0:11 – 0:22)"
     },
     {
       "id": "covariance-matrix-q-2",
       "lessonId": "covariance-matrix",
+      "difficulty": "intermediate",
+      "errorTag": "linear-geometry-intuition",
       "scenario": "In a real unsupervised learning setting involving Covariance Matrix, consider how the geometry behaves.",
       "question": "When integrating Covariance Matrix into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -151,14 +162,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 22,
       "replayEnd": 33,
-      "replayLabel": "Covariance Matrix Intuition (0:22 – 0:33)"
+      "replayLabel": "Why It Matters (0:22 – 0:33)"
     },
     {
       "id": "covariance-matrix-q-3",
       "lessonId": "covariance-matrix",
+      "difficulty": "advanced",
+      "errorTag": "linear-geometry-intuition",
       "scenario": "In a real unsupervised learning setting involving Covariance Matrix, consider how the geometry behaves.",
       "question": "In the core equation for Gaussian Mixture Log-Likelihood, why is empirical validation paired with complexity control?",
       "options": [
@@ -169,11 +187,25 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
       "replayStart": 33,
       "replayEnd": 44,
-      "replayLabel": "Covariance Matrix Intuition (0:33 – 0:44)"
+      "replayLabel": "Core Mechanics (0:33 – 0:44)"
     }
   ],
-  "order": 120
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 129,
+  "order": 129,
+  "prerequisites": [
+    "vectors",
+    "matrices",
+    "unsupervised-learning"
+  ]
 }

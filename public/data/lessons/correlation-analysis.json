@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "correlation-analysis-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Correlation is one of the most commonly used statistical measures to understand how variables are related to each other.",
@@ -30,6 +31,7 @@
     },
     {
       "id": "correlation-analysis-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 22,
       "text": "Treat Correlation Analysis as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -42,6 +44,7 @@
     },
     {
       "id": "correlation-analysis-c3",
+      "label": "Why It Matters",
       "startTime": 22,
       "endTime": 33,
       "text": "Mastering Correlation Analysis directly improves model reliability, debugging speed, and real-world generalization across exploratory data analysis workflows.",
@@ -53,6 +56,7 @@
     },
     {
       "id": "correlation-analysis-c4",
+      "label": "Core Mechanics",
       "startTime": 33,
       "endTime": 44,
       "text": "Measures linear association in [-1, +1]; invariant to positive affine scaling. 1.",
@@ -64,6 +68,7 @@
     },
     {
       "id": "correlation-analysis-c5",
+      "label": "Key Pitfall",
       "startTime": 44,
       "endTime": 55,
       "text": "Use Correlation Analysis when when your exploratory data analysis pipeline needs a structured, reproducible approach to Correlation Analysis.",
@@ -116,6 +121,8 @@
     {
       "id": "correlation-analysis-q-1",
       "lessonId": "correlation-analysis",
+      "difficulty": "foundational",
+      "errorTag": "probability-bayes-intuition",
       "scenario": "In a real exploratory data analysis setting involving Correlation Analysis, consider how the geometry behaves.",
       "question": "Within Exploratory Data Analysis, what is the primary objective of Correlation Analysis?",
       "options": [
@@ -126,14 +133,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Correlation Analysis strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 22,
-      "replayLabel": "Correlation Analysis Intuition (0:11 – 0:22)"
+      "replayLabel": "Physical Analogy (0:11 – 0:22)"
     },
     {
       "id": "correlation-analysis-q-2",
       "lessonId": "correlation-analysis",
+      "difficulty": "intermediate",
+      "errorTag": "probability-bayes-intuition",
       "scenario": "In a real exploratory data analysis setting involving Correlation Analysis, consider how the geometry behaves.",
       "question": "When integrating Correlation Analysis into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -144,14 +158,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 22,
       "replayEnd": 33,
-      "replayLabel": "Correlation Analysis Intuition (0:22 – 0:33)"
+      "replayLabel": "Why It Matters (0:22 – 0:33)"
     },
     {
       "id": "correlation-analysis-q-3",
       "lessonId": "correlation-analysis",
+      "difficulty": "advanced",
+      "errorTag": "probability-bayes-intuition",
       "scenario": "In a real exploratory data analysis setting involving Correlation Analysis, consider how the geometry behaves.",
       "question": "In the core equation for Pearson Correlation Coefficient, why is empirical validation paired with complexity control?",
       "options": [
@@ -162,11 +183,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}",
       "replayStart": 33,
       "replayEnd": 44,
-      "replayLabel": "Correlation Analysis Intuition (0:33 – 0:44)"
+      "replayLabel": "Core Mechanics (0:33 – 0:44)"
     }
   ],
-  "order": 59
+  "stageNumber": 1,
+  "stageId": "foundations",
+  "stageTitle": "Stage 1 — Foundations",
+  "orderIndex": 53,
+  "order": 53,
+  "prerequisites": [
+    "descriptive-statistics",
+    "data-cleaning"
+  ]
 }

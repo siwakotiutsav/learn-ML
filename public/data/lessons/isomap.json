@@ -20,17 +20,19 @@
   "captions": [
     {
       "id": "isomap-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 14,
       "text": "Isomap (Isometric Mapping) is a non-linear dimensionality reduction method that reduces features while keeping the structure of the data intact. It works well when the data lies on a curved or complex surface.",
       "highlights": [
-        "Isomap",
-        "feature"
+        "feature",
+        "Isomap"
       ],
       "visualPhase": 0
     },
     {
       "id": "isomap-c2",
+      "label": "Physical Analogy",
       "startTime": 14,
       "endTime": 25,
       "text": "Treat Isomap as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -42,6 +44,7 @@
     },
     {
       "id": "isomap-c3",
+      "label": "Why It Matters",
       "startTime": 25,
       "endTime": 36,
       "text": "Mastering Isomap directly improves model reliability, debugging speed, and real-world generalization across unsupervised learning workflows.",
@@ -52,6 +55,7 @@
     },
     {
       "id": "isomap-c4",
+      "label": "Core Mechanics",
       "startTime": 36,
       "endTime": 47,
       "text": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM). Manifold Learning: Manifold learning assumes that high-dimensional data actually lies on a lower-dimensional surface called a.",
@@ -63,12 +67,13 @@
     },
     {
       "id": "isomap-c5",
+      "label": "Key Pitfall",
       "startTime": 47,
       "endTime": 61,
       "text": "Use Isomap when when your unsupervised learning pipeline needs a structured, reproducible approach to Isomap. Watch out for one classic pitfall: Computing statistics across the full dataset prior to train/test splitting (data leakage).",
       "highlights": [
-        "Isomap",
-        "prior"
+        "prior",
+        "Isomap"
       ],
       "visualPhase": 3
     }
@@ -115,6 +120,8 @@
     {
       "id": "isomap-q-1",
       "lessonId": "isomap",
+      "difficulty": "foundational",
+      "errorTag": "linear-geometry-intuition",
       "scenario": "In a real unsupervised learning setting involving Isomap, consider how the geometry behaves.",
       "question": "Within Unsupervised Learning, what is the primary objective of Isomap?",
       "options": [
@@ -125,14 +132,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Isomap strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 14,
       "replayEnd": 25,
-      "replayLabel": "Isomap Intuition (0:14 – 0:25)"
+      "replayLabel": "Physical Analogy (0:14 – 0:25)"
     },
     {
       "id": "isomap-q-2",
       "lessonId": "isomap",
+      "difficulty": "intermediate",
+      "errorTag": "linear-geometry-intuition",
       "scenario": "In a real unsupervised learning setting involving Isomap, consider how the geometry behaves.",
       "question": "When integrating Isomap into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -143,14 +157,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 25,
       "replayEnd": 36,
-      "replayLabel": "Isomap Intuition (0:25 – 0:36)"
+      "replayLabel": "Why It Matters (0:25 – 0:36)"
     },
     {
       "id": "isomap-q-3",
       "lessonId": "isomap",
+      "difficulty": "advanced",
+      "errorTag": "linear-geometry-intuition",
       "scenario": "In a real unsupervised learning setting involving Isomap, consider how the geometry behaves.",
       "question": "In the core equation for Gaussian Mixture Log-Likelihood, why is empirical validation paired with complexity control?",
       "options": [
@@ -161,11 +182,25 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
       "replayStart": 36,
       "replayEnd": 47,
-      "replayLabel": "Isomap Intuition (0:36 – 0:47)"
+      "replayLabel": "Core Mechanics (0:36 – 0:47)"
     }
   ],
-  "order": 130
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 133,
+  "order": 133,
+  "prerequisites": [
+    "vectors",
+    "matrices",
+    "unsupervised-learning"
+  ]
 }

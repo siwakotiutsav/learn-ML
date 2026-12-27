@@ -1,13 +1,17 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
+  AlertCircle,
   ArrowUpRight,
+  CheckCircle2,
   Clock,
   Compass,
   Download,
-  Layers,
+  Headphones,
   Play,
+  RefreshCw,
   Search,
+  Settings2,
   SlidersHorizontal,
   X,
 } from 'lucide-react';
@@ -18,22 +22,26 @@ import type {
   LessonSummary,
 } from '../../types/lesson';
 import {
-  getDueReviewItems,
-  getLessonMastery,
-  getOverallMastery,
-  type SrsStore,
-} from '../../lib/srs';
-import { flattenLessons } from '../../lib/curriculum';
+  buildAdaptiveSessionQueue,
+  getAdaptiveLessonMasteryPercent,
+  getLessonProgressionStatus,
+  getStageMasteryPercent,
+  type AdaptiveStore,
+} from '../../lib/adaptiveEngine';
+import { flattenLessons, getLessonSummaryMap } from '../../lib/curriculum';
+import { getActiveVoiceLabel, type VoiceRuntimeStatus } from '../../lib/voiceManager';
 import { MathFormula } from '../ui/MathFormula';
 
 export const RELEASES_URL = 'https://github.com/siwakotiutsav/learn-ML/releases/latest';
 
 interface ReviewDashboardProps {
   curriculum: CurriculumIndex;
-  selectedModuleNumber: number | null;
-  onSelectModuleNumber: (mod: number | null) => void;
-  srsStore: SrsStore;
+  selectedStageNumber: number | null;
+  onSelectStageNumber: (stageNum: number | null) => void;
+  adaptiveStore: AdaptiveStore;
+  voiceStatus: VoiceRuntimeStatus | null;
   onOpenLesson: (lessonId: LessonId, stage?: LessonStage) => void;
+  onOpenVoiceSettings: () => void;
 }
 
 function MasteryRing({
@@ -73,7 +81,7 @@ function MasteryRing({
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={circumference}
-          initial={{ strokeDashoffset: circumference }}
+          initial={false}
           animate={{ strokeDashoffset: offset }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
         />
@@ -85,52 +93,58 @@ function MasteryRing({
 
 export function ReviewDashboard({
   curriculum,
-  selectedModuleNumber,
-  onSelectModuleNumber,
-  srsStore,
+  selectedStageNumber,
+  onSelectStageNumber,
+  adaptiveStore,
+  voiceStatus,
   onOpenLesson,
+  onOpenVoiceSettings,
 }: ReviewDashboardProps) {
   const [searchQuery, setSearchQuery] = useState('');
 
   const allLessons = useMemo(() => flattenLessons(curriculum), [curriculum]);
+  const lessonMap = useMemo(() => getLessonSummaryMap(curriculum), [curriculum]);
+
   const overallMastery = useMemo(
-    () => getOverallMastery(allLessons, srsStore),
-    [allLessons, srsStore],
+    () => getStageMasteryPercent(allLessons, adaptiveStore),
+    [allLessons, adaptiveStore],
   );
-  const dueItems = useMemo(
-    () => getDueReviewItems(allLessons, srsStore),
-    [allLessons, srsStore],
+  const adaptiveQueue = useMemo(
+    () => buildAdaptiveSessionQueue(allLessons, adaptiveStore, new Date(), 7),
+    [allLessons, adaptiveStore],
   );
-  const reviewedDueCount = dueItems.filter((d) => !d.isNew).length;
+
+  const prereqRefreshCount = adaptiveQueue.filter((q) => q.type === 'prereq-refresher').length;
+  const overdueCount = adaptiveQueue.filter((q) => q.type === 'overdue-review').length;
+  const voiceBadge = getActiveVoiceLabel(voiceStatus);
 
   const featuredLessons = useMemo(() => {
-    const byId = new Map(allLessons.map((l) => [l.id, l]));
     return curriculum.featuredIds
-      .map((id) => byId.get(id))
+      .map((id) => lessonMap.get(id))
       .filter((x): x is LessonSummary => Boolean(x));
-  }, [allLessons, curriculum.featuredIds]);
+  }, [lessonMap, curriculum.featuredIds]);
 
-  const filteredModules = useMemo(() => {
+  const filteredStages = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return curriculum.modules
-      .filter((m) => selectedModuleNumber === null || m.moduleNumber === selectedModuleNumber)
-      .map((m) => ({
-        ...m,
+    return curriculum.stages
+      .filter((s) => selectedStageNumber === null || s.stageNumber === selectedStageNumber)
+      .map((s) => ({
+        ...s,
         lessons: q
-          ? m.lessons.filter(
+          ? s.lessons.filter(
               (l) =>
                 l.title.toLowerCase().includes(q) ||
                 l.subtitle.toLowerCase().includes(q) ||
                 l.analogyTitle.toLowerCase().includes(q) ||
-                m.title.toLowerCase().includes(q),
+                l.moduleTitle.toLowerCase().includes(q) ||
+                s.title.toLowerCase().includes(q),
             )
-          : m.lessons,
+          : s.lessons,
       }))
-      .filter((m) => m.lessons.length > 0);
-  }, [curriculum.modules, selectedModuleNumber, searchQuery]);
+      .filter((s) => s.lessons.length > 0);
+  }, [curriculum.stages, selectedStageNumber, searchQuery]);
 
-  const visibleCount = filteredModules.reduce((acc, m) => acc + m.lessons.length, 0);
-  const reviewQueue = dueItems.slice(0, 6);
+  const visibleCount = filteredStages.reduce((acc, s) => acc + s.lessons.length, 0);
 
   return (
     <div className="mx-auto max-w-6xl space-y-6 pb-24 lg:pb-12">
@@ -142,13 +156,13 @@ export function ReviewDashboard({
               className="text-xs font-semibold tracking-wider uppercase"
               style={{ color: 'var(--fg-muted)' }}
             >
-              Machine Learning by Utsav · {curriculum.totalModules} Modules · {curriculum.totalLessons} Lessons
+              Machine Learning by Utsav · {curriculum.totalStages} Progressive Stages · {curriculum.totalLessons} Lessons
             </div>
             <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
               Visual intuition and spoken geometry for machine learning.
             </h1>
             <p className="text-sm leading-relaxed sm:text-base" style={{ color: 'var(--fg-muted)' }}>
-              Listen to concise physical analogies synced with live mathematical sandboxes, recall key principles visually, and reinforce mastery with local SM-2 spaced repetition.
+              Progress strictly from foundational geometry to modern AI with on-device Sherpa-ONNX narration, live mathematical sandboxes, and a recurrent adaptive engine that catches weak prerequisites early.
             </p>
           </div>
 
@@ -162,15 +176,17 @@ export function ReviewDashboard({
                 className="text-[11px] font-semibold tracking-wider uppercase"
                 style={{ color: 'var(--fg-muted)' }}
               >
-                Curriculum Mastery
+                Adaptive Mastery
               </div>
               <div className="mt-0.5 text-lg font-semibold">
-                {curriculum.totalLessons} Lessons
+                {curriculum.totalLessons} Ordered Lessons
               </div>
               <div className="text-xs" style={{ color: 'var(--fg-faint)' }}>
-                {reviewedDueCount > 0
-                  ? `${reviewedDueCount} scheduled SM-2 reviews`
-                  : `${dueItems.length} cards ready to explore`}
+                {prereqRefreshCount > 0
+                  ? `${prereqRefreshCount} prerequisite refresh${prereqRefreshCount > 1 ? 'es' : ''}`
+                  : overdueCount > 0
+                    ? `${overdueCount} overdue SM-2 review${overdueCount > 1 ? 's' : ''}`
+                    : 'Progressive path ready'}
               </div>
             </div>
           </div>
@@ -178,20 +194,18 @@ export function ReviewDashboard({
       </section>
 
       {/* Featured Core Intuition Studios */}
-      {!searchQuery && selectedModuleNumber === null && featuredLessons.length > 0 && (
+      {!searchQuery && selectedStageNumber === null && featuredLessons.length > 0 && (
         <section className="space-y-3">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-xl font-semibold">Featured Intuition Studios</h2>
-              <p className="text-xs" style={{ color: 'var(--fg-muted)' }}>
-                Start here for flagship interactive geometric walkthroughs
-              </p>
-            </div>
+          <div>
+            <h2 className="text-xl font-semibold">Flagship Visual Walkthroughs</h2>
+            <p className="text-xs" style={{ color: 'var(--fg-muted)' }}>
+              Deep narrated geometric sandboxes anchored inside the progressive roadmap
+            </p>
           </div>
 
           <div className="grid gap-4 md:grid-cols-3">
             {featuredLessons.map((lesson) => {
-              const mastery = getLessonMastery(lesson, srsStore);
+              const mastery = getAdaptiveLessonMasteryPercent(lesson, adaptiveStore);
               return (
                 <article
                   key={lesson.id}
@@ -204,7 +218,7 @@ export function ReviewDashboard({
                           className="text-[11px] font-semibold tracking-wider uppercase"
                           style={{ color: 'var(--fg-muted)' }}
                         >
-                          {lesson.analogyTitle}
+                          #{lesson.orderIndex} · {lesson.analogyTitle}
                         </div>
                         <h3 className="mt-1 text-lg font-semibold">{lesson.title}</h3>
                       </div>
@@ -246,19 +260,18 @@ export function ReviewDashboard({
         </section>
       )}
 
-      {/* Adaptive Two-Pane Layout: Full 13-Module Curriculum + Today's Review Queue */}
+      {/* Adaptive Two-Pane Layout: 5-Stage Progressive Roadmap + Today's Adaptive Session */}
       <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr] xl:items-start">
-        {/* Left Pane: Search + Module Filter + Complete 170-Lesson Map */}
+        {/* Left Pane: Strict 5-Stage Progressive Curriculum */}
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-xl font-semibold">Full Curriculum ({visibleCount})</h2>
+              <h2 className="text-xl font-semibold">Progressive Roadmap ({visibleCount})</h2>
               <p className="text-xs" style={{ color: 'var(--fg-muted)' }}>
-                All {curriculum.totalModules} modules migrated to the 4-stage intuition loop
+                Strictly ordered #1 → #{curriculum.totalLessons} with explicit prerequisite dependencies
               </p>
             </div>
 
-            {/* Instant Search */}
             <div className="relative w-full sm:w-64">
               <Search
                 className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
@@ -291,27 +304,27 @@ export function ReviewDashboard({
             </div>
           </div>
 
-          {/* Module Filter Chips */}
+          {/* 5-Stage Filter Chips */}
           <div className="flex gap-1.5 overflow-x-auto pb-1">
             <button
               type="button"
-              onClick={() => onSelectModuleNumber(null)}
+              onClick={() => onSelectStageNumber(null)}
               className="shrink-0 rounded-lg border px-3 py-1.5 text-xs font-semibold transition"
               style={{
-                borderColor: selectedModuleNumber === null ? 'var(--accent)' : 'var(--border)',
-                backgroundColor: selectedModuleNumber === null ? 'var(--accent)' : 'var(--surface)',
-                color: selectedModuleNumber === null ? 'var(--accent-fg)' : 'var(--fg-muted)',
+                borderColor: selectedStageNumber === null ? 'var(--accent)' : 'var(--border)',
+                backgroundColor: selectedStageNumber === null ? 'var(--accent)' : 'var(--surface)',
+                color: selectedStageNumber === null ? 'var(--accent-fg)' : 'var(--fg-muted)',
               }}
             >
-              All ({curriculum.totalLessons})
+              All 5 Stages ({curriculum.totalLessons})
             </button>
-            {curriculum.modules.map((m) => {
-              const active = selectedModuleNumber === m.moduleNumber;
+            {curriculum.stages.map((st) => {
+              const active = selectedStageNumber === st.stageNumber;
               return (
                 <button
-                  key={m.moduleId}
+                  key={st.stageId}
                   type="button"
-                  onClick={() => onSelectModuleNumber(active ? null : m.moduleNumber)}
+                  onClick={() => onSelectStageNumber(active ? null : st.stageNumber)}
                   className="shrink-0 rounded-lg border px-3 py-1.5 text-xs font-medium transition"
                   style={{
                     borderColor: active ? 'var(--accent)' : 'var(--border)',
@@ -319,151 +332,247 @@ export function ReviewDashboard({
                     color: active ? 'var(--accent-fg)' : 'var(--fg-muted)',
                   }}
                 >
-                  {String(m.moduleNumber).padStart(2, '0')}. {m.title} ({m.lessons.length})
+                  Stage {st.stageNumber} ({st.lessons.length})
                 </button>
               );
             })}
           </div>
 
-          {/* Module Groups & Lesson Rows */}
-          {filteredModules.length === 0 ? (
+          {filteredStages.length === 0 ? (
             <div className="studio-card rounded-2xl p-8 text-center text-sm" style={{ color: 'var(--fg-muted)' }}>
               No lessons match &ldquo;{searchQuery}&rdquo;.
             </div>
           ) : (
-            <div className="space-y-5">
-              {filteredModules.map((mod) => (
-                <div key={mod.moduleId} className="space-y-2.5">
-                  <div className="flex items-baseline justify-between border-b pb-1.5" style={{ borderColor: 'var(--border)' }}>
-                    <h3 className="text-base font-semibold">
-                      Module {String(mod.moduleNumber).padStart(2, '0')} · {mod.title}
-                    </h3>
-                    <span className="font-mono text-xs" style={{ color: 'var(--fg-faint)' }}>
-                      {mod.lessons.length} lessons
-                    </span>
-                  </div>
+            <div className="space-y-6">
+              {filteredStages.map((stage) => {
+                const stageMastery = getStageMasteryPercent(stage.lessons, adaptiveStore);
+                return (
+                  <div key={stage.stageId} className="space-y-3">
+                    <div
+                      className="flex flex-wrap items-baseline justify-between gap-2 border-b pb-2"
+                      style={{ borderColor: 'var(--border)' }}
+                    >
+                      <div>
+                        <h3 className="text-base font-semibold">{stage.title}</h3>
+                        <p className="text-xs" style={{ color: 'var(--fg-muted)' }}>
+                          {stage.description}
+                        </p>
+                      </div>
+                      <span className="font-mono text-xs" style={{ color: 'var(--fg-faint)' }}>
+                        {stage.lessons.length} lessons · {stageMastery}% mastery
+                      </span>
+                    </div>
 
-                  <div className="grid gap-2.5 sm:grid-cols-2">
-                    {mod.lessons.map((lesson) => {
-                      const mastery = getLessonMastery(lesson, srsStore);
-                      const completedStages = srsStore.completedStages[lesson.id] ?? [];
-                      return (
-                        <article
-                          key={lesson.id}
-                          className="studio-card studio-card-interactive flex flex-col justify-between rounded-xl p-4"
-                        >
-                          <div>
-                            <div className="flex items-start justify-between gap-2.5">
-                              <div className="min-w-0">
-                                <div className="text-[10.5px] font-medium" style={{ color: 'var(--fg-faint)' }}>
-                                  {lesson.analogyTitle}
-                                </div>
-                                <h4 className="mt-0.5 text-sm font-semibold leading-snug">
-                                  {lesson.title}
-                                </h4>
-                              </div>
-                              <MasteryRing percent={mastery} size={42} stroke={3.5} />
-                            </div>
-                            <p className="mt-1.5 line-clamp-2 text-xs" style={{ color: 'var(--fg-muted)' }}>
-                              {lesson.subtitle}
-                            </p>
-                          </div>
+                    <div className="grid gap-2.5 sm:grid-cols-2">
+                      {stage.lessons.map((lesson) => {
+                        const mastery = getAdaptiveLessonMasteryPercent(lesson, adaptiveStore);
+                        const status = getLessonProgressionStatus(lesson, adaptiveStore);
+                        const completedStages = adaptiveStore.completedStages[lesson.id] ?? [];
+                        const firstPrereq = lesson.prerequisites[0]
+                          ? lessonMap.get(lesson.prerequisites[0])
+                          : null;
 
-                          <div
-                            className="mt-3 flex items-center justify-between gap-2 border-t pt-2.5"
-                            style={{ borderColor: 'var(--border)' }}
+                        return (
+                          <article
+                            key={lesson.id}
+                            className="studio-card studio-card-interactive flex flex-col justify-between rounded-xl p-4"
+                            style={{
+                              borderColor:
+                                status === 'review-needed'
+                                  ? 'var(--warn)'
+                                  : status === 'mastered'
+                                    ? 'var(--ok)'
+                                    : 'var(--border)',
+                            }}
                           >
-                            <span className="inline-flex items-center gap-1 text-[11px]" style={{ color: 'var(--fg-faint)' }}>
-                              <Clock className="h-3 w-3" />
-                              {Math.ceil(lesson.durationSeconds / 60)}m · {completedStages.length}/4 stages
-                            </span>
-                            <div className="flex items-center gap-1.5">
-                              <button
-                                type="button"
-                                onClick={() => onOpenLesson(lesson.id, 'explore')}
-                                className="studio-btn-secondary rounded-lg px-2.5 py-1 text-[11px] font-semibold"
-                              >
-                                Sandbox
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => onOpenLesson(lesson.id, 'intuition')}
-                                className="studio-btn-primary rounded-lg px-2.5 py-1 text-[11px] font-semibold"
-                              >
-                                Open
-                              </button>
+                            <div>
+                              <div className="flex items-start justify-between gap-2.5">
+                                <div className="min-w-0">
+                                  <div className="flex flex-wrap items-center gap-1.5 text-[10.5px]">
+                                    <span className="font-mono font-semibold" style={{ color: 'var(--fg)' }}>
+                                      #{lesson.orderIndex}
+                                    </span>
+                                    <span style={{ color: 'var(--fg-faint)' }}>·</span>
+                                    <span style={{ color: 'var(--fg-faint)' }}>{lesson.moduleTitle}</span>
+                                    {status === 'review-needed' && (
+                                      <span
+                                        className="rounded px-1.5 py-0.5 text-[9.5px] font-semibold"
+                                        style={{
+                                          backgroundColor: 'var(--warn-soft)',
+                                          color: 'var(--warn)',
+                                        }}
+                                      >
+                                        Refresh
+                                      </span>
+                                    )}
+                                    {status === 'mastered' && (
+                                      <CheckCircle2 className="h-3 w-3" style={{ color: 'var(--ok)' }} />
+                                    )}
+                                  </div>
+                                  <h4 className="mt-1 text-sm font-semibold leading-snug">
+                                    {lesson.title}
+                                  </h4>
+                                </div>
+                                <MasteryRing percent={mastery} size={42} stroke={3.5} />
+                              </div>
+
+                              <p className="mt-1.5 line-clamp-2 text-xs" style={{ color: 'var(--fg-muted)' }}>
+                                {lesson.subtitle}
+                              </p>
+
+                              {firstPrereq && (
+                                <div className="mt-2 truncate text-[10.5px]" style={{ color: 'var(--fg-faint)' }}>
+                                  Prereq: #{firstPrereq.orderIndex} {firstPrereq.title}
+                                  {lesson.prerequisites.length > 1
+                                    ? ` +${lesson.prerequisites.length - 1}`
+                                    : ''}
+                                </div>
+                              )}
                             </div>
-                          </div>
-                        </article>
-                      );
-                    })}
+
+                            <div
+                              className="mt-3 flex items-center justify-between gap-2 border-t pt-2.5"
+                              style={{ borderColor: 'var(--border)' }}
+                            >
+                              <span className="inline-flex items-center gap-1 text-[11px]" style={{ color: 'var(--fg-faint)' }}>
+                                <Clock className="h-3 w-3" />
+                                {Math.ceil(lesson.durationSeconds / 60)}m · {completedStages.length}/4 stages
+                              </span>
+                              <div className="flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => onOpenLesson(lesson.id, 'explore')}
+                                  className="studio-btn-secondary rounded-lg px-2.5 py-1 text-[11px] font-semibold"
+                                >
+                                  Sandbox
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => onOpenLesson(lesson.id, 'intuition')}
+                                  className="studio-btn-primary rounded-lg px-2.5 py-1 text-[11px] font-semibold"
+                                >
+                                  Open
+                                </button>
+                              </div>
+                            </div>
+                          </article>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </section>
 
-        {/* Right Pane: Today's SM-2 Review Queue + Main Repo Installers */}
+        {/* Right Pane: Today's Adaptive Session + Offline Voice Status + Releases */}
         <aside className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-xl font-semibold">Today&apos;s Review Queue</h2>
+              <h2 className="text-xl font-semibold">Today&apos;s Adaptive Session</h2>
               <p className="text-xs" style={{ color: 'var(--fg-muted)' }}>
-                SM-2 spaced repetition persisted locally
+                Blends weak prerequisites, overdue reviews &amp; next progressive lesson
               </p>
             </div>
             <span
               className="rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold"
               style={{ borderColor: 'var(--border-strong)', color: 'var(--fg)' }}
             >
-              {dueItems.length}
+              {adaptiveQueue.length}
             </span>
           </div>
 
           <div className="space-y-2.5">
-            {reviewQueue.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() =>
-                  onOpenLesson(item.lessonId, item.kind === 'flashcard' ? 'recall' : 'reinforce')
-                }
-                className="studio-card studio-card-interactive flex w-full flex-col gap-1.5 rounded-xl p-3.5 text-left"
-              >
-                <div className="flex items-center justify-between gap-2 text-[11px]">
-                  <span
-                    className="inline-flex items-center gap-1 font-semibold"
-                    style={{ color: 'var(--fg-muted)' }}
-                  >
-                    {item.kind === 'flashcard' ? (
-                      <Layers className="h-3 w-3" />
-                    ) : (
-                      <Compass className="h-3 w-3" />
-                    )}
-                    {item.kind === 'flashcard' ? 'Flashcard' : 'Scenario Quiz'}
-                  </span>
-                  <span style={{ color: 'var(--fg-faint)' }}>
-                    {item.isNew ? 'New' : item.overdueDays > 0 ? `${item.overdueDays}d overdue` : 'Due now'}
-                  </span>
-                </div>
-                <p className="line-clamp-2 text-xs leading-relaxed font-medium">{item.label}</p>
-                <div className="flex items-center justify-between text-[11px]" style={{ color: 'var(--fg-muted)' }}>
-                  <span className="truncate">{item.lessonTitle}</span>
-                  <span className="inline-flex shrink-0 items-center gap-0.5 font-semibold" style={{ color: 'var(--fg)' }}>
-                    Review <ArrowUpRight className="h-3 w-3" />
-                  </span>
-                </div>
-              </button>
-            ))}
+            {adaptiveQueue.map((item) => {
+              const isPrereq = item.type === 'prereq-refresher';
+              const isOverdue = item.type === 'overdue-review';
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onOpenLesson(item.lessonId, item.targetStage)}
+                  className="studio-card studio-card-interactive flex w-full flex-col gap-1.5 rounded-xl p-3.5 text-left"
+                  style={{
+                    borderColor: isPrereq ? 'var(--warn)' : 'var(--border)',
+                  }}
+                >
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <span
+                      className="inline-flex items-center gap-1 font-semibold"
+                      style={{
+                        color: isPrereq
+                          ? 'var(--warn)'
+                          : isOverdue
+                            ? 'var(--fg)'
+                            : 'var(--fg-muted)',
+                      }}
+                    >
+                      {isPrereq ? (
+                        <AlertCircle className="h-3 w-3" />
+                      ) : isOverdue ? (
+                        <RefreshCw className="h-3 w-3" />
+                      ) : (
+                        <Compass className="h-3 w-3" />
+                      )}
+                      {isPrereq
+                        ? 'Prerequisite Refresh'
+                        : isOverdue
+                          ? 'Overdue Review'
+                          : 'Next Progressive'}
+                    </span>
+                    <span className="font-mono" style={{ color: 'var(--fg-faint)' }}>
+                      #{item.orderIndex} · {item.masteryPercent}%
+                    </span>
+                  </div>
+                  <p className="text-sm font-semibold">{item.lessonTitle}</p>
+                  <div className="flex items-center justify-between gap-2 text-[11px]" style={{ color: 'var(--fg-muted)' }}>
+                    <span className="line-clamp-1">{item.reason}</span>
+                    <span className="inline-flex shrink-0 items-center gap-0.5 font-semibold" style={{ color: 'var(--fg)' }}>
+                      Start <ArrowUpRight className="h-3 w-3" />
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
           </div>
 
+          {/* Offline Voice Engine Card */}
           <div className="studio-card rounded-2xl p-5">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h3 className="text-base font-semibold">Desktop &amp; Android Installers</h3>
+                <div className="text-[11px] font-semibold tracking-wider uppercase" style={{ color: 'var(--fg-faint)' }}>
+                  Narration Voice Engine
+                </div>
+                <h3 className="mt-1 text-base font-semibold">{voiceBadge.label}</h3>
                 <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
-                  Download native packages for Windows (.exe), macOS (.dmg), Linux (.AppImage / .deb), and Android (.apk) directly from this repository&apos;s releases.
+                  {voiceBadge.isNeural
+                    ? 'On-device Sherpa-ONNX neural narration active. Works 100% offline in Airplane Mode.'
+                    : 'Download Kokoro-82M or Piper VITS in Settings for studio-grade offline neural narration.'}
+                </p>
+              </div>
+              <Headphones
+                className="h-4 w-4 shrink-0"
+                style={{ color: voiceBadge.isNeural ? 'var(--ok)' : 'var(--fg-muted)' }}
+              />
+            </div>
+            <button
+              type="button"
+              onClick={onOpenVoiceSettings}
+              className="studio-btn-secondary mt-3.5 inline-flex min-h-[38px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold"
+            >
+              <Settings2 className="h-3.5 w-3.5" />
+              Manage Offline Voice Modules
+            </button>
+          </div>
+
+          {/* Native Multi-Platform Releases */}
+          <div className="studio-card rounded-2xl p-5">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 className="text-base font-semibold">Native Offline Installers</h3>
+                <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
+                  Full offline packages with native Sherpa-ONNX runtime for Android (.apk), Windows (.exe), macOS (.dmg), and Linux (.AppImage / .deb).
                 </p>
               </div>
               <Download className="h-4 w-4 shrink-0" style={{ color: 'var(--fg-muted)' }} />

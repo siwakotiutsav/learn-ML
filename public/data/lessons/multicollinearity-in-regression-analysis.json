@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "multicollinearity-in-regression-analysis-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Multicollinearity occurs when two or more independent variables in a regression model are highly correlated with each other.",
@@ -31,6 +32,7 @@
     },
     {
       "id": "multicollinearity-in-regression-analysis-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 23,
       "text": "Treat Multicollinearity in Regression Analysis as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -44,6 +46,7 @@
     },
     {
       "id": "multicollinearity-in-regression-analysis-c3",
+      "label": "Why It Matters",
       "startTime": 23,
       "endTime": 34,
       "text": "Mastering Multicollinearity in Regression Analysis directly improves model reliability, debugging speed, and real-world generalization across supervised learning workflows.",
@@ -56,6 +59,7 @@
     },
     {
       "id": "multicollinearity-in-regression-analysis-c4",
+      "label": "Core Mechanics",
       "startTime": 34,
       "endTime": 45,
       "text": "Balances empirical data fit against structural complexity penalty Omega(theta). Causes of Multicollinearity in Regression Analysis: The typical causes of multicollinearity in regression analysis include: •.",
@@ -69,6 +73,7 @@
     },
     {
       "id": "multicollinearity-in-regression-analysis-c5",
+      "label": "Key Pitfall",
       "startTime": 45,
       "endTime": 56,
       "text": "Use Multicollinearity in Regression Analysis when when your supervised learning pipeline needs a structured, reproducible approach to Multicollinearity in.",
@@ -122,6 +127,8 @@
     {
       "id": "multicollinearity-in-regression-analysis-q-1",
       "lessonId": "multicollinearity-in-regression-analysis",
+      "difficulty": "foundational",
+      "errorTag": "decision-boundary-intuition",
       "scenario": "In a real supervised learning setting involving Multicollinearity in Regression Analysis, consider how the geometry behaves.",
       "question": "Within Supervised Learning, what is the primary objective of Multicollinearity in Regression Analysis?",
       "options": [
@@ -132,14 +139,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Multicollinearity in Regression Analysis strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 23,
-      "replayLabel": "Multicollinearity in Regression Analysis Intuition (0:11 – 0:23)"
+      "replayLabel": "Physical Analogy (0:11 – 0:23)"
     },
     {
       "id": "multicollinearity-in-regression-analysis-q-2",
       "lessonId": "multicollinearity-in-regression-analysis",
+      "difficulty": "intermediate",
+      "errorTag": "decision-boundary-intuition",
       "scenario": "In a real supervised learning setting involving Multicollinearity in Regression Analysis, consider how the geometry behaves.",
       "question": "When integrating Multicollinearity in Regression Analysis into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -150,14 +164,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 23,
       "replayEnd": 34,
-      "replayLabel": "Multicollinearity in Regression Analysis Intuition (0:23 – 0:34)"
+      "replayLabel": "Why It Matters (0:23 – 0:34)"
     },
     {
       "id": "multicollinearity-in-regression-analysis-q-3",
       "lessonId": "multicollinearity-in-regression-analysis",
+      "difficulty": "advanced",
+      "errorTag": "decision-boundary-intuition",
       "scenario": "In a real supervised learning setting involving Multicollinearity in Regression Analysis, consider how the geometry behaves.",
       "question": "In the core equation for Regularized Supervised Risk, why is empirical validation paired with complexity control?",
       "options": [
@@ -168,11 +189,25 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}(f_\\theta(\\mathbf{x}^{(i)}), y^{(i)}) + \\lambda \\Omega(\\theta)",
       "replayStart": 34,
       "replayEnd": 45,
-      "replayLabel": "Multicollinearity in Regression Analysis Intuition (0:34 – 0:45)"
+      "replayLabel": "Core Mechanics (0:34 – 0:45)"
     }
   ],
-  "order": 84
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 84,
+  "order": 84,
+  "prerequisites": [
+    "gradient-descent",
+    "linear-equations",
+    "regression-metrics-mae-mse-rmse-r"
+  ]
 }

@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
 """
-Migrates the entire 13-module (169 lessons) curriculum from git history commit `7bfbd08`
-plus the flagship `attention-mechanism` lesson (170 lessons total) into the clean
-4-stage voice-first intuition schema for Machine Learning by Utsav:
-  - public/data/curriculum.json       (fast lightweight index of all 13 modules & 170 lessons)
-  - public/data/lessons/<id>.json     (per-lesson intuition narration, sandbox config, flashcards, SM-2 quiz)
-  - public/media-manifest.json        (zero-404 manifest of dropped-in local audio/video files)
+Strict Progressive Curriculum Builder for Machine Learning by Utsav.
 
-Strips all code editors, syntax trivia, and third-party brand references cleanly.
+Migrates all 169 curriculum lessons from git history (`7bfbd08`) plus the flagship
+`attention-mechanism` lesson (170 lessons total) into a strictly progressive 5-stage
+learning path with:
+  - Explicit `stageNumber` (1..5), `stageTitle`, and `orderIndex` (1..170)
+  - Verified acyclic `prerequisites` DAG (every prerequisite has strictly smaller orderIndex)
+  - Distractor-matched misconception explanations + `errorTag` + `difficulty` for the
+    Recurrent Adaptive Learning Engine
+  - Zero code editors, zero syntax trivia, zero third-party brand mentions
+
+Outputs:
+  - public/data/curriculum.json
+  - public/data/lessons/<id>.json
+  - public/media-manifest.json
 """
 
 from __future__ import annotations
@@ -34,7 +41,6 @@ FORBIDDEN_REPLACEMENTS = [
     (re.compile(r"\bcrawled\b", re.I), "curated"),
 ]
 
-# Clean syntax-heavy titles into pure conceptual titles
 TITLE_CLEANUPS = [
     (re.compile(r"\s*-\s*Python$", re.I), ""),
     (re.compile(r"\s+in\s+Python$", re.I), ""),
@@ -47,12 +53,92 @@ TITLE_CLEANUPS = [
     (re.compile(r"^How\s+to\s+plot\s+", re.I), "Interpreting the "),
 ]
 
+STAGES = {
+    1: ("foundations", "Stage 1 — Foundations", "Data intuition, vectors, probability, statistics, feature preparation, and exploratory geometry."),
+    2: ("core-optimization", "Stage 2 — Core Optimization & Learning", "Slopes, gradient descent, loss landscapes, generalization, bias-variance tradeoff, regularization, and evaluation."),
+    3: ("classical-models", "Stage 3 — Classical Models", "Regression, classification, trees, SVMs, ensembles, clustering, dimensionality reduction, and time series."),
+    4: ("neural-representations", "Stage 4 — Neural Networks & Representations", "Neural activations, probability outputs, semi-supervised learning, and self-supervised representations."),
+    5: ("modern-ai-systems", "Stage 5 — Modern AI, Reinforcement Learning & Systems", "Attention mechanism, Markov decision processes, Q-learning, policy gradients, and production ML systems."),
+}
+
+# Explicit pedagogical progression rules: (stageNumber, subRank, keywords_or_slugs, prereq_anchors)
+# Ordered strictly from first principles to advanced topics — ZERO alphabetical randomness!
+PROGRESSION_RULES: list[tuple[int, int, tuple[str, ...], list[str]]] = [
+    # STAGE 1: FOUNDATIONS
+    (1, 10, ("introduction-to-machine-learning", "introduction", "ai-vs-ml-vs-deep-learning", "machine-learning-workflow"), []),
+    (1, 20, ("python-introduction", "python-variables", "python-data-types", "python-operators", "conditional-statements-in-python", "loops-in-python", "python-functions", "python-lists", "python-dictionary"), ["introduction-to-machine-learning"]),
+    (1, 30, ("numpy", "numpy-for-ml", "pandas", "pandas-for-ml", "matplotlib", "matplotlib-for-ml", "seaborn", "seaborn-for-ml", "scikit-learn-for-ml"), ["machine-learning-workflow"]),
+    (1, 40, ("vectors", "dot-product", "matrices", "linear-equations"), ["introduction-to-machine-learning"]),
+    (1, 50, ("basic-probability", "conditional-probability", "bayes-theorem", "probability-distributions"), ["introduction-to-machine-learning"]),
+    (1, 60, ("descriptive-statistics", "descriptive-inferential-statistics", "skewness-and-kurtosis", "pearson-spearman-correlation"), ["basic-probability"]),
+    (1, 70, ("data-preparation-introduction", "data-cleaning", "handling-missing-values", "what-are-outliers-in-data", "outliers", "handling-outliers", "interquartile-range-to-detect-outliers-in-data", "z-score-for-outlier-detection-python"), ["descriptive-statistics"]),
+    (1, 80, ("feature-scaling", "feature-engineering", "feature-selection", "feature-selection-using-filter-methods", "variance-threshold", "feature-extraction", "handling-imbalanced-data"), ["data-cleaning"]),
+    (1, 90, ("eda-introduction", "univariate-bivariate-multivariate-analysis", "data-visualization", "correlation-analysis", "advance-eda", "advanced-eda"), ["descriptive-statistics", "data-cleaning"]),
+
+    # STAGE 2: CORE OPTIMIZATION & LEARNING
+    (2, 10, ("differentiation",), ["vectors", "linear-equations"]),
+    (2, 15, ("gradient-descent",), ["differentiation", "dot-product"]),
+    (2, 20, ("splitting-data-train-val-test", "cross-validation", "k-fold-cross-validation-in-machine-learning"), ["feature-scaling", "machine-learning-workflow"]),
+    (2, 30, ("overfitting-underfitting", "bias-variance-tradeoff", "bias-variance-trade-off-machine-learning"), ["gradient-descent", "splitting-data-train-val-test"]),
+    (2, 40, ("regularization-l1-l2-elasticnet", "ridge-regression", "what-is-lasso-regression"), ["bias-variance-tradeoff", "gradient-descent"]),
+    (2, 50, ("regression-metrics-mae-mse-rmse-r", "confusion-matrix", "precision-and-recall-in-machine-learning", "precision-recall-f1-score", "precision-recall-curve-ml", "auc-roc-curve", "how-to-plot-roc-curve-in-python"), ["splitting-data-train-val-test", "basic-probability"]),
+    (2, 60, ("hyperparameter-tuning", "performing-feature-selection-with-gridsearchcv-in-sklearn", "model-selection", "how-to-optimize-logistic-regression-performance"), ["cross-validation", "bias-variance-tradeoff"]),
+
+    # STAGE 3: CLASSICAL MODELS
+    (3, 10, ("classification-regression-overview", "regression-in-machine-learning", "univariate-linear-regression-in-python", "linear-regression", "multiple-linear-regression", "multivariate-regression", "multicollinearity-in-regression-analysis", "detecting-multicollinearity-with-vif-python"), ["gradient-descent", "linear-equations", "regression-metrics-mae-mse-rmse-r"]),
+    (3, 20, ("getting-started-with-classification", "logistic-regression", "cost-function-in-logistic-regression", "multiclass-classification-using-scikit-learn"), ["linear-regression", "basic-probability", "confusion-matrix"]),
+    (3, 30, ("k-nearest-neighbor-knn-algorithm", "k-nn-decision-boundaries", "na-ve-bayes-classifier", "gaussian-naive-bayes", "multinomial-naive-bayes", "bernoulli-na-ve-bayes"), ["feature-scaling", "bayes-theorem", "getting-started-with-classification"]),
+    (3, 40, ("decision-tree-in-machine-learning", "decision-tree-implementation"), ["getting-started-with-classification", "bias-variance-tradeoff"]),
+    (3, 50, ("linear-support-vector-machine-svm", "hinge-loss-relationship-with-support-vector-machines", "major-kernel-functions-in-support-vector-machine-svm", "classifying-data-using-support-vector-machines-svms-in-python"), ["dot-product", "logistic-regression", "regularization-l1-l2-elasticnet"]),
+    (3, 60, ("ensemble-learning-overview", "bagging-and-boosting", "bagging-classifier", "random-forest-algorithm-in-machine-learning", "random-forest-regression", "oob-errors-for-random-forests-in-scikit-learn", "adaboost", "implementing-the-adaboost-algorithm-from-scratch", "gradient-boosting-in-ml", "xgboost"), ["decision-tree-in-machine-learning", "bias-variance-tradeoff"]),
+    (3, 70, ("unsupervised-learning", "clustering-in-machine-learning", "k-means-clustering-introduction", "elbow-method", "k-means", "hierarchical-agglomerative-clustering", "agglomerative-clustering", "difference-between-agglomerative-clustering-and-divisive-clustering", "dbscan-clustering", "optics-clustering", "gaussian-mixture-models-gmm", "expectation-maximization-em", "kernel-density-estimation", "anomaly-detection", "apriori-algorithm", "implementing-apriori-algorithm-in-python", "fp-growth-algorithm"), ["feature-scaling", "probability-distributions"]),
+    (3, 80, ("covariance-matrix", "principal-component-analysis-pca", "non-negative-matrix-factorization-nmf", "independent-component-analysis-ica", "isomap", "t-sne"), ["vectors", "matrices", "unsupervised-learning"]),
+    (3, 90, ("time-series-analysis-and-forecasting", "stationarity-in-time-series", "seasonality-in-time-series", "exponential-smoothing", "arima", "sarima"), ["linear-regression", "correlation-analysis"]),
+
+    # STAGE 4: NEURAL NETWORKS & REPRESENTATION LEARNING
+    (4, 10, ("softmax-activation-function-in-neural-networks",), ["logistic-regression", "gradient-descent"]),
+    (4, 20, ("semi-supervised-learning-classification", "self-training"), ["logistic-regression", "unsupervised-learning"]),
+    (4, 30, ("self-supervised-learning",), ["semi-supervised-learning-classification", "principal-component-analysis-pca"]),
+
+    # STAGE 5: MODERN AI, REINFORCEMENT LEARNING & PRODUCTION SYSTEMS
+    (5, 10, ("attention-mechanism",), ["dot-product", "softmax-activation-function-in-neural-networks", "self-supervised-learning"]),
+    (5, 20, ("reinforcement-learning", "markov-decision-processes-mdps", "bellman-equation-2", "value-iteration"), ["basic-probability", "gradient-descent"]),
+    (5, 30, ("q-learning-in-reinforcement-learning", "sarsa", "deep-q-learning-in-reinforcement-learning", "reinforce-algorithm", "reinforce-policy-gradient", "actor-critic-algorithm-in-reinforcement-learning", "asynchronous-advantage-actor-critic-a3c"), ["markov-decision-processes-mdps", "bellman-equation-2"]),
+    (5, 40, ("ml-model-deployment", "machine-learning-deployment", "mlops-foundations", "flask-ml-serving", "fastapi-ml-serving", "streamlit-for-ml", "gradio-for-ml", "python-create-uis-for-prototyping-machine-learning-model-with-gradio", "deploy-your-machine-learning-model-on-render", "ci-cd-in-mlops", "end-to-end-mlops-pipeline"), ["model-selection", "machine-learning-workflow"]),
+    (5, 50, ("machine-learning-projects", "ml-interview-questions-answers", "ml-coding-interview-questions"), ["end-to-end-mlops-pipeline", "bias-variance-tradeoff"]),
+]
+
+
+def classify_progression(slug: str, module_number: int) -> tuple[int, int, int, list[str]]:
+    """Returns (stageNumber, subRank, fineIndex, prerequisiteIds) deterministically."""
+    for stage_num, sub_rank, slug_list, prereqs in PROGRESSION_RULES:
+        if slug in slug_list:
+            return (stage_num, sub_rank, slug_list.index(slug), list(prereqs))
+
+    # Fallback deterministic mapping by original module if any slug wasn't explicitly listed
+    fallback_stage = {
+        1: (1, 15, ["introduction-to-machine-learning"]),
+        2: (1, 35, ["machine-learning-workflow"]),
+        3: (1, 55, ["vectors"]),
+        4: (1, 85, ["data-cleaning"]),
+        5: (1, 95, ["descriptive-statistics"]),
+        6: (3, 45, ["gradient-descent"]),
+        7: (2, 55, ["bias-variance-tradeoff"]),
+        8: (3, 75, ["unsupervised-learning"]),
+        9: (5, 25, ["markov-decision-processes-mdps"]),
+        10: (4, 25, ["unsupervised-learning"]),
+        11: (3, 95, ["linear-regression"]),
+        12: (5, 45, ["model-selection"]),
+        13: (5, 55, ["model-selection"]),
+    }
+    st, sr, pr = fallback_stage.get(module_number, (3, 50, ["introduction-to-machine-learning"]))
+    return (st, sr, 99, list(pr))
+
 
 def clean_text(text: str) -> str:
     s = re.sub(r"\s+", " ", (text or "")).strip()
     for pat, repl in FORBIDDEN_REPLACEMENTS:
         s = pat.sub(repl, s)
-    # Remove raw inline backticks around code tokens for cleaner spoken prose
     s = s.replace("`", "")
     return s
 
@@ -70,7 +156,6 @@ def clean_latex(latex: str | None) -> str | None:
     s = latex.strip()
     if not s:
         return None
-    # Escape unescaped & inside \text{...} so KaTeX never throws a parse error
     s = re.sub(r"\\text\{([^}]*)\}", lambda m: "\\text{" + m.group(1).replace("&", "and") + "}", s)
     return s
 
@@ -106,7 +191,7 @@ SANDBOX_META: dict[str, dict[str, str]] = {
     "gradient-descent": {
         "analogy": "The Foggy Valley",
         "title": "Loss Landscape & Step Size Sandbox",
-        "objective": "Drag the marble along the loss curve or tune the learning rate η to see smooth convergence versus slope overshooting.",
+        "objective": "Drag the marble along the loss curve or tune learning rate η to see smooth convergence versus slope overshooting.",
         "hint": "Drag the marble horizontally and adjust η.",
         "insight": "Update distance equals step size multiplied by local slope; near a minimum, flattening slopes act as a natural brake.",
         "diagram": "valley-slope",
@@ -146,9 +231,9 @@ SANDBOX_META: dict[str, dict[str, str]] = {
     "data-scaling": {
         "analogy": "Balancing the Scales",
         "title": "Feature Scaling & Outlier Leverage Lab",
-        "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
-        "hint": "Drag outlier magnitude and scaling strength.",
-        "insight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations.",
+        "objective": "Adjust outlier pull and toggle robust scaling to observe how raw scale mismatches distort geometry until features share a common unit.",
+        "hint": "Drag outlier distance and toggle robust scaling.",
+        "insight": "Without consistent scaling and outlier control, large-scale features dominate distance and slope calculations.",
         "diagram": "step-size-bounce",
     },
     "decision-boundary": {
@@ -170,23 +255,23 @@ SANDBOX_META: dict[str, dict[str, str]] = {
     "clustering-centroids": {
         "analogy": "Gravitational Centers",
         "title": "Cluster Cohesion & Radius Sandbox",
-        "objective": "Adjust cluster count K and neighborhood radius to observe how unlabeled points self-organize into cohesive geometric groups.",
+        "objective": "Adjust cluster count K and dispersion to observe how unlabeled points self-organize into cohesive geometric groups.",
         "hint": "Tune number of groups K and spread.",
         "insight": "Unsupervised grouping discovers hidden geometric structure by balancing tight internal cohesion with clear separation.",
         "diagram": "archery-quadrant",
     },
     "rl-policy": {
         "analogy": "Navigating for Long-Term Reward",
-        "title": "Discount Horizon & Exploration Lab",
-        "objective": "Adjust discount factor γ (patience) and exploration rate ε to see how an agent values distant goals versus immediate rewards.",
-        "hint": "Slide patience γ and exploration ε.",
+        "title": "Discount Horizon & Value Grid Lab",
+        "objective": "Adjust discount factor γ (patience) to see how an agent values distant goals versus immediate rewards across a gridworld.",
+        "hint": "Slide patience γ to see value propagation.",
         "insight": "Low γ creates short-sighted greed; high γ propagates distant goal rewards backward across every state.",
         "diagram": "step-size-bounce",
     },
     "time-series": {
         "analogy": "Separating Tide from Ripples",
         "title": "Trend, Seasonality & Smoothing Lab",
-        "objective": "Adjust seasonal amplitude and smoothing window to separate long-term drift and repeating cycles from short-term random noise.",
+        "objective": "Adjust seasonal amplitude and smoothing factor to separate long-term drift and repeating cycles from short-term random noise.",
         "hint": "Slide seasonality strength and smoothing factor.",
         "insight": "Forecasting works by decomposing a timeline into steady trend, repeating seasonal rhythm, and stationary residuals.",
         "diagram": "valley-slope",
@@ -194,36 +279,34 @@ SANDBOX_META: dict[str, dict[str, str]] = {
     "ml-systems": {
         "analogy": "The Living Pipeline",
         "title": "Data Drift & System Stability Lab",
-        "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+        "objective": "Increase real-world distribution drift and adjust retraining cadence to see how model accuracy decays until refreshed.",
         "hint": "Slide distribution shift and refresh rate.",
-        "insight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured.",
+        "insight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously monitored.",
         "diagram": "softmax-temperature",
     },
 }
 
 
 def pick_highlights(text: str, title: str) -> list[str]:
-    words = [w.strip(".,;:!?()\"'") for w in title.split() if len(w.strip(".,;:!?()\"'")) >= 4]
-    candidates = []
+    candidates: list[str] = []
     lower_t = text.lower()
-    for w in words:
-        if w.lower() in lower_t and w not in candidates:
-            candidates.append(w)
-    # Add prominent conceptual nouns from text
     for kw in (
         "gradient", "slope", "variance", "bias", "noise", "boundary", "margin",
         "probability", "posterior", "prior", "vector", "matrix", "cluster",
         "centroid", "reward", "policy", "threshold", "precision", "recall",
         "seasonality", "trend", "drift", "generalize", "feature", "scaling",
         "outlier", "regularization", "attention", "weight", "distribution",
+        "minimum", "overfitting", "underfitting", "projection", "alignment",
     ):
         if kw in lower_t and kw not in [c.lower() for c in candidates]:
             candidates.append(kw)
         if len(candidates) >= 3:
             break
-    if not candidates:
-        tokens = [t.strip(".,;:!?()") for t in text.split() if len(t.strip(".,;:!?()")) >= 6]
-        candidates = tokens[:2]
+    if len(candidates) < 2:
+        for w in title.split():
+            w_clean = w.strip(".,;:!?()\"'")
+            if len(w_clean) >= 4 and w_clean.lower() in lower_t and w_clean.lower() not in [c.lower() for c in candidates]:
+                candidates.append(w_clean)
     return candidates[:3]
 
 
@@ -245,6 +328,8 @@ def first_sentences(text: str, max_sentences: int = 2, max_chars: int = 230) -> 
     if len(out) > max_chars:
         cut = out[:max_chars].rsplit(" ", 1)[0].rstrip(".,;:")
         out = f"{cut}."
+    if out and out[-1] not in ".!?":
+        out += "."
     return out
 
 
@@ -271,19 +356,9 @@ def build_migrated_lesson(raw: dict) -> dict:
     }
     second_formula = formulas[1] if len(formulas) > 1 else None
 
-    # Build 5 concise, natural spoken narration cues (zero code syntax!)
-    summary_cue = first_sentences(
-        ci.get("summary") or f"{title} builds a geometric way to learn patterns from data.",
-        2, 225,
-    )
-    analogy_cue = first_sentences(
-        ci.get("mentalModel") or f"Think of {title} through {meta['analogy'].lower()}: small shifts in inputs produce predictable geometric responses.",
-        2, 225,
-    )
-    motivation_cue = first_sentences(
-        ci.get("realWorldMotivation") or f"Practitioners rely on {title} whenever clear structure must be extracted reliably from noisy real-world observations.",
-        2, 225,
-    )
+    summary_cue = first_sentences(ci.get("summary") or f"{title} builds a geometric way to learn patterns from data.", 2, 225)
+    analogy_cue = first_sentences(ci.get("mentalModel") or f"Think of {title} through {meta['analogy'].lower()}: small shifts in inputs produce predictable geometric responses.", 2, 225)
+    motivation_cue = first_sentences(ci.get("realWorldMotivation") or f"Practitioners rely on {title} whenever clear structure must be extracted reliably from noisy real-world observations.", 2, 225)
     key_points = [first_sentences(k, 1, 130) for k in (ci.get("keyPoints") or []) if k.strip()]
     mechanics_text = (
         f"{first_sentences(primary_formula.get('explanation', ''), 1, 145)} "
@@ -299,6 +374,7 @@ def build_migrated_lesson(raw: dict) -> dict:
         2, 235,
     )
 
+    segment_labels = ["Big Picture", "Physical Analogy", "Why It Matters", "Core Mechanics", "Key Pitfall"]
     raw_cues = [
         (summary_cue, 0, None),
         (analogy_cue, 1, clean_latex(primary_formula.get("latex"))),
@@ -314,6 +390,7 @@ def build_migrated_lesson(raw: dict) -> dict:
         dur = max(11, min(18, round(word_count / 2.4)))
         cue = {
             "id": f"{slug}-c{idx + 1}",
+            "label": segment_labels[idx],
             "startTime": t,
             "endTime": t + dur,
             "text": txt,
@@ -325,7 +402,6 @@ def build_migrated_lesson(raw: dict) -> dict:
         captions.append(cue)
         t += dur
 
-    # Build 2-3 clean intuition flashcards (no code syntax)
     flashcards = []
     for idx, fc in enumerate((raw.get("flashcards") or [])[:3]):
         front = clean_text(fc.get("front", ""))
@@ -365,7 +441,7 @@ def build_migrated_lesson(raw: dict) -> dict:
             "diagramType": meta["diagram"],
         })
 
-    # Build 3 scenario quiz questions (filter out raw code/syntax questions!)
+    diff_levels = ["foundational", "intermediate", "advanced"]
     quiz = []
     for idx, q in enumerate(raw.get("quiz") or []):
         if q.get("codeSnippet"):
@@ -377,29 +453,35 @@ def build_migrated_lesson(raw: dict) -> dict:
         if any(tok in q_text.lower() for tok in ("predict the output", "syntax", "what does this python", "which line of code")):
             continue
         replay_cue = captions[min(len(captions) - 1, idx + 1)]
+        raw_wrong = q.get("wrongOptionExplanations") or {}
+        wrong_map = {str(k): first_sentences(str(v), 1, 150) for k, v in raw_wrong.items()}
         quiz.append({
             "id": f"{slug}-q-{len(quiz) + 1}",
             "lessonId": slug,
+            "difficulty": diff_levels[min(2, len(quiz))],
+            "errorTag": f"{sandbox_kind}-intuition",
             "scenario": f"In a real {module_title.lower()} setting involving {title}, consider how the geometry behaves.",
             "question": q_text,
             "options": opts,
             "correctIndex": int(q.get("correctIndex", 0)),
             "explanation": first_sentences(q.get("explanation", ""), 2, 220),
+            "wrongOptionExplanations": wrong_map,
             "equationLatex": clean_latex(q.get("latex")),
             "replayStart": replay_cue["startTime"],
             "replayEnd": replay_cue["endTime"],
-            "replayLabel": f"{title} Intuition ({replay_cue['startTime']//60}:{replay_cue['startTime']%60:02d} – {replay_cue['endTime']//60}:{replay_cue['endTime']%60:02d})",
+            "replayLabel": f"{replay_cue['label']} ({replay_cue['startTime']//60}:{replay_cue['startTime']%60:02d} – {replay_cue['endTime']//60}:{replay_cue['endTime']%60:02d})",
         })
         if len(quiz) >= 3:
             break
 
-    # Guarantee at least 2 clean scenario questions if all legacy quizzes had code snippets
     if len(quiz) < 2:
         replay_c = captions[1]
         quiz.append({
             "id": f"{slug}-q-intuition",
             "lessonId": slug,
-            "scenario": f"You are explaining {title} to a colleague using only physical intuition and geometry.",
+            "difficulty": "foundational",
+            "errorTag": f"{sandbox_kind}-core",
+            "scenario": f"You are explaining {title} using only physical intuition and geometry.",
             "question": f"Which description accurately captures the purpose of {title}?",
             "options": [
                 first_sentences(summary_cue, 1, 130),
@@ -409,28 +491,40 @@ def build_migrated_lesson(raw: dict) -> dict:
             ],
             "correctIndex": 0,
             "explanation": first_sentences(summary_cue, 2, 200),
+            "wrongOptionExplanations": {
+                "1": "Memorizing raw observations is overfitting—it fails on unseen data.",
+                "2": "Ignoring feature relationships leaves the model blind to real geometric patterns.",
+                "3": "Adding noise destroys signal rather than revealing underlying structure.",
+            },
             "replayStart": replay_c["startTime"],
             "replayEnd": replay_c["endTime"],
-            "replayLabel": f"Core Intuition ({replay_c['startTime']//60}:{replay_c['startTime']%60:02d} – {replay_c['endTime']//60}:{replay_c['endTime']%60:02d})",
+            "replayLabel": f"Physical Analogy ({replay_c['startTime']//60}:{replay_c['startTime']%60:02d} – {replay_c['endTime']//60}:{replay_c['endTime']%60:02d})",
         })
     if len(quiz) < 2 and pitfalls:
         replay_c = captions[-1]
         quiz.append({
             "id": f"{slug}-q-pitfall",
             "lessonId": slug,
+            "difficulty": "intermediate",
+            "errorTag": f"{sandbox_kind}-pitfall",
             "scenario": f"While applying {title} on noisy real-world measurements, performance unexpectedly degrades.",
             "question": f"Which classic pitfall is most likely undermining {title}?",
             "options": [
                 pitfalls[0],
                 "Validating carefully on an untouched held-out split.",
-                "Inspecting the underlying geometry before choosing hyperparameters.",
+                "Inspecting the underlying geometry before choosing parameters.",
                 "Aligning model assumptions with domain structure.",
             ],
             "correctIndex": 0,
             "explanation": f"Watch for this trap in {title}: {pitfalls[0]}",
+            "wrongOptionExplanations": {
+                "1": "Validating on a held-out split is a core best practice, not a pitfall.",
+                "2": "Understanding geometry beforehand prevents unstable choices.",
+                "3": "Matching assumptions to domain structure strengthens generalization.",
+            },
             "replayStart": replay_c["startTime"],
             "replayEnd": replay_c["endTime"],
-            "replayLabel": f"Key Takeaways ({replay_c['startTime']//60}:{replay_c['startTime']%60:02d} – {replay_c['endTime']//60}:{replay_c['endTime']%60:02d})",
+            "replayLabel": f"Key Pitfall ({replay_c['startTime']//60}:{replay_c['startTime']%60:02d} – {replay_c['endTime']//60}:{replay_c['endTime']%60:02d})",
         })
 
     return {
@@ -465,7 +559,6 @@ def build_migrated_lesson(raw: dict) -> dict:
 
 
 def flagship_overrides() -> dict[str, dict]:
-    """Handcrafted flagship lessons preserving ultra-rich scripts & scenarios."""
     return {
         "gradient-descent": {
             "id": "gradient-descent",
@@ -474,9 +567,9 @@ def flagship_overrides() -> dict[str, dict]:
             "moduleTitle": "Mathematics for ML",
             "title": "Gradient Descent",
             "subtitle": "Navigating a foggy loss valley using only the local slope beneath your feet.",
-            "domain": "Mathematics for ML",
+            "domain": "Core Optimization & Learning",
             "analogyTitle": "The Foggy Valley",
-            "analogySummary": "Imagine standing blindfolded on a misty mountainside trying to reach the lowest basin by sensing the steepness underfoot and stepping downhill.",
+            "analogySummary": "Imagine standing blindfolded on a misty mountainside trying to reach the lowest basin by sensing steepness underfoot and stepping downhill.",
             "durationSeconds": 72,
             "sandboxKind": "gradient-descent",
             "videoUrl": "videos/gradient-descent.mp4",
@@ -487,15 +580,15 @@ def flagship_overrides() -> dict[str, dict]:
                 "caption": "Move opposite the local slope, scaled by your step size (learning rate).",
             },
             "captions": [
-                {"id": "gd-c1", "startTime": 0, "endTime": 14, "text": "Imagine being dropped onto a misty mountain valley at night. You cannot see the whole terrain, yet your goal is to reach the lowest point on the valley floor.", "highlights": ["misty mountain valley", "lowest point"], "visualPhase": 0},
-                {"id": "gd-c2", "startTime": 14, "endTime": 29, "text": "In machine learning, altitude is error—called the loss landscape—and your position along the ground represents the model parameters. Lower ground means sharper predictions.", "highlights": ["loss landscape", "model parameters", "Lower ground"], "visualPhase": 1, "equationLatex": r"\mathcal{L}(\theta) \;\longrightarrow\; \text{altitude of error}"},
-                {"id": "gd-c3", "startTime": 29, "endTime": 44, "text": "Even in thick fog, you can feel the slope beneath your boots. That slope is the gradient: it always points steeply uphill, so we deliberately step in the opposite direction.", "highlights": ["slope", "gradient", "opposite direction"], "visualPhase": 2, "equationLatex": r"-\nabla \mathcal{L}(\theta)"},
-                {"id": "gd-c4", "startTime": 44, "endTime": 59, "text": "How bold should each stride be? That is the learning rate. Tiny steps crawl painfully slowly, while giant leaps overshoot the canyon walls and bounce wildly out of control.", "highlights": ["learning rate", "Tiny steps", "overshoot"], "visualPhase": 3, "equationLatex": r"\theta_{\text{next}} = \theta - \eta \nabla \mathcal{L}(\theta)"},
-                {"id": "gd-c5", "startTime": 59, "endTime": 72, "text": "Notice the natural braking effect: as the marble nears the basin floor, the slope flattens toward zero, so your updates shrink smoothly until the marble settles at the minimum.", "highlights": ["natural braking effect", "slope flattens", "minimum"], "visualPhase": 3, "equationLatex": r"\nabla \mathcal{L}(\theta^*) = 0"},
+                {"id": "gd-c1", "label": "Foggy Valley", "startTime": 0, "endTime": 14, "text": "Imagine being dropped onto a misty mountain valley at night. You cannot see the whole terrain, yet your goal is to reach the lowest point on the valley floor.", "highlights": ["misty mountain valley", "lowest point"], "visualPhase": 0},
+                {"id": "gd-c2", "label": "Loss Landscape", "startTime": 14, "endTime": 29, "text": "In machine learning, altitude is error—called the loss landscape—and your position along the ground represents the model parameters. Lower ground means sharper predictions.", "highlights": ["loss landscape", "model parameters", "Lower ground"], "visualPhase": 1, "equationLatex": r"\mathcal{L}(\theta) \;\longrightarrow\; \text{altitude of error}"},
+                {"id": "gd-c3", "label": "Gradient Slope", "startTime": 29, "endTime": 44, "text": "Even in thick fog, you can feel the slope beneath your boots. That slope is the gradient: it always points steeply uphill, so we deliberately step in the opposite direction.", "highlights": ["slope", "gradient", "opposite direction"], "visualPhase": 2, "equationLatex": r"-\nabla \mathcal{L}(\theta)"},
+                {"id": "gd-c4", "label": "Learning Rate", "startTime": 44, "endTime": 59, "text": "How bold should each stride be? That is the learning rate. Tiny steps crawl painfully slowly, while giant leaps overshoot the canyon walls and bounce wildly out of control.", "highlights": ["learning rate", "Tiny steps", "overshoot"], "visualPhase": 3, "equationLatex": r"\theta_{\text{next}} = \theta - \eta \nabla \mathcal{L}(\theta)"},
+                {"id": "gd-c5", "label": "Natural Braking", "startTime": 59, "endTime": 72, "text": "Notice the natural braking effect: as the marble nears the basin floor, the slope flattens toward zero, so your updates shrink smoothly until the marble settles at the minimum.", "highlights": ["natural braking effect", "slope flattens", "minimum"], "visualPhase": 3, "equationLatex": r"\nabla \mathcal{L}(\theta^*) = 0"},
             ],
             "sandbox": {
                 "title": "Loss Landscape & Learning Rate Sandbox",
-                "objective": "Drag the marble directly across the terrain or adjust the learning rate η, then step or roll to see how step size separates smooth convergence from canyon overshooting.",
+                "objective": "Drag the marble directly across the terrain or adjust learning rate η, then step or roll to see how step size separates smooth convergence from canyon overshooting.",
                 "interactionHint": "Drag the marble horizontally on the curve, adjust η, and tap Step or Roll.",
                 "keyInsight": "A balanced learning rate glides steadily into the basin; push η too high and each update overshoots higher up the opposite slope.",
             },
@@ -504,9 +597,9 @@ def flagship_overrides() -> dict[str, dict]:
                 {"id": "gd-fc-2", "lessonId": "gradient-descent", "frontQuestion": "Why does a well-tuned gradient descent marble slow down automatically near the valley floor?", "promptHint": "Look at the two factors multiplied together in each parameter update.", "backTakeaway": "Even with a fixed learning rate η, the update multiplies η by the local slope. Near a minimum the curve flattens, so the gradient approaches zero and updates naturally brake.", "analogyCue": "A marble loses downhill acceleration as the bowl flattens beneath it.", "equationLatex": r"|\Delta \theta| = \eta \cdot |\nabla \mathcal{L}(\theta)| \to 0", "diagramType": "step-size-bounce"},
             ],
             "quiz": [
-                {"id": "gd-q-1", "lessonId": "gradient-descent", "scenario": "You start training a model and watch its error jump back and forth—first 4.2, then 9.8, then 27.5, climbing higher with every update.", "question": "What is physically happening on the loss landscape?", "options": ["The learning rate is too large, causing each stride to overshoot the opposite valley wall higher than where it started.", "The marble reached a flat global minimum and ran out of momentum.", "The gradient is pointing downhill instead of uphill, trapping the model in place.", "The valley is completely flat everywhere so every step moves zero distance."], "correctIndex": 0, "explanation": "When η exceeds the curvature limit of the valley, each downhill leap jumps past the bottom and lands higher up the opposite slope—creating diverging oscillations.", "equationLatex": r"\eta > \frac{2}{L} \implies \text{overshoot and divergence}", "replayStart": 44, "replayEnd": 59, "replayLabel": "Learning Rate & Overshooting (0:44 – 0:59)"},
-                {"id": "gd-q-2", "lessonId": "gradient-descent", "scenario": "A marble sits on a steep left-hand slope where the curve falls downward as you move to the right (so the slope is negative).", "question": "Which way will the update rule move the marble?", "options": ["To the right (increasing θ), because subtracting a negative slope adds a positive step.", "To the left (decreasing θ), climbing back up the steep wall.", "It stays frozen until the slope becomes positive.", "It jumps to a random point to escape the negative slope."], "correctIndex": 0, "explanation": "Subtracting a negative derivative yields a positive shift, nudging θ rightward down the slope toward the basin.", "equationLatex": r"\nabla \mathcal{L} < 0 \implies -\eta \nabla \mathcal{L} > 0", "replayStart": 29, "replayEnd": 44, "replayLabel": "Gradient Direction & Stepping Downhill (0:29 – 0:44)"},
-                {"id": "gd-q-3", "lessonId": "gradient-descent", "scenario": "Your loss drops cleanly at first, then creeps downward by a microscopic 0.0001 per step while still far from the true valley floor.", "question": "Which geometric combination best explains this sluggish crawl?", "options": ["Either the learning rate is far too tiny, or the marble entered a nearly flat plateau where the slope is close to zero.", "The learning rate is exploding past the canyon walls.", "The model is memorizing every training point with infinite curvature.", "The gradient has inverted sign at every alternating step."], "correctIndex": 0, "explanation": "Update distance equals learning rate times slope magnitude. If either η is microscopic or the landscape forms a flat plateau, progress crawls.", "replayStart": 59, "replayEnd": 72, "replayLabel": "Flat Slopes & Natural Braking (0:59 – 1:12)"},
+                {"id": "gd-q-1", "lessonId": "gradient-descent", "difficulty": "foundational", "errorTag": "learning-rate-overshoot", "scenario": "You start training a model and watch its error jump back and forth—first 4.2, then 9.8, then 27.5, climbing higher with every update.", "question": "What is physically happening on the loss landscape?", "options": ["The learning rate is too large, causing each stride to overshoot the opposite valley wall higher than where it started.", "The marble reached a flat global minimum and ran out of momentum.", "The gradient is pointing downhill instead of uphill, trapping the model in place.", "The valley is completely flat everywhere so every step moves zero distance."], "correctIndex": 0, "explanation": "When η exceeds the curvature limit of the valley, each downhill leap jumps past the bottom and lands higher up the opposite slope—creating diverging oscillations.", "wrongOptionExplanations": {"1": "At a flat minimum the loss stays steady near its lowest value rather than exploding upward.", "2": "The gradient points uphill; subtracting it moves downhill, not trapping the marble.", "3": "A flat zero-slope valley would keep error constant instead of climbing rapidly."}, "equationLatex": r"\eta > \frac{2}{L} \implies \text{overshoot and divergence}", "replayStart": 44, "replayEnd": 59, "replayLabel": "Learning Rate & Overshooting (0:44 – 0:59)"},
+                {"id": "gd-q-2", "lessonId": "gradient-descent", "difficulty": "intermediate", "errorTag": "gradient-sign-direction", "scenario": "A marble sits on a steep left-hand slope where the curve falls downward as you move to the right (so the slope is negative).", "question": "Which way will the update rule move the marble?", "options": ["To the right (increasing θ), because subtracting a negative slope adds a positive step.", "To the left (decreasing θ), climbing back up the steep wall.", "It stays frozen until the slope becomes positive.", "It jumps to a random point to escape the negative slope."], "correctIndex": 0, "explanation": "Subtracting a negative derivative yields a positive shift, nudging θ rightward down the slope toward the basin.", "wrongOptionExplanations": {"1": "Moving left climbs back uphill—remember the minus sign flips a negative slope into a positive rightward step.", "2": "A non-zero negative slope immediately produces a positive downhill update.", "3": "Standard gradient descent follows the deterministic local slope rather than random jumps."}, "equationLatex": r"\nabla \mathcal{L} < 0 \implies -\eta \nabla \mathcal{L} > 0", "replayStart": 29, "replayEnd": 44, "replayLabel": "Gradient Slope & Direction (0:29 – 0:44)"},
+                {"id": "gd-q-3", "lessonId": "gradient-descent", "difficulty": "advanced", "errorTag": "flat-plateau-crawl", "scenario": "Your loss drops cleanly at first, then creeps downward by a microscopic 0.0001 per step while still far from the true valley floor.", "question": "Which geometric combination best explains this sluggish crawl?", "options": ["Either the learning rate is far too tiny, or the marble entered a nearly flat plateau where the slope is close to zero.", "The learning rate is exploding past the canyon walls.", "The model is memorizing every training point with infinite curvature.", "The gradient has inverted sign at every alternating step."], "correctIndex": 0, "explanation": "Update distance equals learning rate times slope magnitude. If either η is microscopic or the landscape forms a flat plateau, progress crawls.", "wrongOptionExplanations": {"1": "Exploding learning rates cause huge oscillating spikes in loss, not tiny steady drops.", "2": "High curvature creates steep slopes and large updates rather than a microscopic crawl.", "3": "Alternating signs cause zig-zagging across a ravine rather than tiny monotone steps."}, "replayStart": 59, "replayEnd": 72, "replayLabel": "Natural Braking & Flat Slopes (0:59 – 1:12)"},
             ],
         },
         "bias-variance-tradeoff": {
@@ -516,7 +609,7 @@ def flagship_overrides() -> dict[str, dict]:
             "moduleTitle": "Model Evaluation & Optimization",
             "title": "Bias-Variance Tradeoff",
             "subtitle": "Balancing rigid oversimplification against jittery noise memorization.",
-            "domain": "Model Evaluation & Optimization",
+            "domain": "Core Optimization & Learning",
             "analogyTitle": "The Archery Target",
             "analogySummary": "Bias is how far your average arrow lands from the bullseye; variance is how widely your arrows scatter when conditions shift slightly.",
             "durationSeconds": 74,
@@ -529,15 +622,15 @@ def flagship_overrides() -> dict[str, dict]:
                 "caption": "Total unseen error splits into systematic miss, sample sensitivity, and irreducible noise.",
             },
             "captions": [
-                {"id": "bv-c1", "startTime": 0, "endTime": 15, "text": "Picture two archers aiming at a target bullseye. The first archer shoots a tight cluster of arrows—every shot lands in nearly the same spot, yet two feet left of center.", "highlights": ["tight cluster", "two feet left of center"], "visualPhase": 0},
-                {"id": "bv-c2", "startTime": 15, "endTime": 30, "text": "That systematic off-center miss is high bias. In curve fitting, a rigid straight line trying to trace a curved wave cannot bend enough, so it underfits reality.", "highlights": ["high bias", "rigid straight line", "underfits"], "visualPhase": 1, "equationLatex": r"\text{High Bias} \iff \text{Underfitting}"},
-                {"id": "bv-c3", "startTime": 30, "endTime": 46, "text": "Now imagine an unsteady archer whose shots average out near the bullseye, but scatter widely across the entire board with every tiny breeze. That scatter is high variance.", "highlights": ["scatter widely", "high variance"], "visualPhase": 2, "equationLatex": r"\text{High Variance} \iff \text{Overfitting}"},
-                {"id": "bv-c4", "startTime": 46, "endTime": 61, "text": "When you raise polynomial flexibility too far, the curve bends frantically to pass through every noisy training dot—scoring near-zero training error while swinging wildly between points.", "highlights": ["polynomial flexibility", "noisy training dot", "swinging wildly"], "visualPhase": 3, "equationLatex": r"\text{Error} = \text{Bias}^2 + \text{Variance} + \sigma^2"},
-                {"id": "bv-c5", "startTime": 61, "endTime": 74, "text": "The sweet spot lives at the bottom of the U-shaped test error curve: flexible enough to capture the true smooth wave, yet restrained enough to ignore random measurement noise.", "highlights": ["sweet spot", "U-shaped test error curve", "true smooth wave"], "visualPhase": 3},
+                {"id": "bv-c1", "label": "Two Archers", "startTime": 0, "endTime": 15, "text": "Picture two archers aiming at a target bullseye. The first archer shoots a tight cluster of arrows—every shot lands in nearly the same spot, yet two feet left of center.", "highlights": ["tight cluster", "two feet left of center"], "visualPhase": 0},
+                {"id": "bv-c2", "label": "High Bias", "startTime": 15, "endTime": 30, "text": "That systematic off-center miss is high bias. In curve fitting, a rigid straight line trying to trace a curved wave cannot bend enough, so it underfits reality.", "highlights": ["high bias", "rigid straight line", "underfits"], "visualPhase": 1, "equationLatex": r"\text{High Bias} \iff \text{Underfitting}"},
+                {"id": "bv-c3", "label": "High Variance", "startTime": 30, "endTime": 46, "text": "Now imagine an unsteady archer whose shots average out near the bullseye, but scatter widely across the entire board with every tiny breeze. That scatter is high variance.", "highlights": ["scatter widely", "high variance"], "visualPhase": 2, "equationLatex": r"\text{High Variance} \iff \text{Overfitting}"},
+                {"id": "bv-c4", "label": "Noise Memorization", "startTime": 46, "endTime": 61, "text": "When you raise polynomial flexibility too far, the curve bends frantically to pass through every noisy training dot—scoring near-zero training error while swinging wildly between points.", "highlights": ["polynomial flexibility", "noisy training dot", "swinging wildly"], "visualPhase": 3, "equationLatex": r"\text{Error} = \text{Bias}^2 + \text{Variance} + \sigma^2"},
+                {"id": "bv-c5", "label": "U-Curve Sweet Spot", "startTime": 61, "endTime": 74, "text": "The sweet spot lives at the bottom of the U-shaped test error curve: flexible enough to capture the true smooth wave, yet restrained enough to ignore random measurement noise.", "highlights": ["sweet spot", "U-shaped test error curve", "true smooth wave"], "visualPhase": 3},
             ],
             "sandbox": {
                 "title": "Polynomial Fit & Noisy Data Sandbox",
-                "objective": "Slide the polynomial degree from a rigid line (degree 1) to a high-flexibility curve (degree 9) and adjust data noise σ to watch both the fitted curve and archery dispersion respond live.",
+                "objective": "Slide polynomial degree from a rigid line (degree 1) to a high-flexibility curve (degree 9) and adjust noise σ to watch both the fitted curve and archery dispersion respond live.",
                 "interactionHint": "Adjust Polynomial Degree and Measurement Noise to locate the sweet spot.",
                 "keyInsight": "Degree 1 misses the wave (high bias). Degree 9 chases every noisy dot (high variance). Degree 3 balances both.",
             },
@@ -546,19 +639,19 @@ def flagship_overrides() -> dict[str, dict]:
                 {"id": "bv-fc-2", "lessonId": "bias-variance-tradeoff", "frontQuestion": "Why can total test error never drop all the way to zero, even with an ideal model?", "promptHint": "Look at the third term in the error decomposition.", "backTakeaway": "Real-world measurements contain irreducible noise σ²—random variation not explained by any input feature. Even an oracle cannot predict pure random static.", "analogyCue": "Even a steady archer faces unpredictable gusts of wind after release.", "equationLatex": r"\text{Error}_{\min} = \sigma_{\text{noise}}^2 > 0", "diagramType": "archery-quadrant"},
             ],
             "quiz": [
-                {"id": "bv-q-1", "lessonId": "bias-variance-tradeoff", "scenario": "A model achieves 99.8% accuracy on its training examples, yet drops to 61% on unseen cases—and retraining on a slightly different sample produces a very different boundary.", "question": "Which failure regime is dominating this model?", "options": ["High variance (overfitting): it memorized sample-specific noise instead of the underlying signal.", "High bias (underfitting): the model is too rigid to bend around the training points.", "Pure irreducible noise, meaning no model could beat 99.8% on training data.", "Zero bias and zero variance simultaneously."], "correctIndex": 0, "explanation": "Near-perfect training fit paired with poor unseen generalization and high sensitivity to resampling is the classic signature of high variance.", "equationLatex": r"\text{Train Error} \ll \text{Test Error} \implies \text{High Variance}", "replayStart": 30, "replayEnd": 46, "replayLabel": "High Variance & Noise Memorization (0:30 – 0:46)"},
-                {"id": "bv-q-2", "lessonId": "bias-variance-tradeoff", "scenario": "You fit a straight flat plane to predict seasonal energy demand that smoothly rises and falls in a wave over the year. Both training and test error stay stubbornly high.", "question": "What is the geometric diagnosis?", "options": ["High bias (underfitting): a straight model lacks the curvature needed to trace a wave.", "High variance (overfitting): the line is wiggling too aggressively between months.", "Excessive training data causing the line to shatter.", "Over-regularization of a non-existent curvature parameter."], "correctIndex": 0, "explanation": "When both training error and test error remain high, the model family is systematically too rigid—high bias.", "replayStart": 15, "replayEnd": 30, "replayLabel": "High Bias & Rigid Underfitting (0:15 – 0:30)"},
-                {"id": "bv-q-3", "lessonId": "bias-variance-tradeoff", "scenario": "You add gentle regularization to a wildly oscillating degree-9 polynomial curve. Its training error ticks slightly up, while unseen test error drops sharply.", "question": "Why did trading a little extra bias improve real-world performance?", "options": ["Taming the wild wiggles reduced variance far more than the small increase in bias.", "Regularization eliminated all irreducible noise from the physical world.", "Higher training error always guarantees lower bias.", "Regularization increased polynomial degree to infinity."], "correctIndex": 0, "explanation": "Accepting a small amount of bias to restrain extreme variance moves the model back into the bottom of the U-shaped test error valley.", "replayStart": 61, "replayEnd": 74, "replayLabel": "The U-Curve Sweet Spot (1:01 – 1:14)"},
+                {"id": "bv-q-1", "lessonId": "bias-variance-tradeoff", "difficulty": "foundational", "errorTag": "variance-overfitting-confusion", "scenario": "A model achieves 99.8% accuracy on its training examples, yet drops to 61% on unseen cases—and retraining on a slightly different sample produces a very different boundary.", "question": "Which failure regime is dominating this model?", "options": ["High variance (overfitting): it memorized sample-specific noise instead of the underlying signal.", "High bias (underfitting): the model is too rigid to bend around the training points.", "Pure irreducible noise, meaning no model could beat 99.8% on training data.", "Zero bias and zero variance simultaneously."], "correctIndex": 0, "explanation": "Near-perfect training fit paired with poor unseen generalization and high sensitivity to resampling is the classic signature of high variance.", "wrongOptionExplanations": {"1": "High bias causes poor training accuracy too—99.8% training accuracy rules out underfitting.", "2": "Irreducible noise prevents reaching 99.8% cleanly without memorizing random fluctuations.", "3": "A 38-point drop from train to test shows massive variance, not zero error."}, "equationLatex": r"\text{Train Error} \ll \text{Test Error} \implies \text{High Variance}", "replayStart": 30, "replayEnd": 46, "replayLabel": "High Variance & Overfitting (0:30 – 0:46)"},
+                {"id": "bv-q-2", "lessonId": "bias-variance-tradeoff", "difficulty": "intermediate", "errorTag": "bias-underfitting-diagnosis", "scenario": "You fit a straight flat plane to predict seasonal energy demand that smoothly rises and falls in a wave over the year. Both training and test error stay stubbornly high.", "question": "What is the geometric diagnosis?", "options": ["High bias (underfitting): a straight model lacks the curvature needed to trace a wave.", "High variance (overfitting): the line is wiggling too aggressively between months.", "Excessive training data causing the line to shatter.", "Over-regularization of a non-existent curvature parameter."], "correctIndex": 0, "explanation": "When both training error and test error remain high, the model family is systematically too rigid—high bias.", "wrongOptionExplanations": {"1": "A straight plane cannot wiggle; high variance would show tiny training error.", "2": "More data stabilizes a straight line rather than shattering it.", "3": "The model already has zero curvature—its rigidity is structural bias."}, "replayStart": 15, "replayEnd": 30, "replayLabel": "High Bias & Underfitting (0:15 – 0:30)"},
+                {"id": "bv-q-3", "lessonId": "bias-variance-tradeoff", "difficulty": "advanced", "errorTag": "regularization-tradeoff", "scenario": "You add gentle regularization to a wildly oscillating degree-9 polynomial curve. Its training error ticks slightly up, while unseen test error drops sharply.", "question": "Why did trading a little extra bias improve real-world performance?", "options": ["Taming the wild wiggles reduced variance far more than the small increase in bias.", "Regularization eliminated all irreducible noise from the physical world.", "Higher training error always guarantees lower bias.", "Regularization increased polynomial degree to infinity."], "correctIndex": 0, "explanation": "Accepting a small amount of bias to restrain extreme variance moves the model back into the bottom of the U-shaped test error valley.", "wrongOptionExplanations": {"1": "No regularization can erase random real-world measurement noise σ².", "2": "Higher training error actually means slightly higher bias, which pays off only when variance drops more.", "3": "Regularization constrains effective complexity downward rather than increasing degree."}, "replayStart": 61, "replayEnd": 74, "replayLabel": "The U-Curve Sweet Spot (1:01 – 1:14)"},
             ],
         },
         "attention-mechanism": {
             "id": "attention-mechanism",
             "moduleNumber": 10,
             "moduleId": "semi-supervised-and-self-supervised-learning",
-            "moduleTitle": "Semi-Supervised & Self-Supervised Learning",
+            "moduleTitle": "Modern AI & Representation Geometry",
             "title": "Attention Mechanism",
             "subtitle": "Dynamic context spotlights that align queries against keys across a sequence.",
-            "domain": "Semi-Supervised & Self-Supervised Learning",
+            "domain": "Modern AI & Representation Geometry",
             "analogyTitle": "The Dynamic Spotlight",
             "analogySummary": "Every word aims a flashlight (Query) across the sequence for matching tags (Keys), then blends the information (Values) of the words it illuminates.",
             "durationSeconds": 76,
@@ -571,11 +664,11 @@ def flagship_overrides() -> dict[str, dict]:
                 "caption": "Measure alignment between Query and Keys, focus via Softmax, and blend Values.",
             },
             "captions": [
-                {"id": "at-c1", "startTime": 0, "endTime": 15, "text": "Read this sentence: \"The trophy did not fit in the suitcase because it was too big.\" How did your mind immediately know \"it\" refers to the trophy and not the suitcase?", "highlights": ["\"it\"", "trophy", "suitcase"], "visualPhase": 0},
-                {"id": "at-c2", "startTime": 15, "endTime": 31, "text": "Earlier sequence models read word by word through a narrow memory bottleneck, fading on distant clues. Attention instead lets every word shine a direct spotlight across the entire sentence.", "highlights": ["narrow memory bottleneck", "direct spotlight", "entire sentence"], "visualPhase": 1},
-                {"id": "at-c3", "startTime": 31, "endTime": 47, "text": "Each word plays three geometric roles: a Query asking \"what context do I need?\", a Key advertising \"what do I contain?\", and a Value carrying the meaning to blend.", "highlights": ["Query", "Key", "Value"], "visualPhase": 2, "equationLatex": r"\text{score}(i, j) = \frac{\mathbf{q}_i \cdot \mathbf{k}_j}{\sqrt{d_k}}"},
-                {"id": "at-c4", "startTime": 47, "endTime": 62, "text": "When a Query vector aligns closely with a Key vector, their dot product grows large. Softmax converts those raw scores into spotlight percentages that sum cleanly to one hundred percent.", "highlights": ["dot product", "Softmax", "spotlight percentages"], "visualPhase": 3, "equationLatex": r"\alpha_{ij} = \text{softmax}\!\left(\frac{\mathbf{q}_i \cdot \mathbf{k}_j}{\sqrt{d_k}}\right)"},
-                {"id": "at-c5", "startTime": 62, "endTime": 76, "text": "Finally, the word computes a weighted blend of Value vectors using those spotlight shares. Now \"it\" absorbs the geometry of \"trophy\" and \"big\"—meaning emerges directly from context.", "highlights": ["weighted blend", "Value vectors", "meaning emerges"], "visualPhase": 3, "equationLatex": r"\mathbf{z}_i = \sum_j \alpha_{ij}\,\mathbf{v}_j"},
+                {"id": "at-c1", "label": "Context Puzzle", "startTime": 0, "endTime": 15, "text": "Read this sentence: \"The trophy did not fit in the suitcase because it was too big.\" How did your mind immediately know \"it\" refers to the trophy and not the suitcase?", "highlights": ["\"it\"", "trophy", "suitcase"], "visualPhase": 0},
+                {"id": "at-c2", "label": "Direct Spotlight", "startTime": 15, "endTime": 31, "text": "Earlier sequence models read word by word through a narrow memory bottleneck, fading on distant clues. Attention instead lets every word shine a direct spotlight across the entire sentence.", "highlights": ["narrow memory bottleneck", "direct spotlight", "entire sentence"], "visualPhase": 1},
+                {"id": "at-c3", "label": "Query, Key & Value", "startTime": 31, "endTime": 47, "text": "Each word plays three geometric roles: a Query asking \"what context do I need?\", a Key advertising \"what do I contain?\", and a Value carrying the meaning to blend.", "highlights": ["Query", "Key", "Value"], "visualPhase": 2, "equationLatex": r"\text{score}(i, j) = \frac{\mathbf{q}_i \cdot \mathbf{k}_j}{\sqrt{d_k}}"},
+                {"id": "at-c4", "label": "Dot Product & Softmax", "startTime": 47, "endTime": 62, "text": "When a Query vector aligns closely with a Key vector, their dot product grows large. Softmax converts those raw scores into spotlight percentages that sum cleanly to one hundred percent.", "highlights": ["dot product", "Softmax", "spotlight percentages"], "visualPhase": 3, "equationLatex": r"\alpha_{ij} = \text{softmax}\!\left(\frac{\mathbf{q}_i \cdot \mathbf{k}_j}{\sqrt{d_k}}\right)"},
+                {"id": "at-c5", "label": "Blending Values", "startTime": 62, "endTime": 76, "text": "Finally, the word computes a weighted blend of Value vectors using those spotlight shares. Now \"it\" absorbs the geometry of \"trophy\" and \"big\"—meaning emerges directly from context.", "highlights": ["weighted blend", "Value vectors", "meaning emerges"], "visualPhase": 3, "equationLatex": r"\mathbf{z}_i = \sum_j \alpha_{ij}\,\mathbf{v}_j"},
             ],
             "sandbox": {
                 "title": "Dynamic Query-Key Spotlight & Weight Matrix",
@@ -588,9 +681,9 @@ def flagship_overrides() -> dict[str, dict]:
                 {"id": "at-fc-2", "lessonId": "attention-mechanism", "frontQuestion": "Why do we divide the Query-Key dot product by √d_k before Softmax?", "promptHint": "Consider what happens to Softmax when raw input scores become very large.", "backTakeaway": "In high dimensions, dot products grow large in magnitude, saturating Softmax so one token takes ~100% and gradients vanish. Dividing by √d_k keeps the distribution smooth and trainable.", "analogyCue": "Scaling keeps the spotlight focused without over-saturating the lens.", "equationLatex": r"\frac{\mathbf{q}\cdot\mathbf{k}}{\sqrt{d_k}} \;\text{keeps variance } \approx 1", "diagramType": "softmax-temperature"},
             ],
             "quiz": [
-                {"id": "at-q-1", "lessonId": "attention-mechanism", "scenario": "We flip the ending of the sentence from \"...because it was too big\" to \"...because it was too small\".", "question": "How does self-attention dynamically respond for the pronoun \"it\"?", "options": ["Its attention weights shift so the strongest spotlight now lands on \"suitcase\" and \"small\" instead of \"trophy\".", "Its meaning stays permanently frozen to \"trophy\" because attention weights never change per sentence.", "It averages every word equally with identical weight regardless of meaning.", "It deletes \"suitcase\" from memory because it appeared earlier in the sequence."], "correctIndex": 0, "explanation": "Self-attention computes fresh Query-Key alignments for every sentence, letting context dynamically redirect which words contribute meaning to \"it\".", "replayStart": 0, "replayEnd": 15, "replayLabel": "Context Resolution & The Trophy Example (0:00 – 0:15)"},
-                {"id": "at-q-2", "lessonId": "attention-mechanism", "scenario": "You lower the Softmax temperature τ close to zero (making the scaled scores very sharp).", "question": "What happens geometrically to the spotlight beams leaving a Query token?", "options": ["Nearly 100% of the spotlight snaps onto the single highest-scoring Key, turning the blend into a hard lookup.", "The spotlight spreads uniformly across every word in the sentence equally.", "All attention weights become negative numbers.", "The Value vectors disappear completely."], "correctIndex": 0, "explanation": "Low temperature amplifies score gaps before exponentiation, collapsing Softmax onto the winning Key; high temperature flattens weights into an even blend.", "equationLatex": r"\tau \to 0^+ \implies \text{softmax}(s/\tau) \to \text{one-hot argmax}", "replayStart": 47, "replayEnd": 62, "replayLabel": "Dot Products & Softmax Spotlight Weights (0:47 – 1:02)"},
-                {"id": "at-q-3", "lessonId": "attention-mechanism", "scenario": "Two words sit 500 tokens apart in a long document, yet one directly resolves an ambiguous pronoun in the other.", "question": "Why does self-attention connect them cleanly compared to step-by-step recurrent models?", "options": ["Self-attention creates a direct single-hop geometric comparison between every Query and Key regardless of distance.", "Self-attention compresses the first 499 words into a single scalar number.", "Self-attention only reads adjacent words.", "Self-attention discards all word order and only counts frequency."], "correctIndex": 0, "explanation": "Instead of passing compressed state through a 500-step chain, attention computes direct dot-product bridges across the full sequence in parallel.", "replayStart": 15, "replayEnd": 31, "replayLabel": "Breaking the Sequential Memory Bottleneck (0:15 – 0:31)"},
+                {"id": "at-q-1", "lessonId": "attention-mechanism", "difficulty": "foundational", "errorTag": "dynamic-context-weights", "scenario": "We flip the ending of the sentence from \"...because it was too big\" to \"...because it was too small\".", "question": "How does self-attention dynamically respond for the pronoun \"it\"?", "options": ["Its attention weights shift so the strongest spotlight now lands on \"suitcase\" and \"small\" instead of \"trophy\".", "Its meaning stays permanently frozen to \"trophy\" because attention weights never change per sentence.", "It averages every word equally with identical weight regardless of meaning.", "It deletes \"suitcase\" from memory because it appeared earlier in the sequence."], "correctIndex": 0, "explanation": "Self-attention computes fresh Query-Key alignments for every sentence, letting context dynamically redirect which words contribute meaning to \"it\".", "wrongOptionExplanations": {"1": "Attention weights are computed dynamically from the input tokens—never frozen to one word.", "2": "Uniform averaging ignores relevance; dot-product alignment concentrates weight on matching keys.", "3": "Attention attends across all positions in parallel without erasing earlier words."}, "replayStart": 0, "replayEnd": 15, "replayLabel": "Context Puzzle (0:00 – 0:15)"},
+                {"id": "at-q-2", "lessonId": "attention-mechanism", "difficulty": "intermediate", "errorTag": "softmax-temperature-sharpness", "scenario": "You lower the Softmax temperature τ close to zero (making the scaled scores very sharp).", "question": "What happens geometrically to the spotlight beams leaving a Query token?", "options": ["Nearly 100% of the spotlight snaps onto the single highest-scoring Key, turning the blend into a hard lookup.", "The spotlight spreads uniformly across every word in the sentence equally.", "All attention weights become negative numbers.", "The Value vectors disappear completely."], "correctIndex": 0, "explanation": "Low temperature amplifies score gaps before exponentiation, collapsing Softmax onto the winning Key; high temperature flattens weights into an even blend.", "wrongOptionExplanations": {"1": "Spreading uniformly happens when temperature is very HIGH, not near zero.", "2": "Softmax always exponentiates scores, so weights remain strictly positive and sum to 1.", "3": "Values are still blended—just with nearly 100% weight on one winning Key."}, "equationLatex": r"\tau \to 0^+ \implies \text{softmax}(s/\tau) \to \text{one-hot argmax}", "replayStart": 47, "replayEnd": 62, "replayLabel": "Dot Product & Softmax (0:47 – 1:02)"},
+                {"id": "at-q-3", "lessonId": "attention-mechanism", "difficulty": "advanced", "errorTag": "dot-product-long-range", "scenario": "Two words sit 500 tokens apart in a long document, yet one directly resolves an ambiguous pronoun in the other.", "question": "Why does self-attention connect them cleanly compared to step-by-step recurrent models?", "options": ["Self-attention creates a direct single-hop geometric comparison between every Query and Key regardless of distance.", "Self-attention compresses the first 499 words into a single scalar number.", "Self-attention only reads adjacent words.", "Self-attention discards all word order and only counts frequency."], "correctIndex": 0, "explanation": "Instead of passing compressed state through a 500-step chain, attention computes direct dot-product bridges across the full sequence in parallel.", "wrongOptionExplanations": {"1": "Compressing into one fixed state vector is the sequential bottleneck that attention eliminates.", "2": "Self-attention compares every pair of positions directly, not just neighbors.", "3": "Positional encodings preserve word order alongside direct dot-product matching."}, "replayStart": 15, "replayEnd": 31, "replayLabel": "Direct Spotlight Across Space (0:15 – 0:31)"},
             ],
         },
     }
@@ -614,85 +707,119 @@ def main() -> None:
         )
         raw = json.loads(raw_str)
         slug = raw["slug"]
-        if slug in overrides:
-            lessons_by_id[slug] = overrides[slug]
-        else:
-            lessons_by_id[slug] = build_migrated_lesson(raw)
+        lessons_by_id[slug] = overrides[slug] if slug in overrides else build_migrated_lesson(raw)
 
-    # Include flagship Attention Mechanism lesson
     lessons_by_id["attention-mechanism"] = overrides["attention-mechanism"]
 
-    # Sort deterministically by moduleNumber then title, putting flagship lessons prominently
-    priority_order = {"gradient-descent": 0, "bias-variance-tradeoff": 0, "attention-mechanism": 0}
-    ordered_lessons = sorted(
-        lessons_by_id.values(),
-        key=lambda l: (l["moduleNumber"], priority_order.get(l["id"], 1), l["title"].lower()),
-    )
+    # Assign strict progressive stageNumber, subRank, fineIndex, and prerequisites
+    ranked: list[tuple[tuple[int, int, int, str], dict, list[str]]] = []
+    for slug, lesson in lessons_by_id.items():
+        st_num, sub_rank, fine_idx, prereqs = classify_progression(slug, lesson["moduleNumber"])
+        st_id, st_title, _ = STAGES[st_num]
+        lesson["stageNumber"] = st_num
+        lesson["stageId"] = st_id
+        lesson["stageTitle"] = st_title
+        ranked.append(((st_num, sub_rank, fine_idx, slug), lesson, prereqs))
 
-    modules_map: dict[int, dict] = {}
-    for global_idx, lesson in enumerate(ordered_lessons, start=1):
-        lesson["order"] = global_idx
+    ranked.sort(key=lambda item: item[0])
+
+    # Assign strictly ascending orderIndex (1..170) & validate strictly acyclic prerequisites DAG!
+    order_of: dict[str, int] = {}
+    ordered_lessons: list[dict] = []
+    for idx, (_, lesson, _) in enumerate(ranked, start=1):
+        lesson["orderIndex"] = idx
+        lesson["order"] = idx
+        order_of[lesson["id"]] = idx
+        ordered_lessons.append(lesson)
+
+    for (_, lesson, raw_prereqs) in ranked:
+        my_idx = lesson["orderIndex"]
+        valid_prereqs = [
+            p for p in raw_prereqs
+            if p in order_of and p != lesson["id"] and order_of[p] < my_idx
+        ]
+        # Ensure every lesson after orderIndex 1 has at least 1 valid earlier prerequisite
+        if my_idx > 1 and not valid_prereqs:
+            prev_lesson = ordered_lessons[my_idx - 2]
+            valid_prereqs = [prev_lesson["id"]]
+        lesson["prerequisites"] = valid_prereqs
+
+    # Write every lesson JSON
+    for lesson in ordered_lessons:
         (OUT_LESSONS / f"{lesson['id']}.json").write_text(
             json.dumps(lesson, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
 
-        mnum = lesson["moduleNumber"]
-        if mnum not in modules_map:
-            modules_map[mnum] = {
-                "moduleNumber": mnum,
-                "moduleId": lesson["moduleId"],
-                "title": lesson["moduleTitle"],
-                "lessons": [],
-            }
-        modules_map[mnum]["lessons"].append({
-            "id": lesson["id"],
-            "order": global_idx,
-            "moduleNumber": mnum,
-            "moduleId": lesson["moduleId"],
-            "moduleTitle": lesson["moduleTitle"],
-            "title": lesson["title"],
-            "subtitle": lesson["subtitle"],
-            "analogyTitle": lesson["analogyTitle"],
-            "durationSeconds": lesson["durationSeconds"],
-            "sandboxKind": lesson["sandboxKind"],
-            "coreEquationLatex": lesson["coreEquation"]["latex"],
-            "flashcards": [{"id": fc["id"], "question": fc["frontQuestion"]} for fc in lesson["flashcards"]],
-            "quizzes": [{"id": q["id"], "question": q["question"]} for q in lesson["quiz"]],
+    # Group into the 5 Progressive Stages for curriculum.json
+    stages_list = []
+    for st_num in sorted(STAGES.keys()):
+        st_id, st_title, st_desc = STAGES[st_num]
+        st_lessons = [l for l in ordered_lessons if l["stageNumber"] == st_num]
+        stages_list.append({
+            "stageNumber": st_num,
+            "stageId": st_id,
+            "title": st_title,
+            "description": st_desc,
+            "lessons": [
+                {
+                    "id": l["id"],
+                    "orderIndex": l["orderIndex"],
+                    "order": l["orderIndex"],
+                    "stageNumber": l["stageNumber"],
+                    "stageId": l["stageId"],
+                    "stageTitle": l["stageTitle"],
+                    "moduleNumber": l["moduleNumber"],
+                    "moduleId": l["moduleId"],
+                    "moduleTitle": l["moduleTitle"],
+                    "title": l["title"],
+                    "subtitle": l["subtitle"],
+                    "analogyTitle": l["analogyTitle"],
+                    "durationSeconds": l["durationSeconds"],
+                    "sandboxKind": l["sandboxKind"],
+                    "prerequisites": l["prerequisites"],
+                    "coreEquationLatex": l["coreEquation"]["latex"],
+                    "flashcards": [{"id": fc["id"], "question": fc["frontQuestion"]} for fc in l["flashcards"]],
+                    "quizzes": [
+                        {
+                            "id": q["id"],
+                            "question": q["question"],
+                            "difficulty": q.get("difficulty", "foundational"),
+                            "errorTag": q.get("errorTag", "intuition"),
+                        }
+                        for q in l["quiz"]
+                    ],
+                }
+                for l in st_lessons
+            ],
         })
 
     curriculum = {
         "appName": "Machine Learning by Utsav",
-        "totalModules": len(modules_map),
+        "totalStages": len(stages_list),
         "totalLessons": len(ordered_lessons),
         "featuredIds": ["gradient-descent", "bias-variance-tradeoff", "attention-mechanism"],
-        "modules": [modules_map[k] for k in sorted(modules_map.keys())],
+        "stages": stages_list,
     }
     (OUT_DATA / "curriculum.json").write_text(
         json.dumps(curriculum, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
 
-    # Zero-404 local media manifest (updated whenever local Sherpa-ONNX audio or MP4 clips are added)
     audio_dir = ROOT / "public" / "audio"
     video_dir = ROOT / "public" / "videos"
     media_manifest = {
-        "audio": sorted(
-            p.stem for p in audio_dir.glob("*") if p.suffix.lower() in {".wav", ".mp3", ".ogg"}
-        ) if audio_dir.exists() else [],
-        "videos": sorted(
-            p.stem for p in video_dir.glob("*") if p.suffix.lower() in {".mp4", ".webm"}
-        ) if video_dir.exists() else [],
+        "audio": sorted(p.stem for p in audio_dir.glob("*") if p.suffix.lower() in {".wav", ".mp3", ".ogg"}) if audio_dir.exists() else [],
+        "videos": sorted(p.stem for p in video_dir.glob("*") if p.suffix.lower() in {".mp4", ".webm"}) if video_dir.exists() else [],
     }
     (ROOT / "public" / "media-manifest.json").write_text(
         json.dumps(media_manifest, indent=2),
         encoding="utf-8",
     )
 
-    print(
-        f"Migrated {len(ordered_lessons)} lessons across {len(modules_map)} modules "
-        f"into public/data/curriculum.json + public/data/lessons/*.json"
-    )
+    print(f"STRICT PROGRESSIVE CURRICULUM BUILT: {len(stages_list)} stages, {len(ordered_lessons)} ordered lessons.")
+    for st in stages_list:
+        print(f"  {st['title']} ({len(st['lessons'])} lessons): #{st['lessons'][0]['orderIndex']} {st['lessons'][0]['title']} -> ... -> #{st['lessons'][-1]['orderIndex']} {st['lessons'][-1]['title']}")
 
 
 if __name__ == "__main__":

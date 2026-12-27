@@ -20,24 +20,26 @@
   "captions": [
     {
       "id": "non-negative-matrix-factorization-nmf-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Non-Negative Matrix Factorization (NMF) is a technique used to break down large dataset into smaller meaningful parts while ensuring that all values remain non-negative.",
       "highlights": [
+        "matrix",
         "Non-Negative",
-        "Matrix",
         "Factorization"
       ],
       "visualPhase": 0
     },
     {
       "id": "non-negative-matrix-factorization-nmf-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 23,
       "text": "Treat Non-Negative Matrix Factorization (NMF) as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
       "highlights": [
+        "matrix",
         "Non-Negative",
-        "Matrix",
         "Factorization"
       ],
       "visualPhase": 1,
@@ -45,36 +47,39 @@
     },
     {
       "id": "non-negative-matrix-factorization-nmf-c3",
+      "label": "Why It Matters",
       "startTime": 23,
       "endTime": 34,
       "text": "Mastering Non-Negative Matrix Factorization (NMF) directly improves model reliability, debugging speed, and real-world generalization across unsupervised learning workflows.",
       "highlights": [
+        "matrix",
         "Non-Negative",
-        "Matrix",
         "Factorization"
       ],
       "visualPhase": 2
     },
     {
       "id": "non-negative-matrix-factorization-nmf-c4",
+      "label": "Core Mechanics",
       "startTime": 34,
       "endTime": 47,
       "text": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM). Matrix Decomposition and Representation in NMF: For a matrix A of dimensions m \\times n where each element is \\geq 0 NMF.",
       "highlights": [
-        "Matrix",
-        "margin"
+        "margin",
+        "matrix"
       ],
       "visualPhase": 3,
       "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
     },
     {
       "id": "non-negative-matrix-factorization-nmf-c5",
+      "label": "Key Pitfall",
       "startTime": 47,
       "endTime": 58,
       "text": "Use Non-Negative Matrix Factorization (NMF) when when your unsupervised learning pipeline needs a structured, reproducible approach to Non-Negative Matrix.",
       "highlights": [
+        "matrix",
         "Non-Negative",
-        "Matrix",
         "Factorization"
       ],
       "visualPhase": 3
@@ -122,6 +127,8 @@
     {
       "id": "non-negative-matrix-factorization-nmf-q-1",
       "lessonId": "non-negative-matrix-factorization-nmf",
+      "difficulty": "foundational",
+      "errorTag": "linear-geometry-intuition",
       "scenario": "In a real unsupervised learning setting involving Non-Negative Matrix Factorization (NMF), consider how the geometry behaves.",
       "question": "Within Unsupervised Learning, what is the primary objective of Non-Negative Matrix Factorization (NMF)?",
       "options": [
@@ -132,14 +139,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Non-Negative Matrix Factorization (NMF) strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 23,
-      "replayLabel": "Non-Negative Matrix Factorization (NMF) Intuition (0:11 – 0:23)"
+      "replayLabel": "Physical Analogy (0:11 – 0:23)"
     },
     {
       "id": "non-negative-matrix-factorization-nmf-q-2",
       "lessonId": "non-negative-matrix-factorization-nmf",
+      "difficulty": "intermediate",
+      "errorTag": "linear-geometry-intuition",
       "scenario": "In a real unsupervised learning setting involving Non-Negative Matrix Factorization (NMF), consider how the geometry behaves.",
       "question": "When integrating Non-Negative Matrix Factorization (NMF) into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -150,14 +164,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 23,
       "replayEnd": 34,
-      "replayLabel": "Non-Negative Matrix Factorization (NMF) Intuition (0:23 – 0:34)"
+      "replayLabel": "Why It Matters (0:23 – 0:34)"
     },
     {
       "id": "non-negative-matrix-factorization-nmf-q-3",
       "lessonId": "non-negative-matrix-factorization-nmf",
+      "difficulty": "advanced",
+      "errorTag": "linear-geometry-intuition",
       "scenario": "In a real unsupervised learning setting involving Non-Negative Matrix Factorization (NMF), consider how the geometry behaves.",
       "question": "In the core equation for Gaussian Mixture Log-Likelihood, why is empirical validation paired with complexity control?",
       "options": [
@@ -168,11 +189,25 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
       "replayStart": 34,
       "replayEnd": 47,
-      "replayLabel": "Non-Negative Matrix Factorization (NMF) Intuition (0:34 – 0:47)"
+      "replayLabel": "Core Mechanics (0:34 – 0:47)"
     }
   ],
-  "order": 133
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 131,
+  "order": 131,
+  "prerequisites": [
+    "vectors",
+    "matrices",
+    "unsupervised-learning"
+  ]
 }

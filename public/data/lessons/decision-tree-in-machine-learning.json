@@ -20,42 +20,42 @@
   "captions": [
     {
       "id": "decision-tree-in-machine-learning-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Decision Tree in Machine Learning: A Decision Tree recursively splits feature space into pure rectangular regions by asking greedy if-then threshold questions that maximize purity gain.",
       "highlights": [
-        "Decision",
-        "Tree",
-        "Machine"
+        "threshold",
+        "feature"
       ],
       "visualPhase": 0
     },
     {
       "id": "decision-tree-in-machine-learning-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 22,
       "text": "Like playing '20 Questions' where every question is chosen to eliminate as much uncertainty about the answer as possible.",
-      "highlights": [
-        "playing",
-        "Questions'"
-      ],
+      "highlights": [],
       "visualPhase": 1,
       "equationLatex": "G(t) = 1 - \\sum_{k=1}^{K} p_k^2"
     },
     {
       "id": "decision-tree-in-machine-learning-c3",
+      "label": "Why It Matters",
       "startTime": 22,
       "endTime": 33,
       "text": "Forms the interpretable backbone of clinical decision rules, loan underwriting, and the weak learners powering Random Forests and Gradient Boosted Trees.",
       "highlights": [
+        "gradient",
         "Decision",
-        "Tree",
-        "gradient"
+        "Tree"
       ],
       "visualPhase": 2
     },
     {
       "id": "decision-tree-in-machine-learning-c4",
+      "label": "Core Mechanics",
       "startTime": 33,
       "endTime": 44,
       "text": "Probability that two randomly chosen samples from node t have different classes; 0 when pure. Classification splits minimize weighted Gini impurity or Shannon Entropy (Information Gain).",
@@ -68,9 +68,10 @@
     },
     {
       "id": "decision-tree-in-machine-learning-c5",
+      "label": "Key Pitfall",
       "startTime": 44,
       "endTime": 55,
-      "text": "Use Decision Tree in Machine Learning when need transparent human-auditable rules Watch out for one classic pitfall: Diagonal boundaries require deep staircase approximations.",
+      "text": "Use Decision Tree in Machine Learning when need transparent human-auditable rules. Watch out for one classic pitfall: Diagonal boundaries require deep staircase approximations.",
       "highlights": [
         "Decision",
         "Tree",
@@ -81,9 +82,9 @@
   ],
   "sandbox": {
     "title": "Decision Tree in Machine Learning — Feature Scaling & Outlier Leverage Lab",
-    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
-    "interactionHint": "Drag outlier magnitude and scaling strength.",
-    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+    "objective": "Adjust outlier pull and toggle robust scaling to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier distance and toggle robust scaling.",
+    "keyInsight": "Without consistent scaling and outlier control, large-scale features dominate distance and slope calculations."
   },
   "flashcards": [
     {
@@ -111,6 +112,8 @@
     {
       "id": "decision-tree-in-machine-learning-q-1",
       "lessonId": "decision-tree-in-machine-learning",
+      "difficulty": "foundational",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Decision Tree in Machine Learning, consider how the geometry behaves.",
       "question": "What is the Gini impurity of a leaf containing 100% Class A samples?",
       "options": [
@@ -121,14 +124,21 @@
       ],
       "correctIndex": 0,
       "explanation": "1 - 1^2 = 0.0, representing complete purity.",
+      "wrongOptionExplanations": {
+        "1": "0.5 is the maximum impurity for a 50/50 binary split.",
+        "2": "Gini impurity is strictly < 1 for any finite K classes.",
+        "3": "log2(1) = 0 is the entropy expression, though numerically 0, Gini uses 1 - sum(p_k^2)."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 22,
-      "replayLabel": "Decision Tree in Machine Learning Intuition (0:11 – 0:22)"
+      "replayLabel": "Physical Analogy (0:11 – 0:22)"
     },
     {
       "id": "decision-tree-in-machine-learning-q-2",
       "lessonId": "decision-tree-in-machine-learning",
+      "difficulty": "intermediate",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Decision Tree in Machine Learning, consider how the geometry behaves.",
       "question": "Why don't Decision Trees require feature standardization?",
       "options": [
@@ -139,14 +149,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Any strictly increasing transformation preserves sorted order and yields identical split partitions.",
+      "wrongOptionExplanations": {
+        "0": "Trees never z-score inputs.",
+        "2": "Gini uses class proportions, not feature variance.",
+        "3": "Trees handle continuous numerical features via threshold splits."
+      },
       "equationLatex": null,
       "replayStart": 22,
       "replayEnd": 33,
-      "replayLabel": "Decision Tree in Machine Learning Intuition (0:22 – 0:33)"
+      "replayLabel": "Why It Matters (0:22 – 0:33)"
     },
     {
       "id": "decision-tree-in-machine-learning-q-3",
       "lessonId": "decision-tree-in-machine-learning",
+      "difficulty": "advanced",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Decision Tree in Machine Learning, consider how the geometry behaves.",
       "question": "What happens when a Decision Tree Regressor is asked to predict at x = 100 when training data only covered x in [0, 10]?",
       "options": [
@@ -157,11 +174,24 @@
       ],
       "correctIndex": 1,
       "explanation": "Tree leaves store constant averages; inputs beyond the training range fall into the extreme leaf and cannot extrapolate.",
+      "wrongOptionExplanations": {
+        "0": "Only linear/parametric models extrapolate linear trends.",
+        "2": "Sklearn predicts without error using the extreme leaf.",
+        "3": "It returns the leaf mean, not zero."
+      },
       "equationLatex": null,
       "replayStart": 33,
       "replayEnd": 44,
-      "replayLabel": "Decision Tree in Machine Learning Intuition (0:33 – 0:44)"
+      "replayLabel": "Core Mechanics (0:33 – 0:44)"
     }
   ],
-  "order": 39
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 96,
+  "order": 96,
+  "prerequisites": [
+    "getting-started-with-classification",
+    "bias-variance-tradeoff"
+  ]
 }

@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "fp-growth-algorithm-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "The FP-Growth (Frequent Pattern Growth) algorithm efficiently mines frequent itemsets from large transactional datasets.",
@@ -31,6 +32,7 @@
     },
     {
       "id": "fp-growth-algorithm-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 22,
       "text": "Treat FP-Growth Algorithm as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -43,6 +45,7 @@
     },
     {
       "id": "fp-growth-algorithm-c3",
+      "label": "Why It Matters",
       "startTime": 22,
       "endTime": 33,
       "text": "Mastering FP-Growth Algorithm directly improves model reliability, debugging speed, and real-world generalization across unsupervised learning workflows.",
@@ -54,18 +57,20 @@
     },
     {
       "id": "fp-growth-algorithm-c4",
+      "label": "Core Mechanics",
       "startTime": 33,
       "endTime": 44,
       "text": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM). How FP-Growth Works: • Data Compression: First FP-Growth compresses the dataset into a smaller structure called the Frequent.",
       "highlights": [
-        "FP-Growth",
-        "margin"
+        "margin",
+        "FP-Growth"
       ],
       "visualPhase": 3,
       "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
     },
     {
       "id": "fp-growth-algorithm-c5",
+      "label": "Key Pitfall",
       "startTime": 44,
       "endTime": 55,
       "text": "Use FP-Growth Algorithm when when your unsupervised learning pipeline needs a structured, reproducible approach to FP-Growth Algorithm.",
@@ -78,7 +83,7 @@
   ],
   "sandbox": {
     "title": "FP-Growth Algorithm — Cluster Cohesion & Radius Sandbox",
-    "objective": "Adjust cluster count K and neighborhood radius to observe how unlabeled points self-organize into cohesive geometric groups.",
+    "objective": "Adjust cluster count K and dispersion to observe how unlabeled points self-organize into cohesive geometric groups.",
     "interactionHint": "Tune number of groups K and spread.",
     "keyInsight": "Unsupervised grouping discovers hidden geometric structure by balancing tight internal cohesion with clear separation."
   },
@@ -118,6 +123,8 @@
     {
       "id": "fp-growth-algorithm-q-1",
       "lessonId": "fp-growth-algorithm",
+      "difficulty": "foundational",
+      "errorTag": "clustering-centroids-intuition",
       "scenario": "In a real unsupervised learning setting involving FP-Growth Algorithm, consider how the geometry behaves.",
       "question": "Within Unsupervised Learning, what is the primary objective of FP-Growth Algorithm?",
       "options": [
@@ -128,14 +135,21 @@
       ],
       "correctIndex": 1,
       "explanation": "FP-Growth Algorithm strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 22,
-      "replayLabel": "FP-Growth Algorithm Intuition (0:11 – 0:22)"
+      "replayLabel": "Physical Analogy (0:11 – 0:22)"
     },
     {
       "id": "fp-growth-algorithm-q-2",
       "lessonId": "fp-growth-algorithm",
+      "difficulty": "intermediate",
+      "errorTag": "clustering-centroids-intuition",
       "scenario": "In a real unsupervised learning setting involving FP-Growth Algorithm, consider how the geometry behaves.",
       "question": "When integrating FP-Growth Algorithm into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -146,14 +160,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 22,
       "replayEnd": 33,
-      "replayLabel": "FP-Growth Algorithm Intuition (0:22 – 0:33)"
+      "replayLabel": "Why It Matters (0:22 – 0:33)"
     },
     {
       "id": "fp-growth-algorithm-q-3",
       "lessonId": "fp-growth-algorithm",
+      "difficulty": "advanced",
+      "errorTag": "clustering-centroids-intuition",
       "scenario": "In a real unsupervised learning setting involving FP-Growth Algorithm, consider how the geometry behaves.",
       "question": "In the core equation for Gaussian Mixture Log-Likelihood, why is empirical validation paired with complexity control?",
       "options": [
@@ -164,11 +185,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
       "replayStart": 33,
       "replayEnd": 44,
-      "replayLabel": "FP-Growth Algorithm Intuition (0:33 – 0:44)"
+      "replayLabel": "Core Mechanics (0:33 – 0:44)"
     }
   ],
-  "order": 125
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 128,
+  "order": 128,
+  "prerequisites": [
+    "feature-scaling",
+    "probability-distributions"
+  ]
 }

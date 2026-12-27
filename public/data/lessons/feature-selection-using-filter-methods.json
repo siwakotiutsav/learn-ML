@@ -20,11 +20,12 @@
   "captions": [
     {
       "id": "feature-selection-using-filter-methods-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Filter methods are feature selection techniques that evaluate the relevance of features based on statistical measures without involving a machine learning model.",
       "highlights": [
-        "Feature",
+        "feature",
         "Selection",
         "Filter"
       ],
@@ -32,11 +33,12 @@
     },
     {
       "id": "feature-selection-using-filter-methods-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 23,
       "text": "Treat Feature Selection using Filter Methods as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
       "highlights": [
-        "Feature",
+        "feature",
         "Selection",
         "using"
       ],
@@ -45,11 +47,12 @@
     },
     {
       "id": "feature-selection-using-filter-methods-c3",
+      "label": "Why It Matters",
       "startTime": 23,
       "endTime": 34,
       "text": "Mastering Feature Selection using Filter Methods directly improves model reliability, debugging speed, and real-world generalization across data preparation workflows.",
       "highlights": [
-        "Feature",
+        "feature",
         "Selection",
         "using"
       ],
@@ -57,6 +60,7 @@
     },
     {
       "id": "feature-selection-using-filter-methods-c4",
+      "label": "Core Mechanics",
       "startTime": 34,
       "endTime": 45,
       "text": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. 1.",
@@ -68,11 +72,12 @@
     },
     {
       "id": "feature-selection-using-filter-methods-c5",
+      "label": "Key Pitfall",
       "startTime": 45,
       "endTime": 56,
       "text": "Use Feature Selection using Filter Methods when when your data preparation pipeline needs a structured, reproducible approach to Feature Selection using Filter.",
       "highlights": [
-        "Feature",
+        "feature",
         "Selection",
         "using"
       ],
@@ -81,9 +86,9 @@
   ],
   "sandbox": {
     "title": "Feature Selection using Filter Methods — Feature Scaling & Outlier Leverage Lab",
-    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
-    "interactionHint": "Drag outlier magnitude and scaling strength.",
-    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+    "objective": "Adjust outlier pull and toggle robust scaling to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier distance and toggle robust scaling.",
+    "keyInsight": "Without consistent scaling and outlier control, large-scale features dominate distance and slope calculations."
   },
   "flashcards": [
     {
@@ -121,6 +126,8 @@
     {
       "id": "feature-selection-using-filter-methods-q-1",
       "lessonId": "feature-selection-using-filter-methods",
+      "difficulty": "foundational",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Feature Selection using Filter Methods, consider how the geometry behaves.",
       "question": "Within Data Preparation, what is the primary objective of Feature Selection using Filter Methods?",
       "options": [
@@ -131,14 +138,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Feature Selection using Filter Methods strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 23,
-      "replayLabel": "Feature Selection using Filter Methods Intuition (0:11 – 0:23)"
+      "replayLabel": "Physical Analogy (0:11 – 0:23)"
     },
     {
       "id": "feature-selection-using-filter-methods-q-2",
       "lessonId": "feature-selection-using-filter-methods",
+      "difficulty": "intermediate",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Feature Selection using Filter Methods, consider how the geometry behaves.",
       "question": "When integrating Feature Selection using Filter Methods into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -149,14 +163,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 23,
       "replayEnd": 34,
-      "replayLabel": "Feature Selection using Filter Methods Intuition (0:23 – 0:34)"
+      "replayLabel": "Why It Matters (0:23 – 0:34)"
     },
     {
       "id": "feature-selection-using-filter-methods-q-3",
       "lessonId": "feature-selection-using-filter-methods",
+      "difficulty": "advanced",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Feature Selection using Filter Methods, consider how the geometry behaves.",
       "question": "In the core equation for Z-Score & Min-Max Feature Scaling, why is empirical validation paired with complexity control?",
       "options": [
@@ -167,11 +188,23 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
       "replayStart": 34,
       "replayEnd": 45,
-      "replayLabel": "Feature Selection using Filter Methods Intuition (0:34 – 0:45)"
+      "replayLabel": "Core Mechanics (0:34 – 0:45)"
     }
   ],
-  "order": 44
+  "stageNumber": 1,
+  "stageId": "foundations",
+  "stageTitle": "Stage 1 — Foundations",
+  "orderIndex": 46,
+  "order": 46,
+  "prerequisites": [
+    "data-cleaning"
+  ]
 }

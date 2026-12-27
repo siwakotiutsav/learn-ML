@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "python-variables-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Variables are used to store data that can be referenced and manipulated during program execution. A variable is essentially a name that is assigned to a value.",
@@ -30,6 +31,7 @@
     },
     {
       "id": "python-variables-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 22,
       "text": "Treat Python Variables as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -42,6 +44,7 @@
     },
     {
       "id": "python-variables-c3",
+      "label": "Why It Matters",
       "startTime": 22,
       "endTime": 33,
       "text": "Mastering Python Variables directly improves model reliability, debugging speed, and real-world generalization across python for ml workflows.",
@@ -53,6 +56,7 @@
     },
     {
       "id": "python-variables-c4",
+      "label": "Core Mechanics",
       "startTime": 33,
       "endTime": 47,
       "text": "NumPy broadcasts scalar mean and std across entire arrays in C-speed without Python loops. Rules for Naming Variables: To use variables correctly, the following naming rules should be followed: • Names can contain.",
@@ -65,6 +69,7 @@
     },
     {
       "id": "python-variables-c5",
+      "label": "Key Pitfall",
       "startTime": 47,
       "endTime": 58,
       "text": "Use Python Variables when when your python for ml pipeline needs a structured, reproducible approach to Python Variables.",
@@ -77,9 +82,9 @@
   ],
   "sandbox": {
     "title": "Python Variables — Data Drift & System Stability Lab",
-    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "objective": "Increase real-world distribution drift and adjust retraining cadence to see how model accuracy decays until refreshed.",
     "interactionHint": "Slide distribution shift and refresh rate.",
-    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously monitored."
   },
   "flashcards": [
     {
@@ -117,6 +122,8 @@
     {
       "id": "python-variables-q-1",
       "lessonId": "python-variables",
+      "difficulty": "foundational",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real python for ml setting involving Python Variables, consider how the geometry behaves.",
       "question": "Within Python for ML, what is the primary objective of Python Variables?",
       "options": [
@@ -127,14 +134,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Python Variables strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 22,
-      "replayLabel": "Python Variables Intuition (0:11 – 0:22)"
+      "replayLabel": "Physical Analogy (0:11 – 0:22)"
     },
     {
       "id": "python-variables-q-2",
       "lessonId": "python-variables",
+      "difficulty": "intermediate",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real python for ml setting involving Python Variables, consider how the geometry behaves.",
       "question": "When integrating Python Variables into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -145,14 +159,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 22,
       "replayEnd": 33,
-      "replayLabel": "Python Variables Intuition (0:22 – 0:33)"
+      "replayLabel": "Why It Matters (0:22 – 0:33)"
     },
     {
       "id": "python-variables-q-3",
       "lessonId": "python-variables",
+      "difficulty": "advanced",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real python for ml setting involving Python Variables, consider how the geometry behaves.",
       "question": "In the core equation for Vectorized Feature Standardization, why is empirical validation paired with complexity control?",
       "options": [
@@ -163,11 +184,23 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "\\mathbf{z} = \\frac{\\mathbf{x} - \\mu}{\\sigma}, \\quad \\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
       "replayStart": 33,
       "replayEnd": 47,
-      "replayLabel": "Python Variables Intuition (0:33 – 0:47)"
+      "replayLabel": "Core Mechanics (0:33 – 0:47)"
     }
   ],
-  "order": 19
+  "stageNumber": 1,
+  "stageId": "foundations",
+  "stageTitle": "Stage 1 — Foundations",
+  "orderIndex": 6,
+  "order": 6,
+  "prerequisites": [
+    "introduction-to-machine-learning"
+  ]
 }

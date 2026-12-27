@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "how-to-optimize-logistic-regression-performance-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 13,
       "text": "How to Optimize Logistic Regression Performance: Logistic Regression maps a linear score z = w^T x + b through the sigmoid function to output calibrated class probabilities P(y=1|x) in (0, 1).",
@@ -32,6 +33,7 @@
     },
     {
       "id": "how-to-optimize-logistic-regression-performance-c2",
+      "label": "Physical Analogy",
       "startTime": 13,
       "endTime": 24,
       "text": "Think of a linear scorekeeper that tallies evidence for vs. against a class, then squashes the total evidence through an S-curve into a probability.",
@@ -43,17 +45,16 @@
     },
     {
       "id": "how-to-optimize-logistic-regression-performance-c3",
+      "label": "Why It Matters",
       "startTime": 24,
       "endTime": 35,
       "text": "Powers credit default risk, click-through-rate (CTR) prediction, spam filtering, and medical triage where well-calibrated probabilities matter.",
-      "highlights": [
-        "Powers",
-        "credit"
-      ],
+      "highlights": [],
       "visualPhase": 2
     },
     {
       "id": "how-to-optimize-logistic-regression-performance-c4",
+      "label": "Core Mechanics",
       "startTime": 35,
       "endTime": 47,
       "text": "Maps any real-valued logit z into a valid probability in (0, 1). Models the log-odds (logit) as a linear function of features: log(p/(1-p)) = w^T x + b.",
@@ -66,6 +67,7 @@
     },
     {
       "id": "how-to-optimize-logistic-regression-performance-c5",
+      "label": "Key Pitfall",
       "startTime": 47,
       "endTime": 58,
       "text": "Use How to Optimize Logistic Regression Performance when binary or multiclass classification needing calibrated probabilities and interpretability.",
@@ -119,6 +121,8 @@
     {
       "id": "how-to-optimize-logistic-regression-performance-q-1",
       "lessonId": "how-to-optimize-logistic-regression-performance",
+      "difficulty": "foundational",
+      "errorTag": "decision-boundary-intuition",
       "scenario": "In a real model evaluation & optimization setting involving How to Optimize Logistic Regression Performance, consider how the geometry behaves.",
       "question": "Why is Logistic Regression considered a classification algorithm despite its name?",
       "options": [
@@ -129,14 +133,21 @@
       ],
       "correctIndex": 1,
       "explanation": "It regresses on the continuous log-odds and passes them through the sigmoid to output class probabilities.",
+      "wrongOptionExplanations": {
+        "0": "Raw output is a continuous probability in (0,1), later thresholded to a class.",
+        "2": "Logistic Regression is purely supervised and does not use clustering.",
+        "3": "It readily accepts both continuous and encoded categorical features."
+      },
       "equationLatex": null,
       "replayStart": 13,
       "replayEnd": 24,
-      "replayLabel": "How to Optimize Logistic Regression Performance Intuition (0:13 – 0:24)"
+      "replayLabel": "Physical Analogy (0:13 – 0:24)"
     },
     {
       "id": "how-to-optimize-logistic-regression-performance-q-2",
       "lessonId": "how-to-optimize-logistic-regression-performance",
+      "difficulty": "intermediate",
+      "errorTag": "decision-boundary-intuition",
       "scenario": "In a real model evaluation & optimization setting involving How to Optimize Logistic Regression Performance, consider how the geometry behaves.",
       "question": "What is sigma(0) for the standard logistic sigmoid function?",
       "options": [
@@ -147,14 +158,21 @@
       ],
       "correctIndex": 1,
       "explanation": "1 / (1 + e^0) = 1 / (1 + 1) = 0.5, which is why w^T x + b = 0 is the 50% decision boundary.",
+      "wrongOptionExplanations": {
+        "0": "Sigmoid approaches 0 only as z -> -infinity.",
+        "2": "Sigmoid approaches 1 only as z -> +infinity.",
+        "3": "Sigmoid is strictly positive in (0, 1)."
+      },
       "equationLatex": "\\sigma(0) = \\frac{1}{1 + e^{0}}",
       "replayStart": 24,
       "replayEnd": 35,
-      "replayLabel": "How to Optimize Logistic Regression Performance Intuition (0:24 – 0:35)"
+      "replayLabel": "Why It Matters (0:24 – 0:35)"
     },
     {
       "id": "how-to-optimize-logistic-regression-performance-q-3",
       "lessonId": "how-to-optimize-logistic-regression-performance",
+      "difficulty": "advanced",
+      "errorTag": "decision-boundary-intuition",
       "scenario": "In a real model evaluation & optimization setting involving How to Optimize Logistic Regression Performance, consider how the geometry behaves.",
       "question": "If feature x_1 has learned weight w_1 = 0.693 in Logistic Regression, increasing x_1 by 1 unit (holding others fixed) does what?",
       "options": [
@@ -165,11 +183,24 @@
       ],
       "correctIndex": 1,
       "explanation": "Since log-odds increase by 0.693 ≈ ln(2), the odds multiply by exp(0.693) ≈ 2.0.",
+      "wrongOptionExplanations": {
+        "0": "The effect on probability is nonlinear; the linear change is in log-odds.",
+        "2": "Loss depends on true labels across all samples, not just one weight.",
+        "3": "The decision threshold is chosen independently of weights."
+      },
       "equationLatex": null,
       "replayStart": 35,
       "replayEnd": 47,
-      "replayLabel": "How to Optimize Logistic Regression Performance Intuition (0:35 – 0:47)"
+      "replayLabel": "Core Mechanics (0:35 – 0:47)"
     }
   ],
-  "order": 103
+  "stageNumber": 2,
+  "stageId": "core-optimization",
+  "stageTitle": "Stage 2 — Core Optimization & Learning",
+  "orderIndex": 77,
+  "order": 77,
+  "prerequisites": [
+    "cross-validation",
+    "bias-variance-tradeoff"
+  ]
 }

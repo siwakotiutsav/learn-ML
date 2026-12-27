@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "ai-vs-ml-vs-deep-learning-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Artificial Intelligence (AI), Machine Learning (ML), and Deep Learning (DL) are closely related technologies that enable machines to perform intelligent tasks.",
@@ -31,6 +32,7 @@
     },
     {
       "id": "ai-vs-ml-vs-deep-learning-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 23,
       "text": "Treat AI vs ML vs Deep Learning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -43,6 +45,7 @@
     },
     {
       "id": "ai-vs-ml-vs-deep-learning-c3",
+      "label": "Why It Matters",
       "startTime": 23,
       "endTime": 34,
       "text": "Mastering AI vs ML vs Deep Learning directly improves model reliability, debugging speed, and real-world generalization across ml fundamentals workflows.",
@@ -54,6 +57,7 @@
     },
     {
       "id": "ai-vs-ml-vs-deep-learning-c4",
+      "label": "Core Mechanics",
       "startTime": 34,
       "endTime": 46,
       "text": "Core ML principle: choose a hypothesis f minimizing average loss on observed training data. Understand how AI vs ML vs Deep Learning operates mathematically and algorithmically within ML Fundamentals.",
@@ -66,6 +70,7 @@
     },
     {
       "id": "ai-vs-ml-vs-deep-learning-c5",
+      "label": "Key Pitfall",
       "startTime": 46,
       "endTime": 57,
       "text": "Use AI vs ML vs Deep Learning when when your ml fundamentals pipeline needs a structured, reproducible approach to AI vs ML vs Deep Learning.",
@@ -78,9 +83,9 @@
   ],
   "sandbox": {
     "title": "AI vs ML vs Deep Learning — Data Drift & System Stability Lab",
-    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "objective": "Increase real-world distribution drift and adjust retraining cadence to see how model accuracy decays until refreshed.",
     "interactionHint": "Slide distribution shift and refresh rate.",
-    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously monitored."
   },
   "flashcards": [
     {
@@ -118,6 +123,8 @@
     {
       "id": "ai-vs-ml-vs-deep-learning-q-1",
       "lessonId": "ai-vs-ml-vs-deep-learning",
+      "difficulty": "foundational",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real ml fundamentals setting involving AI vs ML vs Deep Learning, consider how the geometry behaves.",
       "question": "Within ML Fundamentals, what is the primary objective of AI vs ML vs Deep Learning?",
       "options": [
@@ -128,14 +135,21 @@
       ],
       "correctIndex": 1,
       "explanation": "AI vs ML vs Deep Learning strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 23,
-      "replayLabel": "AI vs ML vs Deep Learning Intuition (0:11 – 0:23)"
+      "replayLabel": "Physical Analogy (0:11 – 0:23)"
     },
     {
       "id": "ai-vs-ml-vs-deep-learning-q-2",
       "lessonId": "ai-vs-ml-vs-deep-learning",
+      "difficulty": "intermediate",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real ml fundamentals setting involving AI vs ML vs Deep Learning, consider how the geometry behaves.",
       "question": "When integrating AI vs ML vs Deep Learning into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -146,14 +160,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 23,
       "replayEnd": 34,
-      "replayLabel": "AI vs ML vs Deep Learning Intuition (0:23 – 0:34)"
+      "replayLabel": "Why It Matters (0:23 – 0:34)"
     },
     {
       "id": "ai-vs-ml-vs-deep-learning-q-3",
       "lessonId": "ai-vs-ml-vs-deep-learning",
+      "difficulty": "advanced",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real ml fundamentals setting involving AI vs ML vs Deep Learning, consider how the geometry behaves.",
       "question": "In the core equation for Empirical Risk Minimization, why is empirical validation paired with complexity control?",
       "options": [
@@ -164,11 +185,23 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "\\hat{f} = \\arg\\min_{f \\in \\mathcal{H}} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}\\big(f(\\mathbf{x}^{(i)}),\\, y^{(i)}\\big)",
       "replayStart": 34,
       "replayEnd": 46,
-      "replayLabel": "AI vs ML vs Deep Learning Intuition (0:34 – 0:46)"
+      "replayLabel": "Core Mechanics (0:34 – 0:46)"
     }
   ],
-  "order": 1
+  "stageNumber": 1,
+  "stageId": "foundations",
+  "stageTitle": "Stage 1 — Foundations",
+  "orderIndex": 3,
+  "order": 3,
+  "prerequisites": [
+    "introduction"
+  ]
 }

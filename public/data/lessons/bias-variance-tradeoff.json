@@ -5,7 +5,7 @@
   "moduleTitle": "Model Evaluation & Optimization",
   "title": "Bias-Variance Tradeoff",
   "subtitle": "Balancing rigid oversimplification against jittery noise memorization.",
-  "domain": "Model Evaluation & Optimization",
+  "domain": "Core Optimization & Learning",
   "analogyTitle": "The Archery Target",
   "analogySummary": "Bias is how far your average arrow lands from the bullseye; variance is how widely your arrows scatter when conditions shift slightly.",
   "durationSeconds": 74,
@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "bv-c1",
+      "label": "Two Archers",
       "startTime": 0,
       "endTime": 15,
       "text": "Picture two archers aiming at a target bullseye. The first archer shoots a tight cluster of arrows—every shot lands in nearly the same spot, yet two feet left of center.",
@@ -31,6 +32,7 @@
     },
     {
       "id": "bv-c2",
+      "label": "High Bias",
       "startTime": 15,
       "endTime": 30,
       "text": "That systematic off-center miss is high bias. In curve fitting, a rigid straight line trying to trace a curved wave cannot bend enough, so it underfits reality.",
@@ -44,6 +46,7 @@
     },
     {
       "id": "bv-c3",
+      "label": "High Variance",
       "startTime": 30,
       "endTime": 46,
       "text": "Now imagine an unsteady archer whose shots average out near the bullseye, but scatter widely across the entire board with every tiny breeze. That scatter is high variance.",
@@ -56,6 +59,7 @@
     },
     {
       "id": "bv-c4",
+      "label": "Noise Memorization",
       "startTime": 46,
       "endTime": 61,
       "text": "When you raise polynomial flexibility too far, the curve bends frantically to pass through every noisy training dot—scoring near-zero training error while swinging wildly between points.",
@@ -69,6 +73,7 @@
     },
     {
       "id": "bv-c5",
+      "label": "U-Curve Sweet Spot",
       "startTime": 61,
       "endTime": 74,
       "text": "The sweet spot lives at the bottom of the U-shaped test error curve: flexible enough to capture the true smooth wave, yet restrained enough to ignore random measurement noise.",
@@ -82,7 +87,7 @@
   ],
   "sandbox": {
     "title": "Polynomial Fit & Noisy Data Sandbox",
-    "objective": "Slide the polynomial degree from a rigid line (degree 1) to a high-flexibility curve (degree 9) and adjust data noise σ to watch both the fitted curve and archery dispersion respond live.",
+    "objective": "Slide polynomial degree from a rigid line (degree 1) to a high-flexibility curve (degree 9) and adjust noise σ to watch both the fitted curve and archery dispersion respond live.",
     "interactionHint": "Adjust Polynomial Degree and Measurement Noise to locate the sweet spot.",
     "keyInsight": "Degree 1 misses the wave (high bias). Degree 9 chases every noisy dot (high variance). Degree 3 balances both."
   },
@@ -112,6 +117,8 @@
     {
       "id": "bv-q-1",
       "lessonId": "bias-variance-tradeoff",
+      "difficulty": "foundational",
+      "errorTag": "variance-overfitting-confusion",
       "scenario": "A model achieves 99.8% accuracy on its training examples, yet drops to 61% on unseen cases—and retraining on a slightly different sample produces a very different boundary.",
       "question": "Which failure regime is dominating this model?",
       "options": [
@@ -122,14 +129,21 @@
       ],
       "correctIndex": 0,
       "explanation": "Near-perfect training fit paired with poor unseen generalization and high sensitivity to resampling is the classic signature of high variance.",
+      "wrongOptionExplanations": {
+        "1": "High bias causes poor training accuracy too—99.8% training accuracy rules out underfitting.",
+        "2": "Irreducible noise prevents reaching 99.8% cleanly without memorizing random fluctuations.",
+        "3": "A 38-point drop from train to test shows massive variance, not zero error."
+      },
       "equationLatex": "\\text{Train Error} \\ll \\text{Test Error} \\implies \\text{High Variance}",
       "replayStart": 30,
       "replayEnd": 46,
-      "replayLabel": "High Variance & Noise Memorization (0:30 – 0:46)"
+      "replayLabel": "High Variance & Overfitting (0:30 – 0:46)"
     },
     {
       "id": "bv-q-2",
       "lessonId": "bias-variance-tradeoff",
+      "difficulty": "intermediate",
+      "errorTag": "bias-underfitting-diagnosis",
       "scenario": "You fit a straight flat plane to predict seasonal energy demand that smoothly rises and falls in a wave over the year. Both training and test error stay stubbornly high.",
       "question": "What is the geometric diagnosis?",
       "options": [
@@ -140,13 +154,20 @@
       ],
       "correctIndex": 0,
       "explanation": "When both training error and test error remain high, the model family is systematically too rigid—high bias.",
+      "wrongOptionExplanations": {
+        "1": "A straight plane cannot wiggle; high variance would show tiny training error.",
+        "2": "More data stabilizes a straight line rather than shattering it.",
+        "3": "The model already has zero curvature—its rigidity is structural bias."
+      },
       "replayStart": 15,
       "replayEnd": 30,
-      "replayLabel": "High Bias & Rigid Underfitting (0:15 – 0:30)"
+      "replayLabel": "High Bias & Underfitting (0:15 – 0:30)"
     },
     {
       "id": "bv-q-3",
       "lessonId": "bias-variance-tradeoff",
+      "difficulty": "advanced",
+      "errorTag": "regularization-tradeoff",
       "scenario": "You add gentle regularization to a wildly oscillating degree-9 polynomial curve. Its training error ticks slightly up, while unseen test error drops sharply.",
       "question": "Why did trading a little extra bias improve real-world performance?",
       "options": [
@@ -157,10 +178,23 @@
       ],
       "correctIndex": 0,
       "explanation": "Accepting a small amount of bias to restrain extreme variance moves the model back into the bottom of the U-shaped test error valley.",
+      "wrongOptionExplanations": {
+        "1": "No regularization can erase random real-world measurement noise σ².",
+        "2": "Higher training error actually means slightly higher bias, which pays off only when variance drops more.",
+        "3": "Regularization constrains effective complexity downward rather than increasing degree."
+      },
       "replayStart": 61,
       "replayEnd": 74,
       "replayLabel": "The U-Curve Sweet Spot (1:01 – 1:14)"
     }
   ],
-  "order": 98
+  "stageNumber": 2,
+  "stageId": "core-optimization",
+  "stageTitle": "Stage 2 — Core Optimization & Learning",
+  "orderIndex": 62,
+  "order": 62,
+  "prerequisites": [
+    "gradient-descent",
+    "splitting-data-train-val-test"
+  ]
 }

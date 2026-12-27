@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "machine-learning-workflow-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Machine Learning Lifecycle is a structured process used to develop, train, deploy and maintain machine learning models efficiently.",
@@ -31,6 +32,7 @@
     },
     {
       "id": "machine-learning-workflow-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 22,
       "text": "Treat Machine Learning Workflow as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -44,6 +46,7 @@
     },
     {
       "id": "machine-learning-workflow-c3",
+      "label": "Why It Matters",
       "startTime": 22,
       "endTime": 33,
       "text": "Mastering Machine Learning Workflow directly improves model reliability, debugging speed, and real-world generalization across ml fundamentals workflows.",
@@ -56,18 +59,17 @@
     },
     {
       "id": "machine-learning-workflow-c4",
+      "label": "Core Mechanics",
       "startTime": 33,
       "endTime": 46,
       "text": "Core ML principle: choose a hypothesis f minimizing average loss on observed training data. Step 1: Problem Definition: The first step is clearly defining the problem that needs to be solved.",
-      "highlights": [
-        "principle",
-        "choose"
-      ],
+      "highlights": [],
       "visualPhase": 3,
       "equationLatex": "\\hat{f} = \\arg\\min_{f \\in \\mathcal{H}} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}\\big(f(\\mathbf{x}^{(i)}),\\, y^{(i)}\\big)"
     },
     {
       "id": "machine-learning-workflow-c5",
+      "label": "Key Pitfall",
       "startTime": 46,
       "endTime": 57,
       "text": "Use Machine Learning Workflow when when your ml fundamentals pipeline needs a structured, reproducible approach to Machine Learning Workflow.",
@@ -81,9 +83,9 @@
   ],
   "sandbox": {
     "title": "Machine Learning Workflow — Data Drift & System Stability Lab",
-    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "objective": "Increase real-world distribution drift and adjust retraining cadence to see how model accuracy decays until refreshed.",
     "interactionHint": "Slide distribution shift and refresh rate.",
-    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously monitored."
   },
   "flashcards": [
     {
@@ -121,6 +123,8 @@
     {
       "id": "machine-learning-workflow-q-1",
       "lessonId": "machine-learning-workflow",
+      "difficulty": "foundational",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real ml fundamentals setting involving Machine Learning Workflow, consider how the geometry behaves.",
       "question": "Within ML Fundamentals, what is the primary objective of Machine Learning Workflow?",
       "options": [
@@ -131,14 +135,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Machine Learning Workflow strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 22,
-      "replayLabel": "Machine Learning Workflow Intuition (0:11 – 0:22)"
+      "replayLabel": "Physical Analogy (0:11 – 0:22)"
     },
     {
       "id": "machine-learning-workflow-q-2",
       "lessonId": "machine-learning-workflow",
+      "difficulty": "intermediate",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real ml fundamentals setting involving Machine Learning Workflow, consider how the geometry behaves.",
       "question": "When integrating Machine Learning Workflow into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -149,14 +160,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 22,
       "replayEnd": 33,
-      "replayLabel": "Machine Learning Workflow Intuition (0:22 – 0:33)"
+      "replayLabel": "Why It Matters (0:22 – 0:33)"
     },
     {
       "id": "machine-learning-workflow-q-3",
       "lessonId": "machine-learning-workflow",
+      "difficulty": "advanced",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real ml fundamentals setting involving Machine Learning Workflow, consider how the geometry behaves.",
       "question": "In the core equation for Empirical Risk Minimization, why is empirical validation paired with complexity control?",
       "options": [
@@ -167,11 +185,23 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "\\hat{f} = \\arg\\min_{f \\in \\mathcal{H}} \\frac{1}{m}\\sum_{i=1}^{m} \\mathcal{L}\\big(f(\\mathbf{x}^{(i)}),\\, y^{(i)}\\big)",
       "replayStart": 33,
       "replayEnd": 46,
-      "replayLabel": "Machine Learning Workflow Intuition (0:33 – 0:46)"
+      "replayLabel": "Core Mechanics (0:33 – 0:46)"
     }
   ],
-  "order": 4
+  "stageNumber": 1,
+  "stageId": "foundations",
+  "stageTitle": "Stage 1 — Foundations",
+  "orderIndex": 4,
+  "order": 4,
+  "prerequisites": [
+    "ai-vs-ml-vs-deep-learning"
+  ]
 }

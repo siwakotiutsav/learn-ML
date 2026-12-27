@@ -20,43 +20,47 @@
   "captions": [
     {
       "id": "apriori-algorithm-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 14,
       "text": "Apriori Algorithm is a technique used to identify items that frequently appear together in large datasets. It helps discover relationships and association rules between items, making it widely used in market basket analysis.",
       "highlights": [
+        "prior",
         "Apriori",
-        "Algorithm",
-        "prior"
+        "Algorithm"
       ],
       "visualPhase": 0
     },
     {
       "id": "apriori-algorithm-c2",
+      "label": "Physical Analogy",
       "startTime": 14,
       "endTime": 25,
       "text": "Treat Apriori Algorithm as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
       "highlights": [
+        "prior",
         "Apriori",
-        "Algorithm",
-        "prior"
+        "Algorithm"
       ],
       "visualPhase": 1,
       "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)"
     },
     {
       "id": "apriori-algorithm-c3",
+      "label": "Why It Matters",
       "startTime": 25,
       "endTime": 36,
       "text": "Mastering Apriori Algorithm directly improves model reliability, debugging speed, and real-world generalization across unsupervised learning workflows.",
       "highlights": [
+        "prior",
         "Apriori",
-        "Algorithm",
-        "prior"
+        "Algorithm"
       ],
       "visualPhase": 2
     },
     {
       "id": "apriori-algorithm-c4",
+      "label": "Core Mechanics",
       "startTime": 36,
       "endTime": 47,
       "text": "Latent-variable models maximize marginal log-likelihood iteratively via Expectation-Maximization (EM). 1.",
@@ -68,20 +72,21 @@
     },
     {
       "id": "apriori-algorithm-c5",
+      "label": "Key Pitfall",
       "startTime": 47,
       "endTime": 58,
       "text": "Use Apriori Algorithm when when your unsupervised learning pipeline needs a structured, reproducible approach to Apriori Algorithm.",
       "highlights": [
+        "prior",
         "Apriori",
-        "Algorithm",
-        "prior"
+        "Algorithm"
       ],
       "visualPhase": 3
     }
   ],
   "sandbox": {
     "title": "Apriori Algorithm — Cluster Cohesion & Radius Sandbox",
-    "objective": "Adjust cluster count K and neighborhood radius to observe how unlabeled points self-organize into cohesive geometric groups.",
+    "objective": "Adjust cluster count K and dispersion to observe how unlabeled points self-organize into cohesive geometric groups.",
     "interactionHint": "Tune number of groups K and spread.",
     "keyInsight": "Unsupervised grouping discovers hidden geometric structure by balancing tight internal cohesion with clear separation."
   },
@@ -121,6 +126,8 @@
     {
       "id": "apriori-algorithm-q-1",
       "lessonId": "apriori-algorithm",
+      "difficulty": "foundational",
+      "errorTag": "clustering-centroids-intuition",
       "scenario": "In a real unsupervised learning setting involving Apriori Algorithm, consider how the geometry behaves.",
       "question": "Within Unsupervised Learning, what is the primary objective of Apriori Algorithm?",
       "options": [
@@ -131,14 +138,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Apriori Algorithm strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 14,
       "replayEnd": 25,
-      "replayLabel": "Apriori Algorithm Intuition (0:14 – 0:25)"
+      "replayLabel": "Physical Analogy (0:14 – 0:25)"
     },
     {
       "id": "apriori-algorithm-q-2",
       "lessonId": "apriori-algorithm",
+      "difficulty": "intermediate",
+      "errorTag": "clustering-centroids-intuition",
       "scenario": "In a real unsupervised learning setting involving Apriori Algorithm, consider how the geometry behaves.",
       "question": "When integrating Apriori Algorithm into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -149,14 +163,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 25,
       "replayEnd": 36,
-      "replayLabel": "Apriori Algorithm Intuition (0:25 – 0:36)"
+      "replayLabel": "Why It Matters (0:25 – 0:36)"
     },
     {
       "id": "apriori-algorithm-q-3",
       "lessonId": "apriori-algorithm",
+      "difficulty": "advanced",
+      "errorTag": "clustering-centroids-intuition",
       "scenario": "In a real unsupervised learning setting involving Apriori Algorithm, consider how the geometry behaves.",
       "question": "In the core equation for Gaussian Mixture Log-Likelihood, why is empirical validation paired with complexity control?",
       "options": [
@@ -167,11 +188,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "\\log P(\\mathbf{X} \\mid \\boldsymbol{\\theta}) = \\sum_{i=1}^{n} \\log \\left(\\sum_{k=1}^{K} \\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
       "replayStart": 36,
       "replayEnd": 47,
-      "replayLabel": "Apriori Algorithm Intuition (0:36 – 0:47)"
+      "replayLabel": "Core Mechanics (0:36 – 0:47)"
     }
   ],
-  "order": 118
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 126,
+  "order": 126,
+  "prerequisites": [
+    "feature-scaling",
+    "probability-distributions"
+  ]
 }

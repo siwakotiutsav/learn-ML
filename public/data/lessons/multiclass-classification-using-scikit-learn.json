@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "multiclass-classification-using-scikit-learn-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Multiclass classification is a supervised machine learning task in which each data instance is assigned to one class from three or more possible categories.",
@@ -31,6 +32,7 @@
     },
     {
       "id": "multiclass-classification-using-scikit-learn-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 23,
       "text": "Treat Multiclass classification using scikit-learn as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -43,6 +45,7 @@
     },
     {
       "id": "multiclass-classification-using-scikit-learn-c3",
+      "label": "Why It Matters",
       "startTime": 23,
       "endTime": 34,
       "text": "Mastering Multiclass classification using scikit-learn directly improves model reliability, debugging speed, and real-world generalization across model evaluation & optimization workflows.",
@@ -54,6 +57,7 @@
     },
     {
       "id": "multiclass-classification-using-scikit-learn-c4",
+      "label": "Core Mechanics",
       "startTime": 34,
       "endTime": 45,
       "text": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise.",
@@ -67,6 +71,7 @@
     },
     {
       "id": "multiclass-classification-using-scikit-learn-c5",
+      "label": "Key Pitfall",
       "startTime": 45,
       "endTime": 56,
       "text": "Use Multiclass classification when when your model evaluation & optimization pipeline needs a structured, reproducible approach to Multiclass.",
@@ -119,6 +124,8 @@
     {
       "id": "multiclass-classification-using-scikit-learn-q-1",
       "lessonId": "multiclass-classification-using-scikit-learn",
+      "difficulty": "foundational",
+      "errorTag": "linear-geometry-intuition",
       "scenario": "In a real model evaluation & optimization setting involving Multiclass classification, consider how the geometry behaves.",
       "question": "Within Model Evaluation & Optimization, what is the primary objective of Multiclass classification using scikit-learn?",
       "options": [
@@ -129,14 +136,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Multiclass classification using scikit-learn strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 23,
-      "replayLabel": "Multiclass classification Intuition (0:11 – 0:23)"
+      "replayLabel": "Physical Analogy (0:11 – 0:23)"
     },
     {
       "id": "multiclass-classification-using-scikit-learn-q-2",
       "lessonId": "multiclass-classification-using-scikit-learn",
+      "difficulty": "intermediate",
+      "errorTag": "linear-geometry-intuition",
       "scenario": "In a real model evaluation & optimization setting involving Multiclass classification, consider how the geometry behaves.",
       "question": "When integrating Multiclass classification using scikit-learn into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -147,14 +161,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 23,
       "replayEnd": 34,
-      "replayLabel": "Multiclass classification Intuition (0:23 – 0:34)"
+      "replayLabel": "Why It Matters (0:23 – 0:34)"
     },
     {
       "id": "multiclass-classification-using-scikit-learn-q-3",
       "lessonId": "multiclass-classification-using-scikit-learn",
+      "difficulty": "advanced",
+      "errorTag": "linear-geometry-intuition",
       "scenario": "In a real model evaluation & optimization setting involving Multiclass classification, consider how the geometry behaves.",
       "question": "In the core equation for F1-Score & Bias-Variance Decomposition, why is empirical validation paired with complexity control?",
       "options": [
@@ -165,11 +186,25 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
       "replayStart": 34,
       "replayEnd": 45,
-      "replayLabel": "Multiclass classification Intuition (0:34 – 0:45)"
+      "replayLabel": "Core Mechanics (0:34 – 0:45)"
     }
   ],
-  "order": 107
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 89,
+  "order": 89,
+  "prerequisites": [
+    "linear-regression",
+    "basic-probability",
+    "confusion-matrix"
+  ]
 }

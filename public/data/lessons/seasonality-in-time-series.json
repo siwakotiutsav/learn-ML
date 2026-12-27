@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "seasonality-in-time-series-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Time series analysis is a fundamental area of statistics and data science focused on understanding and forecasting patterns in sequential data.",
@@ -31,11 +32,12 @@
     },
     {
       "id": "seasonality-in-time-series-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 23,
       "text": "Treat Seasonality in Time Series as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
       "highlights": [
-        "Seasonality",
+        "seasonality",
         "Time",
         "Series"
       ],
@@ -44,11 +46,12 @@
     },
     {
       "id": "seasonality-in-time-series-c3",
+      "label": "Why It Matters",
       "startTime": 23,
       "endTime": 34,
       "text": "Mastering Seasonality in Time Series directly improves model reliability, debugging speed, and real-world generalization across time series & forecasting workflows.",
       "highlights": [
-        "Seasonality",
+        "seasonality",
         "Time",
         "Series"
       ],
@@ -56,24 +59,25 @@
     },
     {
       "id": "seasonality-in-time-series-c4",
+      "label": "Core Mechanics",
       "startTime": 34,
       "endTime": 47,
       "text": "Forecasts decay historical observations exponentially, giving highest weight to recent timesteps. Why to Detect Seasonality in Time Series Data: There are certain specific reasons that are discussed below: • Pattern Detection .",
       "highlights": [
-        "Seasonality",
-        "Time",
-        "Series"
+        "seasonality",
+        "weight"
       ],
       "visualPhase": 3,
       "equationLatex": "\\hat{y}_{t+1 \\mid t} = \\alpha y_t + (1 - \\alpha)\\hat{y}_{t \\mid t-1}, \\quad \\alpha \\in (0, 1)"
     },
     {
       "id": "seasonality-in-time-series-c5",
+      "label": "Key Pitfall",
       "startTime": 47,
       "endTime": 58,
       "text": "Use Seasonality in Time Series when when your time series & forecasting pipeline needs a structured, reproducible approach to Seasonality in Time.",
       "highlights": [
-        "Seasonality",
+        "seasonality",
         "Time",
         "Series"
       ],
@@ -82,7 +86,7 @@
   ],
   "sandbox": {
     "title": "Seasonality in Time Series — Trend, Seasonality & Smoothing Lab",
-    "objective": "Adjust seasonal amplitude and smoothing window to separate long-term drift and repeating cycles from short-term random noise.",
+    "objective": "Adjust seasonal amplitude and smoothing factor to separate long-term drift and repeating cycles from short-term random noise.",
     "interactionHint": "Slide seasonality strength and smoothing factor.",
     "keyInsight": "Forecasting works by decomposing a timeline into steady trend, repeating seasonal rhythm, and stationary residuals."
   },
@@ -122,6 +126,8 @@
     {
       "id": "seasonality-in-time-series-q-1",
       "lessonId": "seasonality-in-time-series",
+      "difficulty": "foundational",
+      "errorTag": "time-series-intuition",
       "scenario": "In a real time series & forecasting setting involving Seasonality in Time Series, consider how the geometry behaves.",
       "question": "Within Time Series & Forecasting, what is the primary objective of Seasonality in Time Series?",
       "options": [
@@ -132,14 +138,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Seasonality in Time Series strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 23,
-      "replayLabel": "Seasonality in Time Series Intuition (0:11 – 0:23)"
+      "replayLabel": "Physical Analogy (0:11 – 0:23)"
     },
     {
       "id": "seasonality-in-time-series-q-2",
       "lessonId": "seasonality-in-time-series",
+      "difficulty": "intermediate",
+      "errorTag": "time-series-intuition",
       "scenario": "In a real time series & forecasting setting involving Seasonality in Time Series, consider how the geometry behaves.",
       "question": "When integrating Seasonality in Time Series into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -150,14 +163,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 23,
       "replayEnd": 34,
-      "replayLabel": "Seasonality in Time Series Intuition (0:23 – 0:34)"
+      "replayLabel": "Why It Matters (0:23 – 0:34)"
     },
     {
       "id": "seasonality-in-time-series-q-3",
       "lessonId": "seasonality-in-time-series",
+      "difficulty": "advanced",
+      "errorTag": "time-series-intuition",
       "scenario": "In a real time series & forecasting setting involving Seasonality in Time Series, consider how the geometry behaves.",
       "question": "In the core equation for Simple Exponential Smoothing, why is empirical validation paired with complexity control?",
       "options": [
@@ -168,11 +188,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "\\hat{y}_{t+1 \\mid t} = \\alpha y_t + (1 - \\alpha)\\hat{y}_{t \\mid t-1}, \\quad \\alpha \\in (0, 1)",
       "replayStart": 34,
       "replayEnd": 47,
-      "replayLabel": "Seasonality in Time Series Intuition (0:34 – 0:47)"
+      "replayLabel": "Core Mechanics (0:34 – 0:47)"
     }
   ],
-  "order": 155
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 137,
+  "order": 137,
+  "prerequisites": [
+    "linear-regression",
+    "correlation-analysis"
+  ]
 }

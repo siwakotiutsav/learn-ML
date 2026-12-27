@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "python-create-uis-for-prototyping-machine-learning-model-with-gradio-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "In this article we will create simple, shareable web UIs for a Machine Learning model using Gradio.",
@@ -32,6 +33,7 @@
     },
     {
       "id": "python-create-uis-for-prototyping-machine-learning-model-with-gradio-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 25,
       "text": "Treat Python - Create UIs for Prototyping Machine Learning Model with Gradio as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out.",
@@ -45,6 +47,7 @@
     },
     {
       "id": "python-create-uis-for-prototyping-machine-learning-model-with-gradio-c3",
+      "label": "Why It Matters",
       "startTime": 25,
       "endTime": 36,
       "text": "Mastering Python - Create UIs for Prototyping Machine Learning Model with Gradio directly improves model reliability, debugging speed, and real-world generalization across deployment & mlops workflows.",
@@ -57,6 +60,7 @@
     },
     {
       "id": "python-create-uis-for-prototyping-machine-learning-model-with-gradio-c4",
+      "label": "Core Mechanics",
       "startTime": 36,
       "endTime": 47,
       "text": "Quantifies feature distribution drift between training and live production traffic (PSI > 0.25 signals significant shift).",
@@ -70,6 +74,7 @@
     },
     {
       "id": "python-create-uis-for-prototyping-machine-learning-model-with-gradio-c5",
+      "label": "Key Pitfall",
       "startTime": 47,
       "endTime": 59,
       "text": "Use Create UIs for Prototyping Machine Learning Model with Gradio when when your deployment & mlops pipeline needs a structured, reproducible approach to Python - Create UIs for.",
@@ -83,9 +88,9 @@
   ],
   "sandbox": {
     "title": "Create UIs for Prototyping Machine Learning Model with Gradio — Data Drift & System Stability Lab",
-    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "objective": "Increase real-world distribution drift and adjust retraining cadence to see how model accuracy decays until refreshed.",
     "interactionHint": "Slide distribution shift and refresh rate.",
-    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously monitored."
   },
   "flashcards": [
     {
@@ -123,6 +128,8 @@
     {
       "id": "python-create-uis-for-prototyping-machine-learning-model-with-gradio-q-1",
       "lessonId": "python-create-uis-for-prototyping-machine-learning-model-with-gradio",
+      "difficulty": "foundational",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real deployment & mlops setting involving Create UIs for Prototyping Machine Learning Model with Gradio, consider how the geometry behaves.",
       "question": "Within Deployment & MLOps, what is the primary objective of Python - Create UIs for Prototyping Machine Learning Model with Gradio?",
       "options": [
@@ -133,14 +140,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Python - Create UIs for Prototyping Machine Learning Model with Gradio strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 25,
-      "replayLabel": "Create UIs for Prototyping Machine Learning Model with Gradio Intuition (0:11 – 0:25)"
+      "replayLabel": "Physical Analogy (0:11 – 0:25)"
     },
     {
       "id": "python-create-uis-for-prototyping-machine-learning-model-with-gradio-q-2",
       "lessonId": "python-create-uis-for-prototyping-machine-learning-model-with-gradio",
+      "difficulty": "intermediate",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real deployment & mlops setting involving Create UIs for Prototyping Machine Learning Model with Gradio, consider how the geometry behaves.",
       "question": "When integrating Python - Create UIs for Prototyping Machine Learning Model with Gradio into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -151,14 +165,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 25,
       "replayEnd": 36,
-      "replayLabel": "Create UIs for Prototyping Machine Learning Model with Gradio Intuition (0:25 – 0:36)"
+      "replayLabel": "Why It Matters (0:25 – 0:36)"
     },
     {
       "id": "python-create-uis-for-prototyping-machine-learning-model-with-gradio-q-3",
       "lessonId": "python-create-uis-for-prototyping-machine-learning-model-with-gradio",
+      "difficulty": "advanced",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real deployment & mlops setting involving Create UIs for Prototyping Machine Learning Model with Gradio, consider how the geometry behaves.",
       "question": "In the core equation for Population Stability Index (Data Drift), why is empirical validation paired with complexity control?",
       "options": [
@@ -169,11 +190,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
       "replayStart": 36,
       "replayEnd": 47,
-      "replayLabel": "Create UIs for Prototyping Machine Learning Model with Gradio Intuition (0:36 – 0:47)"
+      "replayLabel": "Core Mechanics (0:36 – 0:47)"
     }
   ],
-  "order": 158
+  "stageNumber": 5,
+  "stageId": "modern-ai-systems",
+  "stageTitle": "Stage 5 — Modern AI, Reinforcement Learning & Systems",
+  "orderIndex": 164,
+  "order": 164,
+  "prerequisites": [
+    "model-selection",
+    "machine-learning-workflow"
+  ]
 }

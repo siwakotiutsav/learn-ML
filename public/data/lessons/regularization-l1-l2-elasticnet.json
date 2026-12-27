@@ -20,21 +20,24 @@
   "captions": [
     {
       "id": "regularization-l1-l2-elasticnet-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Regularization is a technique used in machine learning to prevent overfitting, which otherwise causes models to perform poorly on unseen data.",
       "highlights": [
-        "Regularization"
+        "regularization",
+        "overfitting"
       ],
       "visualPhase": 0
     },
     {
       "id": "regularization-l1-l2-elasticnet-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 22,
       "text": "Treat Regularization (L1/L2/ElasticNet) as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
       "highlights": [
-        "Regularization",
+        "regularization",
         "L1/L2/ElasticNet"
       ],
       "visualPhase": 1,
@@ -42,17 +45,19 @@
     },
     {
       "id": "regularization-l1-l2-elasticnet-c3",
+      "label": "Why It Matters",
       "startTime": 22,
       "endTime": 33,
       "text": "Mastering Regularization (L1/L2/ElasticNet) directly improves model reliability, debugging speed, and real-world generalization across model evaluation & optimization workflows.",
       "highlights": [
-        "Regularization",
+        "regularization",
         "L1/L2/ElasticNet"
       ],
       "visualPhase": 2
     },
     {
       "id": "regularization-l1-l2-elasticnet-c4",
+      "label": "Core Mechanics",
       "startTime": 33,
       "endTime": 44,
       "text": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise.",
@@ -66,11 +71,12 @@
     },
     {
       "id": "regularization-l1-l2-elasticnet-c5",
+      "label": "Key Pitfall",
       "startTime": 44,
       "endTime": 55,
       "text": "Use Regularization (L1/L2/ElasticNet) when when your model evaluation & optimization pipeline needs a structured, reproducible approach to Regularization.",
       "highlights": [
-        "Regularization",
+        "regularization",
         "L1/L2/ElasticNet"
       ],
       "visualPhase": 3
@@ -118,6 +124,8 @@
     {
       "id": "regularization-l1-l2-elasticnet-q-1",
       "lessonId": "regularization-l1-l2-elasticnet",
+      "difficulty": "foundational",
+      "errorTag": "bias-variance-intuition",
       "scenario": "In a real model evaluation & optimization setting involving Regularization (L1/L2/ElasticNet), consider how the geometry behaves.",
       "question": "Within Model Evaluation & Optimization, what is the primary objective of Regularization (L1/L2/ElasticNet)?",
       "options": [
@@ -128,14 +136,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Regularization (L1/L2/ElasticNet) strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 22,
-      "replayLabel": "Regularization (L1/L2/ElasticNet) Intuition (0:11 – 0:22)"
+      "replayLabel": "Physical Analogy (0:11 – 0:22)"
     },
     {
       "id": "regularization-l1-l2-elasticnet-q-2",
       "lessonId": "regularization-l1-l2-elasticnet",
+      "difficulty": "intermediate",
+      "errorTag": "bias-variance-intuition",
       "scenario": "In a real model evaluation & optimization setting involving Regularization (L1/L2/ElasticNet), consider how the geometry behaves.",
       "question": "When integrating Regularization (L1/L2/ElasticNet) into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -146,14 +161,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 22,
       "replayEnd": 33,
-      "replayLabel": "Regularization (L1/L2/ElasticNet) Intuition (0:22 – 0:33)"
+      "replayLabel": "Why It Matters (0:22 – 0:33)"
     },
     {
       "id": "regularization-l1-l2-elasticnet-q-3",
       "lessonId": "regularization-l1-l2-elasticnet",
+      "difficulty": "advanced",
+      "errorTag": "bias-variance-intuition",
       "scenario": "In a real model evaluation & optimization setting involving Regularization (L1/L2/ElasticNet), consider how the geometry behaves.",
       "question": "In the core equation for F1-Score & Bias-Variance Decomposition, why is empirical validation paired with complexity control?",
       "options": [
@@ -164,11 +186,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
       "replayStart": 33,
       "replayEnd": 44,
-      "replayLabel": "Regularization (L1/L2/ElasticNet) Intuition (0:33 – 0:44)"
+      "replayLabel": "Core Mechanics (0:33 – 0:44)"
     }
   ],
-  "order": 113
+  "stageNumber": 2,
+  "stageId": "core-optimization",
+  "stageTitle": "Stage 2 — Core Optimization & Learning",
+  "orderIndex": 64,
+  "order": 64,
+  "prerequisites": [
+    "bias-variance-tradeoff",
+    "gradient-descent"
+  ]
 }

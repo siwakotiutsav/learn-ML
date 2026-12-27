@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "pearson-spearman-correlation-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 13,
       "text": "The correlation coefficient is a statistical measure that helps determine the strength and direction of the relationship between two variables. It quantifies how changes in one variable correspond to changes in another.",
@@ -30,6 +31,7 @@
     },
     {
       "id": "pearson-spearman-correlation-c2",
+      "label": "Physical Analogy",
       "startTime": 13,
       "endTime": 25,
       "text": "Treat Pearson & Spearman Correlation as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -43,6 +45,7 @@
     },
     {
       "id": "pearson-spearman-correlation-c3",
+      "label": "Why It Matters",
       "startTime": 25,
       "endTime": 36,
       "text": "Mastering Pearson & Spearman Correlation directly improves model reliability, debugging speed, and real-world generalization across mathematics for ml workflows.",
@@ -55,6 +58,7 @@
     },
     {
       "id": "pearson-spearman-correlation-c4",
+      "label": "Core Mechanics",
       "startTime": 36,
       "endTime": 47,
       "text": "Probabilistic inference updates beliefs via Bayes' rule; continuous optimization follows the negative gradient.",
@@ -66,6 +70,7 @@
     },
     {
       "id": "pearson-spearman-correlation-c5",
+      "label": "Key Pitfall",
       "startTime": 47,
       "endTime": 58,
       "text": "Use Pearson & Spearman Correlation when when your mathematics for ml pipeline needs a structured, reproducible approach to Pearson & Spearman Correlation.",
@@ -119,6 +124,8 @@
     {
       "id": "pearson-spearman-correlation-q-1",
       "lessonId": "pearson-spearman-correlation",
+      "difficulty": "foundational",
+      "errorTag": "probability-bayes-intuition",
       "scenario": "In a real mathematics for ml setting involving Pearson & Spearman Correlation, consider how the geometry behaves.",
       "question": "Within Mathematics for ML, what is the primary objective of Pearson & Spearman Correlation?",
       "options": [
@@ -129,14 +136,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Pearson & Spearman Correlation strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 13,
       "replayEnd": 25,
-      "replayLabel": "Pearson & Spearman Correlation Intuition (0:13 – 0:25)"
+      "replayLabel": "Physical Analogy (0:13 – 0:25)"
     },
     {
       "id": "pearson-spearman-correlation-q-2",
       "lessonId": "pearson-spearman-correlation",
+      "difficulty": "intermediate",
+      "errorTag": "probability-bayes-intuition",
       "scenario": "In a real mathematics for ml setting involving Pearson & Spearman Correlation, consider how the geometry behaves.",
       "question": "When integrating Pearson & Spearman Correlation into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -147,14 +161,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 25,
       "replayEnd": 36,
-      "replayLabel": "Pearson & Spearman Correlation Intuition (0:25 – 0:36)"
+      "replayLabel": "Why It Matters (0:25 – 0:36)"
     },
     {
       "id": "pearson-spearman-correlation-q-3",
       "lessonId": "pearson-spearman-correlation",
+      "difficulty": "advanced",
+      "errorTag": "probability-bayes-intuition",
       "scenario": "In a real mathematics for ml setting involving Pearson & Spearman Correlation, consider how the geometry behaves.",
       "question": "In the core equation for Bayes' Theorem & Gradient Step, why is empirical validation paired with complexity control?",
       "options": [
@@ -165,11 +186,23 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)",
       "replayStart": 36,
       "replayEnd": 47,
-      "replayLabel": "Pearson & Spearman Correlation Intuition (0:36 – 0:47)"
+      "replayLabel": "Core Mechanics (0:36 – 0:47)"
     }
   ],
-  "order": 33
+  "stageNumber": 1,
+  "stageId": "foundations",
+  "stageTitle": "Stage 1 — Foundations",
+  "orderIndex": 34,
+  "order": 34,
+  "prerequisites": [
+    "basic-probability"
+  ]
 }

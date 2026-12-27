@@ -20,30 +20,30 @@
   "captions": [
     {
       "id": "oob-errors-for-random-forests-in-scikit-learn-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 14,
       "text": "OOB Errors for Random Forests in Scikit Learn: Random Forest trains hundreds of deep Decision Trees on bootstrap samples while restricting each split to a random subset of features, then averages their predictions.",
       "highlights": [
+        "feature",
         "Errors",
-        "Random",
-        "Forests"
+        "Random"
       ],
       "visualPhase": 0
     },
     {
       "id": "oob-errors-for-random-forests-in-scikit-learn-c2",
+      "label": "Physical Analogy",
       "startTime": 14,
       "endTime": 25,
       "text": "A diverse committee of specialists who each saw slightly different cases and clues makes far fewer erratic mistakes than any single overconfident expert.",
-      "highlights": [
-        "diverse",
-        "committee"
-      ],
+      "highlights": [],
       "visualPhase": 1,
       "equationLatex": "\\operatorname{Var}\\!\\left(\\frac{1}{B}\\sum_{b=1}^{B} T_b(\\mathbf{x})\\right) = \\rho\\sigma^2 + \\frac{1 - \\rho}{B}\\sigma^2"
     },
     {
       "id": "oob-errors-for-random-forests-in-scikit-learn-c3",
+      "label": "Why It Matters",
       "startTime": 25,
       "endTime": 36,
       "text": "One of the most reliable off-the-shelf tabular models requiring minimal preprocessing, providing built-in out-of-bag (OOB) validation and feature importances.",
@@ -54,25 +54,27 @@
     },
     {
       "id": "oob-errors-for-random-forests-in-scikit-learn-c4",
+      "label": "Core Mechanics",
       "startTime": 36,
       "endTime": 47,
       "text": "Shows why lowering inter-tree correlation rho (via max_features) is critical even as B -> infinity. Bootstrap sampling (bagging) + random feature subsampling (max_features) decorrelates trees.",
       "highlights": [
-        "Random",
-        "feature"
+        "feature",
+        "Random"
       ],
       "visualPhase": 3,
       "equationLatex": "P(\\text{sample } i \\notin \\text{bootstrap}_b) = \\left(1 - \\frac{1}{n}\\right)^n \\xrightarrow{n \\to \\infty} e^{-1} \\approx 0.368"
     },
     {
       "id": "oob-errors-for-random-forests-in-scikit-learn-c5",
+      "label": "Key Pitfall",
       "startTime": 47,
       "endTime": 59,
-      "text": "Use OOB Errors for Random Forests when strong out-of-the-box tabular baseline Watch out for one classic pitfall: Expecting Random Forest Regressor to extrapolate trends beyond training target range.",
+      "text": "Use OOB Errors for Random Forests when strong out-of-the-box tabular baseline. Watch out for one classic pitfall: Expecting Random Forest Regressor to extrapolate trends beyond training target range.",
       "highlights": [
+        "trend",
         "Errors",
-        "Random",
-        "Forests"
+        "Random"
       ],
       "visualPhase": 3
     }
@@ -109,6 +111,8 @@
     {
       "id": "oob-errors-for-random-forests-in-scikit-learn-q-1",
       "lessonId": "oob-errors-for-random-forests-in-scikit-learn",
+      "difficulty": "foundational",
+      "errorTag": "evaluation-roc-intuition",
       "scenario": "In a real supervised learning setting involving OOB Errors for Random Forests, consider how the geometry behaves.",
       "question": "How does Random Forest primarily improve over a single deep Decision Tree?",
       "options": [
@@ -119,14 +123,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Single deep trees have low bias and high variance; Random Forest averages many decorrelated trees to slash variance.",
+      "wrongOptionExplanations": {
+        "0": "Single deep trees already have very low bias.",
+        "2": "Each base learner is still a standard decision tree.",
+        "3": "Random Forest is supervised and requires labels."
+      },
       "equationLatex": null,
       "replayStart": 14,
       "replayEnd": 25,
-      "replayLabel": "OOB Errors for Random Forests Intuition (0:14 – 0:25)"
+      "replayLabel": "Physical Analogy (0:14 – 0:25)"
     },
     {
       "id": "oob-errors-for-random-forests-in-scikit-learn-q-2",
       "lessonId": "oob-errors-for-random-forests-in-scikit-learn",
+      "difficulty": "intermediate",
+      "errorTag": "evaluation-roc-intuition",
       "scenario": "In a real supervised learning setting involving OOB Errors for Random Forests, consider how the geometry behaves.",
       "question": "Why does Random Forest restrict each split to a random subset of features (max_features)?",
       "options": [
@@ -137,14 +148,21 @@
       ],
       "correctIndex": 0,
       "explanation": "Without feature subsampling, strong predictors dominate top splits across all bootstrap trees, keeping rho high.",
+      "wrongOptionExplanations": {
+        "1": "Decision trees can inspect arbitrarily many features.",
+        "2": "Trees remain axis-aligned nonlinear partitions.",
+        "3": "Feature subsampling does not enable regression extrapolation."
+      },
       "equationLatex": null,
       "replayStart": 25,
       "replayEnd": 36,
-      "replayLabel": "OOB Errors for Random Forests Intuition (0:25 – 0:36)"
+      "replayLabel": "Why It Matters (0:25 – 0:36)"
     },
     {
       "id": "oob-errors-for-random-forests-in-scikit-learn-q-3",
       "lessonId": "oob-errors-for-random-forests-in-scikit-learn",
+      "difficulty": "advanced",
+      "errorTag": "evaluation-roc-intuition",
       "scenario": "In a real supervised learning setting involving OOB Errors for Random Forests, consider how the geometry behaves.",
       "question": "As the number of trees B approaches infinity in a Random Forest, what does the ensemble variance converge to?",
       "options": [
@@ -155,11 +173,24 @@
       ],
       "correctIndex": 1,
       "explanation": "In rho*sigma^2 + ((1-rho)/B)*sigma^2, the second term vanishes as B -> infinity, leaving the correlation floor rho*sigma^2.",
+      "wrongOptionExplanations": {
+        "0": "Variance reaches 0 only if trees were completely uncorrelated (rho = 0).",
+        "2": "sigma^2 is the variance of a single tree.",
+        "3": "Averaging reduces variance, never multiplies it by B."
+      },
       "equationLatex": "\\lim_{B\\to\\infty}\\left(\\rho\\sigma^2 + \\frac{1-\\rho}{B}\\sigma^2\\right) = \\rho\\sigma^2",
       "replayStart": 36,
       "replayEnd": 47,
-      "replayLabel": "OOB Errors for Random Forests Intuition (0:36 – 0:47)"
+      "replayLabel": "Core Mechanics (0:36 – 0:47)"
     }
   ],
-  "order": 89
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 107,
+  "order": 107,
+  "prerequisites": [
+    "decision-tree-in-machine-learning",
+    "bias-variance-tradeoff"
+  ]
 }

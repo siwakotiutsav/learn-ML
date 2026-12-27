@@ -20,68 +20,73 @@
   "captions": [
     {
       "id": "variance-threshold-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 13,
       "text": "Variance Threshold is a simple technique that removes all features whose variance does not meet a specified threshold. Variance in data represents how spread out the values of a feature are.",
       "highlights": [
-        "Variance",
-        "Threshold",
+        "variance",
+        "threshold",
         "feature"
       ],
       "visualPhase": 0
     },
     {
       "id": "variance-threshold-c2",
+      "label": "Physical Analogy",
       "startTime": 13,
       "endTime": 24,
       "text": "Treat Variance Threshold as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
       "highlights": [
-        "Variance",
-        "Threshold"
+        "variance",
+        "threshold"
       ],
       "visualPhase": 1,
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
     },
     {
       "id": "variance-threshold-c3",
+      "label": "Why It Matters",
       "startTime": 24,
       "endTime": 35,
       "text": "Mastering Variance Threshold directly improves model reliability, debugging speed, and real-world generalization across data preparation workflows.",
       "highlights": [
-        "Variance",
-        "Threshold"
+        "variance",
+        "threshold"
       ],
       "visualPhase": 2
     },
     {
       "id": "variance-threshold-c4",
+      "label": "Core Mechanics",
       "startTime": 35,
       "endTime": 47,
       "text": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. Steps-by-step Working: The process of using the Variance Threshold method involves the following steps: • Calculate variance for.",
       "highlights": [
-        "Variance",
-        "Threshold"
+        "variance",
+        "threshold"
       ],
       "visualPhase": 3,
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
     },
     {
       "id": "variance-threshold-c5",
+      "label": "Key Pitfall",
       "startTime": 47,
       "endTime": 58,
       "text": "Use Variance Threshold when when your data preparation pipeline needs a structured, reproducible approach to Variance Threshold.",
       "highlights": [
-        "Variance",
-        "Threshold"
+        "variance",
+        "threshold"
       ],
       "visualPhase": 3
     }
   ],
   "sandbox": {
     "title": "Variance Threshold — Feature Scaling & Outlier Leverage Lab",
-    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
-    "interactionHint": "Drag outlier magnitude and scaling strength.",
-    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+    "objective": "Adjust outlier pull and toggle robust scaling to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier distance and toggle robust scaling.",
+    "keyInsight": "Without consistent scaling and outlier control, large-scale features dominate distance and slope calculations."
   },
   "flashcards": [
     {
@@ -119,6 +124,8 @@
     {
       "id": "variance-threshold-q-1",
       "lessonId": "variance-threshold",
+      "difficulty": "foundational",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Variance Threshold, consider how the geometry behaves.",
       "question": "Within Data Preparation, what is the primary objective of Variance Threshold?",
       "options": [
@@ -129,14 +136,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Variance Threshold strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 13,
       "replayEnd": 24,
-      "replayLabel": "Variance Threshold Intuition (0:13 – 0:24)"
+      "replayLabel": "Physical Analogy (0:13 – 0:24)"
     },
     {
       "id": "variance-threshold-q-2",
       "lessonId": "variance-threshold",
+      "difficulty": "intermediate",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Variance Threshold, consider how the geometry behaves.",
       "question": "When integrating Variance Threshold into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -147,14 +161,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 24,
       "replayEnd": 35,
-      "replayLabel": "Variance Threshold Intuition (0:24 – 0:35)"
+      "replayLabel": "Why It Matters (0:24 – 0:35)"
     },
     {
       "id": "variance-threshold-q-3",
       "lessonId": "variance-threshold",
+      "difficulty": "advanced",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Variance Threshold, consider how the geometry behaves.",
       "question": "In the core equation for Z-Score & Min-Max Feature Scaling, why is empirical validation paired with complexity control?",
       "options": [
@@ -165,11 +186,23 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
       "replayStart": 35,
       "replayEnd": 47,
-      "replayLabel": "Variance Threshold Intuition (0:35 – 0:47)"
+      "replayLabel": "Core Mechanics (0:35 – 0:47)"
     }
   ],
-  "order": 54
+  "stageNumber": 1,
+  "stageId": "foundations",
+  "stageTitle": "Stage 1 — Foundations",
+  "orderIndex": 47,
+  "order": 47,
+  "prerequisites": [
+    "data-cleaning"
+  ]
 }

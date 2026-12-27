@@ -20,18 +20,20 @@
   "captions": [
     {
       "id": "reinforcement-learning-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Reinforcement Learning (RL) is a branch of machine learning that focuses on how agents can learn to make decisions through trial and error to maximize cumulative rewards.",
       "highlights": [
+        "reward",
         "Reinforcement",
-        "Learning",
-        "reward"
+        "Learning"
       ],
       "visualPhase": 0
     },
     {
       "id": "reinforcement-learning-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 22,
       "text": "Treat Reinforcement Learning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -44,6 +46,7 @@
     },
     {
       "id": "reinforcement-learning-c3",
+      "label": "Why It Matters",
       "startTime": 22,
       "endTime": 33,
       "text": "Mastering Reinforcement Learning directly improves model reliability, debugging speed, and real-world generalization across reinforcement learning workflows.",
@@ -55,6 +58,7 @@
     },
     {
       "id": "reinforcement-learning-c4",
+      "label": "Core Mechanics",
       "startTime": 33,
       "endTime": 44,
       "text": "Value methods recurse via Bellman equations; policy gradients shift action probabilities proportional to advantage A(s, a). 1.",
@@ -67,6 +71,7 @@
     },
     {
       "id": "reinforcement-learning-c5",
+      "label": "Key Pitfall",
       "startTime": 44,
       "endTime": 55,
       "text": "Use Reinforcement Learning when when your reinforcement learning pipeline needs a structured, reproducible approach to Reinforcement Learning.",
@@ -78,9 +83,9 @@
     }
   ],
   "sandbox": {
-    "title": "Reinforcement Learning — Discount Horizon & Exploration Lab",
-    "objective": "Adjust discount factor γ (patience) and exploration rate ε to see how an agent values distant goals versus immediate rewards.",
-    "interactionHint": "Slide patience γ and exploration ε.",
+    "title": "Reinforcement Learning — Discount Horizon & Value Grid Lab",
+    "objective": "Adjust discount factor γ (patience) to see how an agent values distant goals versus immediate rewards across a gridworld.",
+    "interactionHint": "Slide patience γ to see value propagation.",
     "keyInsight": "Low γ creates short-sighted greed; high γ propagates distant goal rewards backward across every state."
   },
   "flashcards": [
@@ -119,6 +124,8 @@
     {
       "id": "reinforcement-learning-q-1",
       "lessonId": "reinforcement-learning",
+      "difficulty": "foundational",
+      "errorTag": "rl-policy-intuition",
       "scenario": "In a real reinforcement learning setting involving Reinforcement Learning, consider how the geometry behaves.",
       "question": "Within Reinforcement Learning, what is the primary objective of Reinforcement Learning?",
       "options": [
@@ -129,14 +136,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Reinforcement Learning strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 22,
-      "replayLabel": "Reinforcement Learning Intuition (0:11 – 0:22)"
+      "replayLabel": "Physical Analogy (0:11 – 0:22)"
     },
     {
       "id": "reinforcement-learning-q-2",
       "lessonId": "reinforcement-learning",
+      "difficulty": "intermediate",
+      "errorTag": "rl-policy-intuition",
       "scenario": "In a real reinforcement learning setting involving Reinforcement Learning, consider how the geometry behaves.",
       "question": "When integrating Reinforcement Learning into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -147,14 +161,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 22,
       "replayEnd": 33,
-      "replayLabel": "Reinforcement Learning Intuition (0:22 – 0:33)"
+      "replayLabel": "Why It Matters (0:22 – 0:33)"
     },
     {
       "id": "reinforcement-learning-q-3",
       "lessonId": "reinforcement-learning",
+      "difficulty": "advanced",
+      "errorTag": "rl-policy-intuition",
       "scenario": "In a real reinforcement learning setting involving Reinforcement Learning, consider how the geometry behaves.",
       "question": "In the core equation for Bellman Expectation & Policy Gradient, why is empirical validation paired with complexity control?",
       "options": [
@@ -165,11 +186,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]",
       "replayStart": 33,
       "replayEnd": 44,
-      "replayLabel": "Reinforcement Learning Intuition (0:33 – 0:44)"
+      "replayLabel": "Core Mechanics (0:33 – 0:44)"
     }
   ],
-  "order": 145
+  "stageNumber": 5,
+  "stageId": "modern-ai-systems",
+  "stageTitle": "Stage 5 — Modern AI, Reinforcement Learning & Systems",
+  "orderIndex": 146,
+  "order": 146,
+  "prerequisites": [
+    "basic-probability",
+    "gradient-descent"
+  ]
 }

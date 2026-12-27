@@ -4,6 +4,8 @@ export type LessonStage = 'intuition' | 'explore' | 'recall' | 'reinforce';
 
 export type PlaybackSpeed = 0.75 | 1 | 1.25 | 1.5;
 
+export type QuizDifficulty = 'foundational' | 'intermediate' | 'advanced';
+
 export type SandboxKind =
   | 'gradient-descent'
   | 'bias-variance'
@@ -20,6 +22,7 @@ export type SandboxKind =
 
 export interface CaptionCue {
   id: string;
+  label?: string;
   startTime: number;
   endTime: number;
   text: string;
@@ -48,11 +51,14 @@ export interface VisualFlashcard {
 export interface ScenarioQuizQuestion {
   id: string;
   lessonId: LessonId;
+  difficulty: QuizDifficulty;
+  errorTag: string;
   scenario: string;
   question: string;
   options: string[];
   correctIndex: number;
   explanation: string;
+  wrongOptionExplanations?: Record<string, string>;
   equationLatex?: string;
   replayStart: number;
   replayEnd: number;
@@ -68,7 +74,11 @@ export interface LessonSandboxConfig {
 
 export interface Lesson {
   id: LessonId;
+  orderIndex: number;
   order: number;
+  stageNumber: number;
+  stageId: string;
+  stageTitle: string;
   moduleNumber: number;
   moduleId: string;
   moduleTitle: string;
@@ -79,6 +89,7 @@ export interface Lesson {
   analogySummary: string;
   durationSeconds: number;
   sandboxKind: SandboxKind;
+  prerequisites: LessonId[];
   videoUrl?: string;
   audioUrl: string;
   coreEquation: {
@@ -94,7 +105,11 @@ export interface Lesson {
 
 export interface LessonSummary {
   id: LessonId;
+  orderIndex: number;
   order: number;
+  stageNumber: number;
+  stageId: string;
+  stageTitle: string;
   moduleNumber: number;
   moduleId: string;
   moduleTitle: string;
@@ -103,24 +118,31 @@ export interface LessonSummary {
   analogyTitle: string;
   durationSeconds: number;
   sandboxKind: SandboxKind;
+  prerequisites: LessonId[];
   coreEquationLatex: string;
   flashcards: { id: string; question: string }[];
-  quizzes: { id: string; question: string }[];
+  quizzes: {
+    id: string;
+    question: string;
+    difficulty?: QuizDifficulty;
+    errorTag?: string;
+  }[];
 }
 
-export interface CurriculumModule {
-  moduleNumber: number;
-  moduleId: string;
+export interface CurriculumStage {
+  stageNumber: number;
+  stageId: string;
   title: string;
+  description: string;
   lessons: LessonSummary[];
 }
 
 export interface CurriculumIndex {
   appName: string;
-  totalModules: number;
+  totalStages: number;
   totalLessons: number;
   featuredIds: string[];
-  modules: CurriculumModule[];
+  stages: CurriculumStage[];
 }
 
 export interface MediaManifest {

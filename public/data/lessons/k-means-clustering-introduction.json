@@ -20,30 +20,29 @@
   "captions": [
     {
       "id": "k-means-clustering-introduction-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 14,
       "text": "K means Clustering – Introduction: K-Means partitions unlabeled data into K spherical clusters by alternating between assigning each point to its nearest centroid and moving each centroid to the mean of its assigned points.",
       "highlights": [
-        "means",
-        "Clustering",
-        "Introduction"
+        "cluster",
+        "centroid"
       ],
       "visualPhase": 0
     },
     {
       "id": "k-means-clustering-introduction-c2",
+      "label": "Physical Analogy",
       "startTime": 14,
       "endTime": 27,
       "text": "Place K magnets on a floor of metal marbles; each marble snaps to the nearest magnet, then slide each magnet to the center of mass of its marbles until nothing moves.",
-      "highlights": [
-        "magnets",
-        "marbles"
-      ],
+      "highlights": [],
       "visualPhase": 1,
       "equationLatex": "J = \\sum_{k=1}^{K} \\sum_{\\mathbf{x}_i \\in C_k} \\|\\mathbf{x}_i - \\boldsymbol{\\mu}_k\\|_2^2"
     },
     {
       "id": "k-means-clustering-introduction-c3",
+      "label": "Why It Matters",
       "startTime": 27,
       "endTime": 38,
       "text": "Widely used for customer segmentation, color quantization, document topic grouping, and vector quantization in search indexes.",
@@ -54,6 +53,7 @@
     },
     {
       "id": "k-means-clustering-introduction-c4",
+      "label": "Core Mechanics",
       "startTime": 38,
       "endTime": 49,
       "text": "Sum of squared distances from every sample to its assigned cluster centroid. Minimizes Within-Cluster Sum of Squares (WCSS / Inertia) via Lloyd's alternating minimization.",
@@ -66,20 +66,20 @@
     },
     {
       "id": "k-means-clustering-introduction-c5",
+      "label": "Key Pitfall",
       "startTime": 49,
       "endTime": 64,
-      "text": "Use K means Clustering – Introduction when large datasets needing fast O(n K d) spherical clustering Watch out for one classic pitfall: Choosing K strictly by minimum inertia (inertia always drops to 0 when K=n!).",
+      "text": "Use K means Clustering – Introduction when large datasets needing fast O(n K d) spherical clustering. Watch out for one classic pitfall: Choosing K strictly by minimum inertia (inertia always drops to 0 when K=n!).",
       "highlights": [
-        "means",
-        "Clustering",
-        "Introduction"
+        "cluster",
+        "minimum"
       ],
       "visualPhase": 3
     }
   ],
   "sandbox": {
     "title": "K means Clustering – Introduction — Cluster Cohesion & Radius Sandbox",
-    "objective": "Adjust cluster count K and neighborhood radius to observe how unlabeled points self-organize into cohesive geometric groups.",
+    "objective": "Adjust cluster count K and dispersion to observe how unlabeled points self-organize into cohesive geometric groups.",
     "interactionHint": "Tune number of groups K and spread.",
     "keyInsight": "Unsupervised grouping discovers hidden geometric structure by balancing tight internal cohesion with clear separation."
   },
@@ -109,6 +109,8 @@
     {
       "id": "k-means-clustering-introduction-q-1",
       "lessonId": "k-means-clustering-introduction",
+      "difficulty": "foundational",
+      "errorTag": "clustering-centroids-intuition",
       "scenario": "In a real supervised learning setting involving K means Clustering – Introduction, consider how the geometry behaves.",
       "question": "What are the two alternating steps of Lloyd's K-Means algorithm?",
       "options": [
@@ -119,14 +121,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Assignment minimizes WCSS for fixed centroids; mean update minimizes WCSS for fixed assignments.",
+      "wrongOptionExplanations": {
+        "0": "Eigenvalue decomposition is PCA, not K-Means.",
+        "2": "Merging closest clusters is Agglomerative Hierarchical Clustering.",
+        "3": "Softmax gradients belong to classification networks."
+      },
       "equationLatex": null,
       "replayStart": 14,
       "replayEnd": 27,
-      "replayLabel": "K means Clustering – Introduction Intuition (0:14 – 0:27)"
+      "replayLabel": "Physical Analogy (0:14 – 0:27)"
     },
     {
       "id": "k-means-clustering-introduction-q-2",
       "lessonId": "k-means-clustering-introduction",
+      "difficulty": "intermediate",
+      "errorTag": "clustering-centroids-intuition",
       "scenario": "In a real supervised learning setting involving K means Clustering – Introduction, consider how the geometry behaves.",
       "question": "Why does K-Means fail on two concentric circles?",
       "options": [
@@ -137,14 +146,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Nearest-centroid decision regions are linear half-space intersections (convex Voronoi cells).",
+      "wrongOptionExplanations": {
+        "0": "K-Means is unsupervised.",
+        "2": "K-Means works in any dimension d.",
+        "3": "Inertia is a sum of squares, always >= 0."
+      },
       "equationLatex": null,
       "replayStart": 27,
       "replayEnd": 38,
-      "replayLabel": "K means Clustering – Introduction Intuition (0:27 – 0:38)"
+      "replayLabel": "Why It Matters (0:27 – 0:38)"
     },
     {
       "id": "k-means-clustering-introduction-q-3",
       "lessonId": "k-means-clustering-introduction",
+      "difficulty": "advanced",
+      "errorTag": "clustering-centroids-intuition",
       "scenario": "In a real supervised learning setting involving K means Clustering – Introduction, consider how the geometry behaves.",
       "question": "What happens to K-Means inertia when K equals the number of unique data points n?",
       "options": [
@@ -155,11 +171,24 @@
       ],
       "correctIndex": 2,
       "explanation": "Every point becomes its own centroid at distance 0, giving inertia = 0.0 (complete overfitting).",
+      "wrongOptionExplanations": {
+        "0": "Inertia decreases as K increases.",
+        "1": "It reaches exact 0.0, not 1.0.",
+        "3": "Total variance occurs at K = 1, not K = n."
+      },
       "equationLatex": null,
       "replayStart": 38,
       "replayEnd": 49,
-      "replayLabel": "K means Clustering – Introduction Intuition (0:38 – 0:49)"
+      "replayLabel": "Core Mechanics (0:38 – 0:49)"
     }
   ],
-  "order": 78
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 114,
+  "order": 114,
+  "prerequisites": [
+    "feature-scaling",
+    "probability-distributions"
+  ]
 }

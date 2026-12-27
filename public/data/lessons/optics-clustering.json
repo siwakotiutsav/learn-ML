@@ -20,18 +20,19 @@
   "captions": [
     {
       "id": "optics-clustering-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "OPTICS Clustering: DBSCAN defines clusters as dense contiguous regions separated by sparse low-density space, automatically determining the number of clusters and labeling isolated points as noise (-1).",
       "highlights": [
-        "OPTICS",
-        "Clustering",
-        "noise"
+        "noise",
+        "cluster"
       ],
       "visualPhase": 0
     },
     {
       "id": "optics-clustering-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 22,
       "text": "Imagine crowds at a festival: dense groups merge whenever people stand within arm's reach (eps), while lone wanderers in empty fields are labeled noise.",
@@ -43,17 +44,19 @@
     },
     {
       "id": "optics-clustering-c3",
+      "label": "Why It Matters",
       "startTime": 22,
       "endTime": 33,
       "text": "Ideal for geospatial hotspot clustering (GPS coordinates), anomaly detection, and non-spherical clusters where K-Means fails.",
       "highlights": [
-        "Clustering",
-        "cluster"
+        "cluster",
+        "Clustering"
       ],
       "visualPhase": 2
     },
     {
       "id": "optics-clustering-c4",
+      "label": "Core Mechanics",
       "startTime": 33,
       "endTime": 48,
       "text": "A point qualifies as a cluster seed only when at least minPts samples fall within radius eps. Classifies every point as Core (≥ min_samples within eps), Border (within eps of a Core point), or Noise (-1).",
@@ -66,20 +69,21 @@
     },
     {
       "id": "optics-clustering-c5",
+      "label": "Key Pitfall",
       "startTime": 48,
       "endTime": 59,
-      "text": "Use OPTICS Clustering when arbitrary non-convex cluster shapes Watch out for one classic pitfall: Picking eps blindly instead of plotting the k-distance elbow graph (k = min_samples).",
+      "text": "Use OPTICS Clustering when arbitrary non-convex cluster shapes. Watch out for one classic pitfall: Picking eps blindly instead of plotting the k-distance elbow graph (k = min_samples).",
       "highlights": [
+        "cluster",
         "OPTICS",
-        "Clustering",
-        "cluster"
+        "Clustering"
       ],
       "visualPhase": 3
     }
   ],
   "sandbox": {
     "title": "OPTICS Clustering — Cluster Cohesion & Radius Sandbox",
-    "objective": "Adjust cluster count K and neighborhood radius to observe how unlabeled points self-organize into cohesive geometric groups.",
+    "objective": "Adjust cluster count K and dispersion to observe how unlabeled points self-organize into cohesive geometric groups.",
     "interactionHint": "Tune number of groups K and spread.",
     "keyInsight": "Unsupervised grouping discovers hidden geometric structure by balancing tight internal cohesion with clear separation."
   },
@@ -109,6 +113,8 @@
     {
       "id": "optics-clustering-q-1",
       "lessonId": "optics-clustering",
+      "difficulty": "foundational",
+      "errorTag": "clustering-centroids-intuition",
       "scenario": "In a real unsupervised learning setting involving OPTICS Clustering, consider how the geometry behaves.",
       "question": "What label does scikit-learn's DBSCAN assign to noise/outlier points?",
       "options": [
@@ -119,14 +125,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Noise points that are neither core nor border points receive cluster label -1.",
+      "wrongOptionExplanations": {
+        "0": "Cluster IDs start at 0 for valid clusters.",
+        "2": "Labels are stored in an integer NumPy array.",
+        "3": "Convention is strictly -1."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 22,
-      "replayLabel": "OPTICS Clustering Intuition (0:11 – 0:22)"
+      "replayLabel": "Physical Analogy (0:11 – 0:22)"
     },
     {
       "id": "optics-clustering-q-2",
       "lessonId": "optics-clustering",
+      "difficulty": "intermediate",
+      "errorTag": "clustering-centroids-intuition",
       "scenario": "In a real unsupervised learning setting involving OPTICS Clustering, consider how the geometry behaves.",
       "question": "Which advantage does DBSCAN hold over K-Means?",
       "options": [
@@ -137,14 +150,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Density-reachability follows curved manifolds and ignores noise automatically.",
+      "wrongOptionExplanations": {
+        "0": "Distance radius eps strictly depends on feature scaling.",
+        "2": "Spatial-indexed DBSCAN is O(n log n), worst-case O(n^2).",
+        "3": "High dimensions degrade Euclidean neighborhoods."
+      },
       "equationLatex": null,
       "replayStart": 22,
       "replayEnd": 33,
-      "replayLabel": "OPTICS Clustering Intuition (0:22 – 0:33)"
+      "replayLabel": "Why It Matters (0:22 – 0:33)"
     },
     {
       "id": "optics-clustering-q-3",
       "lessonId": "optics-clustering",
+      "difficulty": "advanced",
+      "errorTag": "clustering-centroids-intuition",
       "scenario": "In a real unsupervised learning setting involving OPTICS Clustering, consider how the geometry behaves.",
       "question": "What happens in DBSCAN if eps is set far too small?",
       "options": [
@@ -155,11 +175,24 @@
       ],
       "correctIndex": 1,
       "explanation": "Tiny radius leaves neighborhoods nearly empty, preventing core points from forming.",
+      "wrongOptionExplanations": {
+        "0": "Merging into one cluster happens when eps is too large.",
+        "2": "Neighborhood queries still run for all n points.",
+        "3": "K-Means partitions all points with no noise label."
+      },
       "equationLatex": null,
       "replayStart": 33,
       "replayEnd": 48,
-      "replayLabel": "OPTICS Clustering Intuition (0:33 – 0:48)"
+      "replayLabel": "Core Mechanics (0:33 – 0:48)"
     }
   ],
-  "order": 134
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 121,
+  "order": 121,
+  "prerequisites": [
+    "feature-scaling",
+    "probability-distributions"
+  ]
 }

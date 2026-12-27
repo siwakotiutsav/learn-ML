@@ -1,60 +1,49 @@
 # Machine Learning by Utsav
 
-A voice-first, visual intuition studio for learning core machine learning concepts through spoken physical analogies, interactive geometric sandboxes, visual flashcards, and SM-2 spaced repetition.
+A voice-first, visual intuition studio for learning machine learning concepts through on-device neural narration (**Sherpa-ONNX**), live geometric sandboxes, visual flashcards, and a local recurrent adaptive learning engine.
 
-Built in a minimalist monochrome aesthetic inspired by [siwakotiutsav.com.np](https://siwakotiutsav.com.np) — **Pitch Black** (`#000000`) by default with a **Pure White** (`#FFFFFF`) light mode toggle.
+Designed in a minimalist monochrome aesthetic inspired by [siwakotiutsav.com.np](https://siwakotiutsav.com.np) — **Pitch Black** (`#000000`) by default with a **Pure White** (`#FFFFFF`) light mode toggle.
 
 ---
 
 ## Live Web App & Native Installers
 
-- **Interactive Web App (GitHub Pages):** https://siwakotiutsav.github.io/learn-ML/
+- **Interactive Web App (GitHub Pages):** https://siwakotiutsav.com.np/learn-ML/
 - **Latest GitHub Release (All Platforms):** https://github.com/siwakotiutsav/learn-ML/releases/latest
 
 | Platform | Package Format | Download |
 | :--- | :--- | :--- |
-| **Web** | Instant Browser App (GitHub Pages) | [Open Web App](https://siwakotiutsav.github.io/learn-ML/) |
+| **Web** | Instant Browser App (GitHub Pages) | [Open Web App](https://siwakotiutsav.com.np/learn-ML/) |
+| **Android (Phones & Tablets)** | Full Offline APK with Native Sherpa-ONNX Runtime (`.apk` & `.aab`) | [Download `Machine-Learning-by-Utsav-Android.apk`](https://github.com/siwakotiutsav/learn-ML/releases/latest/download/Machine-Learning-by-Utsav-Android.apk) |
 | **Windows (x64 & ARM64)** | Native NSIS Installer (`.exe`) | [Download from Latest Release](https://github.com/siwakotiutsav/learn-ML/releases/latest) |
 | **macOS (Apple Silicon & Intel)** | Universal Disk Image (`.dmg`) | [Download from Latest Release](https://github.com/siwakotiutsav/learn-ML/releases/latest) |
 | **Linux (x64)** | `.AppImage` & `.deb` Installer | [Download from Latest Release](https://github.com/siwakotiutsav/learn-ML/releases/latest) |
-| **Android (Phones & Tablets)** | Native Package (`.apk` & `.aab`) | [Download `Machine-Learning-by-Utsav-Android.apk`](https://github.com/siwakotiutsav/learn-ML/releases/latest/download/Machine-Learning-by-Utsav-Android.apk) |
 
-> Checksums for every release artifact are published alongside the installers in `SHA256SUMS.txt` on the [latest release page](https://github.com/siwakotiutsav/learn-ML/releases/latest).
-
----
-
-## Learning Philosophy & 4-Stage Loop
-
-**Machine Learning by Utsav** focuses strictly on physical and geometric understanding—no syntax trivia, no code editors, and no artificial streaks:
-
-1. **Listen & Watch:** Concise 1–3 minute spoken explanations paired with timestamp-synced captions, subtle audio waveforms, playback speed controls (`0.75x`, `1x`, `1.25x`, `1.5x`), **Replay 10s**, and hybrid video/live-SVG visuals.
-2. **Explore:** Direct manipulation sandboxes where dragging points or tuning parameters updates the underlying math and geometry in real time.
-3. **Active Recall:** Visual flip flashcards featuring clean conceptual diagrams and KaTeX equations.
-4. **Reinforce:** Scenario-based quizzes driven by a local **SM-2 spaced-repetition engine** (`localStorage`). Missing a scenario provides a **Replay exact explanation** button that jumps directly to the matching narration timestamp and reschedules the concept sooner.
-
-### Complete 13-Module Curriculum (170 Lessons)
-Every lesson across all 13 machine learning modules is migrated into the 4-stage intuition format with 12 domain-matched interactive geometric sandboxes:
-1. **ML Fundamentals** (4 lessons)
-2. **Python & Scientific Foundations** (18 conceptual intuition lessons)
-3. **Mathematics for ML** (14 lessons — including flagship *Gradient Descent*)
-4. **Data Preparation** (20 lessons)
-5. **Exploratory Data Analysis** (6 lessons)
-6. **Supervised Learning** (35 lessons)
-7. **Model Evaluation & Optimization** (18 lessons — including flagship *Bias-Variance Tradeoff*)
-8. **Unsupervised Learning** (21 lessons)
-9. **Reinforcement Learning** (11 lessons)
-10. **Semi-Supervised & Self-Supervised Learning** (4 lessons — including flagship *Attention Mechanism*)
-11. **Time Series & Forecasting** (5 lessons)
-12. **Deployment & MLOps** (11 lessons)
-13. **Projects & Practice** (3 conceptual lessons)
+> SHA-256 checksums for every release artifact are published in `SHA256SUMS.txt` on the [latest release page](https://github.com/siwakotiutsav/learn-ML/releases/latest).
 
 ---
 
-## Local Audio & Drop-In Video Pipeline
+## Core Architecture
 
-- **Sherpa-ONNX Local Voiceover:** Place pre-generated `.wav` or `.mp3` narrations in `public/audio/<lesson-id>.wav`. When no local audio file is present, the player automatically falls back to browser speech synthesis synced to the exact same timestamps.
-- **Prebuilt Lesson Clips:** Place optional `.mp4` clips in `public/videos/<lesson-id>.mp4` to play before transitioning into the interactive sandbox.
-- **Media Generator Script:** Use `scripts/generate_lesson.py` to synthesize local Sherpa-ONNX (Kokoro or Piper) audio and render pitch-black Manim animations directly into `public/audio/` and `public/videos/`.
+### 1. Real On-Device Sherpa-ONNX Voice Studio (`Settings → Voice & Models`)
+- **Native Android & Desktop Runtime:** Bundles native Sherpa-ONNX C++ ONNX libraries (`arm64-v8a` & `armeabi-v7a`) inside the Android APK and connects via native IPC on Desktop.
+- **In-App Voice Module Manager:** Browse, download (with live progress & storage metrics), preview, switch, delete, or locally import (`.onnx` + `tokens.txt` + `voices.bin`) offline voice models:
+  - **Kokoro-82M (int8)** — Studio-quality natural English narration (recommended default)
+  - **Piper VITS — Lessac / Amy (int8)** — Fast, lightweight offline English voices for low-RAM devices
+- **Zero-Wait Offline Playback:** Synthesizes and caches lesson WAV segments locally and automatically pre-buffers the next sentence while the current sentence speaks so playback runs smoothly in Airplane Mode.
+
+### 2. Strict 5-Stage Progressive Curriculum (170 Ordered Lessons)
+Every lesson carries an explicit `orderIndex` (`#1`–`#170`) and verified acyclic `prerequisites` graph flowing strictly from intuition to modern systems:
+1. **Stage 1 — Foundations** (`#1`–`#55`): ML fundamentals, data geometry, vectors, dot products, matrices, probability, Bayes' theorem, statistics, feature scaling, outliers, and EDA.
+2. **Stage 2 — Core Optimization & Learning** (`#56`–`#77`): Differentiation, **Gradient Descent**, train/validation splits, cross-validation, overfitting, **Bias-Variance Tradeoff**, regularization, ROC/AUC, and hyperparameter optimization.
+3. **Stage 3 — Classical Models** (`#78`–`#140`): Linear/logistic regression, k-NN, Naïve Bayes, decision trees, SVMs, ensembles (Bagging, Boosting, XGBoost), clustering, PCA/manifolds, and ARIMA/SARIMA time series.
+4. **Stage 4 — Neural Networks & Representations** (`#141`–`#144`): Softmax activation geometry, semi-supervised, and self-supervised learning.
+5. **Stage 5 — Modern AI, Reinforcement Learning & Systems** (`#145`–`#170`): **Attention Mechanism**, MDPs, Bellman equation, Q-Learning, SARSA, policy gradients, Actor-Critic, deployment, and MLOps.
+
+### 3. Recurrent Adaptive Learning & Feedback Engine
+- Tracks a per-concept mastery vector locally (`masteryScore`, forgetting-curve `confidenceStability`, misconception `errorPatterns`, SM-2 `easeFactor`/`intervalDays`/`nextReviewAt`, and `responseLatency`).
+- **Backward Prerequisite Propagation:** Missing a scenario or rating a recall card "Again" gently lowers confidence on its prerequisites and surfaces them immediately in **Today's Adaptive Session**.
+- **Dynamic Pacing & Micro-Feedback:** Orders scenarios dynamically by mastery (`foundational` → `intermediate` → `advanced`), explains the exact misconception behind each distractor, offers a 1-tap **Replay exact explanation** audio jump, and queues a same-session reinforcement retry.
 
 ---
 
@@ -69,13 +58,13 @@ npm run dev
 
 # Typecheck & production build
 npm run typecheck
-npm run build
+npm run build:pages
 
 # Build native installers locally
 npm run dist:win      # Windows NSIS .exe installers
 npm run dist:mac      # macOS universal .dmg
 npm run dist:linux    # Linux .AppImage & .deb
-npm run android:sync  # Sync dist/ into Capacitor Android project
+npm run android:sync  # Sync full offline bundle into Capacitor Android project
 ```
 
-All source code, web deployments, and native releases live inside this single repository (`siwakotiutsav/learn-ML`).
+All source code, GitHub Pages deployments, and native installers live inside this single repository (`siwakotiutsav/learn-ML`).

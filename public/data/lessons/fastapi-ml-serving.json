@@ -20,17 +20,16 @@
   "captions": [
     {
       "id": "fastapi-ml-serving-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 12,
       "text": "Self-training is a semi-supervised learning technique where a model is first trained on a small labeled dataset and then iteratively improves itself using its own high-confidence predictions on unlabeled data.",
-      "highlights": [
-        "Self-training",
-        "semi-supervised"
-      ],
+      "highlights": [],
       "visualPhase": 0
     },
     {
       "id": "fastapi-ml-serving-c2",
+      "label": "Physical Analogy",
       "startTime": 12,
       "endTime": 23,
       "text": "Treat FastAPI ML Serving as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -43,6 +42,7 @@
     },
     {
       "id": "fastapi-ml-serving-c3",
+      "label": "Why It Matters",
       "startTime": 23,
       "endTime": 34,
       "text": "Mastering FastAPI ML Serving directly improves model reliability, debugging speed, and real-world generalization across deployment & mlops workflows.",
@@ -54,6 +54,7 @@
     },
     {
       "id": "fastapi-ml-serving-c4",
+      "label": "Core Mechanics",
       "startTime": 34,
       "endTime": 45,
       "text": "Quantifies feature distribution drift between training and live production traffic (PSI > 0.25 signals significant shift).",
@@ -67,6 +68,7 @@
     },
     {
       "id": "fastapi-ml-serving-c5",
+      "label": "Key Pitfall",
       "startTime": 45,
       "endTime": 56,
       "text": "Use FastAPI ML Serving when when your deployment & mlops pipeline needs a structured, reproducible approach to FastAPI ML Serving.",
@@ -79,9 +81,9 @@
   ],
   "sandbox": {
     "title": "FastAPI ML Serving — Data Drift & System Stability Lab",
-    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "objective": "Increase real-world distribution drift and adjust retraining cadence to see how model accuracy decays until refreshed.",
     "interactionHint": "Slide distribution shift and refresh rate.",
-    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously monitored."
   },
   "flashcards": [
     {
@@ -119,6 +121,8 @@
     {
       "id": "fastapi-ml-serving-q-1",
       "lessonId": "fastapi-ml-serving",
+      "difficulty": "foundational",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real deployment & mlops setting involving FastAPI ML Serving, consider how the geometry behaves.",
       "question": "Within Deployment & MLOps, what is the primary objective of FastAPI ML Serving?",
       "options": [
@@ -129,14 +133,21 @@
       ],
       "correctIndex": 1,
       "explanation": "FastAPI ML Serving strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 12,
       "replayEnd": 23,
-      "replayLabel": "FastAPI ML Serving Intuition (0:12 – 0:23)"
+      "replayLabel": "Physical Analogy (0:12 – 0:23)"
     },
     {
       "id": "fastapi-ml-serving-q-2",
       "lessonId": "fastapi-ml-serving",
+      "difficulty": "intermediate",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real deployment & mlops setting involving FastAPI ML Serving, consider how the geometry behaves.",
       "question": "When integrating FastAPI ML Serving into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -147,14 +158,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 23,
       "replayEnd": 34,
-      "replayLabel": "FastAPI ML Serving Intuition (0:23 – 0:34)"
+      "replayLabel": "Why It Matters (0:23 – 0:34)"
     },
     {
       "id": "fastapi-ml-serving-q-3",
       "lessonId": "fastapi-ml-serving",
+      "difficulty": "advanced",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real deployment & mlops setting involving FastAPI ML Serving, consider how the geometry behaves.",
       "question": "In the core equation for Population Stability Index (Data Drift), why is empirical validation paired with complexity control?",
       "options": [
@@ -165,11 +183,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "\\text{PSI} = \\sum_{b=1}^{B} (p_b^{\\text{prod}} - p_b^{\\text{train}}) \\ln\\!\\left(\\frac{p_b^{\\text{prod}}}{p_b^{\\text{train}}}\\right)",
       "replayStart": 34,
       "replayEnd": 45,
-      "replayLabel": "FastAPI ML Serving Intuition (0:34 – 0:45)"
+      "replayLabel": "Core Mechanics (0:34 – 0:45)"
     }
   ],
-  "order": 161
+  "stageNumber": 5,
+  "stageId": "modern-ai-systems",
+  "stageTitle": "Stage 5 — Modern AI, Reinforcement Learning & Systems",
+  "orderIndex": 161,
+  "order": 161,
+  "prerequisites": [
+    "model-selection",
+    "machine-learning-workflow"
+  ]
 }

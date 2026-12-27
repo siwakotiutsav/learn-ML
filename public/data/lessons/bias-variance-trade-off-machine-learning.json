@@ -20,43 +20,45 @@
   "captions": [
     {
       "id": "bias-variance-trade-off-machine-learning-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 15,
       "text": "Bias and variance are two key concepts that explain the errors a machine learning model can make during prediction. A good model should not only perform well on training data but also generalize well to unseen data.",
       "highlights": [
-        "Machine",
-        "Learning",
-        "variance"
+        "variance",
+        "bias",
+        "generalize"
       ],
       "visualPhase": 0
     },
     {
       "id": "bias-variance-trade-off-machine-learning-c2",
+      "label": "Physical Analogy",
       "startTime": 15,
       "endTime": 27,
       "text": "Treat Bias-Variance Trade Off - Machine Learning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
       "highlights": [
-        "Bias-Variance",
-        "Trade",
-        "Machine"
+        "variance",
+        "bias"
       ],
       "visualPhase": 1,
       "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2"
     },
     {
       "id": "bias-variance-trade-off-machine-learning-c3",
+      "label": "Why It Matters",
       "startTime": 27,
       "endTime": 38,
       "text": "Mastering Bias-Variance Trade Off - Machine Learning directly improves model reliability, debugging speed, and real-world generalization across model evaluation & optimization workflows.",
       "highlights": [
-        "Bias-Variance",
-        "Trade",
-        "Machine"
+        "variance",
+        "bias"
       ],
       "visualPhase": 2
     },
     {
       "id": "bias-variance-trade-off-machine-learning-c4",
+      "label": "Core Mechanics",
       "startTime": 38,
       "endTime": 49,
       "text": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise.",
@@ -70,13 +72,13 @@
     },
     {
       "id": "bias-variance-trade-off-machine-learning-c5",
+      "label": "Key Pitfall",
       "startTime": 49,
       "endTime": 60,
       "text": "Use Bias-Variance Trade Off - Machine Learning when when your model evaluation & optimization pipeline needs a structured, reproducible approach to Bias-Variance.",
       "highlights": [
-        "Bias-Variance",
-        "Trade",
-        "Machine"
+        "variance",
+        "bias"
       ],
       "visualPhase": 3
     }
@@ -123,6 +125,8 @@
     {
       "id": "bias-variance-trade-off-machine-learning-q-1",
       "lessonId": "bias-variance-trade-off-machine-learning",
+      "difficulty": "foundational",
+      "errorTag": "bias-variance-intuition",
       "scenario": "In a real model evaluation & optimization setting involving Bias-Variance Trade Off - Machine Learning, consider how the geometry behaves.",
       "question": "Within Model Evaluation & Optimization, what is the primary objective of Bias-Variance Trade Off - Machine Learning?",
       "options": [
@@ -133,14 +137,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Bias-Variance Trade Off - Machine Learning strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 15,
       "replayEnd": 27,
-      "replayLabel": "Bias-Variance Trade Off - Machine Learning Intuition (0:15 – 0:27)"
+      "replayLabel": "Physical Analogy (0:15 – 0:27)"
     },
     {
       "id": "bias-variance-trade-off-machine-learning-q-2",
       "lessonId": "bias-variance-trade-off-machine-learning",
+      "difficulty": "intermediate",
+      "errorTag": "bias-variance-intuition",
       "scenario": "In a real model evaluation & optimization setting involving Bias-Variance Trade Off - Machine Learning, consider how the geometry behaves.",
       "question": "When integrating Bias-Variance Trade Off - Machine Learning into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -151,14 +162,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 27,
       "replayEnd": 38,
-      "replayLabel": "Bias-Variance Trade Off - Machine Learning Intuition (0:27 – 0:38)"
+      "replayLabel": "Why It Matters (0:27 – 0:38)"
     },
     {
       "id": "bias-variance-trade-off-machine-learning-q-3",
       "lessonId": "bias-variance-trade-off-machine-learning",
+      "difficulty": "advanced",
+      "errorTag": "bias-variance-intuition",
       "scenario": "In a real model evaluation & optimization setting involving Bias-Variance Trade Off - Machine Learning, consider how the geometry behaves.",
       "question": "In the core equation for F1-Score & Bias-Variance Decomposition, why is empirical validation paired with complexity control?",
       "options": [
@@ -169,11 +187,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
       "replayStart": 38,
       "replayEnd": 49,
-      "replayLabel": "Bias-Variance Trade Off - Machine Learning Intuition (0:38 – 0:49)"
+      "replayLabel": "Core Mechanics (0:38 – 0:49)"
     }
   ],
-  "order": 100
+  "stageNumber": 2,
+  "stageId": "core-optimization",
+  "stageTitle": "Stage 2 — Core Optimization & Learning",
+  "orderIndex": 63,
+  "order": 63,
+  "prerequisites": [
+    "gradient-descent",
+    "splitting-data-train-val-test"
+  ]
 }

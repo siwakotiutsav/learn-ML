@@ -20,17 +20,16 @@
   "captions": [
     {
       "id": "ml-interview-questions-answers-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Machine Learning concepts form the foundation of how models are built, trained and evaluated.",
-      "highlights": [
-        "Machine",
-        "Learning"
-      ],
+      "highlights": [],
       "visualPhase": 0
     },
     {
       "id": "ml-interview-questions-answers-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 23,
       "text": "Treat ML Interview Questions & Answers as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -44,6 +43,7 @@
     },
     {
       "id": "ml-interview-questions-answers-c3",
+      "label": "Why It Matters",
       "startTime": 23,
       "endTime": 34,
       "text": "Mastering ML Interview Questions & Answers directly improves model reliability, debugging speed, and real-world generalization across projects & practice workflows.",
@@ -56,18 +56,17 @@
     },
     {
       "id": "ml-interview-questions-answers-c4",
+      "label": "Core Mechanics",
       "startTime": 34,
       "endTime": 45,
       "text": "Estimates out-of-sample production performance while ensuring all preprocessing lives strictly inside each fold. 1.",
-      "highlights": [
-        "Estimates",
-        "out-of-sample"
-      ],
+      "highlights": [],
       "visualPhase": 3,
       "equationLatex": "\\widehat{\\text{Err}}_{\\text{CV}} = \\frac{1}{K}\\sum_{k=1}^{K} \\mathcal{L}\\big(\\hat{f}^{(-k)}(\\mathbf{X}_k),\\, \\mathbf{y}_k\\big)"
     },
     {
       "id": "ml-interview-questions-answers-c5",
+      "label": "Key Pitfall",
       "startTime": 45,
       "endTime": 56,
       "text": "Use ML Interview Questions & Answers when when your projects & practice pipeline needs a structured, reproducible approach to ML Interview Questions &.",
@@ -81,9 +80,9 @@
   ],
   "sandbox": {
     "title": "ML Interview Questions & Answers — Data Drift & System Stability Lab",
-    "objective": "Increase real-world distribution drift and adjust monitoring cadence to see how model accuracy decays until refreshed.",
+    "objective": "Increase real-world distribution drift and adjust retraining cadence to see how model accuracy decays until refreshed.",
     "interactionHint": "Slide distribution shift and refresh rate.",
-    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously measured."
+    "keyInsight": "Real-world models are living systems: shifting inputs quietly erode accuracy unless drift is continuously monitored."
   },
   "flashcards": [
     {
@@ -121,6 +120,8 @@
     {
       "id": "ml-interview-questions-answers-q-1",
       "lessonId": "ml-interview-questions-answers",
+      "difficulty": "foundational",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real projects & practice setting involving ML Interview Questions & Answers, consider how the geometry behaves.",
       "question": "Within Projects & Practice, what is the primary objective of ML Interview Questions & Answers?",
       "options": [
@@ -131,14 +132,21 @@
       ],
       "correctIndex": 1,
       "explanation": "ML Interview Questions & Answers strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 23,
-      "replayLabel": "ML Interview Questions & Answers Intuition (0:11 – 0:23)"
+      "replayLabel": "Physical Analogy (0:11 – 0:23)"
     },
     {
       "id": "ml-interview-questions-answers-q-2",
       "lessonId": "ml-interview-questions-answers",
+      "difficulty": "intermediate",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real projects & practice setting involving ML Interview Questions & Answers, consider how the geometry behaves.",
       "question": "When integrating ML Interview Questions & Answers into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -149,14 +157,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 23,
       "replayEnd": 34,
-      "replayLabel": "ML Interview Questions & Answers Intuition (0:23 – 0:34)"
+      "replayLabel": "Why It Matters (0:23 – 0:34)"
     },
     {
       "id": "ml-interview-questions-answers-q-3",
       "lessonId": "ml-interview-questions-answers",
+      "difficulty": "advanced",
+      "errorTag": "ml-systems-intuition",
       "scenario": "In a real projects & practice setting involving ML Interview Questions & Answers, consider how the geometry behaves.",
       "question": "In the core equation for End-to-End Cross-Validated Generalization Error, why is empirical validation paired with complexity control?",
       "options": [
@@ -167,11 +182,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "\\widehat{\\text{Err}}_{\\text{CV}} = \\frac{1}{K}\\sum_{k=1}^{K} \\mathcal{L}\\big(\\hat{f}^{(-k)}(\\mathbf{X}_k),\\, \\mathbf{y}_k\\big)",
       "replayStart": 34,
       "replayEnd": 45,
-      "replayLabel": "ML Interview Questions & Answers Intuition (0:34 – 0:45)"
+      "replayLabel": "Core Mechanics (0:34 – 0:45)"
     }
   ],
-  "order": 170
+  "stageNumber": 5,
+  "stageId": "modern-ai-systems",
+  "stageTitle": "Stage 5 — Modern AI, Reinforcement Learning & Systems",
+  "orderIndex": 169,
+  "order": 169,
+  "prerequisites": [
+    "end-to-end-mlops-pipeline",
+    "bias-variance-tradeoff"
+  ]
 }

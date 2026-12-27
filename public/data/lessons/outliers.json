@@ -20,11 +20,11 @@
   "captions": [
     {
       "id": "outliers-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 13,
       "text": "In machine learning, outliers are data points that deviate significantly from the general distribution of the dataset. They may occur due to errors in data collection, natural variation or rare events.",
       "highlights": [
-        "Outliers",
         "outlier",
         "distribution"
       ],
@@ -32,29 +32,32 @@
     },
     {
       "id": "outliers-c2",
+      "label": "Physical Analogy",
       "startTime": 13,
       "endTime": 24,
       "text": "Treat Outliers as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
       "highlights": [
-        "Outliers",
-        "outlier"
+        "outlier",
+        "Outliers"
       ],
       "visualPhase": 1,
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
     },
     {
       "id": "outliers-c3",
+      "label": "Why It Matters",
       "startTime": 24,
       "endTime": 35,
       "text": "Mastering Outliers directly improves model reliability, debugging speed, and real-world generalization across data preparation workflows.",
       "highlights": [
-        "Outliers",
-        "outlier"
+        "outlier",
+        "Outliers"
       ],
       "visualPhase": 2
     },
     {
       "id": "outliers-c4",
+      "label": "Core Mechanics",
       "startTime": 35,
       "endTime": 46,
       "text": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. 1.",
@@ -66,11 +69,11 @@
     },
     {
       "id": "outliers-c5",
+      "label": "Key Pitfall",
       "startTime": 46,
       "endTime": 60,
       "text": "Use Outliers when when your data preparation pipeline needs a structured, reproducible approach to Outliers. Watch out for one classic pitfall: Computing statistics across the full dataset prior to train/test splitting (data leakage).",
       "highlights": [
-        "Outliers",
         "prior",
         "outlier"
       ],
@@ -79,9 +82,9 @@
   ],
   "sandbox": {
     "title": "Outliers — Feature Scaling & Outlier Leverage Lab",
-    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
-    "interactionHint": "Drag outlier magnitude and scaling strength.",
-    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+    "objective": "Adjust outlier pull and toggle robust scaling to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier distance and toggle robust scaling.",
+    "keyInsight": "Without consistent scaling and outlier control, large-scale features dominate distance and slope calculations."
   },
   "flashcards": [
     {
@@ -119,6 +122,8 @@
     {
       "id": "outliers-q-1",
       "lessonId": "outliers",
+      "difficulty": "foundational",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Outliers, consider how the geometry behaves.",
       "question": "Within Data Preparation, what is the primary objective of Outliers?",
       "options": [
@@ -129,14 +134,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Outliers strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 13,
       "replayEnd": 24,
-      "replayLabel": "Outliers Intuition (0:13 – 0:24)"
+      "replayLabel": "Physical Analogy (0:13 – 0:24)"
     },
     {
       "id": "outliers-q-2",
       "lessonId": "outliers",
+      "difficulty": "intermediate",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Outliers, consider how the geometry behaves.",
       "question": "When integrating Outliers into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -147,14 +159,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 24,
       "replayEnd": 35,
-      "replayLabel": "Outliers Intuition (0:24 – 0:35)"
+      "replayLabel": "Why It Matters (0:24 – 0:35)"
     },
     {
       "id": "outliers-q-3",
       "lessonId": "outliers",
+      "difficulty": "advanced",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Outliers, consider how the geometry behaves.",
       "question": "In the core equation for Z-Score & Min-Max Feature Scaling, why is empirical validation paired with complexity control?",
       "options": [
@@ -165,11 +184,23 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
       "replayStart": 35,
       "replayEnd": 46,
-      "replayLabel": "Outliers Intuition (0:35 – 0:46)"
+      "replayLabel": "Core Mechanics (0:35 – 0:46)"
     }
   ],
-  "order": 51
+  "stageNumber": 1,
+  "stageId": "foundations",
+  "stageTitle": "Stage 1 — Foundations",
+  "orderIndex": 39,
+  "order": 39,
+  "prerequisites": [
+    "descriptive-statistics"
+  ]
 }

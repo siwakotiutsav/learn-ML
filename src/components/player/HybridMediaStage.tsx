@@ -3,9 +3,11 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   Film,
   Headphones,
+  Loader2,
   Pause,
   Play,
   RotateCcw,
+  Settings2,
   SlidersHorizontal,
   Volume2,
 } from 'lucide-react';
@@ -33,6 +35,7 @@ interface HybridMediaStageProps {
   onClearSmartReplay?: () => void;
   onNarrationComplete?: () => void;
   onJumpToExplore?: () => void;
+  onOpenVoiceSettings?: () => void;
 }
 
 const SPEEDS: PlaybackSpeed[] = [0.75, 1, 1.25, 1.5];
@@ -110,6 +113,7 @@ export function HybridMediaStage({
   onClearSmartReplay,
   onNarrationComplete,
   onJumpToExplore,
+  onOpenVoiceSettings,
 }: HybridMediaStageProps) {
   const engineRef = useRef<HybridNarrationEngine | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -131,6 +135,9 @@ export function HybridMediaStage({
     duration: lesson.durationSeconds,
     speed: 1,
     engineMode: hasLocalAudio ? 'sherpa-audio' : 'speech-synthesis',
+    engineLabel: hasLocalAudio ? 'Sherpa-ONNX: Studio Audio' : 'Fallback TTS',
+    isNeuralVoice: hasLocalAudio,
+    isBuffering: false,
     activeCueIndex: 0,
     waveformLevels: Array.from({ length: 32 }, () => 0.14),
     loopEndTime: null,
@@ -327,21 +334,40 @@ export function HybridMediaStage({
 
         {/* Right Pane: Voice Narration Controls + Synced Captions + Chapters */}
         <div className="studio-card flex flex-col gap-4 rounded-2xl p-4 sm:p-5">
-          {/* Audio Engine Status & Clock */}
-          <div className="flex items-center justify-between gap-2 text-xs">
-            <span className="inline-flex items-center gap-1.5" style={{ color: 'var(--fg-muted)' }}>
-              {snap.engineMode === 'sherpa-audio' ? (
-                <>
-                  <Headphones className="h-3.5 w-3.5" style={{ color: 'var(--ok)' }} />
-                  <span>Sherpa-ONNX Voice</span>
-                </>
-              ) : (
-                <>
-                  <Volume2 className="h-3.5 w-3.5" style={{ color: 'var(--fg)' }} />
-                  <span>Local Speech Narration</span>
-                </>
+          {/* Active Voice Engine Indicator + 1-Tap Link to Voice Settings */}
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium"
+                style={{
+                  borderColor: snap.isNeuralVoice ? 'var(--ok)' : 'var(--border)',
+                  backgroundColor: snap.isNeuralVoice ? 'var(--ok-soft)' : 'var(--canvas-bg)',
+                  color: snap.isNeuralVoice ? 'var(--ok)' : 'var(--fg-muted)',
+                }}
+              >
+                {snap.isBuffering ? (
+                  <Loader2 className="h-3 w-3 animate-spin" />
+                ) : snap.isNeuralVoice ? (
+                  <Headphones className="h-3 w-3" />
+                ) : (
+                  <Volume2 className="h-3 w-3" />
+                )}
+                <span>{snap.isBuffering ? 'Synthesizing offline...' : snap.engineLabel}</span>
+              </span>
+
+              {onOpenVoiceSettings && (
+                <button
+                  type="button"
+                  onClick={onOpenVoiceSettings}
+                  className="inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[10.5px] font-medium transition hover:opacity-80"
+                  style={{ borderColor: 'var(--border)', color: 'var(--fg-muted)' }}
+                >
+                  <Settings2 className="h-3 w-3" />
+                  {snap.isNeuralVoice ? 'Switch Voice' : 'Get Neural Voice'}
+                </button>
               )}
-            </span>
+            </div>
+
             <span className="font-mono text-xs" style={{ color: 'var(--fg-muted)' }}>
               {formatClock(snap.currentTime)} / {formatClock(snap.duration)}
             </span>
@@ -469,7 +495,7 @@ export function HybridMediaStage({
                       color: isCurrent ? 'var(--fg)' : 'var(--fg-muted)',
                     }}
                   >
-                    {formatClock(c.startTime)} · {c.highlights[0] ?? `Part ${idx + 1}`}
+                    {formatClock(c.startTime)} · {c.label ?? c.highlights[0] ?? `Part ${idx + 1}`}
                   </button>
                 );
               })}

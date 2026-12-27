@@ -20,40 +20,44 @@
   "captions": [
     {
       "id": "confusion-matrix-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 15,
       "text": "Confusion matrix is a simple table used to measure how well a classification model is performing. It compares the predictions made by the model with the actual results and shows where the model was right or wrong.",
       "highlights": [
-        "Confusion",
-        "Matrix"
+        "matrix",
+        "Confusion"
       ],
       "visualPhase": 0
     },
     {
       "id": "confusion-matrix-c2",
+      "label": "Physical Analogy",
       "startTime": 15,
       "endTime": 26,
       "text": "Treat Confusion Matrix as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
       "highlights": [
-        "Confusion",
-        "Matrix"
+        "matrix",
+        "Confusion"
       ],
       "visualPhase": 1,
       "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2"
     },
     {
       "id": "confusion-matrix-c3",
+      "label": "Why It Matters",
       "startTime": 26,
       "endTime": 37,
       "text": "Mastering Confusion Matrix directly improves model reliability, debugging speed, and real-world generalization across model evaluation & optimization workflows.",
       "highlights": [
-        "Confusion",
-        "Matrix"
+        "matrix",
+        "Confusion"
       ],
       "visualPhase": 2
     },
     {
       "id": "confusion-matrix-c4",
+      "label": "Core Mechanics",
       "startTime": 37,
       "endTime": 48,
       "text": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise. 1.",
@@ -67,12 +71,13 @@
     },
     {
       "id": "confusion-matrix-c5",
+      "label": "Key Pitfall",
       "startTime": 48,
       "endTime": 59,
       "text": "Use Confusion Matrix when when your model evaluation & optimization pipeline needs a structured, reproducible approach to Confusion Matrix.",
       "highlights": [
-        "Confusion",
-        "Matrix"
+        "matrix",
+        "Confusion"
       ],
       "visualPhase": 3
     }
@@ -119,6 +124,8 @@
     {
       "id": "confusion-matrix-q-1",
       "lessonId": "confusion-matrix",
+      "difficulty": "foundational",
+      "errorTag": "evaluation-roc-intuition",
       "scenario": "In a real model evaluation & optimization setting involving Confusion Matrix, consider how the geometry behaves.",
       "question": "Within Model Evaluation & Optimization, what is the primary objective of Confusion Matrix?",
       "options": [
@@ -129,14 +136,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Confusion Matrix strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 15,
       "replayEnd": 26,
-      "replayLabel": "Confusion Matrix Intuition (0:15 – 0:26)"
+      "replayLabel": "Physical Analogy (0:15 – 0:26)"
     },
     {
       "id": "confusion-matrix-q-2",
       "lessonId": "confusion-matrix",
+      "difficulty": "intermediate",
+      "errorTag": "evaluation-roc-intuition",
       "scenario": "In a real model evaluation & optimization setting involving Confusion Matrix, consider how the geometry behaves.",
       "question": "When integrating Confusion Matrix into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -147,14 +161,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 26,
       "replayEnd": 37,
-      "replayLabel": "Confusion Matrix Intuition (0:26 – 0:37)"
+      "replayLabel": "Why It Matters (0:26 – 0:37)"
     },
     {
       "id": "confusion-matrix-q-3",
       "lessonId": "confusion-matrix",
+      "difficulty": "advanced",
+      "errorTag": "evaluation-roc-intuition",
       "scenario": "In a real model evaluation & optimization setting involving Confusion Matrix, consider how the geometry behaves.",
       "question": "In the core equation for F1-Score & Bias-Variance Decomposition, why is empirical validation paired with complexity control?",
       "options": [
@@ -165,11 +186,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
       "replayStart": 37,
       "replayEnd": 48,
-      "replayLabel": "Confusion Matrix Intuition (0:37 – 0:48)"
+      "replayLabel": "Core Mechanics (0:37 – 0:48)"
     }
   ],
-  "order": 101
+  "stageNumber": 2,
+  "stageId": "core-optimization",
+  "stageTitle": "Stage 2 — Core Optimization & Learning",
+  "orderIndex": 68,
+  "order": 68,
+  "prerequisites": [
+    "splitting-data-train-val-test",
+    "basic-probability"
+  ]
 }

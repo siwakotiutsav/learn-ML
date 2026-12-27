@@ -20,30 +20,30 @@
   "captions": [
     {
       "id": "principal-component-analysis-pca-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 13,
       "text": "Principal Component Analysis (PCA): PCA rotates the coordinate axes so the first axis (PC1) captures the largest possible variance, the second (PC2) captures the largest remaining orthogonal variance, and dropping minor axes.",
       "highlights": [
+        "variance",
         "Principal",
-        "Component",
-        "Analysis"
+        "Component"
       ],
       "visualPhase": 0
     },
     {
       "id": "principal-component-analysis-pca-c2",
+      "label": "Physical Analogy",
       "startTime": 13,
       "endTime": 24,
       "text": "Imagine photographing a 3D pancake from the angle where it looks widest and flattest rather than edge-on — you keep almost all its shape information in 2D.",
-      "highlights": [
-        "Imagine",
-        "photographing"
-      ],
+      "highlights": [],
       "visualPhase": 1,
       "equationLatex": "\\boldsymbol{\\Sigma} \\mathbf{v}_k = \\lambda_k \\mathbf{v}_k, \\quad \\boldsymbol{\\Sigma} = \\frac{1}{n-1}\\mathbf{X}_c^T \\mathbf{X}_c"
     },
     {
       "id": "principal-component-analysis-pca-c3",
+      "label": "Why It Matters",
       "startTime": 24,
       "endTime": 35,
       "text": "Used for high-dimensional visualization, noise filtering, speedups for downstream models, multicollinearity removal, and eigenfaces/spectral compression.",
@@ -54,11 +54,11 @@
     },
     {
       "id": "principal-component-analysis-pca-c4",
+      "label": "Core Mechanics",
       "startTime": 35,
       "endTime": 46,
       "text": "Eigenvector v_k gives the k-th principal direction; eigenvalue lambda_k equals the variance along v_k. Maximizing projected variance is mathematically equivalent to minimizing squared reconstruction error.",
       "highlights": [
-        "Principal",
         "variance",
         "vector"
       ],
@@ -67,9 +67,10 @@
     },
     {
       "id": "principal-component-analysis-pca-c5",
+      "label": "Key Pitfall",
       "startTime": 46,
       "endTime": 57,
-      "text": "Use Principal Component Analysis (PCA) when linear compression & decorrelation Watch out for one classic pitfall: Fitting PCA on combined train+test data (causes leakage).",
+      "text": "Use Principal Component Analysis (PCA) when linear compression & decorrelation. Watch out for one classic pitfall: Fitting PCA on combined train+test data (causes leakage).",
       "highlights": [
         "Principal",
         "Component",
@@ -110,6 +111,8 @@
     {
       "id": "principal-component-analysis-pca-q-1",
       "lessonId": "principal-component-analysis-pca",
+      "difficulty": "foundational",
+      "errorTag": "linear-geometry-intuition",
       "scenario": "In a real unsupervised learning setting involving Principal Component Analysis (PCA), consider how the geometry behaves.",
       "question": "What objective does Principal Component Analysis optimize?",
       "options": [
@@ -120,14 +123,21 @@
       ],
       "correctIndex": 1,
       "explanation": "PCA projects onto the top eigenvectors of the covariance matrix, maximizing variance and minimizing MSE reconstruction.",
+      "wrongOptionExplanations": {
+        "0": "Maximizing supervised class separation is Linear Discriminant Analysis (LDA).",
+        "2": "That relates to K-Medians clustering.",
+        "3": "Statistical independence is ICA, not PCA."
+      },
       "equationLatex": null,
       "replayStart": 13,
       "replayEnd": 24,
-      "replayLabel": "Principal Component Analysis (PCA) Intuition (0:13 – 0:24)"
+      "replayLabel": "Physical Analogy (0:13 – 0:24)"
     },
     {
       "id": "principal-component-analysis-pca-q-2",
       "lessonId": "principal-component-analysis-pca",
+      "difficulty": "intermediate",
+      "errorTag": "linear-geometry-intuition",
       "scenario": "In a real unsupervised learning setting involving Principal Component Analysis (PCA), consider how the geometry behaves.",
       "question": "Why should you usually standardize features before PCA?",
       "options": [
@@ -138,14 +148,21 @@
       ],
       "correctIndex": 1,
       "explanation": "PCA is variance-driven, so unscaled large-unit features completely dominate the top principal components.",
+      "wrongOptionExplanations": {
+        "0": "PCA centers inputs automatically, positive values are fine.",
+        "2": "Only uncorrelated unit-variance features give all eigenvalues = 1.",
+        "3": "SVD works on continuous floats."
+      },
       "equationLatex": null,
       "replayStart": 24,
       "replayEnd": 35,
-      "replayLabel": "Principal Component Analysis (PCA) Intuition (0:24 – 0:35)"
+      "replayLabel": "Why It Matters (0:24 – 0:35)"
     },
     {
       "id": "principal-component-analysis-pca-q-3",
       "lessonId": "principal-component-analysis-pca",
+      "difficulty": "advanced",
+      "errorTag": "linear-geometry-intuition",
       "scenario": "In a real unsupervised learning setting involving Principal Component Analysis (PCA), consider how the geometry behaves.",
       "question": "If a 3D dataset has covariance eigenvalues [6.0, 3.0, 1.0], what percentage of variance do the first 2 components capture?",
       "options": [
@@ -156,11 +173,25 @@
       ],
       "correctIndex": 1,
       "explanation": "(6.0 + 3.0) / (6.0 + 3.0 + 1.0) = 9 / 10 = 90%.",
+      "wrongOptionExplanations": {
+        "0": "60% is PC1 alone.",
+        "2": "30% is PC2 alone.",
+        "3": "100% requires keeping all 3 components."
+      },
       "equationLatex": "\\frac{6 + 3}{6 + 3 + 1} = 0.90",
       "replayStart": 35,
       "replayEnd": 46,
-      "replayLabel": "Principal Component Analysis (PCA) Intuition (0:35 – 0:46)"
+      "replayLabel": "Core Mechanics (0:35 – 0:46)"
     }
   ],
-  "order": 135
+  "stageNumber": 3,
+  "stageId": "classical-models",
+  "stageTitle": "Stage 3 — Classical Models",
+  "orderIndex": 130,
+  "order": 130,
+  "prerequisites": [
+    "vectors",
+    "matrices",
+    "unsupervised-learning"
+  ]
 }

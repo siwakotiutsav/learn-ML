@@ -1,4 +1,4 @@
-import type { CurriculumIndex, Lesson, LessonSummary, MediaManifest } from '../types/lesson';
+import type { CurriculumIndex, Lesson, LessonId, LessonSummary, MediaManifest } from '../types/lesson';
 import { assetUrl } from './assetUrl';
 
 let cachedCurriculum: CurriculumIndex | null = null;
@@ -12,6 +12,13 @@ export async function loadCurriculumIndex(): Promise<CurriculumIndex> {
     throw new Error(`Failed to load curriculum index (HTTP ${res.status})`);
   }
   const data = (await res.json()) as CurriculumIndex;
+  // Guarantee strict ascending orderIndex inside every stage
+  data.stages = [...data.stages]
+    .sort((a, b) => a.stageNumber - b.stageNumber)
+    .map((st) => ({
+      ...st,
+      lessons: [...st.lessons].sort((a, b) => a.orderIndex - b.orderIndex),
+    }));
   cachedCurriculum = data;
   return data;
 }
@@ -46,5 +53,28 @@ export async function loadMediaManifest(): Promise<MediaManifest> {
 }
 
 export function flattenLessons(index: CurriculumIndex): LessonSummary[] {
-  return index.modules.flatMap((m) => m.lessons);
+  return index.stages
+    .flatMap((stage) => stage.lessons)
+    .sort((a, b) => a.orderIndex - b.orderIndex);
+}
+
+export function getLessonSummaryMap(index: CurriculumIndex): Map<LessonId, LessonSummary> {
+  const map = new Map<LessonId, LessonSummary>();
+  for (const lesson of flattenLessons(index)) {
+    map.set(lesson.id, lesson);
+  }
+  return map;
+}
+
+export function getAdjacentLessons(
+  index: CurriculumIndex,
+  lessonId: LessonId,
+): { prev: LessonSummary | null; next: LessonSummary | null } {
+  const ordered = flattenLessons(index);
+  const idx = ordered.findIndex((l) => l.id === lessonId);
+  if (idx === -1) return { prev: null, next: null };
+  return {
+    prev: idx > 0 ? ordered[idx - 1] : null,
+    next: idx + 1 < ordered.length ? ordered[idx + 1] : null,
+  };
 }

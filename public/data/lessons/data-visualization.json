@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "data-visualization-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Data visualization uses charts, graphs and maps to present information clearly and simply. It turns complex data into visuals that are easy to understand.",
@@ -31,6 +32,7 @@
     },
     {
       "id": "data-visualization-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 22,
       "text": "Treat Data Visualization as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -43,6 +45,7 @@
     },
     {
       "id": "data-visualization-c3",
+      "label": "Why It Matters",
       "startTime": 22,
       "endTime": 33,
       "text": "Mastering Data Visualization directly improves model reliability, debugging speed, and real-world generalization across exploratory data analysis workflows.",
@@ -54,19 +57,21 @@
     },
     {
       "id": "data-visualization-c4",
+      "label": "Core Mechanics",
       "startTime": 33,
       "endTime": 46,
       "text": "Measures linear association in [-1, +1]; invariant to positive affine scaling. Common Types of Data Visualization: • Charts and Graphs: They are used to visualize data, with charts comparing data points.",
       "highlights": [
+        "scaling",
         "Data",
-        "Visualization",
-        "scaling"
+        "Visualization"
       ],
       "visualPhase": 3,
       "equationLatex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}"
     },
     {
       "id": "data-visualization-c5",
+      "label": "Key Pitfall",
       "startTime": 46,
       "endTime": 57,
       "text": "Use Data Visualization when when your exploratory data analysis pipeline needs a structured, reproducible approach to Data Visualization.",
@@ -79,9 +84,9 @@
   ],
   "sandbox": {
     "title": "Data Visualization — Feature Scaling & Outlier Leverage Lab",
-    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
-    "interactionHint": "Drag outlier magnitude and scaling strength.",
-    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+    "objective": "Adjust outlier pull and toggle robust scaling to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier distance and toggle robust scaling.",
+    "keyInsight": "Without consistent scaling and outlier control, large-scale features dominate distance and slope calculations."
   },
   "flashcards": [
     {
@@ -119,6 +124,8 @@
     {
       "id": "data-visualization-q-1",
       "lessonId": "data-visualization",
+      "difficulty": "foundational",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real exploratory data analysis setting involving Data Visualization, consider how the geometry behaves.",
       "question": "Within Exploratory Data Analysis, what is the primary objective of Data Visualization?",
       "options": [
@@ -129,14 +136,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Data Visualization strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 22,
-      "replayLabel": "Data Visualization Intuition (0:11 – 0:22)"
+      "replayLabel": "Physical Analogy (0:11 – 0:22)"
     },
     {
       "id": "data-visualization-q-2",
       "lessonId": "data-visualization",
+      "difficulty": "intermediate",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real exploratory data analysis setting involving Data Visualization, consider how the geometry behaves.",
       "question": "When integrating Data Visualization into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -147,14 +161,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 22,
       "replayEnd": 33,
-      "replayLabel": "Data Visualization Intuition (0:22 – 0:33)"
+      "replayLabel": "Why It Matters (0:22 – 0:33)"
     },
     {
       "id": "data-visualization-q-3",
       "lessonId": "data-visualization",
+      "difficulty": "advanced",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real exploratory data analysis setting involving Data Visualization, consider how the geometry behaves.",
       "question": "In the core equation for Pearson Correlation Coefficient, why is empirical validation paired with complexity control?",
       "options": [
@@ -165,11 +186,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "r_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}",
       "replayStart": 33,
       "replayEnd": 46,
-      "replayLabel": "Data Visualization Intuition (0:33 – 0:46)"
+      "replayLabel": "Core Mechanics (0:33 – 0:46)"
     }
   ],
-  "order": 60
+  "stageNumber": 1,
+  "stageId": "foundations",
+  "stageTitle": "Stage 1 — Foundations",
+  "orderIndex": 52,
+  "order": 52,
+  "prerequisites": [
+    "descriptive-statistics",
+    "data-cleaning"
+  ]
 }

@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "splitting-data-train-val-test-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 14,
       "text": "Splitting data, an important step in the machine learning workflow, involves dividing a dataset into separate subsets for training, validation and testing so that a model can be trained, tuned and evaluated on appropriate.",
@@ -31,6 +32,7 @@
     },
     {
       "id": "splitting-data-train-val-test-c2",
+      "label": "Physical Analogy",
       "startTime": 14,
       "endTime": 25,
       "text": "Treat Splitting Data (Train/Val/Test) as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -44,6 +46,7 @@
     },
     {
       "id": "splitting-data-train-val-test-c3",
+      "label": "Why It Matters",
       "startTime": 25,
       "endTime": 36,
       "text": "Mastering Splitting Data (Train/Val/Test) directly improves model reliability, debugging speed, and real-world generalization across data preparation workflows.",
@@ -56,18 +59,20 @@
     },
     {
       "id": "splitting-data-train-val-test-c4",
+      "label": "Core Mechanics",
       "startTime": 36,
       "endTime": 47,
       "text": "Standardization centers data to zero mean/unit variance; Min-Max rescales into [0, 1]. 1.",
       "highlights": [
-        "Data",
-        "variance"
+        "variance",
+        "Data"
       ],
       "visualPhase": 3,
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}"
     },
     {
       "id": "splitting-data-train-val-test-c5",
+      "label": "Key Pitfall",
       "startTime": 47,
       "endTime": 58,
       "text": "Use Splitting Data (Train/Val/Test) when when your data preparation pipeline needs a structured, reproducible approach to Splitting Data (Train/Val/Test).",
@@ -81,9 +86,9 @@
   ],
   "sandbox": {
     "title": "Splitting Data (Train/Val/Test) — Feature Scaling & Outlier Leverage Lab",
-    "objective": "Adjust outlier pull and toggle standardization to observe how raw scale mismatches distort geometry until features share a common unit.",
-    "interactionHint": "Drag outlier magnitude and scaling strength.",
-    "keyInsight": "Without consistent scaling and outlier control, high-magnitude features dominate distance and slope calculations."
+    "objective": "Adjust outlier pull and toggle robust scaling to observe how raw scale mismatches distort geometry until features share a common unit.",
+    "interactionHint": "Drag outlier distance and toggle robust scaling.",
+    "keyInsight": "Without consistent scaling and outlier control, large-scale features dominate distance and slope calculations."
   },
   "flashcards": [
     {
@@ -121,6 +126,8 @@
     {
       "id": "splitting-data-train-val-test-q-1",
       "lessonId": "splitting-data-train-val-test",
+      "difficulty": "foundational",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Splitting Data (Train/Val/Test), consider how the geometry behaves.",
       "question": "Within Data Preparation, what is the primary objective of Splitting Data (Train/Val/Test)?",
       "options": [
@@ -131,14 +138,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Splitting Data (Train/Val/Test) strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 14,
       "replayEnd": 25,
-      "replayLabel": "Splitting Data (Train/Val/Test) Intuition (0:14 – 0:25)"
+      "replayLabel": "Physical Analogy (0:14 – 0:25)"
     },
     {
       "id": "splitting-data-train-val-test-q-2",
       "lessonId": "splitting-data-train-val-test",
+      "difficulty": "intermediate",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Splitting Data (Train/Val/Test), consider how the geometry behaves.",
       "question": "When integrating Splitting Data (Train/Val/Test) into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -149,14 +163,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 25,
       "replayEnd": 36,
-      "replayLabel": "Splitting Data (Train/Val/Test) Intuition (0:25 – 0:36)"
+      "replayLabel": "Why It Matters (0:25 – 0:36)"
     },
     {
       "id": "splitting-data-train-val-test-q-3",
       "lessonId": "splitting-data-train-val-test",
+      "difficulty": "advanced",
+      "errorTag": "data-scaling-intuition",
       "scenario": "In a real data preparation setting involving Splitting Data (Train/Val/Test), consider how the geometry behaves.",
       "question": "In the core equation for Z-Score & Min-Max Feature Scaling, why is empirical validation paired with complexity control?",
       "options": [
@@ -167,11 +188,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "z = \\frac{x - \\mu}{\\sigma}, \\qquad x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
       "replayStart": 36,
       "replayEnd": 47,
-      "replayLabel": "Splitting Data (Train/Val/Test) Intuition (0:36 – 0:47)"
+      "replayLabel": "Core Mechanics (0:36 – 0:47)"
     }
   ],
-  "order": 52
+  "stageNumber": 2,
+  "stageId": "core-optimization",
+  "stageTitle": "Stage 2 — Core Optimization & Learning",
+  "orderIndex": 58,
+  "order": 58,
+  "prerequisites": [
+    "feature-scaling",
+    "machine-learning-workflow"
+  ]
 }

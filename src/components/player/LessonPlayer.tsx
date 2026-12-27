@@ -3,6 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   Compass,
   Headphones,
   Layers,
@@ -10,16 +12,19 @@ import {
 } from 'lucide-react';
 import type {
   Lesson,
+  LessonId,
   LessonStage,
+  LessonSummary,
   MediaManifest,
   ScenarioQuizQuestion,
   VisualFlashcard,
 } from '../../types/lesson';
 import {
-  getLessonMastery,
+  getAdaptiveLessonMasteryPercent,
+  type AdaptiveAttemptResult,
+  type AdaptiveStore,
   type ReviewQuality,
-  type SrsStore,
-} from '../../lib/srs';
+} from '../../lib/adaptiveEngine';
 import { MathFormula } from '../ui/MathFormula';
 import { InteractiveVisual } from '../visuals/InteractiveVisual';
 import { VisualFlashcards } from '../review/VisualFlashcards';
@@ -28,12 +33,22 @@ import { HybridMediaStage, type SmartReplayRequest } from './HybridMediaStage';
 
 interface LessonPlayerProps {
   lesson: Lesson;
+  totalLessons: number;
+  prevLesson: LessonSummary | null;
+  nextLesson: LessonSummary | null;
+  lessonMap: Map<LessonId, LessonSummary>;
   mediaManifest: MediaManifest;
   initialStage?: LessonStage;
-  srsStore: SrsStore;
+  adaptiveStore: AdaptiveStore;
   onRateFlashcard: (card: VisualFlashcard, quality: ReviewQuality) => void;
-  onRecordQuiz: (q: ScenarioQuizQuestion, quality: ReviewQuality) => void;
+  onRecordQuiz: (
+    q: ScenarioQuizQuestion,
+    quality: ReviewQuality,
+    responseMs: number,
+  ) => AdaptiveAttemptResult;
   onCompleteStage: (stage: LessonStage) => void;
+  onNavigateLesson: (lessonId: LessonId, stage?: LessonStage) => void;
+  onOpenVoiceSettings: () => void;
   onBackToDashboard: () => void;
 }
 
@@ -46,12 +61,18 @@ const STAGES: { id: LessonStage; step: number; label: string; icon: typeof Headp
 
 export function LessonPlayer({
   lesson,
+  totalLessons,
+  prevLesson,
+  nextLesson,
+  lessonMap,
   mediaManifest,
   initialStage = 'intuition',
-  srsStore,
+  adaptiveStore,
   onRateFlashcard,
   onRecordQuiz,
   onCompleteStage,
+  onNavigateLesson,
+  onOpenVoiceSettings,
   onBackToDashboard,
 }: LessonPlayerProps) {
   const [stage, setStage] = useState<LessonStage>(initialStage);
@@ -62,8 +83,8 @@ export function LessonPlayer({
     setSmartReplay(null);
   }, [lesson.id, initialStage]);
 
-  const mastery = getLessonMastery(lesson, srsStore);
-  const completedStages = srsStore.completedStages[lesson.id] ?? [];
+  const mastery = getAdaptiveLessonMasteryPercent(lesson, adaptiveStore);
+  const completedStages = adaptiveStore.completedStages[lesson.id] ?? [];
 
   const goStage = (next: LessonStage) => {
     if (next !== 'intuition') setSmartReplay(null);
@@ -80,50 +101,91 @@ export function LessonPlayer({
     setStage('intuition');
   };
 
+  const prereqSummaries = lesson.prerequisites
+    .map((pid) => lessonMap.get(pid))
+    .filter((x): x is LessonSummary => Boolean(x));
+
   return (
     <div className="mx-auto max-w-6xl space-y-5 pb-24 lg:pb-12">
       {/* Lesson Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b pb-4" style={{ borderColor: 'var(--border)' }}>
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={onBackToDashboard}
-            className="studio-btn-secondary inline-flex h-10 w-10 items-center justify-center rounded-xl"
-            aria-label="Back to Dashboard"
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </button>
-          <div>
-            <div className="text-xs font-medium" style={{ color: 'var(--fg-muted)' }}>
-              {lesson.domain} · {lesson.analogyTitle}
+      <div className="space-y-3 border-b pb-4" style={{ borderColor: 'var(--border)' }}>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={onBackToDashboard}
+              className="studio-btn-secondary inline-flex h-10 w-10 items-center justify-center rounded-xl"
+              aria-label="Back to Roadmap"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </button>
+            <div>
+              <div className="text-xs font-medium" style={{ color: 'var(--fg-muted)' }}>
+                {lesson.stageTitle} · Lesson #{lesson.orderIndex} of {totalLessons} · {lesson.analogyTitle}
+              </div>
+              <h1 className="text-2xl font-semibold sm:text-3xl">{lesson.title}</h1>
             </div>
-            <h1 className="text-2xl font-semibold sm:text-3xl">{lesson.title}</h1>
+          </div>
+
+          <div
+            className="flex items-center gap-3 rounded-xl border px-3.5 py-2"
+            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+          >
+            <div className="text-right">
+              <div className="text-[11px]" style={{ color: 'var(--fg-muted)' }}>
+                Adaptive Mastery
+              </div>
+              <div className="font-mono text-sm font-semibold">{mastery}%</div>
+            </div>
+            <div
+              className="h-2 w-20 overflow-hidden rounded-full"
+              style={{ backgroundColor: 'var(--ring-track)' }}
+            >
+              <div
+                className="h-full rounded-full transition-all duration-500"
+                style={{
+                  width: `${Math.max(4, mastery)}%`,
+                  backgroundColor: mastery >= 75 ? 'var(--ok)' : 'var(--accent)',
+                }}
+              />
+            </div>
           </div>
         </div>
 
-        <div
-          className="flex items-center gap-3 rounded-xl border px-3.5 py-2"
-          style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
-        >
-          <div className="text-right">
-            <div className="text-[11px]" style={{ color: 'var(--fg-muted)' }}>
-              Mastery
-            </div>
-            <div className="font-mono text-sm font-semibold">{mastery}%</div>
+        {/* Clickable Prerequisites Chain */}
+        {prereqSummaries.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <span className="font-semibold tracking-wider uppercase" style={{ color: 'var(--fg-faint)' }}>
+              Builds on:
+            </span>
+            {prereqSummaries.map((p) => {
+              const pMastery = getAdaptiveLessonMasteryPercent(p, adaptiveStore);
+              const flagged = Boolean(adaptiveStore.concepts[p.id]?.flaggedByDependent);
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => onNavigateLesson(p.id, 'intuition')}
+                  className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-medium transition hover:opacity-80"
+                  style={{
+                    borderColor: flagged ? 'var(--warn)' : 'var(--border)',
+                    backgroundColor: flagged ? 'var(--warn-soft)' : 'var(--surface)',
+                    color: 'var(--fg)',
+                  }}
+                >
+                  <span className="font-mono opacity-65">#{p.orderIndex}</span>
+                  <span>{p.title}</span>
+                  <span
+                    className="font-mono text-[10px]"
+                    style={{ color: pMastery >= 75 ? 'var(--ok)' : 'var(--fg-muted)' }}
+                  >
+                    {pMastery}%
+                  </span>
+                </button>
+              );
+            })}
           </div>
-          <div
-            className="h-2 w-20 overflow-hidden rounded-full"
-            style={{ backgroundColor: 'var(--ring-track)' }}
-          >
-            <div
-              className="h-full rounded-full transition-all duration-500"
-              style={{
-                width: `${Math.max(4, mastery)}%`,
-                backgroundColor: mastery >= 75 ? 'var(--ok)' : 'var(--accent)',
-              }}
-            />
-          </div>
-        </div>
+        )}
       </div>
 
       {/* 4-Stage Learning Loop Navigation */}
@@ -192,6 +254,7 @@ export function LessonPlayer({
                 onCompleteStage('intuition');
                 goStage('explore');
               }}
+              onOpenVoiceSettings={onOpenVoiceSettings}
             />
 
             <div className="flex justify-end">
@@ -299,7 +362,7 @@ export function LessonPlayer({
           >
             <VisualFlashcards
               flashcards={lesson.flashcards}
-              srsStore={srsStore}
+              srsStore={adaptiveStore}
               onRateCard={onRateFlashcard}
               onCompleteStage={() => {
                 onCompleteStage('recall');
@@ -318,18 +381,66 @@ export function LessonPlayer({
             transition={{ duration: 0.22 }}
           >
             <ScenarioQuiz
+              lessonId={lesson.id}
               questions={lesson.quiz}
-              srsStore={srsStore}
+              adaptiveStore={adaptiveStore}
               onRecordAnswer={onRecordQuiz}
               onSmartReplay={handleSmartReplay}
+              onOpenPrerequisite={(pid) => onNavigateLesson(pid, 'recall')}
               onFinishLesson={() => {
                 onCompleteStage('reinforce');
-                onBackToDashboard();
+                if (nextLesson) {
+                  onNavigateLesson(nextLesson.id, 'intuition');
+                } else {
+                  onBackToDashboard();
+                }
               }}
             />
           </motion.section>
         )}
       </AnimatePresence>
+
+      {/* Strict Progressive Previous / Next Lesson Bar */}
+      <footer
+        className="flex flex-wrap items-center justify-between gap-3 border-t pt-4"
+        style={{ borderColor: 'var(--border)' }}
+      >
+        {prevLesson ? (
+          <button
+            type="button"
+            onClick={() => onNavigateLesson(prevLesson.id, 'intuition')}
+            className="studio-btn-secondary inline-flex max-w-xs items-center gap-2 rounded-xl px-3.5 py-2.5 text-left text-xs"
+          >
+            <ChevronLeft className="h-4 w-4 shrink-0" />
+            <div className="min-w-0">
+              <div className="text-[10px] uppercase opacity-70">Previous · #{prevLesson.orderIndex}</div>
+              <div className="truncate font-semibold">{prevLesson.title}</div>
+            </div>
+          </button>
+        ) : (
+          <span className="text-xs" style={{ color: 'var(--fg-faint)' }}>
+            Lesson #1 · Start of Curriculum
+          </span>
+        )}
+
+        {nextLesson ? (
+          <button
+            type="button"
+            onClick={() => onNavigateLesson(nextLesson.id, 'intuition')}
+            className="studio-btn-secondary inline-flex max-w-xs items-center gap-2 rounded-xl px-3.5 py-2.5 text-right text-xs"
+          >
+            <div className="min-w-0">
+              <div className="text-[10px] uppercase opacity-70">Next · #{nextLesson.orderIndex}</div>
+              <div className="truncate font-semibold">{nextLesson.title}</div>
+            </div>
+            <ChevronRight className="h-4 w-4 shrink-0" />
+          </button>
+        ) : (
+          <span className="text-xs" style={{ color: 'var(--fg-faint)' }}>
+            Final Lesson (#{lesson.orderIndex})
+          </span>
+        )}
+      </footer>
     </div>
   );
 }

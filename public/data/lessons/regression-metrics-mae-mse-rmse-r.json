@@ -20,17 +20,19 @@
   "captions": [
     {
       "id": "regression-metrics-mae-mse-rmse-r-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "Regression is a supervised learning technique used to model and analyze the relationship between input variables (features) and a continuous output variable (target).",
       "highlights": [
-        "Regression",
-        "feature"
+        "feature",
+        "Regression"
       ],
       "visualPhase": 0
     },
     {
       "id": "regression-metrics-mae-mse-rmse-r-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 23,
       "text": "Treat Regression Metrics (MAE, MSE, RMSE, R²) as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -44,6 +46,7 @@
     },
     {
       "id": "regression-metrics-mae-mse-rmse-r-c3",
+      "label": "Why It Matters",
       "startTime": 23,
       "endTime": 34,
       "text": "Mastering Regression Metrics (MAE, MSE, RMSE, R²) directly improves model reliability, debugging speed, and real-world generalization across model evaluation & optimization workflows.",
@@ -56,6 +59,7 @@
     },
     {
       "id": "regression-metrics-mae-mse-rmse-r-c4",
+      "label": "Core Mechanics",
       "startTime": 34,
       "endTime": 45,
       "text": "Harmonic mean F1 balances false positives & false negatives; expected MSE decomposes into Bias^2, Variance, and irreducible noise. 1.",
@@ -69,6 +73,7 @@
     },
     {
       "id": "regression-metrics-mae-mse-rmse-r-c5",
+      "label": "Key Pitfall",
       "startTime": 45,
       "endTime": 56,
       "text": "Use Regression Metrics (MAE, MSE, RMSE, R²) when when your model evaluation & optimization pipeline needs a structured, reproducible approach to Regression Metrics.",
@@ -122,6 +127,8 @@
     {
       "id": "regression-metrics-mae-mse-rmse-r-q-1",
       "lessonId": "regression-metrics-mae-mse-rmse-r",
+      "difficulty": "foundational",
+      "errorTag": "evaluation-roc-intuition",
       "scenario": "In a real model evaluation & optimization setting involving Regression Metrics (MAE, MSE, RMSE, R²), consider how the geometry behaves.",
       "question": "Within Model Evaluation & Optimization, what is the primary objective of Regression Metrics (MAE, MSE, RMSE, R²)?",
       "options": [
@@ -132,14 +139,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Regression Metrics (MAE, MSE, RMSE, R²) strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 23,
-      "replayLabel": "Regression Metrics (MAE, MSE, RMSE, R²) Intuition (0:11 – 0:23)"
+      "replayLabel": "Physical Analogy (0:11 – 0:23)"
     },
     {
       "id": "regression-metrics-mae-mse-rmse-r-q-2",
       "lessonId": "regression-metrics-mae-mse-rmse-r",
+      "difficulty": "intermediate",
+      "errorTag": "evaluation-roc-intuition",
       "scenario": "In a real model evaluation & optimization setting involving Regression Metrics (MAE, MSE, RMSE, R²), consider how the geometry behaves.",
       "question": "When integrating Regression Metrics (MAE, MSE, RMSE, R²) into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -150,14 +164,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 23,
       "replayEnd": 34,
-      "replayLabel": "Regression Metrics (MAE, MSE, RMSE, R²) Intuition (0:23 – 0:34)"
+      "replayLabel": "Why It Matters (0:23 – 0:34)"
     },
     {
       "id": "regression-metrics-mae-mse-rmse-r-q-3",
       "lessonId": "regression-metrics-mae-mse-rmse-r",
+      "difficulty": "advanced",
+      "errorTag": "evaluation-roc-intuition",
       "scenario": "In a real model evaluation & optimization setting involving Regression Metrics (MAE, MSE, RMSE, R²), consider how the geometry behaves.",
       "question": "In the core equation for F1-Score & Bias-Variance Decomposition, why is empirical validation paired with complexity control?",
       "options": [
@@ -168,11 +189,24 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}, \\quad \\mathbb{E}[(y - \\hat{f})^2] = \\text{Bias}^2 + \\text{Var} + \\sigma^2",
       "replayStart": 34,
       "replayEnd": 45,
-      "replayLabel": "Regression Metrics (MAE, MSE, RMSE, R²) Intuition (0:34 – 0:45)"
+      "replayLabel": "Core Mechanics (0:34 – 0:45)"
     }
   ],
-  "order": 112
+  "stageNumber": 2,
+  "stageId": "core-optimization",
+  "stageTitle": "Stage 2 — Core Optimization & Learning",
+  "orderIndex": 67,
+  "order": 67,
+  "prerequisites": [
+    "splitting-data-train-val-test",
+    "basic-probability"
+  ]
 }

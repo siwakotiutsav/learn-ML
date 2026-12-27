@@ -20,6 +20,7 @@
   "captions": [
     {
       "id": "markov-decision-processes-mdps-2-c1",
+      "label": "Big Picture",
       "startTime": 0,
       "endTime": 11,
       "text": "A Markov Decision Process (MDP) is a mathematical framework used to model sequential decision-making problems where the outcome of an action is uncertain.",
@@ -31,6 +32,7 @@
     },
     {
       "id": "markov-decision-processes-mdps-2-c2",
+      "label": "Physical Analogy",
       "startTime": 11,
       "endTime": 23,
       "text": "Treat Markov Decision Processes (MDPs) as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out metrics.",
@@ -44,6 +46,7 @@
     },
     {
       "id": "markov-decision-processes-mdps-2-c3",
+      "label": "Why It Matters",
       "startTime": 23,
       "endTime": 34,
       "text": "Mastering Markov Decision Processes (MDPs) directly improves model reliability, debugging speed, and real-world generalization across reinforcement learning workflows.",
@@ -56,6 +59,7 @@
     },
     {
       "id": "markov-decision-processes-mdps-2-c4",
+      "label": "Core Mechanics",
       "startTime": 34,
       "endTime": 45,
       "text": "Value methods recurse via Bellman equations; policy gradients shift action probabilities proportional to advantage A(s, a). Components: 1.",
@@ -68,6 +72,7 @@
     },
     {
       "id": "markov-decision-processes-mdps-2-c5",
+      "label": "Key Pitfall",
       "startTime": 45,
       "endTime": 56,
       "text": "Use Markov Decision Processes (MDPs) when when your reinforcement learning pipeline needs a structured, reproducible approach to Markov Decision Processes.",
@@ -121,6 +126,8 @@
     {
       "id": "markov-decision-processes-mdps-2-q-1",
       "lessonId": "markov-decision-processes-mdps-2",
+      "difficulty": "foundational",
+      "errorTag": "evaluation-roc-intuition",
       "scenario": "In a real reinforcement learning setting involving Markov Decision Processes (MDPs), consider how the geometry behaves.",
       "question": "Within Reinforcement Learning, what is the primary objective of Markov Decision Processes (MDPs)?",
       "options": [
@@ -131,14 +138,21 @@
       ],
       "correctIndex": 1,
       "explanation": "Markov Decision Processes (MDPs) strengthens generalization and pipeline reliability across unseen data.",
+      "wrongOptionExplanations": {
+        "0": "Memorizing noise is overfitting and hurts test performance.",
+        "2": "Validation splits remain mandatory to measure generalization.",
+        "3": "Training and inference must always share identical feature schemas."
+      },
       "equationLatex": null,
       "replayStart": 11,
       "replayEnd": 23,
-      "replayLabel": "Markov Decision Processes (MDPs) Intuition (0:11 – 0:23)"
+      "replayLabel": "Physical Analogy (0:11 – 0:23)"
     },
     {
       "id": "markov-decision-processes-mdps-2-q-2",
       "lessonId": "markov-decision-processes-mdps-2",
+      "difficulty": "intermediate",
+      "errorTag": "evaluation-roc-intuition",
       "scenario": "In a real reinforcement learning setting involving Markov Decision Processes (MDPs), consider how the geometry behaves.",
       "question": "When integrating Markov Decision Processes (MDPs) into a supervised ML pipeline, where should data-dependent parameters be fitted?",
       "options": [
@@ -149,14 +163,21 @@
       ],
       "correctIndex": 2,
       "explanation": "Fitting only on training folds prevents test-set statistics from leaking into model training.",
+      "wrongOptionExplanations": {
+        "0": "Fitting before splitting leaks test distribution info into training.",
+        "1": "The test set must remain untouched until final evaluation.",
+        "3": "Parameters must be estimated systematically from training data."
+      },
       "equationLatex": null,
       "replayStart": 23,
       "replayEnd": 34,
-      "replayLabel": "Markov Decision Processes (MDPs) Intuition (0:23 – 0:34)"
+      "replayLabel": "Why It Matters (0:23 – 0:34)"
     },
     {
       "id": "markov-decision-processes-mdps-2-q-3",
       "lessonId": "markov-decision-processes-mdps-2",
+      "difficulty": "advanced",
+      "errorTag": "evaluation-roc-intuition",
       "scenario": "In a real reinforcement learning setting involving Markov Decision Processes (MDPs), consider how the geometry behaves.",
       "question": "In the core equation for Bellman Expectation & Policy Gradient, why is empirical validation paired with complexity control?",
       "options": [
@@ -167,11 +188,23 @@
       ],
       "correctIndex": 0,
       "explanation": "Optimistic training error drops even while fitting noise; regularization and CV guard against variance.",
+      "wrongOptionExplanations": {
+        "1": "Validation error is typically higher than training error due to generalization gap.",
+        "2": "Regularization shrinks weights toward zero, not infinity.",
+        "3": "Statistical estimators require sufficient sample size n."
+      },
       "equationLatex": "V^\\pi(s) = \\mathbb{E}_\\pi\\big[R_{t+1} + \\gamma V^\\pi(S_{t+1}) \\mid S_t = s\\big], \\quad \\nabla_\\theta J(\\theta) = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\, A^\\pi(s,a)\\big]",
       "replayStart": 34,
       "replayEnd": 45,
-      "replayLabel": "Markov Decision Processes (MDPs) Intuition (0:34 – 0:45)"
+      "replayLabel": "Core Mechanics (0:34 – 0:45)"
     }
   ],
-  "order": 141
+  "stageNumber": 5,
+  "stageId": "modern-ai-systems",
+  "stageTitle": "Stage 5 — Modern AI, Reinforcement Learning & Systems",
+  "orderIndex": 149,
+  "order": 149,
+  "prerequisites": [
+    "value-iteration"
+  ]
 }
