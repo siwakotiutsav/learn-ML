@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   BookOpen,
-  Compass,
   Download,
+  Headphones,
   LayoutGrid,
   Moon,
   Settings2,
@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import type {
   CurriculumIndex,
+  CurriculumStage,
   Lesson,
   LessonId,
   LessonStage,
@@ -28,7 +29,6 @@ import {
   loadMediaManifest,
 } from './lib/curriculum';
 import {
-  buildAdaptiveSessionQueue,
   createEmptyAdaptiveStore,
   getStageMasteryPercent,
   loadAdaptiveStore,
@@ -45,26 +45,72 @@ import {
   warmUpVoiceModel,
   type VoiceRuntimeStatus,
 } from './lib/voiceManager';
+import {
+  loadCompanionSettings,
+  saveCompanionSettings,
+  type CompanionSettings,
+} from './lib/companionStore';
+import {
+  buildProgressPayload,
+  loadLastVisited,
+  loadSyncPreferences,
+  mergeProgressPayloads,
+  parseProgressJson,
+  pushProgressToLanSync,
+  saveLastVisited,
+  saveSyncPreferences,
+  startLanSyncService,
+  stopLanSyncService,
+  subscribeLanSyncEvents,
+  syncLinkedCloudFolder,
+  type LastVisitedLesson,
+  type MlProgressPayload,
+  type SyncPreferences,
+} from './lib/syncEngine';
+import { APP_VERSION, RELEASES_URL } from './lib/appVersion';
 import { applyTheme, loadInitialTheme, type AppTheme } from './lib/theme';
 import { LessonPlayer } from './components/player/LessonPlayer';
-import { RELEASES_URL, ReviewDashboard } from './components/review/ReviewDashboard';
-import { VoiceSettingsScreen } from './components/settings/VoiceSettingsScreen';
+import { CommuteAudioMode } from './components/player/CommuteAudioMode';
+import { ReviewDashboard } from './components/review/ReviewDashboard';
+import { SettingsHub, type SettingsTab } from './components/settings/SettingsHub';
 
-type ActiveView = 'dashboard' | 'lesson' | 'settings';
+type ActiveView = 'dashboard' | 'lesson' | 'commute' | 'settings';
 
 export function App() {
   const [theme, setTheme] = useState<AppTheme>(() => loadInitialTheme());
   const [adaptiveStore, setAdaptiveStore] = useState<AdaptiveStore>(() => loadAdaptiveStore());
+  const [companionSettings, setCompanionSettings] = useState<CompanionSettings>(() =>
+    loadCompanionSettings(),
+  );
+  const [syncPrefs, setSyncPrefs] = useState<SyncPreferences>(() => loadSyncPreferences());
+  const [lastVisited, setLastVisited] = useState<LastVisitedLesson | null>(() => loadLastVisited());
+  const [discoveredPeerCount, setDiscoveredPeerCount] = useState(0);
+
   const [curriculum, setCurriculum] = useState<CurriculumIndex | null>(null);
   const [mediaManifest, setMediaManifest] = useState<MediaManifest>({ audio: [], videos: [] });
   const [voiceStatus, setVoiceStatus] = useState<VoiceRuntimeStatus | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 
   const [view, setView] = useState<ActiveView>('dashboard');
+  const [settingsTab, setSettingsTab] = useState<SettingsTab>('voice');
+  const [commuteStageNumber, setCommuteStageNumber] = useState<number>(1);
   const [selectedStageNumber, setSelectedStageNumber] = useState<number | null>(null);
   const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
   const [loadingLesson, setLoadingLesson] = useState<boolean>(false);
   const [initialStage, setInitialStage] = useState<LessonStage>('intuition');
+
+  const localPayload = useMemo(
+    () =>
+      buildProgressPayload({
+        adaptiveStore,
+        companionSettings,
+        lastVisited,
+        deviceName: syncPrefs.deviceName,
+      }),
+    [adaptiveStore, companionSettings, lastVisited, syncPrefs.deviceName],
+  );
+  const payloadRef = useRef(localPayload);
+  payloadRef.current = localPayload;
 
   useEffect(() => {
     applyTheme(theme);
@@ -74,7 +120,6 @@ export function App() {
     const unsub = subscribeVoiceStatus(setVoiceStatus);
     void refreshVoiceStatus()
       .then((st) => {
-        // Pre-warm active Sherpa-ONNX model singleton once in background memory on startup
         if (st.runtimeAvailable && st.activeModelId) {
           void warmUpVoiceModel(st.activeModelId);
         }
@@ -82,6 +127,76 @@ export function App() {
       .catch(() => {});
     return unsub;
   }, []);
+
+  // Apply conflict-free merged progress coming from Wi-Fi peer, Cloud Folder, or JSON import
+  const handleApplyMergedPayload = useCallback(
+    (merged: MlProgressPayload, sourceLabel: string) => {
+      saveAdaptiveStore(merged.adaptiveStore);
+      setAdaptiveStore(merged.adaptiveStore);
+      if (merged.companionSettings) {
+        saveCompanionSettings(merged.companionSettings);
+        setCompanionSettings(merged.companionSettings);
+      }
+      if (merged.lastVisited) {
+        saveLastVisited(merged.lastVisited);
+        setLastVisited(merged.lastVisited);
+      }
+      setSyncPrefs((prev) => {
+        const next: SyncPreferences = {
+          ...prev,
+          lastSyncedPeerName: sourceLabel,
+          lastSyncedAt: new Date().toISOString(),
+        };
+        saveSyncPreferences(next);
+        return next;
+      });
+    },
+    [],
+  );
+
+  // Automatic Same-Wi-Fi LAN Sync lifecycle (Desktop mDNS <-> Android NSD)
+  useEffect(() => {
+    const unsub = subscribeLanSyncEvents((evt) => {
+      if (evt.status) {
+        setDiscoveredPeerCount(evt.status.discoveredPeers.length);
+      }
+      if (evt.type === 'progress-received' && evt.remoteJson) {
+        try {
+          const remote = parseProgressJson(evt.remoteJson);
+          const { merged } = mergeProgressPayloads(payloadRef.current, remote);
+          handleApplyMergedPayload(merged, evt.peerName || remote.deviceName);
+        } catch {
+          // Ignore malformed peer packet
+        }
+      }
+    });
+
+    if (syncPrefs.autoSyncWifi) {
+      void startLanSyncService({
+        payload: payloadRef.current,
+        autoSync: true,
+      })
+        .then((st) => setDiscoveredPeerCount(st.discoveredPeers.length))
+        .catch(() => {});
+    } else {
+      void stopLanSyncService().catch(() => {});
+    }
+
+    return () => {
+      unsub();
+    };
+  }, [syncPrefs.autoSyncWifi, handleApplyMergedPayload]);
+
+  // Push local progress updates automatically to LAN peers & linked Cloud Folder
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      if (syncPrefs.autoSyncWifi) {
+        void pushProgressToLanSync(localPayload);
+      }
+      void syncLinkedCloudFolder(localPayload);
+    }, 800);
+    return () => window.clearTimeout(t);
+  }, [localPayload, syncPrefs.autoSyncWifi]);
 
   useEffect(() => {
     let cancelled = false;
@@ -108,11 +223,6 @@ export function App() {
     () => (curriculum ? getLessonSummaryMap(curriculum) : new Map()),
     [curriculum],
   );
-  const adaptiveQueue = useMemo(
-    () => buildAdaptiveSessionQueue(allLessons, adaptiveStore, new Date(), 5),
-    [allLessons, adaptiveStore],
-  );
-  const nextAdaptiveItem = adaptiveQueue[0];
 
   const adjacent = useMemo(
     () =>
@@ -133,6 +243,18 @@ export function App() {
     setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
   }, []);
 
+  const handleOpenSettingsTab = useCallback((tab: SettingsTab) => {
+    setSettingsTab(tab);
+    setView('settings');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleStartCommuteChapter = useCallback((stage: CurriculumStage) => {
+    setCommuteStageNumber(stage.stageNumber);
+    setView('commute');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   const handleOpenLesson = useCallback((id: LessonId, stage: LessonStage = 'intuition') => {
     setLoadingLesson(true);
     setInitialStage(stage);
@@ -141,6 +263,17 @@ export function App() {
       .then((lesson) => {
         setActiveLesson(lesson);
         setLoadingLesson(false);
+        const visited: LastVisitedLesson = {
+          lessonId: lesson.id,
+          lessonTitle: lesson.title,
+          stageNumber: lesson.stageNumber,
+          stageTitle: lesson.stageTitle,
+          orderIndex: lesson.orderIndex,
+          stage,
+          updatedAt: new Date().toISOString(),
+        };
+        saveLastVisited(visited);
+        setLastVisited(visited);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       })
       .catch((err: unknown) => {
@@ -148,6 +281,24 @@ export function App() {
         setLoadingLesson(false);
       });
   }, []);
+
+  const handleStageChange = useCallback(
+    (nextStage: LessonStage) => {
+      if (!activeLesson) return;
+      const visited: LastVisitedLesson = {
+        lessonId: activeLesson.id,
+        lessonTitle: activeLesson.title,
+        stageNumber: activeLesson.stageNumber,
+        stageTitle: activeLesson.stageTitle,
+        orderIndex: activeLesson.orderIndex,
+        stage: nextStage,
+        updatedAt: new Date().toISOString(),
+      };
+      saveLastVisited(visited);
+      setLastVisited(visited);
+    },
+    [activeLesson],
+  );
 
   const handleRateFlashcard = useCallback(
     (card: VisualFlashcard, quality: ReviewQuality) => {
@@ -214,6 +365,16 @@ export function App() {
     [activeLesson],
   );
 
+  const handleUpdateCompanionSettings = useCallback((next: CompanionSettings) => {
+    saveCompanionSettings(next);
+    setCompanionSettings(next);
+  }, []);
+
+  const handleUpdateSyncPrefs = useCallback((next: SyncPreferences) => {
+    saveSyncPreferences(next);
+    setSyncPrefs(next);
+  }, []);
+
   const handleResetAdaptiveProgress = useCallback(() => {
     const empty = createEmptyAdaptiveStore();
     saveAdaptiveStore(empty);
@@ -256,7 +417,7 @@ export function App() {
                 Machine Learning
               </div>
               <div className="text-xs" style={{ color: 'var(--fg-muted)' }}>
-                by Utsav
+                by Utsav · v{APP_VERSION}
               </div>
             </div>
           </button>
@@ -282,7 +443,7 @@ export function App() {
             >
               <span className="inline-flex items-center gap-2.5">
                 <LayoutGrid className="h-4 w-4" />
-                Roadmap
+                Skill Tree
               </span>
               {curriculum && (
                 <span
@@ -294,42 +455,54 @@ export function App() {
               )}
             </button>
 
-            {nextAdaptiveItem && (
-              <button
-                type="button"
-                onClick={() =>
-                  handleOpenLesson(nextAdaptiveItem.lessonId, nextAdaptiveItem.targetStage)
-                }
-                className="flex min-h-[42px] w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition"
-                style={{ color: 'var(--fg-muted)' }}
-              >
-                <Compass className="h-4 w-4" />
-                Adaptive Session
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => {
+                setCommuteStageNumber(currentChapter?.stageNumber ?? 1);
+                setView('commute');
+              }}
+              className="flex min-h-[42px] w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition"
+              style={{
+                backgroundColor: view === 'commute' ? 'var(--surface-subtle)' : 'transparent',
+                color: view === 'commute' ? 'var(--fg)' : 'var(--fg-muted)',
+              }}
+            >
+              <Headphones className="h-4 w-4" />
+              Commute Audio
+            </button>
 
             <button
               type="button"
-              onClick={() => setView('settings')}
-              className="flex min-h-[42px] w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition"
+              onClick={() => handleOpenSettingsTab('voice')}
+              className="flex min-h-[42px] w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition"
               style={{
                 backgroundColor: view === 'settings' ? 'var(--surface-subtle)' : 'transparent',
                 color: view === 'settings' ? 'var(--fg)' : 'var(--fg-muted)',
               }}
             >
-              <Settings2 className="h-4 w-4" />
-              Voice &amp; Models
+              <span className="inline-flex items-center gap-2.5">
+                <Settings2 className="h-4 w-4" />
+                Settings
+              </span>
+              {discoveredPeerCount > 0 && (
+                <span
+                  className="rounded-full px-1.5 py-0.5 font-mono text-[10px]"
+                  style={{ backgroundColor: 'var(--ok-soft)', color: 'var(--ok)' }}
+                >
+                  {discoveredPeerCount}
+                </span>
+              )}
             </button>
           </nav>
 
-          {/* 5 Strict Progressive Curriculum Stages */}
+          {/* 5 Connected Skill Tree Tracks */}
           {curriculum && (
             <div className="flex min-h-0 flex-1 flex-col border-t pt-3" style={{ borderColor: 'var(--border)' }}>
               <div
                 className="mb-1.5 px-3 text-[11px] font-semibold tracking-wider uppercase"
                 style={{ color: 'var(--fg-faint)' }}
               >
-                5 Progressive Stages
+                5 Skill Tracks
               </div>
               <div className="flex-1 space-y-1 overflow-y-auto pr-1">
                 {curriculum.stages.map((st) => {
@@ -392,7 +565,7 @@ export function App() {
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Phone & Portrait Tablet Header with Safe-Area Cutout Padding & Oversized Thumb Targets */}
+        {/* Phone & Portrait Tablet Header with Safe-Area Padding */}
         <header
           className="safe-header sticky top-0 z-30 flex items-center justify-between gap-2 border-b pb-3 lg:hidden"
           style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
@@ -445,24 +618,47 @@ export function App() {
                 style={{ borderColor: 'var(--border-strong)', borderTopColor: 'var(--fg)' }}
               />
               <p className="text-xs font-medium" style={{ color: 'var(--fg-muted)' }}>
-                {loadingLesson ? 'Loading intuition studio...' : 'Loading progressive curriculum...'}
+                {loadingLesson ? 'Loading intuition studio...' : 'Loading Skill Tree...'}
               </p>
             </div>
           ) : (
             <AnimatePresence mode="wait">
               {view === 'settings' ? (
                 <motion.div
-                  key="settings-voice"
+                  key="settings-hub"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <VoiceSettingsScreen
+                  <SettingsHub
+                    initialTab={settingsTab}
                     adaptiveStore={adaptiveStore}
                     totalLessons={curriculum.totalLessons}
                     currentChapter={currentChapter}
+                    companionSettings={companionSettings}
+                    onUpdateCompanionSettings={handleUpdateCompanionSettings}
+                    syncPrefs={syncPrefs}
+                    onUpdateSyncPrefs={handleUpdateSyncPrefs}
+                    localPayload={localPayload}
+                    onApplyMergedPayload={handleApplyMergedPayload}
                     onResetAdaptiveProgress={handleResetAdaptiveProgress}
+                  />
+                </motion.div>
+              ) : view === 'commute' ? (
+                <motion.div
+                  key="commute-audio"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <CommuteAudioMode
+                    curriculum={curriculum}
+                    initialStageNumber={commuteStageNumber}
+                    mediaManifest={mediaManifest}
+                    onOpenVoiceSettings={() => handleOpenSettingsTab('voice')}
+                    onBack={() => setView('dashboard')}
                   />
                 </motion.div>
               ) : view === 'lesson' && activeLesson ? (
@@ -482,12 +678,14 @@ export function App() {
                     mediaManifest={mediaManifest}
                     initialStage={initialStage}
                     adaptiveStore={adaptiveStore}
+                    companionSettings={companionSettings}
                     onRateFlashcard={handleRateFlashcard}
                     onRecordCodeQuiz={handleRecordCodeQuiz}
                     onRecordQuiz={handleRecordQuiz}
                     onCompleteStage={handleCompleteStage}
+                    onStageChange={handleStageChange}
                     onNavigateLesson={handleOpenLesson}
-                    onOpenVoiceSettings={() => setView('settings')}
+                    onOpenVoiceSettings={() => handleOpenSettingsTab('voice')}
                     onBackToDashboard={() => setView('dashboard')}
                   />
                 </motion.div>
@@ -504,9 +702,14 @@ export function App() {
                     selectedStageNumber={selectedStageNumber}
                     onSelectStageNumber={setSelectedStageNumber}
                     adaptiveStore={adaptiveStore}
+                    lastVisited={lastVisited}
                     voiceStatus={voiceStatus}
+                    companionSettings={companionSettings}
+                    syncPrefs={syncPrefs}
+                    discoveredPeerCount={discoveredPeerCount}
                     onOpenLesson={handleOpenLesson}
-                    onOpenVoiceSettings={() => setView('settings')}
+                    onStartCommuteChapter={handleStartCommuteChapter}
+                    onOpenSettingsTab={handleOpenSettingsTab}
                   />
                 </motion.div>
               )}
@@ -514,7 +717,7 @@ export function App() {
           )}
         </main>
 
-        {/* Mobile & Portrait Tablet Bottom Bar with Safe-Area Insets & >=48px Touch Targets */}
+        {/* Mobile & Portrait Tablet Bottom Bar with Safe-Area Insets */}
         <nav
           aria-label="Mobile Navigation"
           className="safe-bottom-nav fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t pt-1.5 lg:hidden"
@@ -530,14 +733,14 @@ export function App() {
             style={{ color: view === 'dashboard' ? 'var(--fg)' : 'var(--fg-muted)' }}
           >
             <LayoutGrid className="h-4 w-4" />
-            Roadmap
+            Skill Tree
           </button>
 
           <button
             type="button"
             onClick={() =>
               handleOpenLesson(
-                activeLesson?.id ?? nextAdaptiveItem?.lessonId ?? 'introduction-to-machine-learning',
+                activeLesson?.id ?? lastVisited?.lessonId ?? allLessons[0]?.id ?? 'gradient-descent',
                 'intuition',
               )
             }
@@ -550,27 +753,25 @@ export function App() {
 
           <button
             type="button"
-            onClick={() =>
-              handleOpenLesson(
-                nextAdaptiveItem?.lessonId ?? 'gradient-descent',
-                nextAdaptiveItem?.targetStage ?? 'reinforce',
-              )
-            }
+            onClick={() => {
+              setCommuteStageNumber(currentChapter?.stageNumber ?? 1);
+              setView('commute');
+            }}
             className="flex min-h-[50px] touch-manipulation flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium"
-            style={{ color: 'var(--fg-muted)' }}
+            style={{ color: view === 'commute' ? 'var(--fg)' : 'var(--fg-muted)' }}
           >
-            <Compass className="h-4 w-4" />
-            Adaptive
+            <Headphones className="h-4 w-4" />
+            Commute
           </button>
 
           <button
             type="button"
-            onClick={() => setView('settings')}
+            onClick={() => handleOpenSettingsTab('voice')}
             className="flex min-h-[50px] touch-manipulation flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium"
             style={{ color: view === 'settings' ? 'var(--fg)' : 'var(--fg-muted)' }}
           >
             <Settings2 className="h-4 w-4" />
-            Voice
+            Settings
           </button>
         </nav>
       </div>

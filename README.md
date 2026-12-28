@@ -29,11 +29,11 @@ Designed in a minimalist monochrome aesthetic inspired by [siwakotiutsav.com.np]
 - **Warm Singleton & Sentence Streaming:** Native Android (`arm64-v8a` & `armeabi-v7a`) and Desktop runtimes keep the downloaded model warm in memory across lessons, split captions into short sentences, pre-buffer upcoming sentences while speaking, and cache WAV clips by `(lessonId, voiceId, sentenceHash)`.
 - **Voice Tier Selector & Chapter Pre-Caching:** Choose between **Fast / Lightweight** (Piper VITS INT8, `20 MB`, instant mobile synthesis) and **High Quality** (Kokoro-82M INT8, `98.5 MB`, studio prosody), view live synthesis benchmarks, import local `.onnx`/`tokens.txt`/`voices.bin` models, or **Pre-cache current chapter offline** for Airplane Mode.
 
-### 2. Open 5-Stage Flexible Learning Flow (Zero Lockouts)
-Every lesson across all 5 stages (`#1`–`#170`) is open immediately with zero forced locks and non-blocking navigation:
-- **Flexible 5-Stage Tabs:** `Listen` → `Explore (Visual Sandbox)` → `Python (Optional)` → `Flashcards` → `Reinforce`
-- **Reinvented Python Labs & Skippable Coding Quizzes:** Clean NumPy / scikit-learn snippets with Pitch Black / Pure White syntax highlighting, tap-to-copy, and optional *Spot the Bug* / *Predict the Output* checks that never block progression.
-- **Mobile Safe-Area Polish:** Android Edge-to-Edge `WindowInsets` + CSS `env(safe-area-inset-*)` padding keeps headers and oversized `Again / Hard / Good / Easy` flashcard buttons comfortable on phones and tablets.
+### 2. Interactive 5-Track Skill Tree, Companions & Learning Studio (v4.4.0)
+- **Interactive Skill Tree & Memory Decay Heatmap:** Connected 5-track node map showing exact mastery states (`○ Unseen`, `◐ In Progress`, `● Mastered`, `⚠ Due for Review`), per-track completion bars, **"Resume where you left off"**, and a 170-cell SM-2 memory brightness grid—with zero forced locks.
+- **Automatic Wi-Fi & Cloud Folder Sync (`Settings → Sync & Backup`):** Zero-account `ml-progress.json` sync across Desktop and Android on the same Wi-Fi (`_mlutsav._tcp.local` mDNS / Android NSD with 1-time 4-digit PIN pairing), Google Drive / OneDrive folder auto-sync, and 1-tap JSON Export/Import using conflict-free highest-mastery merge.
+- **4 Original Animated Companions (`Settings → Companions`):** Expressive monochrome-adaptive SVG figures (**Scout**, **Aria**, **Bram**, and **Entropy**) with `Full Body`, `Face Only`, and `Off` modes.
+- **5-Stage Flexible Flow + New Learning Tools:** `Listen` → `Explore` (with **Interactive Formula Sliders**) → `Python (Optional)` → `Flashcards` → `Reinforce` (with **Misconception Trap Cards** & optional **15s Explain It Back Mic Check**), plus **Eyes-Free Commute Audio Mode** with lock-screen media controls.
 
 ### 2. Strict 5-Stage Progressive Curriculum (170 Ordered Lessons)
 Every lesson carries an explicit `orderIndex` (`#1`–`#170`) and verified acyclic `prerequisites` graph flowing strictly from intuition to modern systems:

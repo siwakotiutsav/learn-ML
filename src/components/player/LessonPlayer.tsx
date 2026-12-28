@@ -9,6 +9,7 @@ import {
   Compass,
   Headphones,
   Layers,
+  Mic,
   SlidersHorizontal,
 } from 'lucide-react';
 import type {
@@ -27,11 +28,16 @@ import {
   type AdaptiveStore,
   type ReviewQuality,
 } from '../../lib/adaptiveEngine';
+import type { CompanionMood, CompanionSettings } from '../../lib/companionStore';
 import { MathFormula } from '../ui/MathFormula';
+import { InteractiveFormulaBar } from '../ui/InteractiveFormulaBar';
+import { CompanionFigure } from '../companions/CompanionFigure';
 import { InteractiveVisual } from '../visuals/InteractiveVisual';
 import { PythonOptionalStage } from '../python/PythonOptionalStage';
 import { VisualFlashcards } from '../review/VisualFlashcards';
 import { ScenarioQuiz } from '../review/ScenarioQuiz';
+import { MisconceptionTrapCard } from '../review/MisconceptionTrapCard';
+import { ExplainItBackCheck } from '../review/ExplainItBackCheck';
 import { HybridMediaStage, type SmartReplayRequest } from './HybridMediaStage';
 
 interface LessonPlayerProps {
@@ -43,6 +49,7 @@ interface LessonPlayerProps {
   mediaManifest: MediaManifest;
   initialStage?: LessonStage;
   adaptiveStore: AdaptiveStore;
+  companionSettings: CompanionSettings;
   onRateFlashcard: (card: VisualFlashcard, quality: ReviewQuality) => void;
   onRecordCodeQuiz: (q: PythonQuizQuestion, quality: ReviewQuality) => void;
   onRecordQuiz: (
@@ -51,6 +58,7 @@ interface LessonPlayerProps {
     responseMs: number,
   ) => AdaptiveAttemptResult;
   onCompleteStage: (stage: LessonStage) => void;
+  onStageChange?: (stage: LessonStage) => void;
   onNavigateLesson: (lessonId: LessonId, stage?: LessonStage) => void;
   onOpenVoiceSettings: () => void;
   onBackToDashboard: () => void;
@@ -65,10 +73,12 @@ export function LessonPlayer({
   mediaManifest,
   initialStage = 'intuition',
   adaptiveStore,
+  companionSettings,
   onRateFlashcard,
   onRecordCodeQuiz,
   onRecordQuiz,
   onCompleteStage,
+  onStageChange,
   onNavigateLesson,
   onOpenVoiceSettings,
   onBackToDashboard,
@@ -101,10 +111,16 @@ export function LessonPlayer({
 
   const [stage, setStage] = useState<LessonStage>(resolvedInitial);
   const [smartReplay, setSmartReplay] = useState<SmartReplayRequest | null>(null);
+  const [companionMood, setCompanionMood] = useState<CompanionMood>('idle');
+  const [companionMsg, setCompanionMsg] = useState<string | undefined>(undefined);
+  const [showExplainMic, setShowExplainMic] = useState(false);
 
   useEffect(() => {
     setStage(resolvedInitial);
     setSmartReplay(null);
+    setCompanionMood('idle');
+    setCompanionMsg(undefined);
+    setShowExplainMic(false);
   }, [lesson.id, resolvedInitial]);
 
   const mastery = getAdaptiveLessonMasteryPercent(lesson, adaptiveStore);
@@ -113,6 +129,14 @@ export function LessonPlayer({
   const goStage = (next: LessonStage) => {
     if (next !== 'intuition') setSmartReplay(null);
     setStage(next);
+    onStageChange?.(next);
+    if (next === 'explore') {
+      setCompanionMood('exploring');
+      setCompanionMsg('Drag variables directly inside the formula or sandbox to see how the geometry bends.');
+    } else if (next === 'reinforce') {
+      setCompanionMood('idle');
+      setCompanionMsg(undefined);
+    }
   };
 
   const handleSmartReplay = (q: ScenarioQuizQuestion) => {
@@ -123,6 +147,23 @@ export function LessonPlayer({
       nonce: Date.now(),
     });
     setStage('intuition');
+    onStageChange?.('intuition');
+  };
+
+  const handleQuizWithReaction = (
+    q: ScenarioQuizQuestion,
+    quality: ReviewQuality,
+    responseMs: number,
+  ): AdaptiveAttemptResult => {
+    const res = onRecordQuiz(q, quality, responseMs);
+    if (quality >= 3) {
+      setCompanionMood('celebrating');
+      setCompanionMsg('Clean intuition! Your mastery & stability just climbed.');
+    } else {
+      setCompanionMood('empathetic');
+      setCompanionMsg('Tricky angle—try the 1-tap audio replay or continue ahead anytime.');
+    }
+    return res;
   };
 
   const prereqSummaries = lesson.prerequisites
@@ -139,7 +180,7 @@ export function LessonPlayer({
               type="button"
               onClick={onBackToDashboard}
               className="studio-btn-secondary inline-flex h-11 w-11 items-center justify-center rounded-xl"
-              aria-label="Back to Roadmap"
+              aria-label="Back to Skill Tree"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
@@ -151,27 +192,35 @@ export function LessonPlayer({
             </div>
           </div>
 
-          <div
-            className="flex items-center gap-3 rounded-xl border px-3.5 py-2"
-            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
-          >
-            <div className="text-right">
-              <div className="text-[11px]" style={{ color: 'var(--fg-muted)' }}>
-                Mastery
-              </div>
-              <div className="font-mono text-sm font-semibold">{mastery}%</div>
-            </div>
+          <div className="flex items-center gap-3">
+            <CompanionFigure
+              companion={companionSettings.activeCompanion}
+              displayMode={companionSettings.displayMode}
+              mood={companionMood}
+              size="sm"
+            />
             <div
-              className="h-2 w-20 overflow-hidden rounded-full"
-              style={{ backgroundColor: 'var(--ring-track)' }}
+              className="flex items-center gap-3 rounded-xl border px-3.5 py-2"
+              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
             >
+              <div className="text-right">
+                <div className="text-[11px]" style={{ color: 'var(--fg-muted)' }}>
+                  Mastery
+                </div>
+                <div className="font-mono text-sm font-semibold">{mastery}%</div>
+              </div>
               <div
-                className="h-full rounded-full transition-all duration-500"
-                style={{
-                  width: `${Math.max(4, mastery)}%`,
-                  backgroundColor: mastery >= 75 ? 'var(--ok)' : 'var(--accent)',
-                }}
-              />
+                className="h-2 w-20 overflow-hidden rounded-full"
+                style={{ backgroundColor: 'var(--ring-track)' }}
+              >
+                <div
+                  className="h-full rounded-full transition-all duration-500"
+                  style={{
+                    width: `${Math.max(4, mastery)}%`,
+                    backgroundColor: mastery >= 75 ? 'var(--ok)' : 'var(--accent)',
+                  }}
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -212,7 +261,7 @@ export function LessonPlayer({
         )}
       </div>
 
-      {/* Flexible 5-Stage Non-Blocking Tabs (Jump Freely Between Any Stage) */}
+      {/* Flexible 5-Stage Non-Blocking Tabs */}
       <nav
         aria-label="Lesson Stages"
         className="flex gap-2 overflow-x-auto pb-1 sm:grid sm:overflow-visible"
@@ -277,7 +326,7 @@ export function LessonPlayer({
               smartReplay={smartReplay}
               onClearSmartReplay={() => {
                 setSmartReplay(null);
-                setStage('reinforce');
+                goStage('reinforce');
               }}
               onNarrationComplete={() => onCompleteStage('intuition')}
               onJumpToExplore={() => {
@@ -343,6 +392,15 @@ export function LessonPlayer({
                 </div>
               </div>
 
+              {/* Interactive Formula Variable Scrubber + Live Graph Underneath */}
+              <InteractiveFormulaBar
+                sandboxKind={lesson.sandboxKind}
+                onInteract={() => {
+                  setCompanionMood('exploring');
+                  setCompanionMsg('Notice how dragging that single variable reshapes the live curve below.');
+                }}
+              />
+
               <InteractiveVisual sandboxKind={lesson.sandboxKind} mode="sandbox" visualPhase={3} />
 
               <div
@@ -407,7 +465,10 @@ export function LessonPlayer({
           >
             <PythonOptionalStage
               lab={lesson.pythonLab}
-              onRecordCodeQuiz={onRecordCodeQuiz}
+              onRecordCodeQuiz={(q, quality) => {
+                onRecordCodeQuiz(q, quality);
+                setCompanionMood(quality >= 3 ? 'celebrating' : 'empathetic');
+              }}
               onBackToExplore={() => goStage('explore')}
               onSkipToFlashcards={() => {
                 onCompleteStage('python');
@@ -428,7 +489,10 @@ export function LessonPlayer({
             <VisualFlashcards
               flashcards={lesson.flashcards}
               srsStore={adaptiveStore}
-              onRateCard={onRateFlashcard}
+              onRateCard={(card, q) => {
+                onRateFlashcard(card, q);
+                setCompanionMood(q >= 4 ? 'celebrating' : q === 1 ? 'empathetic' : 'idle');
+              }}
               onCompleteStage={() => {
                 onCompleteStage('recall');
                 goStage('reinforce');
@@ -444,16 +508,30 @@ export function LessonPlayer({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
+            className="space-y-5"
           >
+            {companionMsg && companionSettings.displayMode !== 'off' && (
+              <div className="mx-auto max-w-3xl">
+                <CompanionFigure
+                  companion={companionSettings.activeCompanion}
+                  displayMode={companionSettings.displayMode}
+                  mood={companionMood}
+                  message={companionMsg}
+                  size="sm"
+                />
+              </div>
+            )}
+
             <ScenarioQuiz
               lessonId={lesson.id}
               questions={lesson.quiz}
               adaptiveStore={adaptiveStore}
-              onRecordAnswer={onRecordQuiz}
+              onRecordAnswer={handleQuizWithReaction}
               onSmartReplay={handleSmartReplay}
               onOpenPrerequisite={(pid) => onNavigateLesson(pid, 'recall')}
               onFinishLesson={() => {
                 onCompleteStage('reinforce');
+                setCompanionMood('celebrating');
                 if (nextLesson) {
                   onNavigateLesson(nextLesson.id, 'intuition');
                 } else {
@@ -461,11 +539,60 @@ export function LessonPlayer({
                 }
               }}
             />
+
+            {/* Misconception Trap Card (Spot the real-world ML bug) */}
+            <div className="mx-auto max-w-3xl">
+              <MisconceptionTrapCard
+                sandboxKind={lesson.sandboxKind}
+                onResult={(caught) => {
+                  setCompanionMood(caught ? 'celebrating' : 'empathetic');
+                  setCompanionMsg(
+                    caught
+                      ? 'Great catch—spotting real pipeline flaws protects production models.'
+                      : 'Sneaky trap! Tap "Hear explanation" if you want a quick spoken recap.',
+                  );
+                }}
+              />
+            </div>
+
+            {/* Optional 15-Second "Explain It Back" Voice Check */}
+            <div className="mx-auto max-w-3xl">
+              {showExplainMic ? (
+                <ExplainItBackCheck
+                  lesson={lesson}
+                  onComplete={() => {
+                    onCompleteStage('reinforce');
+                    setShowExplainMic(false);
+                    setCompanionMood('celebrating');
+                  }}
+                  onSkip={() => setShowExplainMic(false)}
+                />
+              ) : (
+                <div className="studio-card flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4">
+                  <div className="flex items-center gap-2.5 text-xs">
+                    <Mic className="h-4 w-4 shrink-0" style={{ color: 'var(--fg-muted)' }} />
+                    <div>
+                      <div className="font-semibold">Optional 15-Second &ldquo;Explain It Back&rdquo; Mic Check</div>
+                      <div style={{ color: 'var(--fg-muted)' }}>
+                        Speak a quick summary and self-check against 3 key intuition points.
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowExplainMic(true)}
+                    className="studio-btn-secondary min-h-[42px] rounded-xl px-4 py-2 text-xs font-semibold"
+                  >
+                    Try 15s Voice Check
+                  </button>
+                </div>
+              )}
+            </div>
           </motion.section>
         )}
       </AnimatePresence>
 
-      {/* Open Previous / Next Lesson Bar (Zero Locks) */}
+      {/* Open Previous / Next Lesson Bar */}
       <footer
         className="flex flex-wrap items-center justify-between gap-3 border-t pt-4"
         style={{ borderColor: 'var(--border)' }}

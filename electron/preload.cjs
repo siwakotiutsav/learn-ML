@@ -25,4 +25,18 @@ contextBridge.exposeInMainWorld('mlByUtsav', {
       return () => ipcRenderer.removeListener('sherpa:precacheProgress', listener);
     },
   },
+  lanSync: {
+    startService: (params) => ipcRenderer.invoke('lanSync:startService', params),
+    stopService: () => ipcRenderer.invoke('lanSync:stopService'),
+    getStatus: () => ipcRenderer.invoke('lanSync:getStatus'),
+    updateLocalProgress: (payloadJson) => ipcRenderer.invoke('lanSync:updateLocalProgress', payloadJson),
+    pairWithPeer: (params) => ipcRenderer.invoke('lanSync:pairWithPeer', params),
+    syncWithPeer: (params) => ipcRenderer.invoke('lanSync:syncWithPeer', params),
+    unpairPeer: (deviceId) => ipcRenderer.invoke('lanSync:unpairPeer', deviceId),
+    onSyncEvent: (cb) => {
+      const listener = (_evt, payload) => cb(payload);
+      ipcRenderer.on('lanSync:event', listener);
+      return () => ipcRenderer.removeListener('lanSync:event', listener);
+    },
+  },
 });

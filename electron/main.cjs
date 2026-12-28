@@ -1,6 +1,7 @@
 const path = require('node:path');
 const { app, BrowserWindow, ipcMain, shell } = require('electron');
 const sherpa = require('./sherpaBridge.cjs');
+const lanSync = require('./lanSyncBridge.cjs');
 
 const APP_TITLE = 'Machine Learning by Utsav';
 const isDev = Boolean(process.env.VITE_DEV_SERVER_URL);
@@ -63,6 +64,23 @@ function registerSherpaIpc() {
       }
     }),
   );
+
+  // Automatic Same-Wi-Fi LAN Sync IPC (_mlutsav._tcp.local)
+  ipcMain.handle('lanSync:startService', (_evt, params) =>
+    lanSync.startService(params, (event) => {
+      if (mainWin && !mainWin.isDestroyed()) {
+        mainWin.webContents.send('lanSync:event', event);
+      }
+    }),
+  );
+  ipcMain.handle('lanSync:stopService', () => lanSync.stopService());
+  ipcMain.handle('lanSync:getStatus', () => lanSync.getStatus());
+  ipcMain.handle('lanSync:updateLocalProgress', (_evt, payloadJson) =>
+    lanSync.updateLocalProgress(payloadJson),
+  );
+  ipcMain.handle('lanSync:pairWithPeer', (_evt, params) => lanSync.pairWithPeer(params));
+  ipcMain.handle('lanSync:syncWithPeer', (_evt, params) => lanSync.syncWithPeer(params));
+  ipcMain.handle('lanSync:unpairPeer', (_evt, deviceId) => lanSync.unpairPeer(deviceId));
 }
 
 app.setName(APP_TITLE);

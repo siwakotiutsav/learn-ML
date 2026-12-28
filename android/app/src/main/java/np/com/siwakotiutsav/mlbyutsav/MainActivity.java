@@ -14,6 +14,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(SherpaTtsPlugin.class);
+        registerPlugin(LanSyncPlugin.class);
         super.onCreate(savedInstanceState);
 
         // Clean edge-to-edge handling with guaranteed system bar & display cutout insets
