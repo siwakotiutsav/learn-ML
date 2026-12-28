@@ -4,7 +4,7 @@
   "moduleId": "ml-fundamentals",
   "moduleTitle": "ML Fundamentals",
   "title": "AI vs ML vs Deep Learning",
-  "subtitle": "Deep offline guide to AI vs ML vs Deep Learning inside Module 1: ML Fundamentals.",
+  "subtitle": "Build clear intuition for AI vs ML vs Deep Learning through the living pipeline, interactive exploration, and recall.",
   "domain": "ML Fundamentals",
   "analogyTitle": "The Living Pipeline",
   "analogySummary": "Treat AI vs ML vs Deep Learning as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream.",

@@ -4,7 +4,7 @@
   "moduleId": "data-preparation",
   "moduleTitle": "Data Preparation",
   "title": "Data Preparation Introduction",
-  "subtitle": "Deep offline guide to Data Preparation Introduction inside Module 4: Data Preparation.",
+  "subtitle": "Build clear intuition for Data Preparation Introduction through balancing the scales, interactive exploration, and recall.",
   "domain": "Data Preparation",
   "analogyTitle": "Balancing the Scales",
   "analogySummary": "Treat Data Preparation Introduction as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its.",
@@ -205,5 +205,40 @@
   "order": 35,
   "prerequisites": [
     "descriptive-statistics"
-  ]
+  ],
+  "pythonLab": {
+    "title": "Leak-Free Data Preparation Introduction Pipeline",
+    "intuitionBridge": "Keep Data Preparation Introduction transformations strictly inside a training pipeline so validation data remains unseen.",
+    "libraryBadge": "scikit-learn · NumPy",
+    "code": "import numpy as np\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.pipeline import make_pipeline\n\nX_train = np.array([[10.0, 200.0], [np.nan, 450.0], [30.0, 900.0], [40.0, 1100.0]])\nX_val   = np.array([[25.0, np.nan], [35.0, 750.0]])\n\n# Pipeline guarantees imputer & scaler learn statistics ONLY from X_train\nprep = make_pipeline(SimpleImputer(strategy=\"median\"), StandardScaler())\nX_train_ready = prep.fit_transform(X_train)\nX_val_ready   = prep.transform(X_val)\nprint(\"Prepared val shape:\", X_val_ready.shape)",
+    "expectedOutput": "Prepared val shape: (2, 2)",
+    "whyItWorks": [
+      "Chaining preprocessing in `make_pipeline` eliminates accidental leakage between training and validation splits.",
+      "Median imputation resists extreme outliers far better than raw mean imputation."
+    ],
+    "quiz": [
+      {
+        "id": "data-preparation-introduction-py-1",
+        "lessonId": "data-preparation-introduction",
+        "kind": "spot-bug",
+        "title": "Spot the Pipeline Mistake",
+        "codeSnippet": "X_train_ready = prep.fit_transform(X_train)\nX_val_ready   = prep.fit_transform(X_val)",
+        "question": "Why is calling `.fit_transform(X_val)` on the second line a serious bug?",
+        "options": [
+          "It re-estimates median/mean/std from `X_val`, shifting validation coordinates onto a different scale than training.",
+          "`SimpleImputer` cannot run twice on the same machine.",
+          "It deletes missing rows from `X_val` instead of imputing them.",
+          "It overwrites `X_train_ready` in memory."
+        ],
+        "correctIndex": 0,
+        "explanation": "Validation and test data must always be mapped using `.transform()` with the exact parameters fitted on training data.",
+        "wrongOptionExplanations": {
+          "1": "The code runs without crashing—which is why leakage and scale-drift bugs are sneaky.",
+          "2": "`SimpleImputer` fills `NaN` values; it never drops rows.",
+          "3": "`X_train_ready` is untouched, but `X_val_ready` now lives in a mismatched coordinate frame."
+        },
+        "errorTag": "preprocessing-leakage"
+      }
+    ]
+  }
 }

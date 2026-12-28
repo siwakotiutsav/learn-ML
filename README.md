@@ -25,12 +25,15 @@ Designed in a minimalist monochrome aesthetic inspired by [siwakotiutsav.com.np]
 
 ## Core Architecture
 
-### 1. Real On-Device Sherpa-ONNX Voice Studio (`Settings → Voice & Models`)
-- **Native Android & Desktop Runtime:** Bundles native Sherpa-ONNX C++ ONNX libraries (`arm64-v8a` & `armeabi-v7a`) inside the Android APK and connects via native IPC on Desktop.
-- **In-App Voice Module Manager:** Browse, download (with live progress & storage metrics), preview, switch, delete, or locally import (`.onnx` + `tokens.txt` + `voices.bin`) offline voice models:
-  - **Kokoro-82M (int8)** — Studio-quality natural English narration (recommended default)
-  - **Piper VITS — Lessac / Amy (int8)** — Fast, lightweight offline English voices for low-RAM devices
-- **Zero-Wait Offline Playback:** Synthesizes and caches lesson WAV segments locally and automatically pre-buffers the next sentence while the current sentence speaks so playback runs smoothly in Airplane Mode.
+### 1. Fast On-Device Sherpa-ONNX Voice Studio (`Settings → Voice & Models`)
+- **Warm Singleton & Sentence Streaming:** Native Android (`arm64-v8a` & `armeabi-v7a`) and Desktop runtimes keep the downloaded model warm in memory across lessons, split captions into short sentences, pre-buffer upcoming sentences while speaking, and cache WAV clips by `(lessonId, voiceId, sentenceHash)`.
+- **Voice Tier Selector & Chapter Pre-Caching:** Choose between **Fast / Lightweight** (Piper VITS INT8, `20 MB`, instant mobile synthesis) and **High Quality** (Kokoro-82M INT8, `98.5 MB`, studio prosody), view live synthesis benchmarks, import local `.onnx`/`tokens.txt`/`voices.bin` models, or **Pre-cache current chapter offline** for Airplane Mode.
+
+### 2. Open 5-Stage Flexible Learning Flow (Zero Lockouts)
+Every lesson across all 5 stages (`#1`–`#170`) is open immediately with zero forced locks and non-blocking navigation:
+- **Flexible 5-Stage Tabs:** `Listen` → `Explore (Visual Sandbox)` → `Python (Optional)` → `Flashcards` → `Reinforce`
+- **Reinvented Python Labs & Skippable Coding Quizzes:** Clean NumPy / scikit-learn snippets with Pitch Black / Pure White syntax highlighting, tap-to-copy, and optional *Spot the Bug* / *Predict the Output* checks that never block progression.
+- **Mobile Safe-Area Polish:** Android Edge-to-Edge `WindowInsets` + CSS `env(safe-area-inset-*)` padding keeps headers and oversized `Again / Hard / Good / Easy` flashcard buttons comfortable on phones and tablets.
 
 ### 2. Strict 5-Stage Progressive Curriculum (170 Ordered Lessons)
 Every lesson carries an explicit `orderIndex` (`#1`–`#170`) and verified acyclic `prerequisites` graph flowing strictly from intuition to modern systems:

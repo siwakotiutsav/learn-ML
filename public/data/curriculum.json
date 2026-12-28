@@ -25,7 +25,7 @@
           "moduleId": "ml-fundamentals",
           "moduleTitle": "ML Fundamentals",
           "title": "Introduction to Machine Learning",
-          "subtitle": "Deep offline guide to Introduction to Machine Learning inside Module 1: ML Fundamentals.",
+          "subtitle": "Build clear intuition for Introduction to Machine Learning through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 61,
           "sandboxKind": "ml-systems",
@@ -64,7 +64,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": false
         },
         {
           "id": "introduction",
@@ -77,7 +78,7 @@
           "moduleId": "ml-fundamentals",
           "moduleTitle": "ML Fundamentals",
           "title": "Introduction",
-          "subtitle": "Deep offline guide to Introduction inside Module 1: ML Fundamentals.",
+          "subtitle": "Build clear intuition for Introduction through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 59,
           "sandboxKind": "ml-systems",
@@ -118,7 +119,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": false
         },
         {
           "id": "ai-vs-ml-vs-deep-learning",
@@ -131,7 +133,7 @@
           "moduleId": "ml-fundamentals",
           "moduleTitle": "ML Fundamentals",
           "title": "AI vs ML vs Deep Learning",
-          "subtitle": "Deep offline guide to AI vs ML vs Deep Learning inside Module 1: ML Fundamentals.",
+          "subtitle": "Build clear intuition for AI vs ML vs Deep Learning through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 57,
           "sandboxKind": "ml-systems",
@@ -172,7 +174,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": false
         },
         {
           "id": "machine-learning-workflow",
@@ -185,7 +188,7 @@
           "moduleId": "ml-fundamentals",
           "moduleTitle": "ML Fundamentals",
           "title": "Machine Learning Workflow",
-          "subtitle": "Deep offline guide to Machine Learning Workflow inside Module 1: ML Fundamentals.",
+          "subtitle": "Build clear intuition for Machine Learning Workflow through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 57,
           "sandboxKind": "ml-systems",
@@ -226,7 +229,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": false
         },
         {
           "id": "python-introduction",
@@ -239,7 +243,7 @@
           "moduleId": "python-for-ml",
           "moduleTitle": "Python for ML",
           "title": "Python Introduction",
-          "subtitle": "Deep offline guide to Python Introduction inside Module 2: Python for ML.",
+          "subtitle": "Build clear intuition for Python Introduction through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 57,
           "sandboxKind": "ml-systems",
@@ -280,7 +284,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "python-variables",
@@ -293,7 +298,7 @@
           "moduleId": "python-for-ml",
           "moduleTitle": "Python for ML",
           "title": "Python Variables",
-          "subtitle": "Deep offline guide to Python Variables inside Module 2: Python for ML.",
+          "subtitle": "Build clear intuition for Python Variables through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 58,
           "sandboxKind": "ml-systems",
@@ -334,7 +339,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "python-data-types",
@@ -347,7 +353,7 @@
           "moduleId": "python-for-ml",
           "moduleTitle": "Python for ML",
           "title": "Python Data Types",
-          "subtitle": "Deep offline guide to Python Data Types inside Module 2: Python for ML.",
+          "subtitle": "Build clear intuition for Python Data Types through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 56,
           "sandboxKind": "ml-systems",
@@ -388,7 +394,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "python-operators",
@@ -401,7 +408,7 @@
           "moduleId": "python-for-ml",
           "moduleTitle": "Python for ML",
           "title": "Python Operators",
-          "subtitle": "Deep offline guide to Python Operators inside Module 2: Python for ML.",
+          "subtitle": "Build clear intuition for Python Operators through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 57,
           "sandboxKind": "ml-systems",
@@ -442,7 +449,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "conditional-statements-in-python",
@@ -455,7 +463,7 @@
           "moduleId": "python-for-ml",
           "moduleTitle": "Python for ML",
           "title": "Conditional Statements",
-          "subtitle": "Deep offline guide to Conditional Statements in Python inside Module 2: Python for ML.",
+          "subtitle": "Build clear intuition for Conditional Statements through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 63,
           "sandboxKind": "ml-systems",
@@ -496,7 +504,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "loops-in-python",
@@ -509,7 +518,7 @@
           "moduleId": "python-for-ml",
           "moduleTitle": "Python for ML",
           "title": "Loops",
-          "subtitle": "Deep offline guide to Loops in Python inside Module 2: Python for ML.",
+          "subtitle": "Build clear intuition for Loops through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 62,
           "sandboxKind": "ml-systems",
@@ -550,7 +559,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "python-functions",
@@ -563,7 +573,7 @@
           "moduleId": "python-for-ml",
           "moduleTitle": "Python for ML",
           "title": "Python Functions",
-          "subtitle": "Deep offline guide to Python Functions inside Module 2: Python for ML.",
+          "subtitle": "Build clear intuition for Python Functions through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 57,
           "sandboxKind": "ml-systems",
@@ -604,7 +614,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "python-lists",
@@ -617,7 +628,7 @@
           "moduleId": "python-for-ml",
           "moduleTitle": "Python for ML",
           "title": "Python Lists",
-          "subtitle": "Deep offline guide to Python Lists inside Module 2: Python for ML.",
+          "subtitle": "Build clear intuition for Python Lists through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 59,
           "sandboxKind": "ml-systems",
@@ -658,7 +669,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "python-dictionary",
@@ -671,7 +683,7 @@
           "moduleId": "python-for-ml",
           "moduleTitle": "Python for ML",
           "title": "Python Dictionary",
-          "subtitle": "Deep offline guide to Python Dictionary inside Module 2: Python for ML.",
+          "subtitle": "Build clear intuition for Python Dictionary through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 59,
           "sandboxKind": "ml-systems",
@@ -712,7 +724,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "numpy",
@@ -725,7 +738,7 @@
           "moduleId": "python-for-ml",
           "moduleTitle": "Python for ML",
           "title": "NumPy",
-          "subtitle": "Deep offline guide to NumPy inside Module 2: Python for ML.",
+          "subtitle": "Build clear intuition for NumPy through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 62,
           "sandboxKind": "ml-systems",
@@ -766,7 +779,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "numpy-for-ml",
@@ -779,7 +793,7 @@
           "moduleId": "python-for-ml",
           "moduleTitle": "Python for ML",
           "title": "NumPy for ML",
-          "subtitle": "Deep offline guide to NumPy for ML inside Module 2: Python for ML.",
+          "subtitle": "Build clear intuition for NumPy for ML through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 56,
           "sandboxKind": "ml-systems",
@@ -820,7 +834,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "pandas",
@@ -833,7 +848,7 @@
           "moduleId": "python-for-ml",
           "moduleTitle": "Python for ML",
           "title": "Pandas",
-          "subtitle": "Deep offline guide to Pandas inside Module 2: Python for ML.",
+          "subtitle": "Build clear intuition for Pandas through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 60,
           "sandboxKind": "ml-systems",
@@ -874,7 +889,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "pandas-for-ml",
@@ -887,7 +903,7 @@
           "moduleId": "python-for-ml",
           "moduleTitle": "Python for ML",
           "title": "Pandas for ML",
-          "subtitle": "Deep offline guide to Pandas for ML inside Module 2: Python for ML.",
+          "subtitle": "Build clear intuition for Pandas for ML through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 58,
           "sandboxKind": "ml-systems",
@@ -928,7 +944,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "matplotlib",
@@ -941,7 +958,7 @@
           "moduleId": "python-for-ml",
           "moduleTitle": "Python for ML",
           "title": "Matplotlib",
-          "subtitle": "Deep offline guide to Matplotlib inside Module 2: Python for ML.",
+          "subtitle": "Build clear intuition for Matplotlib through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 61,
           "sandboxKind": "ml-systems",
@@ -982,7 +999,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "matplotlib-for-ml",
@@ -995,7 +1013,7 @@
           "moduleId": "python-for-ml",
           "moduleTitle": "Python for ML",
           "title": "Matplotlib for ML",
-          "subtitle": "Deep offline guide to Matplotlib for ML inside Module 2: Python for ML.",
+          "subtitle": "Build clear intuition for Matplotlib for ML through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 58,
           "sandboxKind": "ml-systems",
@@ -1036,7 +1054,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "seaborn",
@@ -1049,7 +1068,7 @@
           "moduleId": "python-for-ml",
           "moduleTitle": "Python for ML",
           "title": "Seaborn",
-          "subtitle": "Deep offline guide to Seaborn inside Module 2: Python for ML.",
+          "subtitle": "Build clear intuition for Seaborn through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 64,
           "sandboxKind": "ml-systems",
@@ -1090,7 +1109,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "seaborn-for-ml",
@@ -1103,7 +1123,7 @@
           "moduleId": "python-for-ml",
           "moduleTitle": "Python for ML",
           "title": "Seaborn for ML",
-          "subtitle": "Deep offline guide to Seaborn for ML inside Module 2: Python for ML.",
+          "subtitle": "Build clear intuition for Seaborn for ML through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 55,
           "sandboxKind": "ml-systems",
@@ -1144,7 +1164,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "scikit-learn-for-ml",
@@ -1157,7 +1178,7 @@
           "moduleId": "python-for-ml",
           "moduleTitle": "Python for ML",
           "title": "Scikit-learn for ML",
-          "subtitle": "Deep offline guide to Scikit-learn for ML inside Module 2: Python for ML.",
+          "subtitle": "Build clear intuition for Scikit-learn for ML through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 57,
           "sandboxKind": "ml-systems",
@@ -1198,7 +1219,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "vectors",
@@ -1211,7 +1233,7 @@
           "moduleId": "mathematics-for-ml",
           "moduleTitle": "Mathematics for ML",
           "title": "Vectors",
-          "subtitle": "Deep offline guide to Vectors inside Module 3: Mathematics for ML.",
+          "subtitle": "Build clear intuition for Vectors through stretching space, interactive exploration, and recall.",
           "analogyTitle": "Stretching Space",
           "durationSeconds": 58,
           "sandboxKind": "linear-geometry",
@@ -1252,7 +1274,8 @@
               "difficulty": "advanced",
               "errorTag": "linear-geometry-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "dot-product",
@@ -1265,7 +1288,7 @@
           "moduleId": "mathematics-for-ml",
           "moduleTitle": "Mathematics for ML",
           "title": "Dot Product",
-          "subtitle": "Deep offline guide to Dot Product inside Module 3: Mathematics for ML.",
+          "subtitle": "Build clear intuition for Dot Product through stretching space, interactive exploration, and recall.",
           "analogyTitle": "Stretching Space",
           "durationSeconds": 55,
           "sandboxKind": "linear-geometry",
@@ -1306,7 +1329,8 @@
               "difficulty": "advanced",
               "errorTag": "linear-geometry-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "matrices",
@@ -1319,7 +1343,7 @@
           "moduleId": "mathematics-for-ml",
           "moduleTitle": "Mathematics for ML",
           "title": "Matrices",
-          "subtitle": "Deep offline guide to Matrices inside Module 3: Mathematics for ML.",
+          "subtitle": "Build clear intuition for Matrices through stretching space, interactive exploration, and recall.",
           "analogyTitle": "Stretching Space",
           "durationSeconds": 55,
           "sandboxKind": "linear-geometry",
@@ -1360,7 +1384,8 @@
               "difficulty": "advanced",
               "errorTag": "linear-geometry-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "linear-equations",
@@ -1373,7 +1398,7 @@
           "moduleId": "mathematics-for-ml",
           "moduleTitle": "Mathematics for ML",
           "title": "Linear Equations",
-          "subtitle": "Deep offline guide to Linear Equations inside Module 3: Mathematics for ML.",
+          "subtitle": "Build clear intuition for Linear Equations through stretching space, interactive exploration, and recall.",
           "analogyTitle": "Stretching Space",
           "durationSeconds": 56,
           "sandboxKind": "linear-geometry",
@@ -1414,7 +1439,8 @@
               "difficulty": "advanced",
               "errorTag": "linear-geometry-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "basic-probability",
@@ -1427,7 +1453,7 @@
           "moduleId": "mathematics-for-ml",
           "moduleTitle": "Mathematics for ML",
           "title": "Basic Probability",
-          "subtitle": "Deep offline guide to Basic Probability inside Module 3: Mathematics for ML.",
+          "subtitle": "Build clear intuition for Basic Probability through shifting belief curves, interactive exploration, and recall.",
           "analogyTitle": "Shifting Belief Curves",
           "durationSeconds": 65,
           "sandboxKind": "probability-bayes",
@@ -1468,7 +1494,8 @@
               "difficulty": "advanced",
               "errorTag": "probability-bayes-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "conditional-probability",
@@ -1481,7 +1508,7 @@
           "moduleId": "mathematics-for-ml",
           "moduleTitle": "Mathematics for ML",
           "title": "Conditional Probability",
-          "subtitle": "Deep offline guide to Conditional Probability inside Module 3: Mathematics for ML.",
+          "subtitle": "Build clear intuition for Conditional Probability through shifting belief curves, interactive exploration, and recall.",
           "analogyTitle": "Shifting Belief Curves",
           "durationSeconds": 59,
           "sandboxKind": "probability-bayes",
@@ -1522,7 +1549,8 @@
               "difficulty": "advanced",
               "errorTag": "probability-bayes-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "bayes-theorem",
@@ -1535,7 +1563,7 @@
           "moduleId": "mathematics-for-ml",
           "moduleTitle": "Mathematics for ML",
           "title": "Bayes' Theorem",
-          "subtitle": "Deep offline guide to Bayes' Theorem inside Module 3: Mathematics for ML.",
+          "subtitle": "Build clear intuition for Bayes' Theorem through shifting belief curves, interactive exploration, and recall.",
           "analogyTitle": "Shifting Belief Curves",
           "durationSeconds": 55,
           "sandboxKind": "probability-bayes",
@@ -1576,7 +1604,8 @@
               "difficulty": "advanced",
               "errorTag": "probability-bayes-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "probability-distributions",
@@ -1589,7 +1618,7 @@
           "moduleId": "mathematics-for-ml",
           "moduleTitle": "Mathematics for ML",
           "title": "Probability Distributions",
-          "subtitle": "Deep offline guide to Probability Distributions inside Module 3: Mathematics for ML.",
+          "subtitle": "Build clear intuition for Probability Distributions through shifting belief curves, interactive exploration, and recall.",
           "analogyTitle": "Shifting Belief Curves",
           "durationSeconds": 55,
           "sandboxKind": "probability-bayes",
@@ -1630,7 +1659,8 @@
               "difficulty": "advanced",
               "errorTag": "probability-bayes-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "descriptive-statistics",
@@ -1643,7 +1673,7 @@
           "moduleId": "mathematics-for-ml",
           "moduleTitle": "Mathematics for ML",
           "title": "Descriptive Statistics",
-          "subtitle": "Deep offline guide to Descriptive Statistics inside Module 3: Mathematics for ML.",
+          "subtitle": "Build clear intuition for Descriptive Statistics through shifting belief curves, interactive exploration, and recall.",
           "analogyTitle": "Shifting Belief Curves",
           "durationSeconds": 55,
           "sandboxKind": "probability-bayes",
@@ -1684,7 +1714,8 @@
               "difficulty": "advanced",
               "errorTag": "probability-bayes-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "descriptive-inferential-statistics",
@@ -1697,7 +1728,7 @@
           "moduleId": "mathematics-for-ml",
           "moduleTitle": "Mathematics for ML",
           "title": "Descriptive & Inferential Statistics",
-          "subtitle": "Deep offline guide to Descriptive & Inferential Statistics inside Module 3: Mathematics for ML.",
+          "subtitle": "Build clear intuition for Descriptive & Inferential Statistics through shifting belief curves, interactive exploration, and recall.",
           "analogyTitle": "Shifting Belief Curves",
           "durationSeconds": 56,
           "sandboxKind": "probability-bayes",
@@ -1738,7 +1769,8 @@
               "difficulty": "advanced",
               "errorTag": "probability-bayes-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "skewness-and-kurtosis",
@@ -1751,7 +1783,7 @@
           "moduleId": "mathematics-for-ml",
           "moduleTitle": "Mathematics for ML",
           "title": "Skewness and Kurtosis",
-          "subtitle": "Deep offline guide to Skewness and Kurtosis inside Module 3: Mathematics for ML.",
+          "subtitle": "Build clear intuition for Skewness and Kurtosis through shifting belief curves, interactive exploration, and recall.",
           "analogyTitle": "Shifting Belief Curves",
           "durationSeconds": 55,
           "sandboxKind": "probability-bayes",
@@ -1792,7 +1824,8 @@
               "difficulty": "advanced",
               "errorTag": "probability-bayes-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "pearson-spearman-correlation",
@@ -1805,7 +1838,7 @@
           "moduleId": "mathematics-for-ml",
           "moduleTitle": "Mathematics for ML",
           "title": "Pearson & Spearman Correlation",
-          "subtitle": "Deep offline guide to Pearson & Spearman Correlation inside Module 3: Mathematics for ML.",
+          "subtitle": "Build clear intuition for Pearson & Spearman Correlation through shifting belief curves, interactive exploration, and recall.",
           "analogyTitle": "Shifting Belief Curves",
           "durationSeconds": 58,
           "sandboxKind": "probability-bayes",
@@ -1846,7 +1879,8 @@
               "difficulty": "advanced",
               "errorTag": "probability-bayes-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "data-preparation-introduction",
@@ -1859,7 +1893,7 @@
           "moduleId": "data-preparation",
           "moduleTitle": "Data Preparation",
           "title": "Data Preparation Introduction",
-          "subtitle": "Deep offline guide to Data Preparation Introduction inside Module 4: Data Preparation.",
+          "subtitle": "Build clear intuition for Data Preparation Introduction through balancing the scales, interactive exploration, and recall.",
           "analogyTitle": "Balancing the Scales",
           "durationSeconds": 60,
           "sandboxKind": "data-scaling",
@@ -1900,7 +1934,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "data-cleaning",
@@ -1913,7 +1948,7 @@
           "moduleId": "data-preparation",
           "moduleTitle": "Data Preparation",
           "title": "Data Cleaning",
-          "subtitle": "Deep offline guide to Data Cleaning inside Module 4: Data Preparation.",
+          "subtitle": "Build clear intuition for Data Cleaning through balancing the scales, interactive exploration, and recall.",
           "analogyTitle": "Balancing the Scales",
           "durationSeconds": 57,
           "sandboxKind": "data-scaling",
@@ -1954,7 +1989,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "handling-missing-values",
@@ -1967,7 +2003,7 @@
           "moduleId": "data-preparation",
           "moduleTitle": "Data Preparation",
           "title": "Handling Missing Values",
-          "subtitle": "Deep offline guide to Handling Missing Values inside Module 4: Data Preparation.",
+          "subtitle": "Build clear intuition for Handling Missing Values through balancing the scales, interactive exploration, and recall.",
           "analogyTitle": "Balancing the Scales",
           "durationSeconds": 58,
           "sandboxKind": "data-scaling",
@@ -2008,7 +2044,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "what-are-outliers-in-data",
@@ -2021,7 +2058,7 @@
           "moduleId": "data-preparation",
           "moduleTitle": "Data Preparation",
           "title": "What are Outliers in Data?",
-          "subtitle": "Deep offline guide to What are Outliers in Data?",
+          "subtitle": "Build clear intuition for What are Outliers in Data? through balancing the scales, interactive exploration, and recall.",
           "analogyTitle": "Balancing the Scales",
           "durationSeconds": 59,
           "sandboxKind": "data-scaling",
@@ -2062,7 +2099,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "outliers",
@@ -2075,7 +2113,7 @@
           "moduleId": "data-preparation",
           "moduleTitle": "Data Preparation",
           "title": "Outliers",
-          "subtitle": "Deep offline guide to Outliers inside Module 4: Data Preparation.",
+          "subtitle": "Build clear intuition for Outliers through balancing the scales, interactive exploration, and recall.",
           "analogyTitle": "Balancing the Scales",
           "durationSeconds": 60,
           "sandboxKind": "data-scaling",
@@ -2116,7 +2154,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "handling-outliers",
@@ -2129,7 +2168,7 @@
           "moduleId": "data-preparation",
           "moduleTitle": "Data Preparation",
           "title": "Handling Outliers",
-          "subtitle": "Deep offline guide to Handling Outliers inside Module 4: Data Preparation.",
+          "subtitle": "Build clear intuition for Handling Outliers through balancing the scales, interactive exploration, and recall.",
           "analogyTitle": "Balancing the Scales",
           "durationSeconds": 56,
           "sandboxKind": "data-scaling",
@@ -2170,7 +2209,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "interquartile-range-to-detect-outliers-in-data",
@@ -2183,7 +2223,7 @@
           "moduleId": "data-preparation",
           "moduleTitle": "Data Preparation",
           "title": "Interquartile Range to Detect Outliers in Data",
-          "subtitle": "Deep offline guide to Interquartile Range to Detect Outliers in Data inside Module 4: Data Preparation.",
+          "subtitle": "Build clear intuition for Interquartile Range to Detect Outliers in Data through balancing the scales, interactive exploration, and recall.",
           "analogyTitle": "Balancing the Scales",
           "durationSeconds": 58,
           "sandboxKind": "data-scaling",
@@ -2224,7 +2264,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "z-score-for-outlier-detection-python",
@@ -2237,7 +2278,7 @@
           "moduleId": "data-preparation",
           "moduleTitle": "Data Preparation",
           "title": "Z score for Outlier Detection",
-          "subtitle": "Deep offline guide to Z score for Outlier Detection - Python inside Module 4: Data Preparation.",
+          "subtitle": "Build clear intuition for Z score for Outlier Detection through balancing the scales, interactive exploration, and recall.",
           "analogyTitle": "Balancing the Scales",
           "durationSeconds": 65,
           "sandboxKind": "data-scaling",
@@ -2278,7 +2319,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "feature-scaling",
@@ -2291,7 +2333,7 @@
           "moduleId": "data-preparation",
           "moduleTitle": "Data Preparation",
           "title": "Feature Scaling",
-          "subtitle": "Deep offline guide to Feature Scaling inside Module 4: Data Preparation.",
+          "subtitle": "Build clear intuition for Feature Scaling through balancing the scales, interactive exploration, and recall.",
           "analogyTitle": "Balancing the Scales",
           "durationSeconds": 55,
           "sandboxKind": "data-scaling",
@@ -2332,7 +2374,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "feature-engineering",
@@ -2345,7 +2388,7 @@
           "moduleId": "data-preparation",
           "moduleTitle": "Data Preparation",
           "title": "Feature Engineering",
-          "subtitle": "Deep offline guide to Feature Engineering inside Module 4: Data Preparation.",
+          "subtitle": "Build clear intuition for Feature Engineering through balancing the scales, interactive exploration, and recall.",
           "analogyTitle": "Balancing the Scales",
           "durationSeconds": 57,
           "sandboxKind": "data-scaling",
@@ -2386,7 +2429,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "feature-selection",
@@ -2399,7 +2443,7 @@
           "moduleId": "data-preparation",
           "moduleTitle": "Data Preparation",
           "title": "Feature Selection",
-          "subtitle": "Deep offline guide to Feature Selection inside Module 4: Data Preparation.",
+          "subtitle": "Build clear intuition for Feature Selection through balancing the scales, interactive exploration, and recall.",
           "analogyTitle": "Balancing the Scales",
           "durationSeconds": 59,
           "sandboxKind": "data-scaling",
@@ -2440,7 +2484,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "feature-selection-using-filter-methods",
@@ -2453,7 +2498,7 @@
           "moduleId": "data-preparation",
           "moduleTitle": "Data Preparation",
           "title": "Feature Selection using Filter Methods",
-          "subtitle": "Deep offline guide to Feature Selection using Filter Methods inside Module 4: Data Preparation.",
+          "subtitle": "Build clear intuition for Feature Selection using Filter Methods through balancing the scales, interactive exploration, and recall.",
           "analogyTitle": "Balancing the Scales",
           "durationSeconds": 56,
           "sandboxKind": "data-scaling",
@@ -2494,7 +2539,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "variance-threshold",
@@ -2507,7 +2553,7 @@
           "moduleId": "data-preparation",
           "moduleTitle": "Data Preparation",
           "title": "Variance Threshold",
-          "subtitle": "Deep offline guide to Variance Threshold inside Module 4: Data Preparation.",
+          "subtitle": "Build clear intuition for Variance Threshold through balancing the scales, interactive exploration, and recall.",
           "analogyTitle": "Balancing the Scales",
           "durationSeconds": 58,
           "sandboxKind": "data-scaling",
@@ -2548,7 +2594,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "feature-extraction",
@@ -2561,7 +2608,7 @@
           "moduleId": "data-preparation",
           "moduleTitle": "Data Preparation",
           "title": "Feature Extraction",
-          "subtitle": "Deep offline guide to Feature Extraction inside Module 4: Data Preparation.",
+          "subtitle": "Build clear intuition for Feature Extraction through stretching space, interactive exploration, and recall.",
           "analogyTitle": "Stretching Space",
           "durationSeconds": 55,
           "sandboxKind": "linear-geometry",
@@ -2602,7 +2649,8 @@
               "difficulty": "advanced",
               "errorTag": "linear-geometry-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "handling-imbalanced-data",
@@ -2615,7 +2663,7 @@
           "moduleId": "data-preparation",
           "moduleTitle": "Data Preparation",
           "title": "Handling Imbalanced Data",
-          "subtitle": "Deep offline guide to Handling Imbalanced Data inside Module 4: Data Preparation.",
+          "subtitle": "Build clear intuition for Handling Imbalanced Data through balancing the scales, interactive exploration, and recall.",
           "analogyTitle": "Balancing the Scales",
           "durationSeconds": 58,
           "sandboxKind": "data-scaling",
@@ -2656,7 +2704,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "eda-introduction",
@@ -2669,7 +2718,7 @@
           "moduleId": "exploratory-data-analysis",
           "moduleTitle": "Exploratory Data Analysis",
           "title": "EDA Introduction",
-          "subtitle": "Deep offline guide to EDA Introduction inside Module 5: Exploratory Data Analysis.",
+          "subtitle": "Build clear intuition for EDA Introduction through balancing the scales, interactive exploration, and recall.",
           "analogyTitle": "Balancing the Scales",
           "durationSeconds": 57,
           "sandboxKind": "data-scaling",
@@ -2711,7 +2760,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "univariate-bivariate-multivariate-analysis",
@@ -2724,7 +2774,7 @@
           "moduleId": "exploratory-data-analysis",
           "moduleTitle": "Exploratory Data Analysis",
           "title": "Univariate, Bivariate & Multivariate Analysis",
-          "subtitle": "Deep offline guide to Univariate, Bivariate & Multivariate Analysis inside Module 5: Exploratory Data Analysis.",
+          "subtitle": "Build clear intuition for Univariate, Bivariate & Multivariate Analysis through balancing the scales, interactive exploration, and recall.",
           "analogyTitle": "Balancing the Scales",
           "durationSeconds": 56,
           "sandboxKind": "data-scaling",
@@ -2766,7 +2816,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "data-visualization",
@@ -2779,7 +2830,7 @@
           "moduleId": "exploratory-data-analysis",
           "moduleTitle": "Exploratory Data Analysis",
           "title": "Data Visualization",
-          "subtitle": "Deep offline guide to Data Visualization inside Module 5: Exploratory Data Analysis.",
+          "subtitle": "Build clear intuition for Data Visualization through balancing the scales, interactive exploration, and recall.",
           "analogyTitle": "Balancing the Scales",
           "durationSeconds": 57,
           "sandboxKind": "data-scaling",
@@ -2821,7 +2872,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "correlation-analysis",
@@ -2834,7 +2886,7 @@
           "moduleId": "exploratory-data-analysis",
           "moduleTitle": "Exploratory Data Analysis",
           "title": "Correlation Analysis",
-          "subtitle": "Deep offline guide to Correlation Analysis inside Module 5: Exploratory Data Analysis.",
+          "subtitle": "Build clear intuition for Correlation Analysis through shifting belief curves, interactive exploration, and recall.",
           "analogyTitle": "Shifting Belief Curves",
           "durationSeconds": 55,
           "sandboxKind": "probability-bayes",
@@ -2876,7 +2928,8 @@
               "difficulty": "advanced",
               "errorTag": "probability-bayes-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "advance-eda",
@@ -2889,7 +2942,7 @@
           "moduleId": "exploratory-data-analysis",
           "moduleTitle": "Exploratory Data Analysis",
           "title": "Advance EDA",
-          "subtitle": "Deep offline guide to Advance EDA inside Module 5: Exploratory Data Analysis.",
+          "subtitle": "Build clear intuition for Advance EDA through balancing the scales, interactive exploration, and recall.",
           "analogyTitle": "Balancing the Scales",
           "durationSeconds": 56,
           "sandboxKind": "data-scaling",
@@ -2931,7 +2984,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "advanced-eda",
@@ -2944,7 +2998,7 @@
           "moduleId": "exploratory-data-analysis",
           "moduleTitle": "Exploratory Data Analysis",
           "title": "Advanced EDA",
-          "subtitle": "Deep offline guide to Advanced EDA inside Module 5: Exploratory Data Analysis.",
+          "subtitle": "Build clear intuition for Advanced EDA through balancing the scales, interactive exploration, and recall.",
           "analogyTitle": "Balancing the Scales",
           "durationSeconds": 57,
           "sandboxKind": "data-scaling",
@@ -2986,7 +3040,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         }
       ]
     },
@@ -3007,7 +3062,7 @@
           "moduleId": "mathematics-for-ml",
           "moduleTitle": "Mathematics for ML",
           "title": "Differentiation",
-          "subtitle": "Deep offline guide to Differentiation inside Module 3: Mathematics for ML.",
+          "subtitle": "Build clear intuition for Differentiation through the foggy valley, interactive exploration, and recall.",
           "analogyTitle": "The Foggy Valley",
           "durationSeconds": 56,
           "sandboxKind": "gradient-descent",
@@ -3049,7 +3104,8 @@
               "difficulty": "advanced",
               "errorTag": "gradient-descent-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "gradient-descent",
@@ -3100,7 +3156,8 @@
               "difficulty": "advanced",
               "errorTag": "flat-plateau-crawl"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "splitting-data-train-val-test",
@@ -3113,7 +3170,7 @@
           "moduleId": "data-preparation",
           "moduleTitle": "Data Preparation",
           "title": "Splitting Data (Train/Val/Test)",
-          "subtitle": "Deep offline guide to Splitting Data (Train/Val/Test) inside Module 4: Data Preparation.",
+          "subtitle": "Build clear intuition for Splitting Data (Train/Val/Test) through balancing the scales, interactive exploration, and recall.",
           "analogyTitle": "Balancing the Scales",
           "durationSeconds": 58,
           "sandboxKind": "data-scaling",
@@ -3155,7 +3212,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "cross-validation",
@@ -3168,7 +3226,7 @@
           "moduleId": "model-evaluation-optimization",
           "moduleTitle": "Model Evaluation & Optimization",
           "title": "Cross-Validation",
-          "subtitle": "Deep offline guide to Cross-Validation inside Module 7: Model Evaluation & Optimization.",
+          "subtitle": "Build clear intuition for Cross-Validation through the decision gate, interactive exploration, and recall.",
           "analogyTitle": "The Decision Gate",
           "durationSeconds": 56,
           "sandboxKind": "evaluation-roc",
@@ -3210,7 +3268,8 @@
               "difficulty": "advanced",
               "errorTag": "evaluation-roc-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "k-fold-cross-validation-in-machine-learning",
@@ -3223,7 +3282,7 @@
           "moduleId": "data-preparation",
           "moduleTitle": "Data Preparation",
           "title": "K- Fold Cross Validation in Machine Learning",
-          "subtitle": "Deep offline guide to K- Fold Cross Validation in Machine Learning inside Module 4: Data Preparation.",
+          "subtitle": "Build clear intuition for K- Fold Cross Validation in Machine Learning through the decision gate, interactive exploration, and recall.",
           "analogyTitle": "The Decision Gate",
           "durationSeconds": 58,
           "sandboxKind": "evaluation-roc",
@@ -3265,7 +3324,8 @@
               "difficulty": "advanced",
               "errorTag": "evaluation-roc-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "overfitting-underfitting",
@@ -3278,7 +3338,7 @@
           "moduleId": "model-evaluation-optimization",
           "moduleTitle": "Model Evaluation & Optimization",
           "title": "Overfitting & Underfitting",
-          "subtitle": "Deep offline guide to Overfitting & Underfitting inside Module 7: Model Evaluation & Optimization.",
+          "subtitle": "Build clear intuition for Overfitting & Underfitting through the archery target, interactive exploration, and recall.",
           "analogyTitle": "The Archery Target",
           "durationSeconds": 55,
           "sandboxKind": "bias-variance",
@@ -3320,7 +3380,8 @@
               "difficulty": "advanced",
               "errorTag": "bias-variance-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "bias-variance-tradeoff",
@@ -3371,7 +3432,8 @@
               "difficulty": "advanced",
               "errorTag": "regularization-tradeoff"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "bias-variance-trade-off-machine-learning",
@@ -3384,7 +3446,7 @@
           "moduleId": "model-evaluation-optimization",
           "moduleTitle": "Model Evaluation & Optimization",
           "title": "Bias-Variance Trade Off - Machine Learning",
-          "subtitle": "Deep offline guide to Bias-Variance Trade Off - Machine Learning inside Module 7: Model Evaluation & Optimization.",
+          "subtitle": "Build clear intuition for Bias-Variance Trade Off - Machine Learning through the archery target, interactive exploration, and recall.",
           "analogyTitle": "The Archery Target",
           "durationSeconds": 60,
           "sandboxKind": "bias-variance",
@@ -3426,7 +3488,8 @@
               "difficulty": "advanced",
               "errorTag": "bias-variance-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "regularization-l1-l2-elasticnet",
@@ -3439,7 +3502,7 @@
           "moduleId": "model-evaluation-optimization",
           "moduleTitle": "Model Evaluation & Optimization",
           "title": "Regularization (L1/L2/ElasticNet)",
-          "subtitle": "Deep offline guide to Regularization (L1/L2/ElasticNet) inside Module 7: Model Evaluation & Optimization.",
+          "subtitle": "Build clear intuition for Regularization (L1/L2/ElasticNet) through the archery target, interactive exploration, and recall.",
           "analogyTitle": "The Archery Target",
           "durationSeconds": 55,
           "sandboxKind": "bias-variance",
@@ -3481,7 +3544,8 @@
               "difficulty": "advanced",
               "errorTag": "bias-variance-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "ridge-regression",
@@ -3494,7 +3558,7 @@
           "moduleId": "model-evaluation-optimization",
           "moduleTitle": "Model Evaluation & Optimization",
           "title": "Ridge Regression",
-          "subtitle": "Deep offline guide to Ridge Regression inside Module 7: Model Evaluation & Optimization.",
+          "subtitle": "Build clear intuition for Ridge Regression through the archery target, interactive exploration, and recall.",
           "analogyTitle": "The Archery Target",
           "durationSeconds": 55,
           "sandboxKind": "bias-variance",
@@ -3536,7 +3600,8 @@
               "difficulty": "advanced",
               "errorTag": "bias-variance-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "what-is-lasso-regression",
@@ -3549,7 +3614,7 @@
           "moduleId": "model-evaluation-optimization",
           "moduleTitle": "Model Evaluation & Optimization",
           "title": "What is Lasso Regression",
-          "subtitle": "Deep offline guide to What is Lasso Regression inside Module 7: Model Evaluation & Optimization.",
+          "subtitle": "Build clear intuition for What is Lasso Regression through the archery target, interactive exploration, and recall.",
           "analogyTitle": "The Archery Target",
           "durationSeconds": 56,
           "sandboxKind": "bias-variance",
@@ -3591,7 +3656,8 @@
               "difficulty": "advanced",
               "errorTag": "bias-variance-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "regression-metrics-mae-mse-rmse-r",
@@ -3604,7 +3670,7 @@
           "moduleId": "model-evaluation-optimization",
           "moduleTitle": "Model Evaluation & Optimization",
           "title": "Regression Metrics (MAE, MSE, RMSE, R²)",
-          "subtitle": "Deep offline guide to Regression Metrics (MAE, MSE, RMSE, R²) inside Module 7: Model Evaluation & Optimization.",
+          "subtitle": "Build clear intuition for Regression Metrics (MAE, MSE, RMSE, R²) through the decision gate, interactive exploration, and recall.",
           "analogyTitle": "The Decision Gate",
           "durationSeconds": 56,
           "sandboxKind": "evaluation-roc",
@@ -3646,7 +3712,8 @@
               "difficulty": "advanced",
               "errorTag": "evaluation-roc-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "confusion-matrix",
@@ -3659,7 +3726,7 @@
           "moduleId": "model-evaluation-optimization",
           "moduleTitle": "Model Evaluation & Optimization",
           "title": "Confusion Matrix",
-          "subtitle": "Deep offline guide to Confusion Matrix inside Module 7: Model Evaluation & Optimization.",
+          "subtitle": "Build clear intuition for Confusion Matrix through the decision gate, interactive exploration, and recall.",
           "analogyTitle": "The Decision Gate",
           "durationSeconds": 59,
           "sandboxKind": "evaluation-roc",
@@ -3701,7 +3768,8 @@
               "difficulty": "advanced",
               "errorTag": "evaluation-roc-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "precision-and-recall-in-machine-learning",
@@ -3714,7 +3782,7 @@
           "moduleId": "supervised-learning",
           "moduleTitle": "Supervised Learning",
           "title": "Precision and Recall in Machine Learning",
-          "subtitle": "Deep offline guide to Precision and Recall in Machine Learning inside Module 6: Supervised Learning.",
+          "subtitle": "Build clear intuition for Precision and Recall in Machine Learning through the decision gate, interactive exploration, and recall.",
           "analogyTitle": "The Decision Gate",
           "durationSeconds": 57,
           "sandboxKind": "evaluation-roc",
@@ -3756,7 +3824,8 @@
               "difficulty": "advanced",
               "errorTag": "evaluation-roc-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "precision-recall-f1-score",
@@ -3769,7 +3838,7 @@
           "moduleId": "model-evaluation-optimization",
           "moduleTitle": "Model Evaluation & Optimization",
           "title": "Precision, Recall & F1-Score",
-          "subtitle": "Deep offline guide to Precision, Recall & F1-Score inside Module 7: Model Evaluation & Optimization.",
+          "subtitle": "Build clear intuition for Precision, Recall & F1-Score through the decision gate, interactive exploration, and recall.",
           "analogyTitle": "The Decision Gate",
           "durationSeconds": 59,
           "sandboxKind": "evaluation-roc",
@@ -3811,7 +3880,8 @@
               "difficulty": "advanced",
               "errorTag": "evaluation-roc-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "precision-recall-curve-ml",
@@ -3824,7 +3894,7 @@
           "moduleId": "model-evaluation-optimization",
           "moduleTitle": "Model Evaluation & Optimization",
           "title": "Precision-Recall Curve - ML",
-          "subtitle": "Deep offline guide to Precision-Recall Curve - ML inside Module 7: Model Evaluation & Optimization.",
+          "subtitle": "Build clear intuition for Precision-Recall Curve - ML through the decision gate, interactive exploration, and recall.",
           "analogyTitle": "The Decision Gate",
           "durationSeconds": 62,
           "sandboxKind": "evaluation-roc",
@@ -3866,7 +3936,8 @@
               "difficulty": "advanced",
               "errorTag": "evaluation-roc-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "auc-roc-curve",
@@ -3879,7 +3950,7 @@
           "moduleId": "model-evaluation-optimization",
           "moduleTitle": "Model Evaluation & Optimization",
           "title": "AUC-ROC Curve",
-          "subtitle": "Deep offline guide to AUC-ROC Curve inside Module 7: Model Evaluation & Optimization.",
+          "subtitle": "Build clear intuition for AUC-ROC Curve through the decision gate, interactive exploration, and recall.",
           "analogyTitle": "The Decision Gate",
           "durationSeconds": 55,
           "sandboxKind": "evaluation-roc",
@@ -3921,7 +3992,8 @@
               "difficulty": "advanced",
               "errorTag": "evaluation-roc-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "how-to-plot-roc-curve-in-python",
@@ -3934,7 +4006,7 @@
           "moduleId": "model-evaluation-optimization",
           "moduleTitle": "Model Evaluation & Optimization",
           "title": "Interpreting the ROC curve",
-          "subtitle": "Deep offline guide to How to plot ROC curve in Python inside Module 7: Model Evaluation & Optimization.",
+          "subtitle": "Build clear intuition for Interpreting the ROC curve through the decision gate, interactive exploration, and recall.",
           "analogyTitle": "The Decision Gate",
           "durationSeconds": 57,
           "sandboxKind": "evaluation-roc",
@@ -3976,7 +4048,8 @@
               "difficulty": "advanced",
               "errorTag": "evaluation-roc-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "hyperparameter-tuning",
@@ -3989,7 +4062,7 @@
           "moduleId": "model-evaluation-optimization",
           "moduleTitle": "Model Evaluation & Optimization",
           "title": "Hyperparameter Tuning",
-          "subtitle": "Deep offline guide to Hyperparameter Tuning inside Module 7: Model Evaluation & Optimization.",
+          "subtitle": "Build clear intuition for Hyperparameter Tuning through the decision gate, interactive exploration, and recall.",
           "analogyTitle": "The Decision Gate",
           "durationSeconds": 55,
           "sandboxKind": "evaluation-roc",
@@ -4031,7 +4104,8 @@
               "difficulty": "advanced",
               "errorTag": "evaluation-roc-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "performing-feature-selection-with-gridsearchcv-in-sklearn",
@@ -4044,7 +4118,7 @@
           "moduleId": "model-evaluation-optimization",
           "moduleTitle": "Model Evaluation & Optimization",
           "title": "Performing Feature Selection with gridsearchcv",
-          "subtitle": "Deep offline guide to Performing Feature Selection with gridsearchcv in Sklearn inside Module 7: Model Evaluation & Optimization.",
+          "subtitle": "Build clear intuition for Performing Feature Selection with gridsearchcv through balancing the scales, interactive exploration, and recall.",
           "analogyTitle": "Balancing the Scales",
           "durationSeconds": 57,
           "sandboxKind": "data-scaling",
@@ -4086,7 +4160,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "model-selection",
@@ -4099,7 +4174,7 @@
           "moduleId": "model-evaluation-optimization",
           "moduleTitle": "Model Evaluation & Optimization",
           "title": "Model Selection",
-          "subtitle": "Deep offline guide to Model Selection inside Module 7: Model Evaluation & Optimization.",
+          "subtitle": "Build clear intuition for Model Selection through the decision gate, interactive exploration, and recall.",
           "analogyTitle": "The Decision Gate",
           "durationSeconds": 55,
           "sandboxKind": "evaluation-roc",
@@ -4141,7 +4216,8 @@
               "difficulty": "advanced",
               "errorTag": "evaluation-roc-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "how-to-optimize-logistic-regression-performance",
@@ -4196,7 +4272,8 @@
               "difficulty": "advanced",
               "errorTag": "decision-boundary-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         }
       ]
     },
@@ -4217,7 +4294,7 @@
           "moduleId": "supervised-learning",
           "moduleTitle": "Supervised Learning",
           "title": "Classification & Regression Overview",
-          "subtitle": "Deep offline guide to Classification & Regression Overview inside Module 6: Supervised Learning.",
+          "subtitle": "Build clear intuition for Classification & Regression Overview through stretching space, interactive exploration, and recall.",
           "analogyTitle": "Stretching Space",
           "durationSeconds": 57,
           "sandboxKind": "linear-geometry",
@@ -4260,7 +4337,8 @@
               "difficulty": "advanced",
               "errorTag": "linear-geometry-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "regression-in-machine-learning",
@@ -4273,7 +4351,7 @@
           "moduleId": "supervised-learning",
           "moduleTitle": "Supervised Learning",
           "title": "Regression in Machine Learning",
-          "subtitle": "Deep offline guide to Regression in Machine Learning inside Module 6: Supervised Learning.",
+          "subtitle": "Build clear intuition for Regression in Machine Learning through carving the margin, interactive exploration, and recall.",
           "analogyTitle": "Carving the Margin",
           "durationSeconds": 57,
           "sandboxKind": "decision-boundary",
@@ -4316,7 +4394,8 @@
               "difficulty": "advanced",
               "errorTag": "decision-boundary-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "univariate-linear-regression-in-python",
@@ -4372,7 +4451,8 @@
               "difficulty": "advanced",
               "errorTag": "decision-boundary-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "linear-regression",
@@ -4428,7 +4508,8 @@
               "difficulty": "advanced",
               "errorTag": "decision-boundary-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "multiple-linear-regression",
@@ -4484,7 +4565,8 @@
               "difficulty": "advanced",
               "errorTag": "decision-boundary-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "multivariate-regression",
@@ -4497,7 +4579,7 @@
           "moduleId": "supervised-learning",
           "moduleTitle": "Supervised Learning",
           "title": "Multivariate Regression",
-          "subtitle": "Deep offline guide to Multivariate Regression inside Module 6: Supervised Learning.",
+          "subtitle": "Build clear intuition for Multivariate Regression through carving the margin, interactive exploration, and recall.",
           "analogyTitle": "Carving the Margin",
           "durationSeconds": 55,
           "sandboxKind": "decision-boundary",
@@ -4540,7 +4622,8 @@
               "difficulty": "advanced",
               "errorTag": "decision-boundary-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "multicollinearity-in-regression-analysis",
@@ -4553,7 +4636,7 @@
           "moduleId": "supervised-learning",
           "moduleTitle": "Supervised Learning",
           "title": "Multicollinearity in Regression Analysis",
-          "subtitle": "Deep offline guide to Multicollinearity in Regression Analysis inside Module 6: Supervised Learning.",
+          "subtitle": "Build clear intuition for Multicollinearity in Regression Analysis through carving the margin, interactive exploration, and recall.",
           "analogyTitle": "Carving the Margin",
           "durationSeconds": 56,
           "sandboxKind": "decision-boundary",
@@ -4596,7 +4679,8 @@
               "difficulty": "advanced",
               "errorTag": "decision-boundary-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "detecting-multicollinearity-with-vif-python",
@@ -4609,7 +4693,7 @@
           "moduleId": "supervised-learning",
           "moduleTitle": "Supervised Learning",
           "title": "Detecting Multicollinearity with VIF",
-          "subtitle": "Deep offline guide to Detecting Multicollinearity with VIF - Python inside Module 6: Supervised Learning.",
+          "subtitle": "Build clear intuition for Detecting Multicollinearity with VIF through carving the margin, interactive exploration, and recall.",
           "analogyTitle": "Carving the Margin",
           "durationSeconds": 57,
           "sandboxKind": "decision-boundary",
@@ -4652,7 +4736,8 @@
               "difficulty": "advanced",
               "errorTag": "decision-boundary-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "getting-started-with-classification",
@@ -4665,7 +4750,7 @@
           "moduleId": "supervised-learning",
           "moduleTitle": "Supervised Learning",
           "title": "Getting started with Classification",
-          "subtitle": "Deep offline guide to Getting started with Classification inside Module 6: Supervised Learning.",
+          "subtitle": "Build clear intuition for Getting started with Classification through stretching space, interactive exploration, and recall.",
           "analogyTitle": "Stretching Space",
           "durationSeconds": 57,
           "sandboxKind": "linear-geometry",
@@ -4708,7 +4793,8 @@
               "difficulty": "advanced",
               "errorTag": "linear-geometry-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "logistic-regression",
@@ -4764,7 +4850,8 @@
               "difficulty": "advanced",
               "errorTag": "decision-boundary-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "cost-function-in-logistic-regression",
@@ -4820,7 +4907,8 @@
               "difficulty": "advanced",
               "errorTag": "decision-boundary-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "multiclass-classification-using-scikit-learn",
@@ -4833,7 +4921,7 @@
           "moduleId": "model-evaluation-optimization",
           "moduleTitle": "Model Evaluation & Optimization",
           "title": "Multiclass classification",
-          "subtitle": "Deep offline guide to Multiclass classification using scikit-learn inside Module 7: Model Evaluation & Optimization.",
+          "subtitle": "Build clear intuition for Multiclass classification through stretching space, interactive exploration, and recall.",
           "analogyTitle": "Stretching Space",
           "durationSeconds": 56,
           "sandboxKind": "linear-geometry",
@@ -4876,7 +4964,8 @@
               "difficulty": "advanced",
               "errorTag": "linear-geometry-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "k-nearest-neighbor-knn-algorithm",
@@ -4928,7 +5017,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "k-nn-decision-boundaries",
@@ -4941,7 +5031,7 @@
           "moduleId": "supervised-learning",
           "moduleTitle": "Supervised Learning",
           "title": "k-NN Decision Boundaries",
-          "subtitle": "Deep offline guide to k-NN Decision Boundaries inside Module 6: Supervised Learning.",
+          "subtitle": "Build clear intuition for k-NN Decision Boundaries through carving the margin, interactive exploration, and recall.",
           "analogyTitle": "Carving the Margin",
           "durationSeconds": 55,
           "sandboxKind": "decision-boundary",
@@ -4984,7 +5074,8 @@
               "difficulty": "advanced",
               "errorTag": "decision-boundary-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "na-ve-bayes-classifier",
@@ -5036,7 +5127,8 @@
               "difficulty": "advanced",
               "errorTag": "probability-bayes-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "gaussian-naive-bayes",
@@ -5088,7 +5180,8 @@
               "difficulty": "advanced",
               "errorTag": "probability-bayes-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "multinomial-naive-bayes",
@@ -5140,7 +5233,8 @@
               "difficulty": "advanced",
               "errorTag": "probability-bayes-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "bernoulli-na-ve-bayes",
@@ -5192,7 +5286,8 @@
               "difficulty": "advanced",
               "errorTag": "probability-bayes-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "decision-tree-in-machine-learning",
@@ -5243,7 +5338,8 @@
               "difficulty": "advanced",
               "errorTag": "data-scaling-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "decision-tree-implementation",
@@ -5294,7 +5390,8 @@
               "difficulty": "advanced",
               "errorTag": "decision-boundary-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "linear-support-vector-machine-svm",
@@ -5346,7 +5443,8 @@
               "difficulty": "advanced",
               "errorTag": "linear-geometry-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "hinge-loss-relationship-with-support-vector-machines",
@@ -5398,7 +5496,8 @@
               "difficulty": "advanced",
               "errorTag": "linear-geometry-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "major-kernel-functions-in-support-vector-machine-svm",
@@ -5450,7 +5549,8 @@
               "difficulty": "advanced",
               "errorTag": "linear-geometry-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "classifying-data-using-support-vector-machines-svms-in-python",
@@ -5502,7 +5602,8 @@
               "difficulty": "advanced",
               "errorTag": "linear-geometry-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "ensemble-learning-overview",
@@ -5515,7 +5616,7 @@
           "moduleId": "supervised-learning",
           "moduleTitle": "Supervised Learning",
           "title": "Ensemble Learning Overview",
-          "subtitle": "Deep offline guide to Ensemble Learning Overview inside Module 6: Supervised Learning.",
+          "subtitle": "Build clear intuition for Ensemble Learning Overview through carving the margin, interactive exploration, and recall.",
           "analogyTitle": "Carving the Margin",
           "durationSeconds": 55,
           "sandboxKind": "decision-boundary",
@@ -5557,7 +5658,8 @@
               "difficulty": "advanced",
               "errorTag": "decision-boundary-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "bagging-and-boosting",
@@ -5608,7 +5710,8 @@
               "difficulty": "advanced",
               "errorTag": "decision-boundary-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "bagging-classifier",
@@ -5621,7 +5724,7 @@
           "moduleId": "supervised-learning",
           "moduleTitle": "Supervised Learning",
           "title": "Bagging Classifier",
-          "subtitle": "Deep offline guide to Bagging Classifier inside Module 6: Supervised Learning.",
+          "subtitle": "Build clear intuition for Bagging Classifier through carving the margin, interactive exploration, and recall.",
           "analogyTitle": "Carving the Margin",
           "durationSeconds": 55,
           "sandboxKind": "decision-boundary",
@@ -5663,7 +5766,8 @@
               "difficulty": "advanced",
               "errorTag": "decision-boundary-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "random-forest-algorithm-in-machine-learning",
@@ -5714,7 +5818,8 @@
               "difficulty": "advanced",
               "errorTag": "decision-boundary-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "random-forest-regression",
@@ -5765,7 +5870,8 @@
               "difficulty": "advanced",
               "errorTag": "decision-boundary-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "oob-errors-for-random-forests-in-scikit-learn",
@@ -5816,7 +5922,8 @@
               "difficulty": "advanced",
               "errorTag": "evaluation-roc-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "adaboost",
@@ -5867,7 +5974,8 @@
               "difficulty": "advanced",
               "errorTag": "decision-boundary-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "implementing-the-adaboost-algorithm-from-scratch",
@@ -5918,7 +6026,8 @@
               "difficulty": "advanced",
               "errorTag": "decision-boundary-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "gradient-boosting-in-ml",
@@ -5969,7 +6078,8 @@
               "difficulty": "advanced",
               "errorTag": "gradient-descent-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "xgboost",
@@ -6020,7 +6130,8 @@
               "difficulty": "advanced",
               "errorTag": "decision-boundary-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "unsupervised-learning",
@@ -6033,7 +6144,7 @@
           "moduleId": "supervised-learning",
           "moduleTitle": "Supervised Learning",
           "title": "Unsupervised Learning",
-          "subtitle": "Deep offline guide to Unsupervised Learning inside Module 6: Supervised Learning.",
+          "subtitle": "Build clear intuition for Unsupervised Learning through carving the margin, interactive exploration, and recall.",
           "analogyTitle": "Carving the Margin",
           "durationSeconds": 58,
           "sandboxKind": "decision-boundary",
@@ -6075,7 +6186,8 @@
               "difficulty": "advanced",
               "errorTag": "decision-boundary-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "clustering-in-machine-learning",
@@ -6088,7 +6200,7 @@
           "moduleId": "supervised-learning",
           "moduleTitle": "Supervised Learning",
           "title": "Clustering in Machine Learning",
-          "subtitle": "Deep offline guide to Clustering in Machine Learning inside Module 6: Supervised Learning.",
+          "subtitle": "Build clear intuition for Clustering in Machine Learning through gravitational centers, interactive exploration, and recall.",
           "analogyTitle": "Gravitational Centers",
           "durationSeconds": 56,
           "sandboxKind": "clustering-centroids",
@@ -6130,7 +6242,8 @@
               "difficulty": "advanced",
               "errorTag": "clustering-centroids-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "k-means-clustering-introduction",
@@ -6181,7 +6294,8 @@
               "difficulty": "advanced",
               "errorTag": "clustering-centroids-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "elbow-method",
@@ -6232,7 +6346,8 @@
               "difficulty": "advanced",
               "errorTag": "clustering-centroids-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "k-means",
@@ -6283,7 +6398,8 @@
               "difficulty": "advanced",
               "errorTag": "clustering-centroids-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "hierarchical-agglomerative-clustering",
@@ -6296,7 +6412,7 @@
           "moduleId": "unsupervised-learning",
           "moduleTitle": "Unsupervised Learning",
           "title": "Hierarchical & Agglomerative Clustering",
-          "subtitle": "Deep offline guide to Hierarchical & Agglomerative Clustering inside Module 8: Unsupervised Learning.",
+          "subtitle": "Build clear intuition for Hierarchical & Agglomerative Clustering through stretching space, interactive exploration, and recall.",
           "analogyTitle": "Stretching Space",
           "durationSeconds": 56,
           "sandboxKind": "linear-geometry",
@@ -6338,7 +6454,8 @@
               "difficulty": "advanced",
               "errorTag": "linear-geometry-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "agglomerative-clustering",
@@ -6351,7 +6468,7 @@
           "moduleId": "unsupervised-learning",
           "moduleTitle": "Unsupervised Learning",
           "title": "Agglomerative Clustering",
-          "subtitle": "Deep offline guide to Agglomerative Clustering inside Module 8: Unsupervised Learning.",
+          "subtitle": "Build clear intuition for Agglomerative Clustering through gravitational centers, interactive exploration, and recall.",
           "analogyTitle": "Gravitational Centers",
           "durationSeconds": 55,
           "sandboxKind": "clustering-centroids",
@@ -6393,7 +6510,8 @@
               "difficulty": "advanced",
               "errorTag": "clustering-centroids-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "difference-between-agglomerative-clustering-and-divisive-clustering",
@@ -6406,7 +6524,7 @@
           "moduleId": "unsupervised-learning",
           "moduleTitle": "Unsupervised Learning",
           "title": "Difference Between Agglomerative clustering and Divisive clustering",
-          "subtitle": "Deep offline guide to Difference Between Agglomerative clustering and Divisive clustering inside Module 8: Unsupervised Learning.",
+          "subtitle": "Build clear intuition for Difference Between Agglomerative clustering and Divisive clustering through gravitational centers, interactive exploration, and recall.",
           "analogyTitle": "Gravitational Centers",
           "durationSeconds": 57,
           "sandboxKind": "clustering-centroids",
@@ -6448,7 +6566,8 @@
               "difficulty": "advanced",
               "errorTag": "clustering-centroids-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "dbscan-clustering",
@@ -6499,7 +6618,8 @@
               "difficulty": "advanced",
               "errorTag": "clustering-centroids-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "optics-clustering",
@@ -6550,7 +6670,8 @@
               "difficulty": "advanced",
               "errorTag": "clustering-centroids-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "gaussian-mixture-models-gmm",
@@ -6563,7 +6684,7 @@
           "moduleId": "unsupervised-learning",
           "moduleTitle": "Unsupervised Learning",
           "title": "Gaussian Mixture Models (GMM)",
-          "subtitle": "Deep offline guide to Gaussian Mixture Models (GMM) inside Module 8: Unsupervised Learning.",
+          "subtitle": "Build clear intuition for Gaussian Mixture Models (GMM) through gravitational centers, interactive exploration, and recall.",
           "analogyTitle": "Gravitational Centers",
           "durationSeconds": 57,
           "sandboxKind": "clustering-centroids",
@@ -6605,7 +6726,8 @@
               "difficulty": "advanced",
               "errorTag": "clustering-centroids-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "expectation-maximization-em",
@@ -6618,7 +6740,7 @@
           "moduleId": "unsupervised-learning",
           "moduleTitle": "Unsupervised Learning",
           "title": "Expectation-Maximization (EM)",
-          "subtitle": "Deep offline guide to Expectation-Maximization (EM) inside Module 8: Unsupervised Learning.",
+          "subtitle": "Build clear intuition for Expectation-Maximization (EM) through gravitational centers, interactive exploration, and recall.",
           "analogyTitle": "Gravitational Centers",
           "durationSeconds": 57,
           "sandboxKind": "clustering-centroids",
@@ -6660,7 +6782,8 @@
               "difficulty": "advanced",
               "errorTag": "clustering-centroids-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "kernel-density-estimation",
@@ -6711,7 +6834,8 @@
               "difficulty": "advanced",
               "errorTag": "probability-bayes-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "anomaly-detection",
@@ -6724,7 +6848,7 @@
           "moduleId": "unsupervised-learning",
           "moduleTitle": "Unsupervised Learning",
           "title": "Anomaly Detection",
-          "subtitle": "Deep offline guide to Anomaly Detection inside Module 8: Unsupervised Learning.",
+          "subtitle": "Build clear intuition for Anomaly Detection through gravitational centers, interactive exploration, and recall.",
           "analogyTitle": "Gravitational Centers",
           "durationSeconds": 55,
           "sandboxKind": "clustering-centroids",
@@ -6766,7 +6890,8 @@
               "difficulty": "advanced",
               "errorTag": "clustering-centroids-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "apriori-algorithm",
@@ -6779,7 +6904,7 @@
           "moduleId": "unsupervised-learning",
           "moduleTitle": "Unsupervised Learning",
           "title": "Apriori Algorithm",
-          "subtitle": "Deep offline guide to Apriori Algorithm inside Module 8: Unsupervised Learning.",
+          "subtitle": "Build clear intuition for Apriori Algorithm through gravitational centers, interactive exploration, and recall.",
           "analogyTitle": "Gravitational Centers",
           "durationSeconds": 58,
           "sandboxKind": "clustering-centroids",
@@ -6821,7 +6946,8 @@
               "difficulty": "advanced",
               "errorTag": "clustering-centroids-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "implementing-apriori-algorithm-in-python",
@@ -6834,7 +6960,7 @@
           "moduleId": "unsupervised-learning",
           "moduleTitle": "Unsupervised Learning",
           "title": "How Apriori algorithm",
-          "subtitle": "Deep offline guide to Implementing Apriori algorithm in Python inside Module 8: Unsupervised Learning.",
+          "subtitle": "Build clear intuition for How Apriori algorithm through gravitational centers, interactive exploration, and recall.",
           "analogyTitle": "Gravitational Centers",
           "durationSeconds": 57,
           "sandboxKind": "clustering-centroids",
@@ -6876,7 +7002,8 @@
               "difficulty": "advanced",
               "errorTag": "clustering-centroids-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "fp-growth-algorithm",
@@ -6889,7 +7016,7 @@
           "moduleId": "unsupervised-learning",
           "moduleTitle": "Unsupervised Learning",
           "title": "FP-Growth Algorithm",
-          "subtitle": "Deep offline guide to FP-Growth Algorithm inside Module 8: Unsupervised Learning.",
+          "subtitle": "Build clear intuition for FP-Growth Algorithm through gravitational centers, interactive exploration, and recall.",
           "analogyTitle": "Gravitational Centers",
           "durationSeconds": 55,
           "sandboxKind": "clustering-centroids",
@@ -6931,7 +7058,8 @@
               "difficulty": "advanced",
               "errorTag": "clustering-centroids-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "covariance-matrix",
@@ -6944,7 +7072,7 @@
           "moduleId": "unsupervised-learning",
           "moduleTitle": "Unsupervised Learning",
           "title": "Covariance Matrix",
-          "subtitle": "Deep offline guide to Covariance Matrix inside Module 8: Unsupervised Learning.",
+          "subtitle": "Build clear intuition for Covariance Matrix through stretching space, interactive exploration, and recall.",
           "analogyTitle": "Stretching Space",
           "durationSeconds": 55,
           "sandboxKind": "linear-geometry",
@@ -6987,7 +7115,8 @@
               "difficulty": "advanced",
               "errorTag": "linear-geometry-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "principal-component-analysis-pca",
@@ -7039,7 +7168,8 @@
               "difficulty": "advanced",
               "errorTag": "linear-geometry-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "non-negative-matrix-factorization-nmf",
@@ -7052,7 +7182,7 @@
           "moduleId": "unsupervised-learning",
           "moduleTitle": "Unsupervised Learning",
           "title": "Non-Negative Matrix Factorization (NMF)",
-          "subtitle": "Deep offline guide to Non-Negative Matrix Factorization (NMF) inside Module 8: Unsupervised Learning.",
+          "subtitle": "Build clear intuition for Non-Negative Matrix Factorization (NMF) through stretching space, interactive exploration, and recall.",
           "analogyTitle": "Stretching Space",
           "durationSeconds": 58,
           "sandboxKind": "linear-geometry",
@@ -7095,7 +7225,8 @@
               "difficulty": "advanced",
               "errorTag": "linear-geometry-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "independent-component-analysis-ica",
@@ -7108,7 +7239,7 @@
           "moduleId": "unsupervised-learning",
           "moduleTitle": "Unsupervised Learning",
           "title": "Independent Component Analysis (ICA)",
-          "subtitle": "Deep offline guide to Independent Component Analysis (ICA) inside Module 8: Unsupervised Learning.",
+          "subtitle": "Build clear intuition for Independent Component Analysis (ICA) through stretching space, interactive exploration, and recall.",
           "analogyTitle": "Stretching Space",
           "durationSeconds": 60,
           "sandboxKind": "linear-geometry",
@@ -7151,7 +7282,8 @@
               "difficulty": "advanced",
               "errorTag": "linear-geometry-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "isomap",
@@ -7164,7 +7296,7 @@
           "moduleId": "unsupervised-learning",
           "moduleTitle": "Unsupervised Learning",
           "title": "Isomap",
-          "subtitle": "Deep offline guide to Isomap inside Module 8: Unsupervised Learning.",
+          "subtitle": "Build clear intuition for Isomap through stretching space, interactive exploration, and recall.",
           "analogyTitle": "Stretching Space",
           "durationSeconds": 61,
           "sandboxKind": "linear-geometry",
@@ -7207,7 +7339,8 @@
               "difficulty": "advanced",
               "errorTag": "linear-geometry-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "t-sne",
@@ -7220,7 +7353,7 @@
           "moduleId": "unsupervised-learning",
           "moduleTitle": "Unsupervised Learning",
           "title": "t-SNE",
-          "subtitle": "Deep offline guide to t-SNE inside Module 8: Unsupervised Learning.",
+          "subtitle": "Build clear intuition for t-SNE through stretching space, interactive exploration, and recall.",
           "analogyTitle": "Stretching Space",
           "durationSeconds": 59,
           "sandboxKind": "linear-geometry",
@@ -7263,7 +7396,8 @@
               "difficulty": "advanced",
               "errorTag": "linear-geometry-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "time-series-analysis-and-forecasting",
@@ -7276,7 +7410,7 @@
           "moduleId": "data-preparation",
           "moduleTitle": "Data Preparation",
           "title": "Time Series Analysis and Forecasting",
-          "subtitle": "Deep offline guide to Time Series Analysis and Forecasting inside Module 4: Data Preparation.",
+          "subtitle": "Build clear intuition for Time Series Analysis and Forecasting through separating tide from ripples, interactive exploration, and recall.",
           "analogyTitle": "Separating Tide from Ripples",
           "durationSeconds": 60,
           "sandboxKind": "time-series",
@@ -7318,7 +7452,8 @@
               "difficulty": "advanced",
               "errorTag": "time-series-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "stationarity-in-time-series",
@@ -7331,7 +7466,7 @@
           "moduleId": "time-series-forecasting",
           "moduleTitle": "Time Series & Forecasting",
           "title": "Stationarity in Time Series",
-          "subtitle": "Deep offline guide to Stationarity in Time Series inside Module 11: Time Series & Forecasting.",
+          "subtitle": "Build clear intuition for Stationarity in Time Series through separating tide from ripples, interactive exploration, and recall.",
           "analogyTitle": "Separating Tide from Ripples",
           "durationSeconds": 58,
           "sandboxKind": "time-series",
@@ -7373,7 +7508,8 @@
               "difficulty": "advanced",
               "errorTag": "time-series-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "seasonality-in-time-series",
@@ -7386,7 +7522,7 @@
           "moduleId": "time-series-forecasting",
           "moduleTitle": "Time Series & Forecasting",
           "title": "Seasonality in Time Series",
-          "subtitle": "Deep offline guide to Seasonality in Time Series inside Module 11: Time Series & Forecasting.",
+          "subtitle": "Build clear intuition for Seasonality in Time Series through separating tide from ripples, interactive exploration, and recall.",
           "analogyTitle": "Separating Tide from Ripples",
           "durationSeconds": 58,
           "sandboxKind": "time-series",
@@ -7428,7 +7564,8 @@
               "difficulty": "advanced",
               "errorTag": "time-series-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "exponential-smoothing",
@@ -7441,7 +7578,7 @@
           "moduleId": "time-series-forecasting",
           "moduleTitle": "Time Series & Forecasting",
           "title": "Exponential Smoothing",
-          "subtitle": "Deep offline guide to Exponential Smoothing inside Module 11: Time Series & Forecasting.",
+          "subtitle": "Build clear intuition for Exponential Smoothing through separating tide from ripples, interactive exploration, and recall.",
           "analogyTitle": "Separating Tide from Ripples",
           "durationSeconds": 55,
           "sandboxKind": "time-series",
@@ -7483,7 +7620,8 @@
               "difficulty": "advanced",
               "errorTag": "time-series-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "arima",
@@ -7534,7 +7672,8 @@
               "difficulty": "advanced",
               "errorTag": "time-series-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "sarima",
@@ -7585,7 +7724,8 @@
               "difficulty": "advanced",
               "errorTag": "time-series-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         }
       ]
     },
@@ -7606,7 +7746,7 @@
           "moduleId": "supervised-learning",
           "moduleTitle": "Supervised Learning",
           "title": "Softmax Activation Function in Neural Networks",
-          "subtitle": "Deep offline guide to Softmax Activation Function in Neural Networks inside Module 6: Supervised Learning.",
+          "subtitle": "Build clear intuition for Softmax Activation Function in Neural Networks through carving the margin, interactive exploration, and recall.",
           "analogyTitle": "Carving the Margin",
           "durationSeconds": 57,
           "sandboxKind": "decision-boundary",
@@ -7648,7 +7788,8 @@
               "difficulty": "advanced",
               "errorTag": "decision-boundary-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "semi-supervised-learning-classification",
@@ -7661,7 +7802,7 @@
           "moduleId": "semi-self-supervised-learning",
           "moduleTitle": "Semi-Supervised & Self-Supervised Learning",
           "title": "Semi-Supervised Learning & Classification",
-          "subtitle": "Deep offline guide to Semi-Supervised Learning & Classification inside Module 10: Semi-Supervised & Self-Supervised Learning.",
+          "subtitle": "Build clear intuition for Semi-Supervised Learning & Classification through stretching space, interactive exploration, and recall.",
           "analogyTitle": "Stretching Space",
           "durationSeconds": 57,
           "sandboxKind": "linear-geometry",
@@ -7703,7 +7844,8 @@
               "difficulty": "advanced",
               "errorTag": "linear-geometry-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "self-training",
@@ -7716,7 +7858,7 @@
           "moduleId": "semi-self-supervised-learning",
           "moduleTitle": "Semi-Supervised & Self-Supervised Learning",
           "title": "Self-Training",
-          "subtitle": "Deep offline guide to Self-Training inside Module 10: Semi-Supervised & Self-Supervised Learning.",
+          "subtitle": "Build clear intuition for Self-Training through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 55,
           "sandboxKind": "ml-systems",
@@ -7758,7 +7900,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "self-supervised-learning",
@@ -7771,7 +7914,7 @@
           "moduleId": "semi-self-supervised-learning",
           "moduleTitle": "Semi-Supervised & Self-Supervised Learning",
           "title": "Self-Supervised Learning",
-          "subtitle": "Deep offline guide to Self-Supervised Learning inside Module 10: Semi-Supervised & Self-Supervised Learning.",
+          "subtitle": "Build clear intuition for Self-Supervised Learning through the dynamic spotlight, interactive exploration, and recall.",
           "analogyTitle": "The Dynamic Spotlight",
           "durationSeconds": 58,
           "sandboxKind": "attention-spotlight",
@@ -7813,7 +7956,8 @@
               "difficulty": "advanced",
               "errorTag": "attention-spotlight-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         }
       ]
     },
@@ -7873,7 +8017,8 @@
               "difficulty": "advanced",
               "errorTag": "dot-product-long-range"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "reinforcement-learning",
@@ -7886,7 +8031,7 @@
           "moduleId": "reinforcement-learning",
           "moduleTitle": "Reinforcement Learning",
           "title": "Reinforcement Learning",
-          "subtitle": "Deep offline guide to Reinforcement Learning inside Module 9: Reinforcement Learning.",
+          "subtitle": "Build clear intuition for Reinforcement Learning through navigating for long-term reward, interactive exploration, and recall.",
           "analogyTitle": "Navigating for Long-Term Reward",
           "durationSeconds": 55,
           "sandboxKind": "rl-policy",
@@ -7928,7 +8073,8 @@
               "difficulty": "advanced",
               "errorTag": "rl-policy-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "bellman-equation-2",
@@ -7941,7 +8087,7 @@
           "moduleId": "reinforcement-learning",
           "moduleTitle": "Reinforcement Learning",
           "title": "Bellman Equation",
-          "subtitle": "Deep offline guide to Bellman Equation inside Module 9: Reinforcement Learning.",
+          "subtitle": "Build clear intuition for Bellman Equation through navigating for long-term reward, interactive exploration, and recall.",
           "analogyTitle": "Navigating for Long-Term Reward",
           "durationSeconds": 61,
           "sandboxKind": "rl-policy",
@@ -7983,7 +8129,8 @@
               "difficulty": "advanced",
               "errorTag": "rl-policy-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "value-iteration",
@@ -7996,7 +8143,7 @@
           "moduleId": "reinforcement-learning",
           "moduleTitle": "Reinforcement Learning",
           "title": "Value Iteration",
-          "subtitle": "Deep offline guide to Value Iteration inside Module 9: Reinforcement Learning.",
+          "subtitle": "Build clear intuition for Value Iteration through navigating for long-term reward, interactive exploration, and recall.",
           "analogyTitle": "Navigating for Long-Term Reward",
           "durationSeconds": 55,
           "sandboxKind": "rl-policy",
@@ -8038,7 +8185,8 @@
               "difficulty": "advanced",
               "errorTag": "rl-policy-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "markov-decision-processes-mdps-2",
@@ -8051,7 +8199,7 @@
           "moduleId": "reinforcement-learning",
           "moduleTitle": "Reinforcement Learning",
           "title": "Markov Decision Processes (MDPs)",
-          "subtitle": "Deep offline guide to Markov Decision Processes (MDPs) inside Module 9: Reinforcement Learning.",
+          "subtitle": "Build clear intuition for Markov Decision Processes (MDPs) through the decision gate, interactive exploration, and recall.",
           "analogyTitle": "The Decision Gate",
           "durationSeconds": 56,
           "sandboxKind": "evaluation-roc",
@@ -8092,7 +8240,8 @@
               "difficulty": "advanced",
               "errorTag": "evaluation-roc-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "q-learning-in-reinforcement-learning",
@@ -8142,7 +8291,8 @@
               "difficulty": "advanced",
               "errorTag": "rl-policy-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "sarsa",
@@ -8192,7 +8342,8 @@
               "difficulty": "advanced",
               "errorTag": "rl-policy-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "deep-q-learning-in-reinforcement-learning",
@@ -8242,7 +8393,8 @@
               "difficulty": "advanced",
               "errorTag": "rl-policy-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "reinforce-algorithm",
@@ -8255,7 +8407,7 @@
           "moduleId": "reinforcement-learning",
           "moduleTitle": "Reinforcement Learning",
           "title": "REINFORCE Algorithm",
-          "subtitle": "Deep offline guide to REINFORCE Algorithm inside Module 9: Reinforcement Learning.",
+          "subtitle": "Build clear intuition for REINFORCE Algorithm through navigating for long-term reward, interactive exploration, and recall.",
           "analogyTitle": "Navigating for Long-Term Reward",
           "durationSeconds": 55,
           "sandboxKind": "rl-policy",
@@ -8296,7 +8448,8 @@
               "difficulty": "advanced",
               "errorTag": "rl-policy-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "reinforce-policy-gradient",
@@ -8309,7 +8462,7 @@
           "moduleId": "reinforcement-learning",
           "moduleTitle": "Reinforcement Learning",
           "title": "REINFORCE Policy Gradient",
-          "subtitle": "Deep offline guide to REINFORCE Policy Gradient inside Module 9: Reinforcement Learning.",
+          "subtitle": "Build clear intuition for REINFORCE Policy Gradient through the foggy valley, interactive exploration, and recall.",
           "analogyTitle": "The Foggy Valley",
           "durationSeconds": 55,
           "sandboxKind": "gradient-descent",
@@ -8350,7 +8503,8 @@
               "difficulty": "advanced",
               "errorTag": "gradient-descent-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "actor-critic-algorithm-in-reinforcement-learning",
@@ -8363,7 +8517,7 @@
           "moduleId": "reinforcement-learning",
           "moduleTitle": "Reinforcement Learning",
           "title": "Actor-Critic Algorithm in Reinforcement Learning",
-          "subtitle": "Deep offline guide to Actor-Critic Algorithm in Reinforcement Learning inside Module 9: Reinforcement Learning.",
+          "subtitle": "Build clear intuition for Actor-Critic Algorithm in Reinforcement Learning through navigating for long-term reward, interactive exploration, and recall.",
           "analogyTitle": "Navigating for Long-Term Reward",
           "durationSeconds": 58,
           "sandboxKind": "rl-policy",
@@ -8404,7 +8558,8 @@
               "difficulty": "advanced",
               "errorTag": "rl-policy-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "asynchronous-advantage-actor-critic-a3c",
@@ -8417,7 +8572,7 @@
           "moduleId": "reinforcement-learning",
           "moduleTitle": "Reinforcement Learning",
           "title": "Asynchronous Advantage Actor-Critic (A3C)",
-          "subtitle": "Deep offline guide to Asynchronous Advantage Actor-Critic (A3C) inside Module 9: Reinforcement Learning.",
+          "subtitle": "Build clear intuition for Asynchronous Advantage Actor-Critic (A3C) through navigating for long-term reward, interactive exploration, and recall.",
           "analogyTitle": "Navigating for Long-Term Reward",
           "durationSeconds": 56,
           "sandboxKind": "rl-policy",
@@ -8458,7 +8613,8 @@
               "difficulty": "advanced",
               "errorTag": "rl-policy-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "ml-model-deployment",
@@ -8471,7 +8627,7 @@
           "moduleId": "deployment-mlops",
           "moduleTitle": "Deployment & MLOps",
           "title": "ML Model Deployment",
-          "subtitle": "Deep offline guide to ML Model Deployment inside Module 12: Deployment & MLOps.",
+          "subtitle": "Build clear intuition for ML Model Deployment through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 57,
           "sandboxKind": "ml-systems",
@@ -8513,7 +8669,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "machine-learning-deployment",
@@ -8526,7 +8683,7 @@
           "moduleId": "deployment-mlops",
           "moduleTitle": "Deployment & MLOps",
           "title": "Machine learning deployment",
-          "subtitle": "Deep offline guide to Machine learning deployment inside Module 12: Deployment & MLOps.",
+          "subtitle": "Build clear intuition for Machine learning deployment through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 55,
           "sandboxKind": "ml-systems",
@@ -8568,7 +8725,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "mlops-foundations",
@@ -8581,7 +8739,7 @@
           "moduleId": "deployment-mlops",
           "moduleTitle": "Deployment & MLOps",
           "title": "MLOps Foundations",
-          "subtitle": "Deep offline guide to MLOps Foundations inside Module 12: Deployment & MLOps.",
+          "subtitle": "Build clear intuition for MLOps Foundations through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 61,
           "sandboxKind": "ml-systems",
@@ -8623,7 +8781,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "flask-ml-serving",
@@ -8636,7 +8795,7 @@
           "moduleId": "deployment-mlops",
           "moduleTitle": "Deployment & MLOps",
           "title": "Flask ML Serving",
-          "subtitle": "Deep offline guide to Flask ML Serving inside Module 12: Deployment & MLOps.",
+          "subtitle": "Build clear intuition for Flask ML Serving through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 55,
           "sandboxKind": "ml-systems",
@@ -8678,7 +8837,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "fastapi-ml-serving",
@@ -8691,7 +8851,7 @@
           "moduleId": "deployment-mlops",
           "moduleTitle": "Deployment & MLOps",
           "title": "FastAPI ML Serving",
-          "subtitle": "Deep offline guide to FastAPI ML Serving inside Module 12: Deployment & MLOps.",
+          "subtitle": "Build clear intuition for FastAPI ML Serving through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 56,
           "sandboxKind": "ml-systems",
@@ -8733,7 +8893,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "streamlit-for-ml",
@@ -8746,7 +8907,7 @@
           "moduleId": "deployment-mlops",
           "moduleTitle": "Deployment & MLOps",
           "title": "Streamlit for ML",
-          "subtitle": "Deep offline guide to Streamlit for ML inside Module 12: Deployment & MLOps.",
+          "subtitle": "Build clear intuition for Streamlit for ML through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 56,
           "sandboxKind": "ml-systems",
@@ -8788,7 +8949,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "gradio-for-ml",
@@ -8801,7 +8963,7 @@
           "moduleId": "deployment-mlops",
           "moduleTitle": "Deployment & MLOps",
           "title": "Gradio for ML",
-          "subtitle": "Deep offline guide to Gradio for ML inside Module 12: Deployment & MLOps.",
+          "subtitle": "Build clear intuition for Gradio for ML through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 56,
           "sandboxKind": "ml-systems",
@@ -8843,7 +9005,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "python-create-uis-for-prototyping-machine-learning-model-with-gradio",
@@ -8856,7 +9019,7 @@
           "moduleId": "deployment-mlops",
           "moduleTitle": "Deployment & MLOps",
           "title": "Create UIs for Prototyping Machine Learning Model with Gradio",
-          "subtitle": "Deep offline guide to Python - Create UIs for Prototyping Machine Learning Model with Gradio inside Module 12: Deployment & MLOps.",
+          "subtitle": "Build clear intuition for Create UIs for Prototyping Machine Learning Model with Gradio through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 59,
           "sandboxKind": "ml-systems",
@@ -8898,7 +9061,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "deploy-your-machine-learning-model-on-render",
@@ -8911,7 +9075,7 @@
           "moduleId": "deployment-mlops",
           "moduleTitle": "Deployment & MLOps",
           "title": "Deploy your Machine Learning model on Render",
-          "subtitle": "Deep offline guide to Deploy your Machine Learning model on Render inside Module 12: Deployment & MLOps.",
+          "subtitle": "Build clear intuition for Deploy your Machine Learning model on Render through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 57,
           "sandboxKind": "ml-systems",
@@ -8953,7 +9117,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "ci-cd-in-mlops",
@@ -8966,7 +9131,7 @@
           "moduleId": "deployment-mlops",
           "moduleTitle": "Deployment & MLOps",
           "title": "CI/CD in MLOps",
-          "subtitle": "Deep offline guide to CI/CD in MLOps inside Module 12: Deployment & MLOps.",
+          "subtitle": "Build clear intuition for CI/CD in MLOps through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 55,
           "sandboxKind": "ml-systems",
@@ -9008,7 +9173,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "end-to-end-mlops-pipeline",
@@ -9021,7 +9187,7 @@
           "moduleId": "deployment-mlops",
           "moduleTitle": "Deployment & MLOps",
           "title": "End-to-End MLOps Pipeline",
-          "subtitle": "Deep offline guide to End-to-End MLOps Pipeline inside Module 12: Deployment & MLOps.",
+          "subtitle": "Build clear intuition for End-to-End MLOps Pipeline through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 56,
           "sandboxKind": "ml-systems",
@@ -9063,7 +9229,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         },
         {
           "id": "machine-learning-projects",
@@ -9076,7 +9243,7 @@
           "moduleId": "projects-practice",
           "moduleTitle": "Projects & Practice",
           "title": "Machine Learning Projects",
-          "subtitle": "Deep offline guide to Machine Learning Projects inside Module 13: Projects & Practice.",
+          "subtitle": "Build clear intuition for Machine Learning Projects through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 55,
           "sandboxKind": "ml-systems",
@@ -9118,7 +9285,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": false
         },
         {
           "id": "ml-interview-questions-answers",
@@ -9131,7 +9299,7 @@
           "moduleId": "projects-practice",
           "moduleTitle": "Projects & Practice",
           "title": "ML Interview Questions & Answers",
-          "subtitle": "Deep offline guide to ML Interview Questions & Answers inside Module 13: Projects & Practice.",
+          "subtitle": "Build clear intuition for ML Interview Questions & Answers through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 56,
           "sandboxKind": "ml-systems",
@@ -9173,7 +9341,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": false
         },
         {
           "id": "ml-coding-interview-questions",
@@ -9186,7 +9355,7 @@
           "moduleId": "projects-practice",
           "moduleTitle": "Projects & Practice",
           "title": "ML Coding Interview Questions",
-          "subtitle": "Deep offline guide to ML Coding Interview Questions inside Module 13: Projects & Practice.",
+          "subtitle": "Build clear intuition for ML Coding Interview Questions through the living pipeline, interactive exploration, and recall.",
           "analogyTitle": "The Living Pipeline",
           "durationSeconds": 56,
           "sandboxKind": "ml-systems",
@@ -9228,7 +9397,8 @@
               "difficulty": "advanced",
               "errorTag": "ml-systems-intuition"
             }
-          ]
+          ],
+          "hasPythonLab": true
         }
       ]
     }

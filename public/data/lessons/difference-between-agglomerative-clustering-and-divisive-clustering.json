@@ -4,7 +4,7 @@
   "moduleId": "unsupervised-learning",
   "moduleTitle": "Unsupervised Learning",
   "title": "Difference Between Agglomerative clustering and Divisive clustering",
-  "subtitle": "Deep offline guide to Difference Between Agglomerative clustering and Divisive clustering inside Module 8: Unsupervised Learning.",
+  "subtitle": "Build clear intuition for Difference Between Agglomerative clustering and Divisive clustering through gravitational centers, interactive exploration, and recall.",
   "domain": "Unsupervised Learning",
   "analogyTitle": "Gravitational Centers",
   "analogySummary": "Treat Difference Between Agglomerative clustering and Divisive clustering as a composable building block in the ML pipeline: inspect its inputs, verify.",
@@ -208,5 +208,40 @@
   "prerequisites": [
     "feature-scaling",
     "probability-distributions"
-  ]
+  ],
+  "pythonLab": {
+    "title": "Unsupervised Structure & Difference Between Agglomerative clustering and Divisive clustering in Python",
+    "intuitionBridge": "Normalize coordinates before grouping or projecting so every dimension contributes fairly to Difference Between Agglomerative clustering and Divisive clustering.",
+    "libraryBadge": "scikit-learn · NumPy",
+    "code": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.cluster import KMeans\nfrom sklearn.decomposition import PCA\n\nrng = np.random.default_rng(4)\nX = np.vstack([rng.normal([0, 0], 0.6, (25, 2)), rng.normal([4, 3], 0.6, (25, 2))])\n\nX_z = StandardScaler().fit_transform(X)          # Equalize feature scales first\nkm = KMeans(n_clusters=2, n_init=\"auto\", random_state=4).fit(X_z)\nvar_ratio = PCA(n_components=2).fit(X_z).explained_variance_ratio_\nprint(\"Cluster sizes:\", np.bincount(km.labels_).tolist())\nprint(\"PCA variance :\", np.round(var_ratio, 2).tolist())",
+    "expectedOutput": "Cluster sizes: [25, 25]\nPCA variance : [0.95, 0.05]",
+    "whyItWorks": [
+      "Both K-Means distances and PCA variance directions get hijacked by whichever column has the largest raw units unless scaled first.",
+      "`explained_variance_ratio_` quantifies how much geometric spread survives projection."
+    ],
+    "quiz": [
+      {
+        "id": "difference-between-agglomerative-clustering-and-divisive-clustering-py-1",
+        "lessonId": "difference-between-agglomerative-clustering-and-divisive-clustering",
+        "kind": "spot-bug",
+        "title": "Why Scaling Matters Before PCA / K-Means",
+        "codeSnippet": "# Feature 0: height in meters (1.5..2.0)\n# Feature 1: annual salary in dollars (30,000..120,000)\npca = PCA(n_components=1).fit(X_unscaled)",
+        "question": "What happens to the first principal component when `X_unscaled` is passed directly?",
+        "options": [
+          "PC1 aligns almost 100% with salary simply because dollars have ~10^9 larger numeric variance than meters.",
+          "PCA automatically standardizes every column to unit variance.",
+          "Height dominates because its numbers are closer to zero.",
+          "PCA refuses to fit unscaled matrices."
+        ],
+        "correctIndex": 0,
+        "explanation": "PCA maximizes raw variance; without `StandardScaler`, changing units from meters to millimeters completely rotates the principal axes.",
+        "wrongOptionExplanations": {
+          "1": "PCA only centers columns (subtracts mean); it does NOT divide by standard deviation.",
+          "2": "Smaller numerical spread contributes almost zero variance compared to `$30,000..$120,000`.",
+          "3": "PCA runs without error on unscaled data—making unit dominance easy to miss."
+        },
+        "errorTag": "pca-unscaled-variance"
+      }
+    ]
+  }
 }

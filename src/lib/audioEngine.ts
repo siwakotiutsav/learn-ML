@@ -3,6 +3,7 @@ import {
   getActiveVoiceLabel,
   getCachedVoiceStatus,
   refreshVoiceStatus,
+  splitIntoSentences,
   synthesizeWithSherpa,
   type SynthesizedSegmentResult,
   type VoiceRuntimeStatus,
@@ -28,6 +29,14 @@ export interface NarrationStateSnapshot {
   loopEndTime: number | null;
 }
 
+interface SentenceChunk {
+  key: string;
+  cueIndex: number;
+  text: string;
+  startTime: number;
+  endTime: number;
+}
+
 const WAVEFORM_BARS = 32;
 
 function idleBars(): number[] {
@@ -37,19 +46,46 @@ function idleBars(): number[] {
   });
 }
 
+function buildSentenceChunks(captions: CaptionCue[]): SentenceChunk[] {
+  const chunks: SentenceChunk[] = [];
+  for (let cueIndex = 0; cueIndex < captions.length; cueIndex++) {
+    const cue = captions[cueIndex];
+    const sentences = splitIntoSentences(cue.text);
+    const totalChars = Math.max(1, sentences.reduce((s, x) => s + x.length, 0));
+    const cueSpan = Math.max(0.6, cue.endTime - cue.startTime);
+    let cursor = cue.startTime;
+
+    for (let sIdx = 0; sIdx < sentences.length; sIdx++) {
+      const sentence = sentences[sIdx];
+      const frac = sentence.length / totalChars;
+      const end = sIdx === sentences.length - 1 ? cue.endTime : cursor + cueSpan * frac;
+      chunks.push({
+        key: `${cue.id}-s${sIdx}`,
+        cueIndex,
+        text: sentence,
+        startTime: cursor,
+        endTime: end,
+      });
+      cursor = end;
+    }
+  }
+  return chunks;
+}
+
 /**
- * Multi-Tier Voice-First Narration Controller:
- *  Tier 1 (`sherpa-native`): On-device Sherpa-ONNX (Kokoro-82M / Piper VITS) via native Android
- *    or Desktop runtime. Synthesizes & caches each sentence WAV locally AND pre-buffers cue[i+1]
- *    in the background while cue[i] speaks for zero-wait Airplane Mode playback.
+ * Low-Latency Sentence-Streaming Narration Controller:
+ *  Tier 1 (`sherpa-native`): Uses the warm in-memory Sherpa-ONNX singleton. Splits captions into
+ *    short sentences so sentence 1 plays immediately while sentences 2 & 3 pre-buffer in parallel,
+ *    caching every synthesized WAV by (lessonId, voiceId, sentenceHash) for instant replays.
  *  Tier 2 (`sherpa-audio`): Pre-generated lesson `.wav`/`.mp3` listed in `media-manifest.json`.
- *  Tier 3 (`speech-synthesis`): Clean browser speech fallback with clear status pill linking
- *    1-tap to Voice Settings to install a neural Sherpa-ONNX voice.
+ *  Tier 3 (`speech-synthesis`): Clean browser speech fallback with 1-tap Voice Settings link.
  */
 export class HybridNarrationEngine {
+  private lessonId: string;
   private audioUrl: string;
   private hasLocalAudio: boolean;
   private captions: CaptionCue[];
+  private chunks: SentenceChunk[];
   private duration: number;
   private onUpdate: (snapshot: NarrationStateSnapshot) => void;
   private onEnded?: () => void;
@@ -73,14 +109,16 @@ export class HybridNarrationEngine {
   private rafId: number | null = null;
   private lastTickMs = 0;
   private spokenCueId: string | null = null;
+  private activeChunkIndex = 0;
   private playNonce = 0;
   private disposed = false;
 
-  // In-memory blob URL cache for pre-buffered Sherpa-ONNX cue segments
+  // In-memory blob URL cache for pre-buffered sentence chunks
   private segmentCache = new Map<string, SynthesizedSegmentResult>();
   private segmentPending = new Map<string, Promise<SynthesizedSegmentResult | null>>();
 
   constructor(params: {
+    lessonId: string;
     audioUrl: string;
     hasLocalAudio: boolean;
     captions: CaptionCue[];
@@ -88,9 +126,11 @@ export class HybridNarrationEngine {
     onUpdate: (snapshot: NarrationStateSnapshot) => void;
     onEnded?: () => void;
   }) {
+    this.lessonId = params.lessonId;
     this.audioUrl = params.audioUrl;
     this.hasLocalAudio = params.hasLocalAudio;
     this.captions = params.captions;
+    this.chunks = buildSentenceChunks(params.captions);
     this.duration = params.duration;
     this.onUpdate = params.onUpdate;
     this.onEnded = params.onEnded;
@@ -109,7 +149,6 @@ export class HybridNarrationEngine {
     }
     if (this.disposed) return;
 
-    // Tier 1: Real on-device Sherpa-ONNX runtime with an active installed model
     if (status?.runtimeAvailable && status.activeModelId) {
       this.activeVoiceModelId = status.activeModelId;
       this.engineMode = 'sherpa-native';
@@ -117,20 +156,17 @@ export class HybridNarrationEngine {
       this.engineLabel = badge.label;
       this.isNeuralVoice = true;
       this.emit();
-      // Quietly pre-buffer the first sentence so pressing Listen starts instantly
-      if (this.captions.length > 0) {
-        void this.prefetchCue(0);
-      }
+      // Immediately pre-buffer the first 2 short sentences so pressing Listen starts instantaneously
+      if (this.chunks.length > 0) void this.prefetchChunk(0);
+      if (this.chunks.length > 1) void this.prefetchChunk(1);
       return;
     }
 
-    // Tier 2: Pre-generated static audio file
     if (this.hasLocalAudio && this.audioUrl) {
       await this.initLocalAudio();
       return;
     }
 
-    // Tier 3: Clean browser speech fallback
     this.setFallbackMode();
   }
 
@@ -181,18 +217,18 @@ export class HybridNarrationEngine {
     this.emit();
   }
 
-  private cacheKeyForCue(cue: CaptionCue): string {
-    return `${this.activeVoiceModelId ?? 'none'}|${this.speed.toFixed(2)}|${cue.id}`;
+  private cacheKeyForChunk(chunk: SentenceChunk): string {
+    return `${this.lessonId}|${this.activeVoiceModelId ?? 'none'}|${this.speed.toFixed(2)}|${chunk.key}`;
   }
 
-  private prefetchCue(cueIndex: number): Promise<SynthesizedSegmentResult | null> {
+  private prefetchChunk(chunkIndex: number): Promise<SynthesizedSegmentResult | null> {
     if (this.disposed || this.engineMode !== 'sherpa-native' || !this.activeVoiceModelId) {
       return Promise.resolve(null);
     }
-    const cue = this.captions[cueIndex];
-    if (!cue) return Promise.resolve(null);
+    const chunk = this.chunks[chunkIndex];
+    if (!chunk) return Promise.resolve(null);
 
-    const key = this.cacheKeyForCue(cue);
+    const key = this.cacheKeyForChunk(chunk);
     const cached = this.segmentCache.get(key);
     if (cached) return Promise.resolve(cached);
 
@@ -200,7 +236,8 @@ export class HybridNarrationEngine {
     if (inflight) return inflight;
 
     const promise = synthesizeWithSherpa({
-      text: cue.text,
+      text: chunk.text,
+      lessonId: this.lessonId,
       modelId: this.activeVoiceModelId,
       speed: this.speed,
       speakerId: 0,
@@ -265,7 +302,7 @@ export class HybridNarrationEngine {
         this.speakActiveCue(true);
       });
     } else if (this.engineMode === 'sherpa-native') {
-      void this.playSherpaNativeCue(this.getActiveCueIndex());
+      void this.playSherpaChunk(this.getChunkIndexAt(this.currentTime));
     } else {
       this.speakActiveCue(true);
     }
@@ -274,28 +311,26 @@ export class HybridNarrationEngine {
     this.emit();
   }
 
-  private async playSherpaNativeCue(cueIndex: number): Promise<void> {
+  private async playSherpaChunk(chunkIndex: number): Promise<void> {
     if (this.disposed || !this.isPlaying) return;
-    const cue = this.captions[cueIndex];
-    if (!cue) return;
+    const chunk = this.chunks[chunkIndex];
+    if (!chunk) return;
 
     const nonce = ++this.playNonce;
+    this.activeChunkIndex = chunkIndex;
     this.stopSegmentAudio();
-    this.spokenCueId = cue.id;
-    this.isBuffering = !this.segmentCache.has(this.cacheKeyForCue(cue));
+    this.isBuffering = !this.segmentCache.has(this.cacheKeyForChunk(chunk));
     this.emit();
 
-    // Immediately pre-buffer the NEXT sentence in parallel so transitions have zero gap
-    if (cueIndex + 1 < this.captions.length) {
-      void this.prefetchCue(cueIndex + 1);
-    }
+    // Stream-ahead: pre-buffer next 2 short sentences in background while current sentence speaks
+    if (chunkIndex + 1 < this.chunks.length) void this.prefetchChunk(chunkIndex + 1);
+    if (chunkIndex + 2 < this.chunks.length) void this.prefetchChunk(chunkIndex + 2);
 
-    const result = await this.prefetchCue(cueIndex);
+    const result = await this.prefetchChunk(chunkIndex);
     if (this.disposed || !this.isPlaying || nonce !== this.playNonce) return;
 
     this.isBuffering = false;
     if (!result) {
-      // Graceful fallback if native synthesis fails on this host
       this.setFallbackMode();
       this.speakActiveCue(true);
       return;
@@ -305,15 +340,15 @@ export class HybridNarrationEngine {
     this.segmentAudioEl = el;
     el.onended = () => {
       if (this.disposed || !this.isPlaying || nonce !== this.playNonce) return;
-      if (this.loopEndTime !== null && cue.endTime >= this.loopEndTime) {
+      if (this.loopEndTime !== null && chunk.endTime >= this.loopEndTime - 0.05) {
         this.currentTime = this.loopEndTime;
         this.pause();
         return;
       }
-      const nextIdx = cueIndex + 1;
-      if (nextIdx < this.captions.length) {
-        this.currentTime = this.captions[nextIdx].startTime;
-        void this.playSherpaNativeCue(nextIdx);
+      const nextIdx = chunkIndex + 1;
+      if (nextIdx < this.chunks.length) {
+        this.currentTime = this.chunks[nextIdx].startTime;
+        void this.playSherpaChunk(nextIdx);
       } else {
         this.currentTime = this.duration;
         this.isPlaying = false;
@@ -367,7 +402,7 @@ export class HybridNarrationEngine {
     if (this.engineMode === 'sherpa-audio' && this.audioEl) {
       this.audioEl.currentTime = clamped;
     } else if (this.engineMode === 'sherpa-native' && this.isPlaying) {
-      void this.playSherpaNativeCue(this.getActiveCueIndex(clamped));
+      void this.playSherpaChunk(this.getChunkIndexAt(clamped));
     } else if (this.isPlaying) {
       this.cancelSpeech();
       this.speakActiveCue(true);
@@ -398,13 +433,21 @@ export class HybridNarrationEngine {
     if (this.audioEl) {
       this.audioEl.playbackRate = speed;
     } else if (this.engineMode === 'sherpa-native' && this.isPlaying) {
-      void this.playSherpaNativeCue(this.getActiveCueIndex());
+      void this.playSherpaChunk(this.getChunkIndexAt(this.currentTime));
     } else if (this.isPlaying) {
       this.cancelSpeech();
       this.spokenCueId = null;
       this.speakActiveCue(true);
     }
     this.emit();
+  }
+
+  private getChunkIndexAt(timeSec: number): number {
+    for (let i = 0; i < this.chunks.length; i++) {
+      const c = this.chunks[i];
+      if (timeSec >= c.startTime && timeSec < c.endTime) return i;
+    }
+    return Math.max(0, this.chunks.length - 1);
   }
 
   private getActiveCueIndex(timeSec = this.currentTime): number {
@@ -457,11 +500,15 @@ export class HybridNarrationEngine {
       if (this.engineMode === 'sherpa-audio' && this.audioEl) {
         this.currentTime = this.audioEl.currentTime;
       } else if (this.engineMode === 'sherpa-native') {
-        const cueIdx = this.getActiveCueIndex();
-        const cue = this.captions[cueIdx];
-        if (cue && this.segmentAudioEl && Number.isFinite(this.segmentAudioEl.duration) && this.segmentAudioEl.duration > 0) {
+        const chunk = this.chunks[this.activeChunkIndex];
+        if (
+          chunk &&
+          this.segmentAudioEl &&
+          Number.isFinite(this.segmentAudioEl.duration) &&
+          this.segmentAudioEl.duration > 0
+        ) {
           const frac = Math.min(1, this.segmentAudioEl.currentTime / this.segmentAudioEl.duration);
-          this.currentTime = cue.startTime + frac * (cue.endTime - cue.startTime);
+          this.currentTime = chunk.startTime + frac * (chunk.endTime - chunk.startTime);
         }
       } else {
         const dtSec = Math.min(0.12, Math.max(0, (nowMs - this.lastTickMs) / 1000));

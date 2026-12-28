@@ -199,5 +199,40 @@
     "dot-product",
     "softmax-activation-function-in-neural-networks",
     "self-supervised-learning"
-  ]
+  ],
+  "pythonLab": {
+    "title": "Scaled Dot-Product Attention in Pure NumPy",
+    "intuitionBridge": "Translate the Query-Key spotlight directly into matrix multiplication, √d_k scaling, Softmax focus, and Value blending.",
+    "libraryBadge": "NumPy · Pure Python",
+    "code": "import numpy as np\n\ndef softmax(x):\n    # Subtract row max for numerical stability without changing ratios\n    shifted = x - np.max(x, axis=-1, keepdims=True)\n    exp_x = np.exp(shifted)\n    return exp_x / np.sum(exp_x, axis=-1, keepdims=True)\n\ndef attention(Q, K, V):\n    d_k = Q.shape[-1]\n    scores = (Q @ K.T) / np.sqrt(d_k)   # Pairwise alignment scaled by sqrt(d_k)\n    weights = softmax(scores)           # Spotlight percentages summing to 1.0\n    return weights @ V, weights         # Context-blended output vectors\n\nQ = np.array([[1.0, 0.0], [0.0, 1.0]])\nK = np.array([[1.0, 0.1], [0.1, 1.0]])\nV = np.array([[10.0, 0.0], [0.0, 20.0]])\nout, w = attention(Q, K, V)\nprint(\"weights:\", np.round(w, 2).tolist())\nprint(\"output :\", np.round(out, 2).tolist())",
+    "expectedOutput": "weights: [[0.65, 0.35], [0.35, 0.65]]\noutput : [[6.54, 6.92], [3.46, 13.08]]",
+    "whyItWorks": [
+      "`Q @ K.T` compares every Query against every Key in one parallel matrix product—no sequential bottleneck.",
+      "Dividing by `np.sqrt(d_k)` stops large dimensions from saturating Softmax into rigid 0/1 spikes."
+    ],
+    "quiz": [
+      {
+        "id": "at-py-1",
+        "lessonId": "attention-mechanism",
+        "kind": "complete-expression",
+        "title": "Verify the Attention Shape",
+        "codeSnippet": "# Sequence length T = 6 tokens, feature dimension d_k = 16\nQ = np.zeros((6, 16))\nK = np.zeros((6, 16))\nV = np.zeros((6, 16))\nscores = (Q @ K.T) / np.sqrt(16)",
+        "question": "What is `scores.shape`, and what does entry `scores[2, 4]` represent?",
+        "options": [
+          "`(6, 6)` — how strongly token 2's Query aligns with token 4's Key.",
+          "`(16, 16)` — correlation between feature channels only.",
+          "`(6, 16)` — the final blended Value vectors.",
+          "`(1, 6)` — a single global average across the document."
+        ],
+        "correctIndex": 0,
+        "explanation": "`(6, 16) @ (16, 6)` yields a `(6, 6)` token-to-token alignment matrix where row `i`, column `j` measures Query `i` attending to Key `j`.",
+        "wrongOptionExplanations": {
+          "1": "`Q.T @ K` would be `(16, 16)`, whereas attention compares token positions with `Q @ K.T`.",
+          "2": "`(6, 16)` is the output shape only AFTER multiplying `weights @ V`.",
+          "3": "Every token emits its own row of attention scores, giving 6 rows—not 1."
+        },
+        "errorTag": "dot-product-long-range"
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 export type LessonId = string;
 
-export type LessonStage = 'intuition' | 'explore' | 'recall' | 'reinforce';
+export type LessonStage = 'intuition' | 'explore' | 'python' | 'recall' | 'reinforce';
 
 export type PlaybackSpeed = 0.75 | 1 | 1.25 | 1.5;
 
@@ -65,6 +65,30 @@ export interface ScenarioQuizQuestion {
   replayLabel: string;
 }
 
+export interface PythonQuizQuestion {
+  id: string;
+  lessonId: LessonId;
+  kind: 'spot-bug' | 'predict-output' | 'complete-expression';
+  title: string;
+  codeSnippet: string;
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+  wrongOptionExplanations?: Record<string, string>;
+  errorTag: string;
+}
+
+export interface PythonLessonLab {
+  title: string;
+  intuitionBridge: string;
+  libraryBadge: string;
+  code: string;
+  expectedOutput: string;
+  whyItWorks: string[];
+  quiz: PythonQuizQuestion[];
+}
+
 export interface LessonSandboxConfig {
   title: string;
   objective: string;
@@ -99,6 +123,7 @@ export interface Lesson {
   };
   captions: CaptionCue[];
   sandbox: LessonSandboxConfig;
+  pythonLab?: PythonLessonLab;
   flashcards: VisualFlashcard[];
   quiz: ScenarioQuizQuestion[];
 }
@@ -119,6 +144,7 @@ export interface LessonSummary {
   durationSeconds: number;
   sandboxKind: SandboxKind;
   prerequisites: LessonId[];
+  hasPythonLab?: boolean;
   coreEquationLatex: string;
   flashcards: { id: string; question: string }[];
   quizzes: {

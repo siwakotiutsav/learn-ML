@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Clock,
+  Code2,
   Compass,
   Download,
   Headphones,
@@ -147,7 +148,7 @@ export function ReviewDashboard({
   const visibleCount = filteredStages.reduce((acc, s) => acc + s.lessons.length, 0);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 pb-24 lg:pb-12">
+    <div className="mx-auto max-w-6xl space-y-6 pb-28 lg:pb-12">
       {/* Editorial Minimal Header */}
       <section className="studio-card rounded-2xl p-6 sm:p-7">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
@@ -156,13 +157,13 @@ export function ReviewDashboard({
               className="text-xs font-semibold tracking-wider uppercase"
               style={{ color: 'var(--fg-muted)' }}
             >
-              Machine Learning by Utsav · {curriculum.totalStages} Progressive Stages · {curriculum.totalLessons} Lessons
+              Machine Learning by Utsav · {curriculum.totalStages} Progressive Stages · {curriculum.totalLessons} Open Lessons
             </div>
             <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
               Visual intuition and spoken geometry for machine learning.
             </h1>
             <p className="text-sm leading-relaxed sm:text-base" style={{ color: 'var(--fg-muted)' }}>
-              Progress strictly from foundational geometry to modern AI with on-device Sherpa-ONNX narration, live mathematical sandboxes, and a recurrent adaptive engine that catches weak prerequisites early.
+              Explore any chapter freely with fast on-device Sherpa-ONNX narration, interactive geometric sandboxes, optional Python labs, and a local adaptive review engine—zero locks, zero accounts.
             </p>
           </div>
 
@@ -179,14 +180,14 @@ export function ReviewDashboard({
                 Adaptive Mastery
               </div>
               <div className="mt-0.5 text-lg font-semibold">
-                {curriculum.totalLessons} Ordered Lessons
+                {curriculum.totalLessons} Lessons Open
               </div>
               <div className="text-xs" style={{ color: 'var(--fg-faint)' }}>
                 {prereqRefreshCount > 0
-                  ? `${prereqRefreshCount} prerequisite refresh${prereqRefreshCount > 1 ? 'es' : ''}`
+                  ? `${prereqRefreshCount} recommended refresh${prereqRefreshCount > 1 ? 'es' : ''}`
                   : overdueCount > 0
                     ? `${overdueCount} overdue SM-2 review${overdueCount > 1 ? 's' : ''}`
-                    : 'Progressive path ready'}
+                    : 'Jump into any chapter anytime'}
               </div>
             </div>
           </div>
@@ -199,7 +200,7 @@ export function ReviewDashboard({
           <div>
             <h2 className="text-xl font-semibold">Flagship Visual Walkthroughs</h2>
             <p className="text-xs" style={{ color: 'var(--fg-muted)' }}>
-              Deep narrated geometric sandboxes anchored inside the progressive roadmap
+              Narrated geometric sandboxes with optional NumPy / scikit-learn labs
             </p>
           </div>
 
@@ -239,7 +240,7 @@ export function ReviewDashboard({
                     <button
                       type="button"
                       onClick={() => onOpenLesson(lesson.id, 'intuition')}
-                      className="studio-btn-primary inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold"
+                      className="studio-btn-primary inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold"
                     >
                       <Play className="h-3.5 w-3.5" />
                       Listen
@@ -247,11 +248,22 @@ export function ReviewDashboard({
                     <button
                       type="button"
                       onClick={() => onOpenLesson(lesson.id, 'explore')}
-                      className="studio-btn-secondary inline-flex min-h-[38px] items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-semibold"
+                      className="studio-btn-secondary inline-flex min-h-[44px] items-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold"
                     >
                       <SlidersHorizontal className="h-3.5 w-3.5" />
                       Sandbox
                     </button>
+                    {lesson.hasPythonLab && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenLesson(lesson.id, 'python')}
+                        className="studio-btn-secondary inline-flex min-h-[44px] items-center justify-center rounded-xl px-3 py-2 text-xs font-semibold"
+                        aria-label={`Open Python lab for ${lesson.title}`}
+                        title="Optional Python lab"
+                      >
+                        <Code2 className="h-3.5 w-3.5" />
+                      </button>
+                    )}
                   </div>
                 </article>
               );
@@ -260,15 +272,14 @@ export function ReviewDashboard({
         </section>
       )}
 
-      {/* Adaptive Two-Pane Layout: 5-Stage Progressive Roadmap + Today's Adaptive Session */}
+      {/* Adaptive Two-Pane Layout: Open 5-Stage Progressive Roadmap + Today's Adaptive Session */}
       <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr] xl:items-start">
-        {/* Left Pane: Strict 5-Stage Progressive Curriculum */}
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-xl font-semibold">Progressive Roadmap ({visibleCount})</h2>
               <p className="text-xs" style={{ color: 'var(--fg-muted)' }}>
-                Strictly ordered #1 → #{curriculum.totalLessons} with explicit prerequisite dependencies
+                Ordered #1 → #{curriculum.totalLessons} · Open any chapter or jump ahead freely
               </p>
             </div>
 
@@ -283,7 +294,7 @@ export function ReviewDashboard({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search all 170 lessons..."
                 aria-label="Search lessons"
-                className="w-full rounded-xl border py-2 pr-8 pl-9 text-xs outline-none transition"
+                className="min-h-[42px] w-full rounded-xl border py-2 pr-8 pl-9 text-xs outline-none transition"
                 style={{
                   borderColor: 'var(--border)',
                   backgroundColor: 'var(--surface)',
@@ -295,7 +306,7 @@ export function ReviewDashboard({
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear search"
-                  className="absolute top-1/2 right-2.5 -translate-y-1/2"
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 p-1"
                   style={{ color: 'var(--fg-muted)' }}
                 >
                   <X className="h-3.5 w-3.5" />
@@ -309,7 +320,7 @@ export function ReviewDashboard({
             <button
               type="button"
               onClick={() => onSelectStageNumber(null)}
-              className="shrink-0 rounded-lg border px-3 py-1.5 text-xs font-semibold transition"
+              className="min-h-[38px] shrink-0 rounded-xl border px-3 py-1.5 text-xs font-semibold transition"
               style={{
                 borderColor: selectedStageNumber === null ? 'var(--accent)' : 'var(--border)',
                 backgroundColor: selectedStageNumber === null ? 'var(--accent)' : 'var(--surface)',
@@ -325,7 +336,7 @@ export function ReviewDashboard({
                   key={st.stageId}
                   type="button"
                   onClick={() => onSelectStageNumber(active ? null : st.stageNumber)}
-                  className="shrink-0 rounded-lg border px-3 py-1.5 text-xs font-medium transition"
+                  className="min-h-[38px] shrink-0 rounded-xl border px-3 py-1.5 text-xs font-medium transition"
                   style={{
                     borderColor: active ? 'var(--accent)' : 'var(--border)',
                     backgroundColor: active ? 'var(--accent)' : 'var(--surface)',
@@ -368,6 +379,7 @@ export function ReviewDashboard({
                         const mastery = getAdaptiveLessonMasteryPercent(lesson, adaptiveStore);
                         const status = getLessonProgressionStatus(lesson, adaptiveStore);
                         const completedStages = adaptiveStore.completedStages[lesson.id] ?? [];
+                        const totalStageCount = lesson.hasPythonLab ? 5 : 4;
                         const firstPrereq = lesson.prerequisites[0]
                           ? lessonMap.get(lesson.prerequisites[0])
                           : null;
@@ -394,6 +406,14 @@ export function ReviewDashboard({
                                     </span>
                                     <span style={{ color: 'var(--fg-faint)' }}>·</span>
                                     <span style={{ color: 'var(--fg-faint)' }}>{lesson.moduleTitle}</span>
+                                    {lesson.hasPythonLab && (
+                                      <span
+                                        className="rounded border px-1.5 py-0.5 text-[9.5px] font-medium"
+                                        style={{ borderColor: 'var(--border)', color: 'var(--fg-muted)' }}
+                                      >
+                                        Py
+                                      </span>
+                                    )}
                                     {status === 'review-needed' && (
                                       <span
                                         className="rounded px-1.5 py-0.5 text-[9.5px] font-semibold"
@@ -422,7 +442,7 @@ export function ReviewDashboard({
 
                               {firstPrereq && (
                                 <div className="mt-2 truncate text-[10.5px]" style={{ color: 'var(--fg-faint)' }}>
-                                  Prereq: #{firstPrereq.orderIndex} {firstPrereq.title}
+                                  Recommended first: #{firstPrereq.orderIndex} {firstPrereq.title}
                                   {lesson.prerequisites.length > 1
                                     ? ` +${lesson.prerequisites.length - 1}`
                                     : ''}
@@ -436,20 +456,22 @@ export function ReviewDashboard({
                             >
                               <span className="inline-flex items-center gap-1 text-[11px]" style={{ color: 'var(--fg-faint)' }}>
                                 <Clock className="h-3 w-3" />
-                                {Math.ceil(lesson.durationSeconds / 60)}m · {completedStages.length}/4 stages
+                                {Math.ceil(lesson.durationSeconds / 60)}m · {completedStages.length}/{totalStageCount}
                               </span>
                               <div className="flex items-center gap-1.5">
-                                <button
-                                  type="button"
-                                  onClick={() => onOpenLesson(lesson.id, 'explore')}
-                                  className="studio-btn-secondary rounded-lg px-2.5 py-1 text-[11px] font-semibold"
-                                >
-                                  Sandbox
-                                </button>
+                                {lesson.hasPythonLab && (
+                                  <button
+                                    type="button"
+                                    onClick={() => onOpenLesson(lesson.id, 'python')}
+                                    className="studio-btn-secondary min-h-[36px] rounded-lg px-2.5 py-1 text-[11px] font-semibold"
+                                  >
+                                    Python
+                                  </button>
+                                )}
                                 <button
                                   type="button"
                                   onClick={() => onOpenLesson(lesson.id, 'intuition')}
-                                  className="studio-btn-primary rounded-lg px-2.5 py-1 text-[11px] font-semibold"
+                                  className="studio-btn-primary min-h-[36px] rounded-lg px-3 py-1 text-[11px] font-semibold"
                                 >
                                   Open
                                 </button>
@@ -472,7 +494,7 @@ export function ReviewDashboard({
             <div>
               <h2 className="text-xl font-semibold">Today&apos;s Adaptive Session</h2>
               <p className="text-xs" style={{ color: 'var(--fg-muted)' }}>
-                Blends weak prerequisites, overdue reviews &amp; next progressive lesson
+                Gentle suggestions blending refreshers, overdue reviews &amp; next lessons
               </p>
             </div>
             <span
@@ -516,7 +538,7 @@ export function ReviewDashboard({
                         <Compass className="h-3 w-3" />
                       )}
                       {isPrereq
-                        ? 'Prerequisite Refresh'
+                        ? 'Recommended Refresh'
                         : isOverdue
                           ? 'Overdue Review'
                           : 'Next Progressive'}
@@ -547,8 +569,8 @@ export function ReviewDashboard({
                 <h3 className="mt-1 text-base font-semibold">{voiceBadge.label}</h3>
                 <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
                   {voiceBadge.isNeural
-                    ? 'On-device Sherpa-ONNX neural narration active. Works 100% offline in Airplane Mode.'
-                    : 'Download Kokoro-82M or Piper VITS in Settings for studio-grade offline neural narration.'}
+                    ? 'Warm Sherpa-ONNX session active with sentence pre-buffering and local WAV caching.'
+                    : 'Choose Fast INT8 Piper or High Quality Kokoro in Settings for instant offline neural narration.'}
                 </p>
               </div>
               <Headphones
@@ -559,7 +581,7 @@ export function ReviewDashboard({
             <button
               type="button"
               onClick={onOpenVoiceSettings}
-              className="studio-btn-secondary mt-3.5 inline-flex min-h-[38px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold"
+              className="studio-btn-secondary mt-3.5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold"
             >
               <Settings2 className="h-3.5 w-3.5" />
               Manage Offline Voice Modules
@@ -581,7 +603,7 @@ export function ReviewDashboard({
               href={RELEASES_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="studio-btn-secondary mt-3.5 inline-flex min-h-[38px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold"
+              className="studio-btn-secondary mt-3.5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold"
             >
               Download Latest Release
               <ArrowUpRight className="h-3.5 w-3.5" />

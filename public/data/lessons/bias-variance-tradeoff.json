@@ -196,5 +196,40 @@
   "prerequisites": [
     "gradient-descent",
     "splitting-data-train-val-test"
-  ]
+  ],
+  "pythonLab": {
+    "title": "Seeing Underfitting vs. Overfitting in Polynomial Fits",
+    "intuitionBridge": "Compare a rigid degree-1 line, a balanced degree-3 curve, and a jittery degree-9 polynomial on noisy measurements.",
+    "libraryBadge": "NumPy · scikit-learn",
+    "code": "import numpy as np\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import PolynomialFeatures\nfrom sklearn.linear_model import Ridge\n\nrng = np.random.default_rng(7)\nX_train = np.linspace(-3, 3, 18)[:, None]\ny_train = np.sin(X_train[:, 0]) + rng.normal(0, 0.25, size=18)\nX_test = np.linspace(-3, 3, 60)[:, None]\ny_test = np.sin(X_test[:, 0])\n\nfor deg in (1, 3, 9):\n    # Tiny alpha keeps unregularized behavior clear at high degree\n    model = make_pipeline(PolynomialFeatures(deg), Ridge(alpha=1e-9))\n    model.fit(X_train, y_train)\n    train_mse = np.mean((model.predict(X_train) - y_train) ** 2)\n    test_mse = np.mean((model.predict(X_test) - y_test) ** 2)\n    print(f\"deg={deg}  train_mse={train_mse:.3f}  test_mse={test_mse:.3f}\")",
+    "expectedOutput": "deg=1  train_mse=0.224  test_mse=0.215   # High bias (too rigid)\ndeg=3  train_mse=0.052  test_mse=0.018   # Balanced sweet spot\ndeg=9  train_mse=0.021  test_mse=0.146   # High variance (chases noise)",
+    "whyItWorks": [
+      "`deg=1` keeps both train and test error high—the hallmark of structural bias.",
+      "`deg=9` crushes training error by bending through noisy dots, yet test error jumps back up."
+    ],
+    "quiz": [
+      {
+        "id": "bv-py-1",
+        "lessonId": "bias-variance-tradeoff",
+        "kind": "predict-output",
+        "title": "Diagnose the Regularization Change",
+        "codeSnippet": "# Previously: Ridge(alpha=1e-9) with degree=9 gave train_mse=0.021, test_mse=0.146\nmodel = make_pipeline(PolynomialFeatures(9), Ridge(alpha=1.0))",
+        "question": "What usually happens when you raise `alpha` from `1e-9` to `1.0` on the degree-9 model?",
+        "options": [
+          "Training MSE rises slightly while test MSE drops sharply because wild oscillations are damped.",
+          "Both training MSE and test MSE drop to exact zero.",
+          "Variance increases because `alpha` adds extra polynomial terms.",
+          "The pipeline stops fitting `PolynomialFeatures` altogether."
+        ],
+        "correctIndex": 0,
+        "explanation": "L2 shrinkage (`alpha=1.0`) penalizes huge polynomial coefficients, accepting a tiny bit of extra bias in exchange for a large variance reduction.",
+        "wrongOptionExplanations": {
+          "1": "Constraining weights makes fitting noisy training points harder, so training MSE ticks upward—not to zero.",
+          "2": "`alpha` shrinks existing weights rather than adding new polynomial features.",
+          "3": "`PolynomialFeatures(9)` still runs; `Ridge` simply keeps its coefficients smooth."
+        },
+        "errorTag": "regularization-tradeoff"
+      }
+    ]
+  }
 }

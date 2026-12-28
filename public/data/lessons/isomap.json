@@ -4,7 +4,7 @@
   "moduleId": "unsupervised-learning",
   "moduleTitle": "Unsupervised Learning",
   "title": "Isomap",
-  "subtitle": "Deep offline guide to Isomap inside Module 8: Unsupervised Learning.",
+  "subtitle": "Build clear intuition for Isomap through stretching space, interactive exploration, and recall.",
   "domain": "Unsupervised Learning",
   "analogyTitle": "Stretching Space",
   "analogySummary": "Treat Isomap as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on held-out.",
@@ -202,5 +202,40 @@
     "vectors",
     "matrices",
     "unsupervised-learning"
-  ]
+  ],
+  "pythonLab": {
+    "title": "Isomap with Vectorized NumPy",
+    "intuitionBridge": "Express Isomap cleanly with matrix operations so geometry stays readable and fast.",
+    "libraryBadge": "NumPy · Pure Python",
+    "code": "import numpy as np\n\n# Geometric transform & projection example for Isomap\nX = np.array([[1.0, 2.0], [3.0, 1.0], [2.0, 4.0]])  # 3 samples x 2 features\nw = np.array([0.8, -0.4])                            # Direction / weight vector\n\n# Single matrix-vector product projects every point onto direction w\nscores = X @ w\nnorms  = np.linalg.norm(X, axis=1)\nprint(\"projections:\", np.round(scores, 2).tolist())\nprint(\"row lengths:\", np.round(norms, 2).tolist())",
+    "expectedOutput": "projections: [0.0, 2.0, 0.0]\nrow lengths: [2.24, 3.16, 4.47]",
+    "whyItWorks": [
+      "`X @ w` computes all sample dot products simultaneously in compiled BLAS routines instead of slow Python loops.",
+      "`axis=1` computes each row's Euclidean length across its feature columns."
+    ],
+    "quiz": [
+      {
+        "id": "isomap-py-1",
+        "lessonId": "isomap",
+        "kind": "predict-output",
+        "title": "Predict the Axis Reduction",
+        "codeSnippet": "X = np.zeros((120, 8))   # 120 samples, 8 features\ncol_means = X.mean(axis=0)",
+        "question": "What is `col_means.shape`?",
+        "options": [
+          "`(8,)` — one mean per feature column averaged across the 120 rows.",
+          "`(120,)` — one mean per sample row.",
+          "`(120, 8)` — the original matrix unchanged.",
+          "`()` — a single scalar."
+        ],
+        "correctIndex": 0,
+        "explanation": "`axis=0` collapses the row dimension (`120`), leaving one summary statistic for each of the `8` feature columns.",
+        "wrongOptionExplanations": {
+          "1": "`(120,)` comes from `axis=1`, collapsing columns instead of rows.",
+          "2": "Reducing along an axis removes that dimension unless `keepdims=True` is passed.",
+          "3": "A scalar requires omitting `axis` (`X.mean()`)."
+        },
+        "errorTag": "numpy-axis-geometry"
+      }
+    ]
+  }
 }

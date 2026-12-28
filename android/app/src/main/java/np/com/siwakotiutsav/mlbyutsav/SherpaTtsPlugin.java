@@ -37,6 +37,7 @@ import java.security.MessageDigest;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 @CapacitorPlugin(name = "SherpaTts")
@@ -45,12 +46,15 @@ public class SherpaTtsPlugin extends Plugin {
     private static final String PREFS_NAME = "ml_by_utsav_sherpa_prefs";
     private static final String KEY_ACTIVE_MODEL = "active_model_id";
 
+    // Static singleton keeps the loaded Sherpa-ONNX model warm across Activity lifecycle / lesson switches
+    private static final Object TTS_LOCK = new Object();
+    private static OfflineTts warmTtsInstance = null;
+    private static String warmModelId = null;
+    private static String warmEngineLabel = "Fallback TTS";
+    private static long lastWarmLoadMs = 0L;
+
     private final ExecutorService downloadExecutor = Executors.newSingleThreadExecutor();
     private final ExecutorService ttsExecutor = Executors.newSingleThreadExecutor();
-
-    private OfflineTts ttsInstance = null;
-    private String loadedModelId = null;
-    private String loadedEngineLabel = "Fallback TTS";
 
     private File getModelsRoot() {
         File dir = new File(getContext().getFilesDir(), "sherpa_models");
@@ -174,108 +178,158 @@ public class SherpaTtsPlugin extends Plugin {
         }
     }
 
-    private synchronized void releaseLoadedTts() {
-        if (ttsInstance != null) {
-            try {
-                ttsInstance.release();
-            } catch (Throwable ignored) {
-            }
-            ttsInstance = null;
-        }
-        loadedModelId = null;
+    private String sanitizeKeyPart(String raw) {
+        if (raw == null || raw.isEmpty()) return "global";
+        return raw.replaceAll("[^a-zA-Z0-9_-]", "_");
     }
 
-    private synchronized OfflineTts ensureModelLoaded(String modelId) throws Exception {
-        if (ttsInstance != null && modelId.equals(loadedModelId)) {
-            return ttsInstance;
-        }
-        releaseLoadedTts();
+    private File getCacheFile(String lessonId, String modelId, int speakerId, float speed, String text) {
+        String sentenceHash = sha256Hex(speakerId + "|" + String.format("%.2f", speed) + "|" + text.trim())
+                .substring(0, 24);
+        String name = sanitizeKeyPart(lessonId) + "__" + sanitizeKeyPart(modelId) + "__" + sentenceHash + ".wav";
+        return new File(getCacheRoot(), name);
+    }
 
-        File modelDir = new File(getModelsRoot(), modelId);
-        if (!modelDir.exists()) {
-            throw new IllegalStateException("Voice model not installed: " + modelId);
+    private static void releaseWarmTts() {
+        synchronized (TTS_LOCK) {
+            if (warmTtsInstance != null) {
+                try {
+                    warmTtsInstance.release();
+                } catch (Throwable ignored) {
+                }
+                warmTtsInstance = null;
+            }
+            warmModelId = null;
+        }
+    }
+
+    private OfflineTts ensureModelLoaded(String modelId) throws Exception {
+        synchronized (TTS_LOCK) {
+            if (warmTtsInstance != null && modelId.equals(warmModelId)) {
+                return warmTtsInstance;
+            }
+            releaseWarmTts();
+
+            long t0 = System.currentTimeMillis();
+            File modelDir = new File(getModelsRoot(), modelId);
+            if (!modelDir.exists()) {
+                throw new IllegalStateException("Voice model not installed: " + modelId);
+            }
+
+            String engineType = "vits";
+            String displayName = modelId;
+            File metaFile = new File(modelDir, "model-meta.json");
+            String metaRaw = readTextFile(metaFile);
+            if (metaRaw != null) {
+                try {
+                    JSONObject meta = new JSONObject(metaRaw);
+                    engineType = meta.optString("engineType", engineType);
+                    displayName = meta.optString("displayName", displayName);
+                } catch (Exception ignored) {
+                }
+            }
+
+            File onnxFile = findFileRecursive(modelDir, "model.int8.onnx", null);
+            if (onnxFile == null) {
+                onnxFile = findFileRecursive(modelDir, "model.onnx", null);
+            }
+            if (onnxFile == null) {
+                onnxFile = findFileRecursive(modelDir, null, ".onnx");
+            }
+            File tokensFile = findFileRecursive(modelDir, "tokens.txt", null);
+            File voicesFile = findFileRecursive(modelDir, "voices.bin", null);
+            File espeakDir = findDirRecursive(modelDir, "espeak-ng-data");
+            File lexiconFile = findFileRecursive(modelDir, "lexicon.txt", null);
+            if (lexiconFile == null) {
+                lexiconFile = findFileRecursive(modelDir, "lexicon-us-en.txt", null);
+            }
+
+            if (onnxFile == null || tokensFile == null) {
+                throw new IllegalStateException("Model directory is missing .onnx or tokens.txt");
+            }
+
+            OfflineTtsModelConfig modelConfig = new OfflineTtsModelConfig();
+            int threads = Math.max(2, Math.min(4, Runtime.getRuntime().availableProcessors()));
+            modelConfig.setNumThreads(threads);
+            modelConfig.setDebug(false);
+            modelConfig.setProvider("cpu");
+
+            if ("kokoro".equalsIgnoreCase(engineType) || voicesFile != null) {
+                OfflineTtsKokoroModelConfig kokoro = new OfflineTtsKokoroModelConfig();
+                kokoro.setModel(onnxFile.getAbsolutePath());
+                kokoro.setTokens(tokensFile.getAbsolutePath());
+                if (voicesFile != null) {
+                    kokoro.setVoices(voicesFile.getAbsolutePath());
+                }
+                if (espeakDir != null) {
+                    kokoro.setDataDir(espeakDir.getAbsolutePath());
+                }
+                if (lexiconFile != null) {
+                    kokoro.setLexicon(lexiconFile.getAbsolutePath());
+                }
+                kokoro.setLang("en");
+                kokoro.setLengthScale(1.0f);
+                modelConfig.setKokoro(kokoro);
+                warmEngineLabel = "Sherpa-ONNX: " + displayName;
+            } else {
+                OfflineTtsVitsModelConfig vits = new OfflineTtsVitsModelConfig();
+                vits.setModel(onnxFile.getAbsolutePath());
+                vits.setTokens(tokensFile.getAbsolutePath());
+                if (espeakDir != null) {
+                    vits.setDataDir(espeakDir.getAbsolutePath());
+                }
+                if (lexiconFile != null) {
+                    vits.setLexicon(lexiconFile.getAbsolutePath());
+                }
+                vits.setNoiseScale(0.667f);
+                vits.setNoiseScaleW(0.8f);
+                vits.setLengthScale(1.0f);
+                modelConfig.setVits(vits);
+                warmEngineLabel = "Sherpa-ONNX: " + displayName;
+            }
+
+            OfflineTtsConfig config = new OfflineTtsConfig();
+            config.setModel(modelConfig);
+            config.setMaxNumSentences(1);
+            config.setSilenceScale(0.18f);
+
+            warmTtsInstance = new OfflineTts(null, config);
+            warmModelId = modelId;
+            lastWarmLoadMs = System.currentTimeMillis() - t0;
+            return warmTtsInstance;
+        }
+    }
+
+    @PluginMethod
+    public void warmUpModel(PluginCall call) {
+        String requestedModelId = call.getString("modelId");
+        String modelId = (requestedModelId != null && !requestedModelId.isEmpty())
+                ? requestedModelId
+                : getPrefs().getString(KEY_ACTIVE_MODEL, null);
+
+        if (modelId == null || modelId.isEmpty()) {
+            JSObject res = new JSObject();
+            res.put("warmed", false);
+            call.resolve(res);
+            return;
         }
 
-        String engineType = "vits";
-        String displayName = modelId;
-        File metaFile = new File(modelDir, "model-meta.json");
-        String metaRaw = readTextFile(metaFile);
-        if (metaRaw != null) {
+        ttsExecutor.execute(() -> {
             try {
-                JSONObject meta = new JSONObject(metaRaw);
-                engineType = meta.optString("engineType", engineType);
-                displayName = meta.optString("displayName", displayName);
-            } catch (Exception ignored) {
+                boolean wasAlreadyWarm = modelId.equals(warmModelId) && warmTtsInstance != null;
+                ensureModelLoaded(modelId);
+                JSObject res = new JSObject();
+                res.put("warmed", true);
+                res.put("modelId", modelId);
+                res.put("alreadyWarm", wasAlreadyWarm);
+                res.put("loadMs", lastWarmLoadMs);
+                res.put("engineLabel", warmEngineLabel);
+                call.resolve(res);
+            } catch (Exception e) {
+                Log.w(TAG, "warmUpModel failed", e);
+                call.reject("Warmup failed: " + e.getMessage());
             }
-        }
-
-        File onnxFile = findFileRecursive(modelDir, "model.int8.onnx", null);
-        if (onnxFile == null) {
-            onnxFile = findFileRecursive(modelDir, "model.onnx", null);
-        }
-        if (onnxFile == null) {
-            onnxFile = findFileRecursive(modelDir, null, ".onnx");
-        }
-        File tokensFile = findFileRecursive(modelDir, "tokens.txt", null);
-        File voicesFile = findFileRecursive(modelDir, "voices.bin", null);
-        File espeakDir = findDirRecursive(modelDir, "espeak-ng-data");
-        File lexiconFile = findFileRecursive(modelDir, "lexicon.txt", null);
-        if (lexiconFile == null) {
-            lexiconFile = findFileRecursive(modelDir, "lexicon-us-en.txt", null);
-        }
-
-        if (onnxFile == null || tokensFile == null) {
-            throw new IllegalStateException("Model directory is missing .onnx or tokens.txt");
-        }
-
-        OfflineTtsModelConfig modelConfig = new OfflineTtsModelConfig();
-        int threads = Math.max(2, Math.min(4, Runtime.getRuntime().availableProcessors() / 2));
-        modelConfig.setNumThreads(threads);
-        modelConfig.setDebug(false);
-        modelConfig.setProvider("cpu");
-
-        if ("kokoro".equalsIgnoreCase(engineType) || voicesFile != null) {
-            OfflineTtsKokoroModelConfig kokoro = new OfflineTtsKokoroModelConfig();
-            kokoro.setModel(onnxFile.getAbsolutePath());
-            kokoro.setTokens(tokensFile.getAbsolutePath());
-            if (voicesFile != null) {
-                kokoro.setVoices(voicesFile.getAbsolutePath());
-            }
-            if (espeakDir != null) {
-                kokoro.setDataDir(espeakDir.getAbsolutePath());
-            }
-            if (lexiconFile != null) {
-                kokoro.setLexicon(lexiconFile.getAbsolutePath());
-            }
-            kokoro.setLang("en");
-            kokoro.setLengthScale(1.0f);
-            modelConfig.setKokoro(kokoro);
-            loadedEngineLabel = "Sherpa-ONNX: " + displayName;
-        } else {
-            OfflineTtsVitsModelConfig vits = new OfflineTtsVitsModelConfig();
-            vits.setModel(onnxFile.getAbsolutePath());
-            vits.setTokens(tokensFile.getAbsolutePath());
-            if (espeakDir != null) {
-                vits.setDataDir(espeakDir.getAbsolutePath());
-            }
-            if (lexiconFile != null) {
-                vits.setLexicon(lexiconFile.getAbsolutePath());
-            }
-            vits.setNoiseScale(0.667f);
-            vits.setNoiseScaleW(0.8f);
-            vits.setLengthScale(1.0f);
-            modelConfig.setVits(vits);
-            loadedEngineLabel = "Sherpa-ONNX: " + displayName;
-        }
-
-        OfflineTtsConfig config = new OfflineTtsConfig();
-        config.setModel(modelConfig);
-        config.setMaxNumSentences(1);
-        config.setSilenceScale(0.2f);
-
-        ttsInstance = new OfflineTts(null, config);
-        loadedModelId = modelId;
-        return ttsInstance;
+        });
     }
 
     @PluginMethod
@@ -290,6 +344,8 @@ public class SherpaTtsPlugin extends Plugin {
             getPrefs().edit().remove(KEY_ACTIVE_MODEL).apply();
         }
         result.put("activeModelId", activeModelId);
+        result.put("modelWarmed", activeModelId != null && activeModelId.equals(warmModelId) && warmTtsInstance != null);
+        result.put("warmLoadMs", lastWarmLoadMs);
 
         JSArray installed = new JSArray();
         long modelsBytes = 0L;
@@ -328,9 +384,14 @@ public class SherpaTtsPlugin extends Plugin {
         }
 
         long cacheBytes = computeDirectorySize(getCacheRoot());
+        int cachedSegments = 0;
+        File[] cachedFiles = getCacheRoot().listFiles();
+        if (cachedFiles != null) cachedSegments = cachedFiles.length;
+
         result.put("installedModels", installed);
         result.put("modelsBytes", modelsBytes);
         result.put("cacheBytes", cacheBytes);
+        result.put("cachedSegments", cachedSegments);
         result.put("totalStorageBytes", modelsBytes + cacheBytes);
         call.resolve(result);
     }
@@ -395,9 +456,14 @@ public class SherpaTtsPlugin extends Plugin {
                 meta.put("isLocalImport", false);
                 writeTextFile(new File(targetDir, "model-meta.json"), meta.toString());
 
-                // Set as active automatically if no active voice is chosen yet
                 if (getPrefs().getString(KEY_ACTIVE_MODEL, null) == null) {
                     getPrefs().edit().putString(KEY_ACTIVE_MODEL, modelId).apply();
+                    ttsExecutor.execute(() -> {
+                        try {
+                            ensureModelLoaded(modelId);
+                        } catch (Exception ignored) {
+                        }
+                    });
                 }
 
                 emitProgress(modelId, "ready", 100, downloaded, totalBytes);
@@ -423,7 +489,7 @@ public class SherpaTtsPlugin extends Plugin {
             conn.setInstanceFollowRedirects(false);
             conn.setConnectTimeout(20000);
             conn.setReadTimeout(60000);
-            conn.setRequestProperty("User-Agent", "MachineLearningByUtsav-Android/4.2");
+            conn.setRequestProperty("User-Agent", "MachineLearningByUtsav-Android/4.3");
             int code = conn.getResponseCode();
             if (code == HttpURLConnection.HTTP_MOVED_PERM
                     || code == HttpURLConnection.HTTP_MOVED_TEMP
@@ -520,6 +586,12 @@ public class SherpaTtsPlugin extends Plugin {
                 writeTextFile(new File(targetDir, "model-meta.json"), meta.toString());
 
                 getPrefs().edit().putString(KEY_ACTIVE_MODEL, modelId).apply();
+                ttsExecutor.execute(() -> {
+                    try {
+                        ensureModelLoaded(modelId);
+                    } catch (Exception ignored) {
+                    }
+                });
 
                 JSObject res = new JSObject();
                 res.put("modelId", modelId);
@@ -537,7 +609,7 @@ public class SherpaTtsPlugin extends Plugin {
         String modelId = call.getString("modelId");
         if (modelId == null || modelId.isEmpty()) {
             getPrefs().edit().remove(KEY_ACTIVE_MODEL).apply();
-            ttsExecutor.execute(this::releaseLoadedTts);
+            ttsExecutor.execute(SherpaTtsPlugin::releaseWarmTts);
             call.resolve(new JSObject().put("activeModelId", JSONObject.NULL));
             return;
         }
@@ -551,7 +623,7 @@ public class SherpaTtsPlugin extends Plugin {
             try {
                 ensureModelLoaded(modelId);
             } catch (Exception e) {
-                Log.w(TAG, "Deferred model warmup error", e);
+                Log.w(TAG, "Background model warmup error", e);
             }
         });
         call.resolve(new JSObject().put("activeModelId", modelId));
@@ -565,8 +637,8 @@ public class SherpaTtsPlugin extends Plugin {
             return;
         }
         ttsExecutor.execute(() -> {
-            if (modelId.equals(loadedModelId)) {
-                releaseLoadedTts();
+            if (modelId.equals(warmModelId)) {
+                releaseWarmTts();
             }
             if (modelId.equals(getPrefs().getString(KEY_ACTIVE_MODEL, null))) {
                 getPrefs().edit().remove(KEY_ACTIVE_MODEL).apply();
@@ -589,6 +661,7 @@ public class SherpaTtsPlugin extends Plugin {
     @PluginMethod
     public void synthesizeSegment(PluginCall call) {
         String text = call.getString("text");
+        String lessonId = call.getString("lessonId", "global");
         String requestedModelId = call.getString("modelId");
         float speed = call.getFloat("speed", 1.0f);
         int speakerId = call.getInt("speakerId", 0);
@@ -609,9 +682,10 @@ public class SherpaTtsPlugin extends Plugin {
 
         ttsExecutor.execute(() -> {
             try {
-                String cacheKey = sha256Hex(modelId + "|" + speakerId + "|" + String.format("%.2f", speed) + "|" + text.trim());
-                File wavFile = new File(getCacheRoot(), cacheKey + ".wav");
+                long startMs = System.currentTimeMillis();
+                File wavFile = getCacheFile(lessonId, modelId, speakerId, speed, text);
                 boolean cached = wavFile.exists() && wavFile.length() > 44;
+                double audioDurationMs = 0;
 
                 if (!cached) {
                     OfflineTts tts = ensureModelLoaded(modelId);
@@ -619,30 +693,36 @@ public class SherpaTtsPlugin extends Plugin {
                     if (audio == null || audio.getSamples() == null || audio.getSamples().length == 0) {
                         throw new IllegalStateException("Sherpa-ONNX returned empty audio");
                     }
+                    int sr = Math.max(8000, audio.getSampleRate());
+                    audioDurationMs = (audio.getSamples().length * 1000.0) / sr;
                     boolean saved = audio.save(wavFile.getAbsolutePath());
                     if (!saved || !wavFile.exists()) {
                         throw new IOException("Failed to write synthesized WAV cache");
                     }
-                } else if (!modelId.equals(loadedModelId)) {
-                    // Refresh label metadata without forcing full model load on cache hit
+                } else if (!modelId.equals(warmModelId)) {
                     String metaRaw = readTextFile(new File(new File(getModelsRoot(), modelId), "model-meta.json"));
                     if (metaRaw != null) {
                         try {
                             JSONObject meta = new JSONObject(metaRaw);
-                            loadedEngineLabel = "Sherpa-ONNX: " + meta.optString("displayName", modelId);
+                            warmEngineLabel = "Sherpa-ONNX: " + meta.optString("displayName", modelId);
                         } catch (Exception ignored) {
                         }
                     }
                 }
 
+                long synthesisMs = Math.max(1L, System.currentTimeMillis() - startMs);
                 byte[] wavBytes = readBytes(wavFile);
                 String b64 = Base64.encodeToString(wavBytes, Base64.NO_WRAP);
+                double rtf = audioDurationMs > 0 ? Math.round((synthesisMs / audioDurationMs) * 100.0) / 100.0 : 0.0;
 
                 JSObject res = new JSObject();
                 res.put("audioBase64", b64);
                 res.put("mimeType", "audio/wav");
                 res.put("cached", cached);
-                res.put("engineLabel", loadedEngineLabel);
+                res.put("synthesisMs", synthesisMs);
+                res.put("audioDurationMs", Math.round(audioDurationMs));
+                res.put("realTimeFactor", rtf);
+                res.put("engineLabel", warmEngineLabel);
                 call.resolve(res);
             } catch (Exception e) {
                 Log.e(TAG, "synthesizeSegment error", e);
@@ -651,9 +731,73 @@ public class SherpaTtsPlugin extends Plugin {
         });
     }
 
+    @PluginMethod
+    public void precacheSentences(PluginCall call) {
+        String requestedModelId = call.getString("modelId");
+        float speed = call.getFloat("speed", 1.0f);
+        int speakerId = call.getInt("speakerId", 0);
+        JSArray items = call.getArray("items");
+
+        String modelId = (requestedModelId != null && !requestedModelId.isEmpty())
+                ? requestedModelId
+                : getPrefs().getString(KEY_ACTIVE_MODEL, null);
+
+        if (modelId == null || modelId.isEmpty()) {
+            call.reject("No active Sherpa-ONNX voice model selected");
+            return;
+        }
+        if (items == null || items.length() == 0) {
+            call.resolve(new JSObject().put("cachedCount", 0).put("total", 0));
+            return;
+        }
+
+        ttsExecutor.execute(() -> {
+            try {
+                OfflineTts tts = ensureModelLoaded(modelId);
+                int total = items.length();
+                int synthesizedNow = 0;
+                int alreadyCached = 0;
+
+                for (int i = 0; i < total; i++) {
+                    JSONObject obj = items.getJSONObject(i);
+                    String lessonId = obj.optString("lessonId", "global");
+                    String text = obj.optString("text", "").trim();
+                    if (text.isEmpty()) continue;
+
+                    File wavFile = getCacheFile(lessonId, modelId, speakerId, speed, text);
+                    if (wavFile.exists() && wavFile.length() > 44) {
+                        alreadyCached++;
+                    } else {
+                        GeneratedAudio audio = tts.generate(text, speakerId, speed);
+                        if (audio != null && audio.getSamples() != null && audio.getSamples().length > 0) {
+                            audio.save(wavFile.getAbsolutePath());
+                            synthesizedNow++;
+                        }
+                    }
+
+                    JSObject prog = new JSObject();
+                    prog.put("completed", i + 1);
+                    prog.put("total", total);
+                    prog.put("percent", Math.round(((i + 1) * 100f) / total));
+                    notifyListeners("precacheProgress", prog);
+                }
+
+                JSObject res = new JSObject();
+                res.put("total", total);
+                res.put("synthesizedNow", synthesizedNow);
+                res.put("alreadyCached", alreadyCached);
+                res.put("cacheBytes", computeDirectorySize(getCacheRoot()));
+                call.resolve(res);
+            } catch (Exception e) {
+                Log.e(TAG, "precacheSentences error", e);
+                call.reject("Pre-cache failed: " + e.getMessage());
+            }
+        });
+    }
+
     @Override
     protected void handleOnDestroy() {
-        releaseLoadedTts();
+        // Keep static warmTtsInstance alive for fast resume; only stop local executors
         downloadExecutor.shutdownNow();
         ttsExecutor.shutdownNow();
         super.handleOnDestroy();

@@ -4,7 +4,7 @@
   "moduleId": "model-evaluation-optimization",
   "moduleTitle": "Model Evaluation & Optimization",
   "title": "AUC-ROC Curve",
-  "subtitle": "Deep offline guide to AUC-ROC Curve inside Module 7: Model Evaluation & Optimization.",
+  "subtitle": "Build clear intuition for AUC-ROC Curve through the decision gate, interactive exploration, and recall.",
   "domain": "Model Evaluation & Optimization",
   "analogyTitle": "The Decision Gate",
   "analogySummary": "Treat AUC-ROC Curve as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on.",
@@ -205,5 +205,40 @@
   "prerequisites": [
     "splitting-data-train-val-test",
     "basic-probability"
-  ]
+  ],
+  "pythonLab": {
+    "title": "Evaluating AUC-ROC Curve Beyond Raw Accuracy",
+    "intuitionBridge": "See how shifting a decision threshold reshapes precision, recall, and ranking metrics in AUC-ROC Curve.",
+    "libraryBadge": "scikit-learn · NumPy",
+    "code": "import numpy as np\nfrom sklearn.metrics import precision_score, recall_score, roc_auc_score\n\ny_true  = np.array([0, 0, 0, 0, 0, 0, 1, 1])           # Imbalanced classes\ny_score = np.array([0.08, 0.15, 0.22, 0.35, 0.48, 0.62, 0.71, 0.91])\n\nfor thr in (0.3, 0.5, 0.7):\n    preds = (y_score >= thr).astype(int)\n    p = precision_score(y_true, preds, zero_division=0)\n    r = recall_score(y_true, preds)\n    print(f\"thr={thr:.1f}  precision={p:.2f}  recall={r:.2f}\")\nprint(\"ROC-AUC (threshold-free):\", round(roc_auc_score(y_true, y_score), 3))",
+    "expectedOutput": "thr=0.3  precision=0.40  recall=1.00\nthr=0.5  precision=0.67  recall=1.00\nthr=0.7  precision=1.00  recall=1.00\nROC-AUC (threshold-free): 1.0",
+    "whyItWorks": [
+      "Raising the threshold makes alerts stricter (higher precision), while lowering it catches more positives (higher recall).",
+      "`roc_auc_score` evaluates score ranking across EVERY threshold simultaneously—so pass probabilities, not hard 0/1 classes."
+    ],
+    "quiz": [
+      {
+        "id": "auc-roc-curve-py-1",
+        "lessonId": "auc-roc-curve",
+        "kind": "spot-bug",
+        "title": "Spot the ROC-AUC Input Bug",
+        "codeSnippet": "hard_preds = model.predict(X_test)      # Outputs 0 or 1\nauc = roc_auc_score(y_test, hard_preds)",
+        "question": "Why should you pass `model.predict_proba(X_test)[:, 1]` instead of `model.predict(X_test)` to `roc_auc_score`?",
+        "options": [
+          "ROC-AUC sweeps all continuous thresholds; passing hard 0/1 predictions collapses the curve to one threshold point.",
+          "`roc_auc_score` throws a syntax error on integer arrays.",
+          "`predict_proba` trains the model faster during evaluation.",
+          "Hard predictions always produce an AUC of `1.0`."
+        ],
+        "correctIndex": 0,
+        "explanation": "Passing continuous confidence scores lets `roc_auc_score` trace the full true-positive vs. false-positive curve across thresholds.",
+        "wrongOptionExplanations": {
+          "1": "It runs silently without crashing, returning a degraded single-cutoff AUC.",
+          "2": "Both `predict` and `predict_proba` run inference after training is already finished.",
+          "3": "Hard predictions typically understate a well-calibrated model's true ranking AUC."
+        },
+        "errorTag": "roc-continuous-scores"
+      }
+    ]
+  }
 }

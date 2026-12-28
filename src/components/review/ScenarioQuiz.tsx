@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Headphones,
   RotateCcw,
+  SkipForward,
   XCircle,
 } from 'lucide-react';
 import type { LessonId, ScenarioQuizQuestion } from '../../types/lesson';
@@ -41,43 +42,38 @@ export function ScenarioQuiz({
   onOpenPrerequisite,
   onFinishLesson,
 }: ScenarioQuizProps) {
-  // Dynamically order scenarios to match current concept mastery & past misconceptions
-  const initialOrdered = useMemo(
+  const orderedQuestions = useMemo(
     () => selectAdaptiveQuestions(questions, adaptiveStore.concepts[lessonId]),
-    // Keep stable queue for this quiz attempt until lesson changes
+    // Keep stable queue for this quiz session until lesson changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [lessonId, questions],
   );
 
-  const [queue, setQueue] = useState<ScenarioQuizQuestion[]>(initialOrdered);
   const [index, setIndex] = useState(0);
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
   const [score, setScore] = useState(0);
-  const [reinforcementQueued, setReinforcementQueued] = useState<Set<string>>(() => new Set());
   const [lastAttempt, setLastAttempt] = useState<AdaptiveAttemptResult | null>(null);
   const [completed, setCompleted] = useState(false);
 
   const questionStartRef = useRef<number>(performance.now());
 
   useEffect(() => {
-    setQueue(initialOrdered);
     setIndex(0);
     setSelectedIdx(null);
     setScore(0);
-    setReinforcementQueued(new Set());
     setLastAttempt(null);
     setCompleted(false);
     questionStartRef.current = performance.now();
-  }, [initialOrdered]);
+  }, [orderedQuestions]);
 
   useEffect(() => {
     questionStartRef.current = performance.now();
   }, [index]);
 
-  const q = queue[index];
+  const q = orderedQuestions[index];
 
   if (!q || completed) {
-    const pct = Math.round((score / Math.max(1, queue.length)) * 100);
+    const pct = Math.round((score / Math.max(1, orderedQuestions.length)) * 100);
     return (
       <div className="studio-card mx-auto flex max-w-2xl flex-col items-center rounded-2xl p-8 text-center">
         <div
@@ -87,24 +83,22 @@ export function ScenarioQuiz({
           <CheckCircle2 className="h-7 w-7" />
         </div>
         <h3 className="mt-4 text-2xl font-semibold">
-          Adaptive Scenarios Complete ({pct}%)
+          Scenarios Complete ({pct}%)
         </h3>
         <p className="mt-2 max-w-md text-sm" style={{ color: 'var(--fg-muted)' }}>
-          You answered {score} of {queue.length} scenarios accurately. Mastery, response fluency, and prerequisite refresh signals have been updated locally.
+          You answered {score} of {orderedQuestions.length} scenarios accurately. Any missed concepts are quietly scheduled in your adaptive queue for gentle reinforcement later.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
             type="button"
             onClick={() => {
-              setQueue(selectAdaptiveQuestions(questions, adaptiveStore.concepts[lessonId]));
               setIndex(0);
               setSelectedIdx(null);
               setScore(0);
-              setReinforcementQueued(new Set());
               setLastAttempt(null);
               setCompleted(false);
             }}
-            className="studio-btn-secondary inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-medium"
+            className="studio-btn-secondary inline-flex min-h-[48px] items-center gap-1.5 rounded-xl px-5 py-2.5 text-sm font-medium"
           >
             <RotateCcw className="h-4 w-4" />
             Practice Again
@@ -112,9 +106,10 @@ export function ScenarioQuiz({
           <button
             type="button"
             onClick={onFinishLesson}
-            className="studio-btn-primary inline-flex min-h-[42px] items-center gap-2 rounded-xl px-5 py-2 text-sm font-semibold"
+            className="studio-btn-primary inline-flex min-h-[48px] items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
           >
-            Complete Lesson
+            Continue to Next Lesson
+            <ArrowRight className="h-4 w-4" />
           </button>
         </div>
       </div>
@@ -124,7 +119,6 @@ export function ScenarioQuiz({
   const answered = selectedIdx !== null;
   const isCorrect = answered && selectedIdx === q.correctIndex;
   const cardState = adaptiveStore.cards[q.id];
-  const isRetryCard = index >= initialOrdered.length;
 
   const wrongSpecificExplanation =
     answered && !isCorrect && q.wrongOptionExplanations
@@ -138,21 +132,22 @@ export function ScenarioQuiz({
     const right = optIdx === q.correctIndex;
     if (right) setScore((s) => s + 1);
 
+    // Quietly log miss or fluency in the adaptive engine without ever blocking progression
     const quality: ReviewQuality = right ? (responseMs <= 7000 ? 5 : 4) : 1;
     const result = onRecordAnswer(q, quality, responseMs);
     setLastAttempt(result);
+  };
 
-    // Queue a same-session reinforcement follow-up once when the user misses a scenario
-    if (!right && !reinforcementQueued.has(q.id)) {
-      setReinforcementQueued((prev) => new Set(prev).add(q.id));
-      setQueue((prev) => [...prev, q]);
-    }
+  const handleTryAgain = () => {
+    setSelectedIdx(null);
+    setLastAttempt(null);
+    questionStartRef.current = performance.now();
   };
 
   const handleNext = () => {
     setSelectedIdx(null);
     setLastAttempt(null);
-    if (index + 1 < queue.length) {
+    if (index + 1 < orderedQuestions.length) {
       setIndex((i) => i + 1);
     } else {
       setCompleted(true);
@@ -164,21 +159,30 @@ export function ScenarioQuiz({
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs" style={{ color: 'var(--fg-muted)' }}>
         <div className="flex items-center gap-2">
           <span className="font-semibold" style={{ color: 'var(--fg)' }}>
-            Scenario {index + 1} of {queue.length}
+            Scenario {index + 1} of {orderedQuestions.length}
           </span>
           <span
             className="rounded-full border px-2 py-0.5 text-[10.5px] font-medium capitalize"
             style={{ borderColor: 'var(--border)', color: 'var(--fg-muted)' }}
           >
-            {isRetryCard ? 'Reinforcement Retry' : q.difficulty}
+            {q.difficulty}
           </span>
+          {cardState && (
+            <span className="hidden font-mono sm:inline">
+              · Next: {formatIntervalLabel(cardState.intervalDays)}
+            </span>
+          )}
         </div>
 
-        {cardState && (
-          <span className="font-mono">
-            Next Review: {formatIntervalLabel(cardState.intervalDays)}
-          </span>
-        )}
+        <button
+          type="button"
+          onClick={handleNext}
+          className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border px-3 py-1 text-xs font-medium transition hover:opacity-80"
+          style={{ borderColor: 'var(--border)', color: 'var(--fg-muted)' }}
+        >
+          Skip
+          <SkipForward className="h-3.5 w-3.5" />
+        </button>
       </div>
 
       <AnimatePresence mode="wait">
@@ -187,7 +191,7 @@ export function ScenarioQuiz({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.22 }}
+          transition={{ duration: 0.2 }}
           className="studio-card rounded-2xl p-5 sm:p-7"
         >
           <div
@@ -236,7 +240,7 @@ export function ScenarioQuiz({
                   type="button"
                   disabled={answered}
                   onClick={() => handleChoose(optIdx)}
-                  className="flex min-h-[52px] w-full items-start gap-3 rounded-xl border p-4 text-left text-sm transition"
+                  className="flex min-h-[54px] w-full items-start gap-3 rounded-xl border p-4 text-left text-sm transition active:scale-[0.99]"
                   style={{ borderColor, backgroundColor, color }}
                 >
                   <span
@@ -272,7 +276,7 @@ export function ScenarioQuiz({
                     <p className="text-sm font-semibold">
                       {isCorrect
                         ? `Accurate (${lastAttempt?.latencyBand ?? 'steady'} recall) — mastery & stability updated.`
-                        : 'Misconception detected — queued a same-session reinforcement follow-up.'}
+                        : 'Not quite — logged quietly for later review, and you are free to continue right now.'}
                     </p>
 
                     {wrongSpecificExplanation && (
@@ -287,7 +291,7 @@ export function ScenarioQuiz({
 
                     {q.equationLatex && (
                       <div
-                        className="inline-block rounded-lg border px-3 py-1.5"
+                        className="inline-block max-w-full overflow-x-auto rounded-lg border px-3 py-1.5"
                         style={{
                           borderColor: 'var(--border)',
                           backgroundColor: 'var(--surface-elevated)',
@@ -297,7 +301,7 @@ export function ScenarioQuiz({
                       </div>
                     )}
 
-                    {/* Recurrent Backward Prerequisite Propagation Notice */}
+                    {/* Gentle recommended refresh chips (never locking) */}
                     {!isCorrect && lastAttempt && lastAttempt.propagatedPrerequisites.length > 0 && (
                       <div
                         className="mt-2 rounded-lg border px-3 py-2 text-xs"
@@ -307,7 +311,7 @@ export function ScenarioQuiz({
                         }}
                       >
                         <div className="font-semibold" style={{ color: 'var(--fg)' }}>
-                          Adaptive Engine flagged prerequisite for refresh:
+                          Recommended refresher queued in your adaptive feed:
                         </div>
                         <div className="mt-1.5 flex flex-wrap gap-1.5">
                           {lastAttempt.propagatedPrerequisites.map((p) => (
@@ -315,7 +319,7 @@ export function ScenarioQuiz({
                               key={p.lessonId}
                               type="button"
                               onClick={() => onOpenPrerequisite?.(p.lessonId)}
-                              className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-medium transition hover:opacity-80"
+                              className="inline-flex min-h-[34px] items-center gap-1 rounded-md border px-2.5 py-1 text-[11px] font-medium transition hover:opacity-80"
                               style={{ borderColor: 'var(--border)', color: 'var(--fg)' }}
                             >
                               {p.title}
@@ -328,32 +332,50 @@ export function ScenarioQuiz({
                   </div>
                 </div>
 
+                {/* Non-blocking feedback bar: Replay + Try again + Continue anyway */}
                 <div
-                  className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-3"
+                  className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t pt-3"
                   style={{ borderColor: 'var(--border)' }}
                 >
-                  {!isCorrect ? (
-                    <button
-                      type="button"
-                      onClick={() => onSmartReplay(q)}
-                      className="studio-btn-secondary inline-flex min-h-[40px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold"
-                      style={{ borderColor: 'var(--warn)', color: 'var(--fg)' }}
-                    >
-                      <Headphones className="h-4 w-4" style={{ color: 'var(--warn)' }} />
-                      Replay exact explanation · {q.replayLabel}
-                    </button>
-                  ) : (
-                    <span className="text-xs" style={{ color: 'var(--fg-muted)' }}>
-                      Adaptive mastery: {Math.round((lastAttempt?.updatedConcept.masteryScore ?? 0) * 100)}%
-                    </span>
-                  )}
+                  <div className="flex flex-wrap items-center gap-2">
+                    {!isCorrect && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={handleTryAgain}
+                          className="studio-btn-secondary inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
+                        >
+                          <RotateCcw className="h-3.5 w-3.5" />
+                          Try again
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onSmartReplay(q)}
+                          className="studio-btn-secondary inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
+                          style={{ borderColor: 'var(--warn)', color: 'var(--fg)' }}
+                        >
+                          <Headphones className="h-4 w-4" style={{ color: 'var(--warn)' }} />
+                          Replay audio · {q.replayLabel}
+                        </button>
+                      </>
+                    )}
+                    {isCorrect && (
+                      <span className="text-xs" style={{ color: 'var(--fg-muted)' }}>
+                        Adaptive mastery: {Math.round((lastAttempt?.updatedConcept.masteryScore ?? 0) * 100)}%
+                      </span>
+                    )}
+                  </div>
 
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="studio-btn-primary inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold"
+                    className="studio-btn-primary inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold"
                   >
-                    {index + 1 < queue.length ? 'Next Scenario' : 'Finish Lesson'}
+                    {!isCorrect
+                      ? 'Continue anyway'
+                      : index + 1 < orderedQuestions.length
+                        ? 'Next Scenario'
+                        : 'Finish Lesson'}
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 </div>

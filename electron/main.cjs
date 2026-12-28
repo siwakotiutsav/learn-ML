@@ -43,6 +43,7 @@ function createMainWindow() {
 
 function registerSherpaIpc() {
   ipcMain.handle('sherpa:getStatus', () => sherpa.getStatus());
+  ipcMain.handle('sherpa:warmUpModel', (_evt, modelId) => sherpa.warmUpModel(modelId));
   ipcMain.handle('sherpa:downloadModel', (_evt, params) =>
     sherpa.downloadModel(params, (progress) => {
       if (mainWin && !mainWin.isDestroyed()) {
@@ -55,6 +56,13 @@ function registerSherpaIpc() {
   ipcMain.handle('sherpa:deleteModel', (_evt, modelId) => sherpa.deleteModel(modelId));
   ipcMain.handle('sherpa:clearAudioCache', () => sherpa.clearAudioCache());
   ipcMain.handle('sherpa:synthesizeSegment', (_evt, params) => sherpa.synthesizeSegment(params));
+  ipcMain.handle('sherpa:precacheSentences', (_evt, params) =>
+    sherpa.precacheSentences(params, (progress) => {
+      if (mainWin && !mainWin.isDestroyed()) {
+        mainWin.webContents.send('sherpa:precacheProgress', progress);
+      }
+    }),
+  );
 }
 
 app.setName(APP_TITLE);

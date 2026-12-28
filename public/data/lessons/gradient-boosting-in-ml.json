@@ -192,5 +192,40 @@
   "prerequisites": [
     "decision-tree-in-machine-learning",
     "bias-variance-tradeoff"
-  ]
+  ],
+  "pythonLab": {
+    "title": "Gradient Boosting in ML in Concise NumPy",
+    "intuitionBridge": "See how Gradient Boosting in ML translates slope information into iterative parameter updates.",
+    "libraryBadge": "NumPy · Pure Python",
+    "code": "import numpy as np\n\n# Compact 1D numeric slope check for Gradient Boosting in ML\nf = lambda w: (w - 2.5) ** 2 + 0.5\nw, eps, lr = -1.5, 1e-5, 0.15\n\nfor step in range(4):\n    # Central difference estimates local slope cleanly\n    slope = (f(w + eps) - f(w - eps)) / (2 * eps)\n    w -= lr * slope  # Step opposite uphill slope\n    print(f\"step={step+1}  w={w:.3f}  loss={f(w):.3f}\")",
+    "expectedOutput": "step=1  w=-0.300  loss=8.340\nstep=2  w=0.540   loss=4.342\nstep=3  w=1.128   loss=2.382\nstep=4  w=1.540   loss=1.422",
+    "whyItWorks": [
+      "Central finite differences approximate the derivative without manual algebra—great for sanity-checking analytic gradients.",
+      "Each step shrinks proportionally as the curve flattens near `w = 2.5`."
+    ],
+    "quiz": [
+      {
+        "id": "gradient-boosting-in-ml-py-1",
+        "lessonId": "gradient-boosting-in-ml",
+        "kind": "predict-output",
+        "title": "Check the Update Sign",
+        "codeSnippet": "w = 5.0   # Minimum is at w = 2.5, so local slope is +5.0\nw_next = w - 0.1 * 5.0",
+        "question": "Where does `w_next` land after this single update?",
+        "options": [
+          "`4.5` — moving left toward the minimum at `2.5`.",
+          "`5.5` — climbing further up the right wall.",
+          "`2.5` — jumping immediately to the exact minimum.",
+          "`0.5` — overshooting past zero."
+        ],
+        "correctIndex": 0,
+        "explanation": "`5.0 - 0.1 * 5.0 = 4.5`. Because the slope is positive on the right side, subtracting moves `w` leftward toward `2.5`.",
+        "wrongOptionExplanations": {
+          "1": "`5.5` would happen only if you mistakenly added the gradient.",
+          "2": "With `lr = 0.1`, one step closes 20% of the gap (`0.5` units), not 100%.",
+          "3": "The step size is `0.1 * 5.0 = 0.5`, leaving `w_next = 4.5`."
+        },
+        "errorTag": "gradient-sign-direction"
+      }
+    ]
+  }
 }

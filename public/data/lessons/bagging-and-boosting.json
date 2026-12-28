@@ -193,5 +193,40 @@
   "prerequisites": [
     "decision-tree-in-machine-learning",
     "bias-variance-tradeoff"
-  ]
+  ],
+  "pythonLab": {
+    "title": "Fitting Bagging and Boosting Cleanly in scikit-learn",
+    "intuitionBridge": "Watch how scaling and regularization shape the decision boundary for Bagging and Boosting in a reproducible pipeline.",
+    "libraryBadge": "scikit-learn · NumPy",
+    "code": "import numpy as np\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\n\nrng = np.random.default_rng(0)\nX = np.vstack([rng.normal(-1.2, 0.9, (40, 2)), rng.normal(1.2, 0.9, (40, 2))])\ny = np.array([0] * 40 + [1] * 40)\n\nclf = make_pipeline(StandardScaler(), LogisticRegression(C=1.0))\nscores = cross_val_score(clf, X, y, cv=5)\nprint(\"5-fold CV accuracy:\", round(float(scores.mean()), 3))",
+    "expectedOutput": "5-fold CV accuracy: 0.963",
+    "whyItWorks": [
+      "Wrapping scaling + classifier in one `Pipeline` ensures every cross-validation fold scales using only its own training subset.",
+      "Regularization (`C`) balances boundary smoothness against fitting tight margin points."
+    ],
+    "quiz": [
+      {
+        "id": "bagging-and-boosting-py-1",
+        "lessonId": "bagging-and-boosting",
+        "kind": "complete-expression",
+        "title": "Understand Regularization Strength `C`",
+        "codeSnippet": "# In scikit-learn LogisticRegression and SVC, C = 1 / lambda\nclf_strict = LogisticRegression(C=0.05)\nclf_loose  = LogisticRegression(C=50.0)",
+        "question": "Which model applies STRONGER regularization (simpler, smoother boundary)?",
+        "options": [
+          "`C=0.05` — smaller `C` means a stronger penalty (`lambda = 1/C`) against large weights.",
+          "`C=50.0` — larger `C` always means stronger regularization.",
+          "Both have identical boundaries because `C` only changes random seeds.",
+          "`C` controls the number of cross-validation folds."
+        ],
+        "correctIndex": 0,
+        "explanation": "In scikit-learn, `C` is inverse regularization strength. Lowering `C` shrinks weights harder and reduces overfitting.",
+        "wrongOptionExplanations": {
+          "1": "Large `C` relaxes the penalty, letting weights grow larger to fit training quirks.",
+          "2": "`C` directly rescales the loss-vs-penalty tradeoff in the objective function.",
+          "3": "Fold count is controlled by `cv=...`, not `C`."
+        },
+        "errorTag": "inverse-regularization-c"
+      }
+    ]
+  }
 }

@@ -4,7 +4,7 @@
   "moduleId": "projects-practice",
   "moduleTitle": "Projects & Practice",
   "title": "Machine Learning Projects",
-  "subtitle": "Deep offline guide to Machine Learning Projects inside Module 13: Projects & Practice.",
+  "subtitle": "Build clear intuition for Machine Learning Projects through the living pipeline, interactive exploration, and recall.",
   "domain": "Projects & Practice",
   "analogyTitle": "The Living Pipeline",
   "analogySummary": "Treat Machine Learning Projects as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream.",

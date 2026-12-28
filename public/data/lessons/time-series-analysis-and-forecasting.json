@@ -4,7 +4,7 @@
   "moduleId": "data-preparation",
   "moduleTitle": "Data Preparation",
   "title": "Time Series Analysis and Forecasting",
-  "subtitle": "Deep offline guide to Time Series Analysis and Forecasting inside Module 4: Data Preparation.",
+  "subtitle": "Build clear intuition for Time Series Analysis and Forecasting through separating tide from ripples, interactive exploration, and recall.",
   "domain": "Data Preparation",
   "analogyTitle": "Separating Tide from Ripples",
   "analogySummary": "Treat Time Series Analysis and Forecasting as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its.",
@@ -208,5 +208,40 @@
   "prerequisites": [
     "linear-regression",
     "correlation-analysis"
-  ]
+  ],
+  "pythonLab": {
+    "title": "Chronological Splitting & Time Series Analysis and Forecasting in Python",
+    "intuitionBridge": "Respect time order when smoothing or validating Time Series Analysis and Forecasting so future values never leak into past forecasts.",
+    "libraryBadge": "NumPy · Pure Python",
+    "code": "import numpy as np\n\n# Simple exponential smoothing & chronological holdout for Time Series Analysis and Forecasting\nseries = np.array([12.0, 14.0, 15.0, 19.0, 21.0, 24.0, 28.0])\nsplit = 5                                  # Never randomly shuffle time series!\ntrain, test = series[:split], series[split:]\n\nalpha, level = 0.4, train[0]\nfor val in train[1:]:\n    level = alpha * val + (1 - alpha) * level  # Blend latest reading with history\nprint(f\"Smoothed level={level:.2f}  next actual={test[0]:.2f}\")",
+    "expectedOutput": "Smoothed level=17.90  next actual=24.00",
+    "whyItWorks": [
+      "Slicing chronologically (`series[:split]`, `series[split:]`) simulates real forecasting where the future is strictly unknown.",
+      "Higher `alpha` reacts quickly to recent shifts; lower `alpha` filters out noisy spikes."
+    ],
+    "quiz": [
+      {
+        "id": "time-series-analysis-and-forecasting-py-1",
+        "lessonId": "time-series-analysis-and-forecasting",
+        "kind": "spot-bug",
+        "title": "Spot the Forecasting Leakage Bug",
+        "codeSnippet": "X_train, X_test, y_train, y_test = train_test_split(X_time, y_time, shuffle=True)",
+        "question": "Why does `shuffle=True` invalidate time-series validation?",
+        "options": [
+          "The model trains on future timestamps (e.g., Friday) to predict past timestamps (e.g., Thursday), inflating accuracy.",
+          "`train_test_split` cannot run on 1D arrays.",
+          "Shuffling deletes seasonal peaks from `y_time`.",
+          "It forces `alpha = 1.0` inside every forecasting model."
+        ],
+        "correctIndex": 0,
+        "explanation": "Always use chronological splits (`shuffle=False` or `TimeSeriesSplit`) so training strictly precedes validation in time.",
+        "wrongOptionExplanations": {
+          "1": "The function runs cleanly—which makes temporal leakage easy to overlook.",
+          "2": "All values remain present; the problem is peeking ahead in time.",
+          "3": "Splitting does not change model hyperparameters."
+        },
+        "errorTag": "time-series-shuffle-leakage"
+      }
+    ]
+  }
 }

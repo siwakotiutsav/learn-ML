@@ -199,5 +199,40 @@
   "prerequisites": [
     "differentiation",
     "dot-product"
-  ]
+  ],
+  "pythonLab": {
+    "title": "Rolling Down a Valley in 8 Lines of NumPy",
+    "intuitionBridge": "Watch how one line of arithmetic converts local slope into a downhill step that naturally brakes near the minimum.",
+    "libraryBadge": "NumPy · Pure Python",
+    "code": "import numpy as np\n\n# Loss bowl L(theta) = (theta - 3)^2 -> minimum sits at theta = 3.0\ntheta = -2.0          # Start high up on the left ridge\nlr = 0.2              # Step size (learning rate): balanced, not reckless\n\nfor step in range(5):\n    grad = 2.0 * (theta - 3.0)   # Local uphill slope beneath the marble\n    theta = theta - lr * grad    # Subtract slope to step downhill\n    print(f\"step={step+1}  theta={theta:.3f}  slope={grad:.3f}\")",
+    "expectedOutput": "step=1  theta=0.000  slope=-10.000\nstep=2  theta=1.200  slope=-6.000\nstep=3  theta=1.920  slope=-3.600\nstep=4  theta=2.352  slope=-2.160\nstep=5  theta=2.611  slope=-1.296",
+    "whyItWorks": [
+      "Notice how the slope shrinks automatically from -10.0 to -1.3 even though `lr` never changes—that is the natural braking near the valley floor.",
+      "Flipping `-` to `+` would walk uphill toward infinity instead of descending."
+    ],
+    "quiz": [
+      {
+        "id": "gd-py-1",
+        "lessonId": "gradient-descent",
+        "kind": "spot-bug",
+        "title": "Spot the Divergence Bug",
+        "codeSnippet": "theta = -2.0\nlr = 1.25\nfor _ in range(10):\n    grad = 2.0 * (theta - 3.0)\n    theta = theta - lr * grad",
+        "question": "Why does `theta` explode further away from 3.0 on every iteration?",
+        "options": [
+          "`lr = 1.25` exceeds the curvature threshold (`1.0` here), so each step leaps past the valley floor higher up the opposite wall.",
+          "Because `grad` should be added (`+`) instead of subtracted.",
+          "Because starting at a negative `theta` prevents convergence.",
+          "Because Python floats cannot represent `3.0` accurately."
+        ],
+        "correctIndex": 0,
+        "explanation": "For `L(theta) = (theta - 3)^2`, `theta_next - 3 = (1 - 2*lr) * (theta - 3)`. When `lr = 1.25`, the factor is `-1.5`, flipping sides and amplifying error by 50% each step.",
+        "wrongOptionExplanations": {
+          "1": "Adding the gradient climbs uphill immediately regardless of `lr`.",
+          "2": "Starting on the left (`-2.0`) is completely valid; the slope is negative so `-lr * grad` moves right.",
+          "3": "Exact integers like `3.0` have zero floating-point representation error."
+        },
+        "errorTag": "learning-rate-overshoot"
+      }
+    ]
+  }
 }

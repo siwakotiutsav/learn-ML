@@ -4,7 +4,7 @@
   "moduleId": "data-preparation",
   "moduleTitle": "Data Preparation",
   "title": "Feature Scaling",
-  "subtitle": "Deep offline guide to Feature Scaling inside Module 4: Data Preparation.",
+  "subtitle": "Build clear intuition for Feature Scaling through balancing the scales, interactive exploration, and recall.",
   "domain": "Data Preparation",
   "analogyTitle": "Balancing the Scales",
   "analogySummary": "Treat Feature Scaling as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on.",
@@ -201,5 +201,40 @@
   "order": 43,
   "prerequisites": [
     "data-cleaning"
-  ]
+  ],
+  "pythonLab": {
+    "title": "Leak-Free Feature Scaling with StandardScaler",
+    "intuitionBridge": "Rescale features into comparable units while computing mean and standard deviation strictly from training rows.",
+    "libraryBadge": "scikit-learn · NumPy",
+    "code": "import numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\n# Column 0: age (20..60), Column 1: income (30,000..120,000)\nX = np.array([[22, 32000], [35, 65000], [48, 95000], [55, 118000], [29, 48000], [41, 82000]])\ny = np.array([0, 0, 1, 1, 0, 1])\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.33, random_state=42)\n\nscaler = StandardScaler()\nX_train_z = scaler.fit_transform(X_train)   # Fit ONLY on training data\nX_test_z = scaler.transform(X_test)         # Reuse training mean & std on test data\nprint(\"Train col means:\", np.round(X_train_z.mean(axis=0), 2))",
+    "expectedOutput": "Train col means: [0. 0.]",
+    "whyItWorks": [
+      "Distance-based and gradient-based models treat raw income (`100,000`) as vastly louder than age (`40`) until both share unit scale.",
+      "Calling `.transform()`—never `.fit_transform()`—on `X_test` keeps future test statistics out of training."
+    ],
+    "quiz": [
+      {
+        "id": "fs-py-1",
+        "lessonId": "feature-scaling",
+        "kind": "spot-bug",
+        "title": "Spot the Data Leakage Bug",
+        "codeSnippet": "scaler = StandardScaler()\nX_scaled = scaler.fit_transform(X)\nX_train, X_test, y_train, y_test = train_test_split(X_scaled, y, test_size=0.2)",
+        "question": "What subtle bug makes test scores overly optimistic here?",
+        "options": [
+          "The scaler learned the mean and standard deviation using `X_test` rows before splitting, leaking test distribution info.",
+          "`StandardScaler` only works on classification labels `y`, not features `X`.",
+          "`test_size=0.2` is too small to compute standard deviation.",
+          "`fit_transform` shuffles the rows so `X` and `y` become misaligned."
+        ],
+        "correctIndex": 0,
+        "explanation": "Always split first (or wrap `StandardScaler` inside a scikit-learn `Pipeline`) so test statistics never influence training transformations.",
+        "wrongOptionExplanations": {
+          "1": "Scalers transform input features `X`, never discrete class labels `y`.",
+          "2": "Split ratio isn't the bug; fitting on the unsplit dataset causes leakage regardless of split size.",
+          "3": "`fit_transform` preserves row order—it only centers and scales columns."
+        },
+        "errorTag": "scaling-data-leakage"
+      }
+    ]
+  }
 }

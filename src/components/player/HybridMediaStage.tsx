@@ -149,6 +149,7 @@ export function HybridMediaStage({
 
   useEffect(() => {
     const engine = new HybridNarrationEngine({
+      lessonId: lesson.id,
       audioUrl: resolvedAudioUrl,
       hasLocalAudio,
       captions: lesson.captions,

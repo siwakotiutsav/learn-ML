@@ -4,7 +4,7 @@
   "moduleId": "ml-fundamentals",
   "moduleTitle": "ML Fundamentals",
   "title": "Introduction",
-  "subtitle": "Deep offline guide to Introduction inside Module 1: ML Fundamentals.",
+  "subtitle": "Build clear intuition for Introduction through the living pipeline, interactive exploration, and recall.",
   "domain": "ML Fundamentals",
   "analogyTitle": "The Living Pipeline",
   "analogySummary": "Treat Introduction as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on.",

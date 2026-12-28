@@ -4,7 +4,7 @@
   "moduleId": "deployment-mlops",
   "moduleTitle": "Deployment & MLOps",
   "title": "CI/CD in MLOps",
-  "subtitle": "Deep offline guide to CI/CD in MLOps inside Module 12: Deployment & MLOps.",
+  "subtitle": "Build clear intuition for CI/CD in MLOps through the living pipeline, interactive exploration, and recall.",
   "domain": "Deployment & MLOps",
   "analogyTitle": "The Living Pipeline",
   "analogySummary": "Treat CI/CD in MLOps as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on.",
@@ -204,5 +204,40 @@
   "prerequisites": [
     "model-selection",
     "machine-learning-workflow"
-  ]
+  ],
+  "pythonLab": {
+    "title": "Reproducible CI/CD in MLOps Pattern in Python",
+    "intuitionBridge": "Package preprocessing and inference together so CI/CD in MLOps behaves identically offline and in production.",
+    "libraryBadge": "Python · scikit-learn",
+    "code": "import numpy as np\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import Ridge\n\n# Self-contained artifact pattern for CI/CD in MLOps\nX = np.array([[1.0, 10.0], [2.0, 20.0], [3.0, 35.0], [4.0, 48.0]])\ny = np.array([2.1, 4.0, 6.4, 8.3])\n\nartifact = make_pipeline(StandardScaler(), Ridge(alpha=0.1)).fit(X, y)\nsample = np.array([[2.5, 27.0]])\nprint(\"Predicted value:\", round(float(artifact.predict(sample)[0]), 3))",
+    "expectedOutput": "Predicted value: 5.158",
+    "whyItWorks": [
+      "Bundling preprocessing and model weights in a single pipeline prevents training-serving skew when deployed.",
+      "Inference validates exact feature shape (`(1, 2)`) before producing predictions."
+    ],
+    "quiz": [
+      {
+        "id": "ci-cd-in-mlops-py-1",
+        "lessonId": "ci-cd-in-mlops",
+        "kind": "spot-bug",
+        "title": "Prevent Training-Serving Skew",
+        "codeSnippet": "# Training scaled features with StandardScaler\n# Production API sends raw unscaled JSON features straight into model.predict()",
+        "question": "What fails in production when raw inputs bypass the saved scaler?",
+        "options": [
+          "Model weights expect zero-mean unit-variance inputs, so raw feature magnitudes produce wild, broken predictions.",
+          "Python automatically rescales incoming JSON dictionaries.",
+          "Predictions only run slower without losing accuracy.",
+          "The model retrains itself on each API request."
+        ],
+        "correctIndex": 0,
+        "explanation": "Exporting the entire fitted `Pipeline` guarantees production requests pass through the exact same scaler parameters used in training.",
+        "wrongOptionExplanations": {
+          "1": "No framework automatically infers training-time scaling parameters unless you save them in the artifact.",
+          "2": "Accuracy collapses immediately because feature scales are off by orders of magnitude.",
+          "3": "Calling `.predict()` never retrains model weights."
+        },
+        "errorTag": "training-serving-skew"
+      }
+    ]
+  }
 }

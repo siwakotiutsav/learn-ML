@@ -15,6 +15,7 @@ import type {
   LessonId,
   LessonStage,
   MediaManifest,
+  PythonQuizQuestion,
   ScenarioQuizQuestion,
   VisualFlashcard,
 } from './types/lesson';
@@ -41,6 +42,7 @@ import {
 import {
   refreshVoiceStatus,
   subscribeVoiceStatus,
+  warmUpVoiceModel,
   type VoiceRuntimeStatus,
 } from './lib/voiceManager';
 import { applyTheme, loadInitialTheme, type AppTheme } from './lib/theme';
@@ -70,7 +72,14 @@ export function App() {
 
   useEffect(() => {
     const unsub = subscribeVoiceStatus(setVoiceStatus);
-    void refreshVoiceStatus().catch(() => {});
+    void refreshVoiceStatus()
+      .then((st) => {
+        // Pre-warm active Sherpa-ONNX model singleton once in background memory on startup
+        if (st.runtimeAvailable && st.activeModelId) {
+          void warmUpVoiceModel(st.activeModelId);
+        }
+      })
+      .catch(() => {});
     return unsub;
   }, []);
 
@@ -113,6 +122,13 @@ export function App() {
     [curriculum, activeLesson],
   );
 
+  const currentChapter = useMemo(() => {
+    if (!curriculum) return null;
+    const targetNum =
+      activeLesson?.stageNumber ?? selectedStageNumber ?? curriculum.stages[0]?.stageNumber ?? 1;
+    return curriculum.stages.find((s) => s.stageNumber === targetNum) ?? curriculum.stages[0] ?? null;
+  }, [curriculum, activeLesson, selectedStageNumber]);
+
   const toggleTheme = useCallback(() => {
     setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
   }, []);
@@ -143,6 +159,24 @@ export function App() {
           quality,
           responseMs: quality === 5 ? 4500 : quality === 4 ? 7500 : 12000,
           errorTag: quality === 1 ? 'flashcard-recall-lapse' : undefined,
+          lessonMap,
+        });
+        return res.store;
+      });
+    },
+    [lessonMap],
+  );
+
+  const handleRecordCodeQuiz = useCallback(
+    (q: PythonQuizQuestion, quality: ReviewQuality) => {
+      setAdaptiveStore((prev) => {
+        const res = recordAdaptiveAttempt(prev, {
+          id: q.id,
+          lessonId: q.lessonId,
+          kind: 'quiz',
+          quality,
+          responseMs: 8000,
+          errorTag: q.errorTag,
           lessonMap,
         });
         return res.store;
@@ -191,7 +225,12 @@ export function App() {
       {/* Tablet & Desktop Persistent Navigation Rail */}
       <aside
         className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between border-r p-4 lg:flex"
-        style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+        style={{
+          borderColor: 'var(--border)',
+          backgroundColor: 'var(--surface)',
+          paddingTop: 'max(1rem, env(safe-area-inset-top))',
+          paddingBottom: 'max(1rem, env(safe-area-inset-bottom))',
+        }}
       >
         <div className="flex min-h-0 flex-1 flex-col gap-4">
           <button
@@ -229,7 +268,7 @@ export function App() {
                 setView('dashboard');
                 setSelectedStageNumber(null);
               }}
-              className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition"
+              className="flex min-h-[42px] w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition"
               style={{
                 backgroundColor:
                   view === 'dashboard' && selectedStageNumber === null
@@ -261,7 +300,7 @@ export function App() {
                 onClick={() =>
                   handleOpenLesson(nextAdaptiveItem.lessonId, nextAdaptiveItem.targetStage)
                 }
-                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition"
+                className="flex min-h-[42px] w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition"
                 style={{ color: 'var(--fg-muted)' }}
               >
                 <Compass className="h-4 w-4" />
@@ -272,7 +311,7 @@ export function App() {
             <button
               type="button"
               onClick={() => setView('settings')}
-              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition"
+              className="flex min-h-[42px] w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition"
               style={{
                 backgroundColor: view === 'settings' ? 'var(--surface-subtle)' : 'transparent',
                 color: view === 'settings' ? 'var(--fg)' : 'var(--fg-muted)',
@@ -306,7 +345,7 @@ export function App() {
                         setView('dashboard');
                         setSelectedStageNumber(st.stageNumber);
                       }}
-                      className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium transition"
+                      className="flex min-h-[38px] w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium transition"
                       style={{
                         backgroundColor: isActive ? 'var(--surface-subtle)' : 'transparent',
                         color: isActive ? 'var(--fg)' : 'var(--fg-muted)',
@@ -329,7 +368,7 @@ export function App() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="studio-btn-secondary flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold"
+            className="studio-btn-secondary flex min-h-[44px] w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold"
             aria-label="Toggle Pitch Black and Pure White theme"
           >
             <span className="inline-flex items-center gap-2">
@@ -342,7 +381,7 @@ export function App() {
             href={RELEASES_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex w-full items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-medium transition"
+            className="flex min-h-[36px] w-full items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-medium transition"
             style={{ color: 'var(--fg-muted)' }}
           >
             <Download className="h-3.5 w-3.5" />
@@ -353,23 +392,23 @@ export function App() {
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Phone & Portrait Tablet Header */}
+        {/* Phone & Portrait Tablet Header with Safe-Area Cutout Padding & Oversized Thumb Targets */}
         <header
-          className="sticky top-0 z-30 flex items-center justify-between border-b px-4 py-3 lg:hidden"
+          className="safe-header sticky top-0 z-30 flex items-center justify-between gap-2 border-b pb-3 lg:hidden"
           style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
         >
           <button
             type="button"
             onClick={() => setView('dashboard')}
-            className="flex items-center gap-2.5 text-left"
+            className="flex min-h-[44px] min-w-0 items-center gap-2.5 text-left"
           >
             <span
-              className="flex h-8 w-8 items-center justify-center rounded-lg border font-editorial text-sm font-bold"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border font-editorial text-sm font-bold"
               style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--surface)' }}
             >
               ML
             </span>
-            <span className="font-editorial text-base font-semibold">
+            <span className="truncate font-editorial text-base font-semibold">
               Machine Learning by Utsav
             </span>
           </button>
@@ -377,7 +416,7 @@ export function App() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="studio-btn-secondary inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold"
+            className="studio-btn-secondary inline-flex min-h-[44px] shrink-0 touch-manipulation items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold active:scale-[0.97]"
             aria-label="Toggle Pitch Black and Pure White theme"
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -394,7 +433,7 @@ export function App() {
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="studio-btn-primary mt-4 rounded-xl px-4 py-2 text-xs font-semibold"
+                className="studio-btn-primary mt-4 min-h-[44px] rounded-xl px-4 py-2 text-xs font-semibold"
               >
                 Reload Studio
               </button>
@@ -422,6 +461,7 @@ export function App() {
                   <VoiceSettingsScreen
                     adaptiveStore={adaptiveStore}
                     totalLessons={curriculum.totalLessons}
+                    currentChapter={currentChapter}
                     onResetAdaptiveProgress={handleResetAdaptiveProgress}
                   />
                 </motion.div>
@@ -443,6 +483,7 @@ export function App() {
                     initialStage={initialStage}
                     adaptiveStore={adaptiveStore}
                     onRateFlashcard={handleRateFlashcard}
+                    onRecordCodeQuiz={handleRecordCodeQuiz}
                     onRecordQuiz={handleRecordQuiz}
                     onCompleteStage={handleCompleteStage}
                     onNavigateLesson={handleOpenLesson}
@@ -473,20 +514,19 @@ export function App() {
           )}
         </main>
 
-        {/* Mobile & Portrait Tablet Bottom Bar */}
+        {/* Mobile & Portrait Tablet Bottom Bar with Safe-Area Insets & >=48px Touch Targets */}
         <nav
           aria-label="Mobile Navigation"
-          className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t px-2 py-1.5 lg:hidden"
+          className="safe-bottom-nav fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t pt-1.5 lg:hidden"
           style={{
             borderColor: 'var(--border)',
             backgroundColor: 'var(--bg)',
-            paddingBottom: 'max(0.375rem, env(safe-area-inset-bottom))',
           }}
         >
           <button
             type="button"
             onClick={() => setView('dashboard')}
-            className="flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-lg text-[11px] font-medium"
+            className="flex min-h-[50px] touch-manipulation flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium"
             style={{ color: view === 'dashboard' ? 'var(--fg)' : 'var(--fg-muted)' }}
           >
             <LayoutGrid className="h-4 w-4" />
@@ -501,7 +541,7 @@ export function App() {
                 'intuition',
               )
             }
-            className="flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-lg text-[11px] font-medium"
+            className="flex min-h-[50px] touch-manipulation flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium"
             style={{ color: view === 'lesson' ? 'var(--fg)' : 'var(--fg-muted)' }}
           >
             <BookOpen className="h-4 w-4" />
@@ -516,7 +556,7 @@ export function App() {
                 nextAdaptiveItem?.targetStage ?? 'reinforce',
               )
             }
-            className="flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-lg text-[11px] font-medium"
+            className="flex min-h-[50px] touch-manipulation flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium"
             style={{ color: 'var(--fg-muted)' }}
           >
             <Compass className="h-4 w-4" />
@@ -526,7 +566,7 @@ export function App() {
           <button
             type="button"
             onClick={() => setView('settings')}
-            className="flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-lg text-[11px] font-medium"
+            className="flex min-h-[50px] touch-manipulation flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium"
             style={{ color: view === 'settings' ? 'var(--fg)' : 'var(--fg-muted)' }}
           >
             <Settings2 className="h-4 w-4" />

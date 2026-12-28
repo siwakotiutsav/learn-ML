@@ -4,7 +4,7 @@
   "moduleId": "mathematics-for-ml",
   "moduleTitle": "Mathematics for ML",
   "title": "Dot Product",
-  "subtitle": "Deep offline guide to Dot Product inside Module 3: Mathematics for ML.",
+  "subtitle": "Build clear intuition for Dot Product through stretching space, interactive exploration, and recall.",
   "domain": "Mathematics for ML",
   "analogyTitle": "Stretching Space",
   "analogySummary": "Treat Dot Product as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on.",
@@ -199,5 +199,40 @@
   "order": 24,
   "prerequisites": [
     "introduction-to-machine-learning"
-  ]
+  ],
+  "pythonLab": {
+    "title": "Measuring Vector Alignment with the Dot Product",
+    "intuitionBridge": "See how `np.dot` turns directional agreement into a single similarity score used across linear models and attention.",
+    "libraryBadge": "NumPy · Pure Python",
+    "code": "import numpy as np\n\nquery = np.array([1.0, 0.8])          # Direction we are searching for\naligned = np.array([0.9, 0.9])        # Points nearly the same way\northogonal = np.array([-0.8, 1.0])    # Perpendicular (90 degrees)\nopposite = np.array([-1.0, -0.8])     # Points the opposite way\n\nfor name, vec in [(\"aligned\", aligned), (\"orthogonal\", orthogonal), (\"opposite\", opposite)]:\n    score = float(np.dot(query, vec))\n    print(f\"{name:10s} -> dot = {score:+.2f}\")",
+    "expectedOutput": "aligned    -> dot = +1.62\northogonal -> dot = +0.00\nopposite   -> dot = -1.62",
+    "whyItWorks": [
+      "Positive dot product means two vectors point in broadly the same half-space; zero means perpendicular; negative means opposing.",
+      "Every neuron, linear classifier, and attention head relies on this exact alignment check."
+    ],
+    "quiz": [
+      {
+        "id": "dp-py-1",
+        "lessonId": "dot-product",
+        "kind": "predict-output",
+        "title": "Predict the Alignment Score",
+        "codeSnippet": "a = np.array([3.0, -4.0])\nb = np.array([4.0,  3.0])\nprint(np.dot(a, b))",
+        "question": "What does `np.dot(a, b)` print, and what does that say geometrically?",
+        "options": [
+          "`0.0` — the two vectors are orthogonal (90° apart).",
+          "`25.0` — the vectors are parallel.",
+          "`-12.0` — the vectors point in opposite directions.",
+          "`[12.0, -12.0]` — NumPy returns an element-wise vector."
+        ],
+        "correctIndex": 0,
+        "explanation": "`3*4 + (-4)*3 = 12 - 12 = 0.0`. Zero dot product means zero projection of one vector onto the other—perpendicular.",
+        "wrongOptionExplanations": {
+          "1": "`25.0` would be `np.dot(a, a)`, not `np.dot(a, b)`.",
+          "2": "The second product (`-12`) cancels the first (`+12`), landing cleanly at `0.0`.",
+          "3": "Element-wise multiplication is `a * b`; `np.dot(a, b)` sums the products into a scalar."
+        },
+        "errorTag": "dot-product-orthogonality"
+      }
+    ]
+  }
 }

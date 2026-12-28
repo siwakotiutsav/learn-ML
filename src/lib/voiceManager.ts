@@ -1,11 +1,15 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
 
 export type VoiceEngineType = 'kokoro' | 'vits';
+export type VoiceTier = 'fast' | 'high-quality';
 
 export interface VoiceCatalogEntry {
   id: string;
   name: string;
   shortLabel: string;
+  tier: VoiceTier;
+  tierLabel: string;
+  speedBenchmark: string;
   engineType: VoiceEngineType;
   description: string;
   recommended?: boolean;
@@ -29,9 +33,12 @@ export interface VoiceRuntimeStatus {
   runtimeAvailable: boolean;
   platform: 'android' | 'desktop' | 'web';
   activeModelId: string | null;
+  modelWarmed?: boolean;
+  warmLoadMs?: number;
   installedModels: InstalledVoiceModel[];
   modelsBytes: number;
   cacheBytes: number;
+  cachedSegments?: number;
   totalStorageBytes: number;
 }
 
@@ -43,63 +50,95 @@ export interface VoiceDownloadProgress {
   totalBytes: number;
 }
 
+export interface VoicePrecacheProgress {
+  completed: number;
+  total: number;
+  percent: number;
+}
+
+export interface VoiceBenchmarkSnapshot {
+  modelId: string;
+  engineLabel: string;
+  synthesisMs: number;
+  realTimeFactor: number;
+  cached: boolean;
+  measuredAt: string;
+}
+
 export interface SynthesizedSegmentResult {
   audioUrl: string;
   cached: boolean;
+  synthesisMs: number;
+  realTimeFactor: number;
   engineLabel: string;
   revokeAfterUse?: boolean;
 }
 
 export const VOICE_CATALOG: VoiceCatalogEntry[] = [
   {
-    id: 'kokoro-en-v0_19',
-    name: 'Kokoro-82M (int8)',
-    shortLabel: 'Kokoro-82M',
-    engineType: 'kokoro',
-    description:
-      'Studio-quality natural English neural narration with rich prosody. Recommended default for phones, tablets, and desktops.',
-    recommended: true,
-    sizeLabel: '98.5 MB',
-    sizeBytes: 103_284_736,
-    url: 'https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-en-v0_19.tar.bz2',
-    speakerId: 0,
-    sampleText:
-      'Gradient descent feels like walking down a foggy valley one careful slope-guided step at a time.',
-  },
-  {
     id: 'piper-en-lessac',
-    name: 'Piper VITS — Lessac (int8)',
+    name: 'Piper VITS — Lessac (INT8)',
     shortLabel: 'Piper Lessac',
+    tier: 'fast',
+    tierLabel: 'Fast / Lightweight',
+    speedBenchmark: '~0.15x RTF · Instant mobile startup',
     engineType: 'vits',
     description:
-      'Fast, lightweight offline English neural voice tuned for older or low-RAM Android devices with instant sentence startup.',
+      'Quantized INT8 neural English voice engineered for ultra-low latency and minimal RAM on Android phones and tablets.',
     lightweight: true,
+    recommended: true,
     sizeLabel: '20.0 MB',
     sizeBytes: 20_971_520,
     url: 'https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-lessac-medium-int8.tar.bz2',
     speakerId: 0,
     sampleText:
-      'A small learning rate steps calmly toward the valley floor, while a huge step bounces across the canyon.',
+      'A balanced learning rate glides smoothly into the loss valley while a huge step bounces past the minimum.',
+  },
+  {
+    id: 'kokoro-en-v0_19',
+    name: 'Kokoro-82M (INT8)',
+    shortLabel: 'Kokoro-82M',
+    tier: 'high-quality',
+    tierLabel: 'High Quality',
+    speedBenchmark: '~0.38x RTF · Studio prosody',
+    engineType: 'kokoro',
+    description:
+      'Studio-grade natural English narration with expressive phrasing. Stays warm in memory and pre-buffers upcoming sentences.',
+    sizeLabel: '98.5 MB',
+    sizeBytes: 103_284_736,
+    url: 'https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-en-v0_19.tar.bz2',
+    speakerId: 0,
+    sampleText:
+      'Gradient descent feels like walking down a misty valley one slope-guided step at a time.',
   },
   {
     id: 'piper-en-amy',
-    name: 'Piper VITS — Amy (int8)',
+    name: 'Piper VITS — Amy (INT8)',
     shortLabel: 'Piper Amy',
+    tier: 'fast',
+    tierLabel: 'Fast / Lightweight',
+    speedBenchmark: '~0.16x RTF · Warm low-RAM voice',
     engineType: 'vits',
     description:
-      'Warm, clear lightweight offline English voice. Great alternative to Lessac when conserving storage.',
+      'Warm, crisp quantized INT8 English voice with rapid sentence-by-sentence streaming on any device.',
     lightweight: true,
     sizeLabel: '20.1 MB',
     sizeBytes: 21_076_377,
     url: 'https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-amy-medium-int8.tar.bz2',
     speakerId: 0,
     sampleText:
-      'Attention lets every word shine a direct spotlight across the sentence to gather exact context.',
+      'Self-attention shines a direct spotlight from each query word across every key in the sequence.',
   },
 ];
 
 interface NativeSherpaPlugin {
   getStatus(): Promise<VoiceRuntimeStatus>;
+  warmUpModel(options?: { modelId?: string }): Promise<{
+    warmed: boolean;
+    modelId?: string;
+    alreadyWarm?: boolean;
+    loadMs?: number;
+  }>;
   downloadModel(options: {
     modelId: string;
     url: string;
@@ -119,13 +158,36 @@ interface NativeSherpaPlugin {
   clearAudioCache(): Promise<{ freedBytes: number }>;
   synthesizeSegment(options: {
     text: string;
+    lessonId?: string;
     modelId?: string;
     speed?: number;
     speakerId?: number;
-  }): Promise<{ audioBase64: string; mimeType: string; cached: boolean; engineLabel: string }>;
+  }): Promise<{
+    audioBase64: string;
+    mimeType: string;
+    cached: boolean;
+    synthesisMs?: number;
+    realTimeFactor?: number;
+    engineLabel: string;
+  }>;
+  precacheSentences(options: {
+    items: { lessonId: string; text: string }[];
+    modelId?: string;
+    speed?: number;
+    speakerId?: number;
+  }): Promise<{
+    total: number;
+    synthesizedNow: number;
+    alreadyCached: number;
+    cacheBytes: number;
+  }>;
   addListener(
     eventName: 'downloadProgress',
     listenerFunc: (data: VoiceDownloadProgress) => void,
+  ): Promise<{ remove: () => Promise<void> }>;
+  addListener(
+    eventName: 'precacheProgress',
+    listenerFunc: (data: VoicePrecacheProgress) => void,
   ): Promise<{ remove: () => Promise<void> }>;
 }
 
@@ -133,6 +195,7 @@ const CapacitorSherpa = registerPlugin<NativeSherpaPlugin>('SherpaTts');
 
 interface ElectronSherpaBridge {
   getStatus(): Promise<VoiceRuntimeStatus>;
+  warmUpModel?(modelId?: string): Promise<{ warmed: boolean; loadMs?: number }>;
   downloadModel(params: {
     modelId: string;
     url: string;
@@ -152,11 +215,31 @@ interface ElectronSherpaBridge {
   clearAudioCache(): Promise<{ freedBytes: number }>;
   synthesizeSegment(params: {
     text: string;
+    lessonId?: string;
     modelId?: string;
     speed?: number;
     speakerId?: number;
-  }): Promise<{ audioBase64: string; mimeType: string; cached: boolean; engineLabel: string }>;
+  }): Promise<{
+    audioBase64: string;
+    mimeType: string;
+    cached: boolean;
+    synthesisMs?: number;
+    realTimeFactor?: number;
+    engineLabel: string;
+  }>;
+  precacheSentences?(params: {
+    items: { lessonId: string; text: string }[];
+    modelId?: string;
+    speed?: number;
+    speakerId?: number;
+  }): Promise<{
+    total: number;
+    synthesizedNow: number;
+    alreadyCached: number;
+    cacheBytes: number;
+  }>;
   onDownloadProgress(cb: (data: VoiceDownloadProgress) => void): () => void;
+  onPrecacheProgress?(cb: (data: VoicePrecacheProgress) => void): () => void;
 }
 
 function getElectronSherpa(): ElectronSherpaBridge | null {
@@ -173,7 +256,28 @@ function isAndroidNative(): boolean {
   }
 }
 
-// ── Web local storage / IndexedDB fallback for browser model registration ──
+/**
+ * Splits narration prose into clean, short sentences so sentence 1 synthesizes
+ * and starts playing immediately while subsequent sentences pre-buffer in parallel.
+ */
+export function splitIntoSentences(text: string): string[] {
+  const cleaned = text.replace(/\s+/g, ' ').trim();
+  if (!cleaned) return [];
+  const raw = cleaned.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) ?? [cleaned];
+  const merged: string[] = [];
+  for (const part of raw) {
+    const s = part.trim();
+    if (!s) continue;
+    if (merged.length > 0 && s.length < 24) {
+      merged[merged.length - 1] = `${merged[merged.length - 1]} ${s}`;
+    } else {
+      merged.push(s);
+    }
+  }
+  return merged.length > 0 ? merged : [cleaned];
+}
+
+// ── Web local storage / IndexedDB fallback ──
 
 const WEB_META_KEY = 'ml_by_utsav_web_voices_v1';
 const WEB_ACTIVE_KEY = 'ml_by_utsav_active_voice_v1';
@@ -248,10 +352,15 @@ function writeWebActive(id: string | null): void {
   }
 }
 
-// ── Reactive listeners so Lesson Player updates immediately when active voice changes ──
+// ── Reactive state & latest synthesis benchmark ──
 
 const statusListeners = new Set<(status: VoiceRuntimeStatus) => void>();
 let cachedStatus: VoiceRuntimeStatus | null = null;
+let lastBenchmark: VoiceBenchmarkSnapshot | null = null;
+
+export function getLastVoiceBenchmark(): VoiceBenchmarkSnapshot | null {
+  return lastBenchmark;
+}
 
 export function subscribeVoiceStatus(listener: (status: VoiceRuntimeStatus) => void): () => void {
   statusListeners.add(listener);
@@ -317,6 +426,22 @@ export async function fileToBase64(file: File): Promise<string> {
   return btoa(binary);
 }
 
+export async function warmUpVoiceModel(modelId?: string): Promise<void> {
+  try {
+    if (isAndroidNative()) {
+      await CapacitorSherpa.warmUpModel(modelId ? { modelId } : undefined);
+      await refreshVoiceStatus();
+      return;
+    }
+    const elec = getElectronSherpa();
+    if (elec?.warmUpModel) {
+      await elec.warmUpModel(modelId);
+    }
+  } catch {
+    // Non-fatal warmup
+  }
+}
+
 export async function refreshVoiceStatus(): Promise<VoiceRuntimeStatus> {
   let status: VoiceRuntimeStatus;
 
@@ -335,9 +460,11 @@ export async function refreshVoiceStatus(): Promise<VoiceRuntimeStatus> {
         runtimeAvailable: false,
         platform: 'web',
         activeModelId: validActive,
+        modelWarmed: false,
         installedModels: installed,
         modelsBytes,
         cacheBytes: 0,
+        cachedSegments: 0,
         totalStorageBytes: modelsBytes,
       };
     }
@@ -391,7 +518,6 @@ export async function downloadVoiceModel(
     return refreshVoiceStatus();
   }
 
-  // Web browser fallback: attempt direct fetch or gracefully register offline archive guidance
   onProgress?.({
     modelId: entry.id,
     phase: 'downloading',
@@ -431,11 +557,11 @@ export async function downloadVoiceModel(
       return refreshVoiceStatus();
     }
   } catch {
-    // GitHub release downloads often block browser CORS; fall back to clean offline guidance
+    // GitHub releases block browser CORS
   }
 
   throw new Error(
-    'Direct browser downloads are blocked by GitHub CORS. Use the native Android APK or Desktop installer for 1-tap Sherpa-ONNX downloads, or import your local .onnx + tokens.txt files below.',
+    'Direct browser downloads are blocked by GitHub CORS. Use the offline Android APK or Desktop installer for 1-tap Sherpa-ONNX downloads, or import your local .onnx + tokens.txt files below.',
   );
 }
 
@@ -490,7 +616,6 @@ export async function importLocalVoiceModel(params: {
     return refreshVoiceStatus();
   }
 
-  // Web IndexedDB persistence for local imported model files
   const totalBytes =
     params.modelFile.size + params.tokensFile.size + (params.voicesFile?.size ?? 0);
   await idbPut(slug, {
@@ -557,12 +682,9 @@ export async function clearVoiceAudioCache(): Promise<VoiceRuntimeStatus> {
   return refreshVoiceStatus();
 }
 
-/**
- * Synthesizes a single narration segment using the active on-device Sherpa-ONNX engine.
- * Returns null if no native/desktop Sherpa runtime or model is active so the player falls back cleanly.
- */
 export async function synthesizeWithSherpa(params: {
   text: string;
+  lessonId?: string;
   modelId?: string;
   speed?: number;
   speakerId?: number;
@@ -571,13 +693,26 @@ export async function synthesizeWithSherpa(params: {
     try {
       const res = await CapacitorSherpa.synthesizeSegment({
         text: params.text,
+        lessonId: params.lessonId ?? 'global',
         modelId: params.modelId,
         speed: params.speed ?? 1.0,
         speakerId: params.speakerId ?? 0,
       });
+      const synthesisMs = res.synthesisMs ?? 0;
+      const realTimeFactor = res.realTimeFactor ?? 0;
+      lastBenchmark = {
+        modelId: params.modelId ?? cachedStatus?.activeModelId ?? 'active',
+        engineLabel: res.engineLabel,
+        synthesisMs,
+        realTimeFactor,
+        cached: res.cached,
+        measuredAt: new Date().toISOString(),
+      };
       return {
         audioUrl: base64ToBlobUrl(res.audioBase64, res.mimeType || 'audio/wav'),
         cached: res.cached,
+        synthesisMs,
+        realTimeFactor,
         engineLabel: res.engineLabel,
         revokeAfterUse: true,
       };
@@ -591,13 +726,26 @@ export async function synthesizeWithSherpa(params: {
     try {
       const res = await elec.synthesizeSegment({
         text: params.text,
+        lessonId: params.lessonId ?? 'global',
         modelId: params.modelId,
         speed: params.speed ?? 1.0,
         speakerId: params.speakerId ?? 0,
       });
+      const synthesisMs = res.synthesisMs ?? 0;
+      const realTimeFactor = res.realTimeFactor ?? 0;
+      lastBenchmark = {
+        modelId: params.modelId ?? cachedStatus?.activeModelId ?? 'active',
+        engineLabel: res.engineLabel,
+        synthesisMs,
+        realTimeFactor,
+        cached: res.cached,
+        measuredAt: new Date().toISOString(),
+      };
       return {
         audioUrl: base64ToBlobUrl(res.audioBase64, res.mimeType || 'audio/wav'),
         cached: res.cached,
+        synthesisMs,
+        realTimeFactor,
         engineLabel: res.engineLabel,
         revokeAfterUse: true,
       };
@@ -609,17 +757,57 @@ export async function synthesizeWithSherpa(params: {
   return null;
 }
 
-/**
- * Plays a short sample preview for a voice module:
- * Uses real Sherpa-ONNX on Android/Desktop when installed, or local browser speech preview otherwise.
- */
+export async function precacheChapterSentences(
+  items: { lessonId: string; text: string }[],
+  onProgress?: (p: VoicePrecacheProgress) => void,
+): Promise<{ total: number; synthesizedNow: number; alreadyCached: number }> {
+  if (isAndroidNative()) {
+    let handle: { remove: () => Promise<void> } | null = null;
+    if (onProgress) {
+      handle = await CapacitorSherpa.addListener('precacheProgress', onProgress);
+    }
+    try {
+      const res = await CapacitorSherpa.precacheSentences({ items, speed: 1.0, speakerId: 0 });
+      await refreshVoiceStatus();
+      return {
+        total: res.total,
+        synthesizedNow: res.synthesizedNow,
+        alreadyCached: res.alreadyCached,
+      };
+    } finally {
+      await handle?.remove();
+    }
+  }
+
+  const elec = getElectronSherpa();
+  if (elec?.precacheSentences) {
+    const unsub = onProgress ? elec.onPrecacheProgress?.(onProgress) : undefined;
+    try {
+      const res = await elec.precacheSentences({ items, speed: 1.0, speakerId: 0 });
+      await refreshVoiceStatus();
+      return {
+        total: res.total,
+        synthesizedNow: res.synthesizedNow,
+        alreadyCached: res.alreadyCached,
+      };
+    } finally {
+      unsub?.();
+    }
+  }
+
+  throw new Error(
+    'Offline chapter WAV pre-caching requires a downloaded Sherpa-ONNX voice inside the native Android APK or Desktop app.',
+  );
+}
+
 export async function playVoiceSamplePreview(params: {
   modelId?: string;
   sampleText: string;
   speakerId?: number;
-}): Promise<{ engineUsed: string }> {
+}): Promise<{ engineUsed: string; synthesisMs?: number; realTimeFactor?: number; cached?: boolean }> {
   const synth = await synthesizeWithSherpa({
     text: params.sampleText,
+    lessonId: 'sample-preview',
     modelId: params.modelId,
     speed: 1.0,
     speakerId: params.speakerId ?? 0,
@@ -641,7 +829,12 @@ export async function playVoiceSamplePreview(params: {
         resolve();
       });
     });
-    return { engineUsed: synth.engineLabel };
+    return {
+      engineUsed: synth.engineLabel,
+      synthesisMs: synth.synthesisMs,
+      realTimeFactor: synth.realTimeFactor,
+      cached: synth.cached,
+    };
   }
 
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {

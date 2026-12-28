@@ -194,5 +194,40 @@
     "feature-scaling",
     "bayes-theorem",
     "getting-started-with-classification"
-  ]
+  ],
+  "pythonLab": {
+    "title": "Updating Beliefs for Bernoulli Naïve Bayes in Python",
+    "intuitionBridge": "Translate base rates and evidence directly into posterior probabilities without opaque formulas.",
+    "libraryBadge": "NumPy · Pure Python",
+    "code": "# Clean Bayesian belief update for Bernoulli Naïve Bayes\nprior = 0.02                 # Base rate before observing evidence (2%)\nsensitivity = 0.95           # P(signal | condition is true)\nfalse_alarm = 0.05           # P(signal | condition is false)\n\nevidence = sensitivity * prior + false_alarm * (1.0 - prior)\nposterior = (sensitivity * prior) / evidence\nprint(f\"Prior={prior:.1%}  ->  Posterior after signal={posterior:.1%}\")",
+    "expectedOutput": "Prior=2.0%  ->  Posterior after signal=27.9%",
+    "whyItWorks": [
+      "Even a 95%-accurate test produces only a ~28% posterior when the event is rare (2% prior)—base rates matter enormously.",
+      "Dividing by total `evidence` normalizes true positives against true + false positives."
+    ],
+    "quiz": [
+      {
+        "id": "bernoulli-na-ve-bayes-py-1",
+        "lessonId": "bernoulli-na-ve-bayes",
+        "kind": "predict-output",
+        "title": "Base-Rate Intuition Check",
+        "codeSnippet": "# Same 95% accurate test, but base rate drops 10x: prior = 0.002",
+        "question": "If the prior drops from `2%` to `0.2%` while false alarms stay at `5%`, what happens to the posterior?",
+        "options": [
+          "It drops dramatically (below 4%) because false alarms now vastly outnumber true positives.",
+          "It stays fixed at 95% because sensitivity did not change.",
+          "It increases to 99.8% because the event is rarer.",
+          "It becomes negative."
+        ],
+        "correctIndex": 0,
+        "explanation": "With a tiny prior (`0.002`), the denominator is dominated by `0.05 * 0.998`, pulling posterior probability down to ~3.7%.",
+        "wrongOptionExplanations": {
+          "1": "Confusing sensitivity `P(signal|true)` with posterior `P(true|signal)` is the classic base-rate fallacy.",
+          "2": "Rarer events make positive signals LESS likely to be true positives, not more.",
+          "3": "Probabilities are ratios of non-negative terms and stay strictly within `[0, 1]`."
+        },
+        "errorTag": "base-rate-fallacy"
+      }
+    ]
+  }
 }

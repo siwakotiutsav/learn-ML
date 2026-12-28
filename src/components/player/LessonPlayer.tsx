@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
   ChevronLeft,
   ChevronRight,
+  Code2,
   Compass,
   Headphones,
   Layers,
@@ -16,6 +17,7 @@ import type {
   LessonStage,
   LessonSummary,
   MediaManifest,
+  PythonQuizQuestion,
   ScenarioQuizQuestion,
   VisualFlashcard,
 } from '../../types/lesson';
@@ -27,6 +29,7 @@ import {
 } from '../../lib/adaptiveEngine';
 import { MathFormula } from '../ui/MathFormula';
 import { InteractiveVisual } from '../visuals/InteractiveVisual';
+import { PythonOptionalStage } from '../python/PythonOptionalStage';
 import { VisualFlashcards } from '../review/VisualFlashcards';
 import { ScenarioQuiz } from '../review/ScenarioQuiz';
 import { HybridMediaStage, type SmartReplayRequest } from './HybridMediaStage';
@@ -41,6 +44,7 @@ interface LessonPlayerProps {
   initialStage?: LessonStage;
   adaptiveStore: AdaptiveStore;
   onRateFlashcard: (card: VisualFlashcard, quality: ReviewQuality) => void;
+  onRecordCodeQuiz: (q: PythonQuizQuestion, quality: ReviewQuality) => void;
   onRecordQuiz: (
     q: ScenarioQuizQuestion,
     quality: ReviewQuality,
@@ -52,13 +56,6 @@ interface LessonPlayerProps {
   onBackToDashboard: () => void;
 }
 
-const STAGES: { id: LessonStage; step: number; label: string; icon: typeof Headphones }[] = [
-  { id: 'intuition', step: 1, label: 'Listen & Watch', icon: Headphones },
-  { id: 'explore', step: 2, label: 'Explore', icon: SlidersHorizontal },
-  { id: 'recall', step: 3, label: 'Active Recall', icon: Layers },
-  { id: 'reinforce', step: 4, label: 'Reinforce', icon: Compass },
-];
-
 export function LessonPlayer({
   lesson,
   totalLessons,
@@ -69,19 +66,46 @@ export function LessonPlayer({
   initialStage = 'intuition',
   adaptiveStore,
   onRateFlashcard,
+  onRecordCodeQuiz,
   onRecordQuiz,
   onCompleteStage,
   onNavigateLesson,
   onOpenVoiceSettings,
   onBackToDashboard,
 }: LessonPlayerProps) {
-  const [stage, setStage] = useState<LessonStage>(initialStage);
+  const hasPython = Boolean(lesson.pythonLab);
+
+  const stages = useMemo(() => {
+    const base: {
+      id: LessonStage;
+      step: number;
+      label: string;
+      optional?: boolean;
+      icon: typeof Headphones;
+    }[] = [
+      { id: 'intuition', step: 1, label: 'Listen', icon: Headphones },
+      { id: 'explore', step: 2, label: 'Explore', icon: SlidersHorizontal },
+    ];
+    if (hasPython) {
+      base.push({ id: 'python', step: 3, label: 'Python', optional: true, icon: Code2 });
+    }
+    base.push(
+      { id: 'recall', step: hasPython ? 4 : 3, label: 'Flashcards', icon: Layers },
+      { id: 'reinforce', step: hasPython ? 5 : 4, label: 'Reinforce', icon: Compass },
+    );
+    return base;
+  }, [hasPython]);
+
+  const resolvedInitial: LessonStage =
+    initialStage === 'python' && !hasPython ? 'explore' : initialStage;
+
+  const [stage, setStage] = useState<LessonStage>(resolvedInitial);
   const [smartReplay, setSmartReplay] = useState<SmartReplayRequest | null>(null);
 
   useEffect(() => {
-    setStage(initialStage);
+    setStage(resolvedInitial);
     setSmartReplay(null);
-  }, [lesson.id, initialStage]);
+  }, [lesson.id, resolvedInitial]);
 
   const mastery = getAdaptiveLessonMasteryPercent(lesson, adaptiveStore);
   const completedStages = adaptiveStore.completedStages[lesson.id] ?? [];
@@ -106,7 +130,7 @@ export function LessonPlayer({
     .filter((x): x is LessonSummary => Boolean(x));
 
   return (
-    <div className="mx-auto max-w-6xl space-y-5 pb-24 lg:pb-12">
+    <div className="mx-auto max-w-6xl space-y-5 pb-28 lg:pb-12">
       {/* Lesson Header */}
       <div className="space-y-3 border-b pb-4" style={{ borderColor: 'var(--border)' }}>
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -114,7 +138,7 @@ export function LessonPlayer({
             <button
               type="button"
               onClick={onBackToDashboard}
-              className="studio-btn-secondary inline-flex h-10 w-10 items-center justify-center rounded-xl"
+              className="studio-btn-secondary inline-flex h-11 w-11 items-center justify-center rounded-xl"
               aria-label="Back to Roadmap"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -133,7 +157,7 @@ export function LessonPlayer({
           >
             <div className="text-right">
               <div className="text-[11px]" style={{ color: 'var(--fg-muted)' }}>
-                Adaptive Mastery
+                Mastery
               </div>
               <div className="font-mono text-sm font-semibold">{mastery}%</div>
             </div>
@@ -152,11 +176,11 @@ export function LessonPlayer({
           </div>
         </div>
 
-        {/* Clickable Prerequisites Chain */}
+        {/* Gentle, Non-Blocking "Recommended first" Guidance */}
         {prereqSummaries.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
             <span className="font-semibold tracking-wider uppercase" style={{ color: 'var(--fg-faint)' }}>
-              Builds on:
+              Recommended first:
             </span>
             {prereqSummaries.map((p) => {
               const pMastery = getAdaptiveLessonMasteryPercent(p, adaptiveStore);
@@ -166,7 +190,7 @@ export function LessonPlayer({
                   key={p.id}
                   type="button"
                   onClick={() => onNavigateLesson(p.id, 'intuition')}
-                  className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-medium transition hover:opacity-80"
+                  className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-medium transition hover:opacity-80"
                   style={{
                     borderColor: flagged ? 'var(--warn)' : 'var(--border)',
                     backgroundColor: flagged ? 'var(--warn-soft)' : 'var(--surface)',
@@ -188,9 +212,15 @@ export function LessonPlayer({
         )}
       </div>
 
-      {/* 4-Stage Learning Loop Navigation */}
-      <nav aria-label="Lesson Stages" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {STAGES.map((s) => {
+      {/* Flexible 5-Stage Non-Blocking Tabs (Jump Freely Between Any Stage) */}
+      <nav
+        aria-label="Lesson Stages"
+        className="flex gap-2 overflow-x-auto pb-1 sm:grid sm:overflow-visible"
+        style={{
+          gridTemplateColumns: `repeat(${stages.length}, minmax(0, 1fr))`,
+        }}
+      >
+        {stages.map((s) => {
           const Icon = s.icon;
           const active = stage === s.id;
           const done = completedStages.includes(s.id);
@@ -199,7 +229,7 @@ export function LessonPlayer({
               key={s.id}
               type="button"
               onClick={() => goStage(s.id)}
-              className="flex min-h-[54px] items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left transition"
+              className="flex min-h-[54px] shrink-0 items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left transition sm:shrink"
               style={{
                 borderColor: active ? 'var(--accent)' : 'var(--border)',
                 backgroundColor: active ? 'var(--accent)' : 'var(--surface)',
@@ -221,7 +251,7 @@ export function LessonPlayer({
               </span>
               <div className="min-w-0">
                 <div className="text-[10px] font-semibold tracking-wider uppercase opacity-70">
-                  Stage {s.step}
+                  {s.optional ? 'Optional' : `Step ${s.step}`}
                 </div>
                 <div className="truncate text-xs font-semibold sm:text-sm">{s.label}</div>
               </div>
@@ -238,7 +268,7 @@ export function LessonPlayer({
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: 0.2 }}
             className="space-y-4"
           >
             <HybridMediaStage
@@ -264,7 +294,7 @@ export function LessonPlayer({
                   onCompleteStage('intuition');
                   goStage('explore');
                 }}
-                className="studio-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
+                className="studio-btn-primary inline-flex min-h-[46px] items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
               >
                 Next: Explore Sandbox
                 <ArrowRight className="h-4 w-4" />
@@ -279,7 +309,7 @@ export function LessonPlayer({
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: 0.2 }}
             className="space-y-4"
           >
             <div className="studio-card space-y-5 rounded-2xl p-5 sm:p-6">
@@ -289,7 +319,7 @@ export function LessonPlayer({
                     className="text-[11px] font-semibold tracking-wider uppercase"
                     style={{ color: 'var(--fg-muted)' }}
                   >
-                    Stage 2 · Interactive Geometric Sandbox
+                    Interactive Geometric Sandbox
                   </span>
                   <h2 className="mt-1 text-xl font-semibold sm:text-2xl">
                     {lesson.sandbox.title}
@@ -300,7 +330,7 @@ export function LessonPlayer({
                 </div>
 
                 <div
-                  className="rounded-xl border px-4 py-2.5 text-center"
+                  className="max-w-full overflow-x-auto rounded-xl border px-4 py-2.5 text-center"
                   style={{ borderColor: 'var(--border)', backgroundColor: 'var(--canvas-bg)' }}
                 >
                   <div
@@ -328,27 +358,62 @@ export function LessonPlayer({
               </div>
             </div>
 
-            <div className="flex justify-between">
+            <div className="flex flex-wrap justify-between gap-3">
               <button
                 type="button"
                 onClick={() => goStage('intuition')}
-                className="studio-btn-secondary inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-medium"
+                className="studio-btn-secondary inline-flex min-h-[46px] items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-medium"
               >
                 <ArrowLeft className="h-4 w-4" />
-                Listen &amp; Watch
+                Listen
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  onCompleteStage('explore');
-                  goStage('recall');
-                }}
-                className="studio-btn-primary inline-flex min-h-[42px] items-center gap-2 rounded-xl px-5 py-2 text-sm font-semibold"
-              >
-                Next: Active Recall
-                <ArrowRight className="h-4 w-4" />
-              </button>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {hasPython && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onCompleteStage('explore');
+                      goStage('recall');
+                    }}
+                    className="studio-btn-secondary inline-flex min-h-[46px] items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-medium"
+                  >
+                    Skip Python → Flashcards
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    onCompleteStage('explore');
+                    goStage(hasPython ? 'python' : 'recall');
+                  }}
+                  className="studio-btn-primary inline-flex min-h-[46px] items-center gap-2 rounded-xl px-5 py-2 text-sm font-semibold"
+                >
+                  {hasPython ? 'Next: Python (Optional)' : 'Next: Flashcards'}
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
             </div>
+          </motion.section>
+        )}
+
+        {stage === 'python' && lesson.pythonLab && (
+          <motion.section
+            key="stage-python"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+          >
+            <PythonOptionalStage
+              lab={lesson.pythonLab}
+              onRecordCodeQuiz={onRecordCodeQuiz}
+              onBackToExplore={() => goStage('explore')}
+              onSkipToFlashcards={() => {
+                onCompleteStage('python');
+                goStage('recall');
+              }}
+            />
           </motion.section>
         )}
 
@@ -358,7 +423,7 @@ export function LessonPlayer({
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: 0.2 }}
           >
             <VisualFlashcards
               flashcards={lesson.flashcards}
@@ -378,7 +443,7 @@ export function LessonPlayer({
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: 0.2 }}
           >
             <ScenarioQuiz
               lessonId={lesson.id}
@@ -400,7 +465,7 @@ export function LessonPlayer({
         )}
       </AnimatePresence>
 
-      {/* Strict Progressive Previous / Next Lesson Bar */}
+      {/* Open Previous / Next Lesson Bar (Zero Locks) */}
       <footer
         className="flex flex-wrap items-center justify-between gap-3 border-t pt-4"
         style={{ borderColor: 'var(--border)' }}
@@ -409,7 +474,7 @@ export function LessonPlayer({
           <button
             type="button"
             onClick={() => onNavigateLesson(prevLesson.id, 'intuition')}
-            className="studio-btn-secondary inline-flex max-w-xs items-center gap-2 rounded-xl px-3.5 py-2.5 text-left text-xs"
+            className="studio-btn-secondary inline-flex min-h-[48px] max-w-xs items-center gap-2 rounded-xl px-3.5 py-2.5 text-left text-xs"
           >
             <ChevronLeft className="h-4 w-4 shrink-0" />
             <div className="min-w-0">
@@ -427,10 +492,10 @@ export function LessonPlayer({
           <button
             type="button"
             onClick={() => onNavigateLesson(nextLesson.id, 'intuition')}
-            className="studio-btn-secondary inline-flex max-w-xs items-center gap-2 rounded-xl px-3.5 py-2.5 text-right text-xs"
+            className="studio-btn-secondary inline-flex min-h-[48px] max-w-xs items-center gap-2 rounded-xl px-3.5 py-2.5 text-right text-xs"
           >
             <div className="min-w-0">
-              <div className="text-[10px] uppercase opacity-70">Next · #{nextLesson.orderIndex}</div>
+              <div className="text-[10px] uppercase opacity-70">Skip / Next · #{nextLesson.orderIndex}</div>
               <div className="truncate font-semibold">{nextLesson.title}</div>
             </div>
             <ChevronRight className="h-4 w-4 shrink-0" />

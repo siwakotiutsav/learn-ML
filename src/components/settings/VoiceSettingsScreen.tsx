@@ -4,27 +4,37 @@ import {
   Cpu,
   Download,
   FolderUp,
+  Gauge,
   HardDrive,
   Headphones,
   Loader2,
   Play,
+  Sparkles,
   Trash2,
   Volume2,
+  Zap,
 } from 'lucide-react';
+import type { CurriculumStage } from '../../types/lesson';
+import { loadLessonById } from '../../lib/curriculum';
 import {
   clearVoiceAudioCache,
   deleteVoiceModel,
   downloadVoiceModel,
   formatBytes,
   getActiveVoiceLabel,
+  getLastVoiceBenchmark,
   importLocalVoiceModel,
   playVoiceSamplePreview,
+  precacheChapterSentences,
   refreshVoiceStatus,
   setActiveVoiceModel,
+  splitIntoSentences,
   VOICE_CATALOG,
+  type VoiceBenchmarkSnapshot,
   type VoiceCatalogEntry,
   type VoiceDownloadProgress,
   type VoiceEngineType,
+  type VoicePrecacheProgress,
   type VoiceRuntimeStatus,
 } from '../../lib/voiceManager';
 import type { AdaptiveStore } from '../../lib/adaptiveEngine';
@@ -32,23 +42,30 @@ import type { AdaptiveStore } from '../../lib/adaptiveEngine';
 interface VoiceSettingsScreenProps {
   adaptiveStore: AdaptiveStore;
   totalLessons: number;
+  currentChapter: CurriculumStage | null;
   onResetAdaptiveProgress: () => void;
 }
 
 export function VoiceSettingsScreen({
   adaptiveStore,
   totalLessons,
+  currentChapter,
   onResetAdaptiveProgress,
 }: VoiceSettingsScreenProps) {
   const [status, setStatus] = useState<VoiceRuntimeStatus | null>(null);
+  const [benchmark, setBenchmark] = useState<VoiceBenchmarkSnapshot | null>(() =>
+    getLastVoiceBenchmark(),
+  );
   const [progressById, setProgressById] = useState<Record<string, VoiceDownloadProgress>>({});
+  const [precacheProg, setPrecacheProg] = useState<VoicePrecacheProgress | null>(null);
+  const [precaching, setPrecaching] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [previewingId, setPreviewingId] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ tone: 'ok' | 'warn'; text: string } | null>(null);
 
   // Local model import state
   const [importName, setImportName] = useState('Custom Offline Voice');
-  const [importEngine, setImportEngine] = useState<VoiceEngineType>('kokoro');
+  const [importEngine, setImportEngine] = useState<VoiceEngineType>('vits');
   const [onnxFile, setOnnxFile] = useState<File | null>(null);
   const [tokensFile, setTokensFile] = useState<File | null>(null);
   const [voicesFile, setVoicesFile] = useState<File | null>(null);
@@ -82,7 +99,7 @@ export function VoiceSettingsScreen({
       setStatus(next);
       setNotice({
         tone: 'ok',
-        text: `${entry.name} installed offline and ready for Airplane Mode playback.`,
+        text: `${entry.name} installed offline, warmed in memory, and ready for Airplane Mode playback.`,
       });
     } catch (err: unknown) {
       setNotice({
@@ -103,7 +120,7 @@ export function VoiceSettingsScreen({
       setNotice({
         tone: 'ok',
         text: modelId
-          ? 'Active narration voice updated.'
+          ? 'Active narration voice updated and warming up in memory.'
           : 'Switched to system Fallback TTS.',
       });
     } catch (err: unknown) {
@@ -138,14 +155,52 @@ export function VoiceSettingsScreen({
     setPreviewingId(key);
     setNotice(null);
     try {
-      const { engineUsed } = await playVoiceSamplePreview({
+      const res = await playVoiceSamplePreview({
         modelId,
         sampleText,
         speakerId,
       });
-      setNotice({ tone: 'ok', text: `Played sample via ${engineUsed}.` });
+      setBenchmark(getLastVoiceBenchmark());
+      const perfNote =
+        res.synthesisMs && res.synthesisMs > 0
+          ? ` (${res.cached ? 'instant cache hit' : `${res.synthesisMs}ms`}${res.realTimeFactor ? ` · ${res.realTimeFactor}x RTF` : ''})`
+          : '';
+      setNotice({ tone: 'ok', text: `Played sample via ${res.engineUsed}${perfNote}.` });
     } finally {
       setPreviewingId(null);
+    }
+  };
+
+  const handlePrecacheChapter = async () => {
+    if (!currentChapter) return;
+    setPrecaching(true);
+    setNotice(null);
+    setPrecacheProg({ completed: 0, total: 1, percent: 0 });
+    try {
+      // Load the first 8 lessons of the active chapter so pre-caching completes quickly on mobile
+      const batchLessons = currentChapter.lessons.slice(0, 8);
+      const items: { lessonId: string; text: string }[] = [];
+      for (const summary of batchLessons) {
+        const lesson = await loadLessonById(summary.id);
+        for (const cue of lesson.captions) {
+          for (const sentence of splitIntoSentences(cue.text)) {
+            items.push({ lessonId: lesson.id, text: sentence });
+          }
+        }
+      }
+      const res = await precacheChapterSentences(items, setPrecacheProg);
+      setStatus(await refreshVoiceStatus());
+      setNotice({
+        tone: 'ok',
+        text: `Pre-cached ${res.total} narration sentences for ${currentChapter.title} (${res.synthesizedNow} newly synthesized, ${res.alreadyCached} already cached).`,
+      });
+    } catch (err: unknown) {
+      setNotice({
+        tone: 'warn',
+        text: err instanceof Error ? err.message : 'Pre-caching failed.',
+      });
+    } finally {
+      setPrecaching(false);
     }
   };
 
@@ -177,7 +232,7 @@ export function VoiceSettingsScreen({
       setVoicesFile(null);
       setNotice({
         tone: 'ok',
-        text: `Imported "${importName.trim()}" locally and set it as active.`,
+        text: `Imported "${importName.trim()}" locally and warmed it as the active voice.`,
       });
     } catch (err: unknown) {
       setNotice({
@@ -190,7 +245,7 @@ export function VoiceSettingsScreen({
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 pb-24 lg:pb-12">
+    <div className="mx-auto max-w-5xl space-y-6 pb-28 lg:pb-12">
       {/* Header */}
       <section className="studio-card rounded-2xl p-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
@@ -202,10 +257,10 @@ export function VoiceSettingsScreen({
               Settings · Voice &amp; Offline Models
             </div>
             <h1 className="mt-1 text-2xl font-semibold sm:text-3xl">
-              On-Device Sherpa-ONNX Voice Studio
+              Fast On-Device Sherpa-ONNX Voice Studio
             </h1>
             <p className="mt-1.5 max-w-2xl text-sm" style={{ color: 'var(--fg-muted)' }}>
-              Download neural English voice modules directly onto your device for natural, zero-cloud lesson narration in Airplane Mode. Sentences pre-buffer automatically while you listen.
+              Models stay warm in a singleton session across lessons. Narration splits into short sentences that pre-buffer in the background and cache locally by lesson &amp; voice for instant Airplane Mode replays.
             </p>
           </div>
 
@@ -224,16 +279,18 @@ export function VoiceSettingsScreen({
               <div className="text-sm font-semibold">{activeBadge.label}</div>
               <div className="text-[11px]" style={{ color: 'var(--fg-muted)' }}>
                 {status?.platform === 'android'
-                  ? 'Native Android ARM64/ARMv7 ONNX'
+                  ? status.modelWarmed
+                    ? `Warm singleton in RAM (${status.warmLoadMs ?? 0}ms load)`
+                    : 'Native Android ARM64/ARMv7 ONNX'
                   : status?.platform === 'desktop'
                     ? 'Desktop Local Sherpa-ONNX Runtime'
-                    : 'Web Studio (Use Android/Desktop for native ONNX)'}
+                    : 'Web Studio (Native ONNX inside Android/Desktop)'}
               </div>
             </div>
           </div>
         </div>
 
-        {/* Storage Bar & Cache Controls */}
+        {/* Live Synthesis Benchmark & Storage Bar */}
         <div
           className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t pt-4 text-xs"
           style={{ borderColor: 'var(--border)' }}
@@ -245,19 +302,26 @@ export function VoiceSettingsScreen({
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Cpu className="h-3.5 w-3.5" />
-              Cached Audio WAVs: <strong style={{ color: 'var(--fg)' }}>{formatBytes(status?.cacheBytes ?? 0)}</strong>
+              WAV Cache: <strong style={{ color: 'var(--fg)' }}>{formatBytes(status?.cacheBytes ?? 0)}</strong>
+              {typeof status?.cachedSegments === 'number' && status.cachedSegments > 0 && (
+                <span>({status.cachedSegments} clips)</span>
+              )}
             </span>
-            <span>
-              Total Local Storage: <strong style={{ color: 'var(--fg)' }}>{formatBytes(status?.totalStorageBytes ?? 0)}</strong>
-            </span>
+            {benchmark && (
+              <span className="inline-flex items-center gap-1.5" style={{ color: 'var(--ok)' }}>
+                <Gauge className="h-3.5 w-3.5" />
+                Last synthesis: {benchmark.cached ? '0ms (cached)' : `${benchmark.synthesisMs}ms`}
+                {benchmark.realTimeFactor > 0 ? ` · ${benchmark.realTimeFactor}x RTF` : ''}
+              </span>
+            )}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => handleActivate(null)}
               disabled={!status?.activeModelId}
-              className="studio-btn-secondary rounded-lg px-3 py-1.5 text-xs font-medium disabled:opacity-40"
+              className="studio-btn-secondary min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-medium disabled:opacity-40"
             >
               Use Fallback TTS
             </button>
@@ -265,12 +329,53 @@ export function VoiceSettingsScreen({
               type="button"
               onClick={handleClearCache}
               disabled={!status?.cacheBytes}
-              className="studio-btn-secondary rounded-lg px-3 py-1.5 text-xs font-medium disabled:opacity-40"
+              className="studio-btn-secondary min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-medium disabled:opacity-40"
             >
               Clear WAV Cache
             </button>
           </div>
         </div>
+
+        {/* Pre-Cache Current Chapter Offline Action */}
+        {currentChapter && (
+          <div
+            className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border p-4"
+            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--canvas-bg)' }}
+          >
+            <div>
+              <div className="text-xs font-semibold">
+                Pre-cache current chapter offline ({currentChapter.title})
+              </div>
+              <p className="mt-0.5 text-[11px]" style={{ color: 'var(--fg-muted)' }}>
+                Pre-synthesizes sentence audio into local WAV cache so lessons start with 0ms wait in Airplane Mode.
+              </p>
+              {precaching && precacheProg && (
+                <div className="mt-2 max-w-sm space-y-1">
+                  <div className="flex justify-between font-mono text-[10.5px]" style={{ color: 'var(--fg-muted)' }}>
+                    <span>Caching {precacheProg.completed}/{precacheProg.total} sentences...</span>
+                    <span>{precacheProg.percent}%</span>
+                  </div>
+                  <div className="h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--ring-track)' }}>
+                    <div
+                      className="h-full rounded-full transition-all duration-200"
+                      style={{ width: `${Math.max(4, precacheProg.percent)}%`, backgroundColor: 'var(--ok)' }}
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <button
+              type="button"
+              disabled={precaching}
+              onClick={handlePrecacheChapter}
+              className="studio-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold disabled:opacity-50"
+            >
+              {precaching ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Zap className="h-3.5 w-3.5" />}
+              {precaching ? 'Pre-caching...' : 'Pre-cache current chapter offline'}
+            </button>
+          </div>
+        )}
       </section>
 
       {notice && (
@@ -286,12 +391,12 @@ export function VoiceSettingsScreen({
         </div>
       )}
 
-      {/* Official Sherpa-ONNX Voice Catalog */}
+      {/* Official Sherpa-ONNX Voice Catalog — Fast / Lightweight vs High Quality */}
       <section className="space-y-3">
         <div>
-          <h2 className="text-lg font-semibold">Offline Neural Voice Modules</h2>
+          <h2 className="text-lg font-semibold">Choose Voice Tier (Fast INT8 vs High Quality)</h2>
           <p className="text-xs" style={{ color: 'var(--fg-muted)' }}>
-            Direct official Sherpa-ONNX int8 releases — zero accounts, zero API keys, 100% offline once downloaded.
+            Pick Fast / Lightweight Piper INT8 for instant synthesis on phones, or High Quality Kokoro-82M for studio prosody.
           </p>
         </div>
 
@@ -315,22 +420,17 @@ export function VoiceSettingsScreen({
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex flex-wrap items-center gap-1.5">
-                        {entry.recommended && (
-                          <span
-                            className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase"
-                            style={{ borderColor: 'var(--border-strong)', color: 'var(--fg)' }}
-                          >
-                            Recommended
-                          </span>
-                        )}
-                        {entry.lightweight && (
-                          <span
-                            className="rounded-full border px-2 py-0.5 text-[10px] font-medium uppercase"
-                            style={{ borderColor: 'var(--border)', color: 'var(--fg-muted)' }}
-                          >
-                            Lightweight
-                          </span>
-                        )}
+                        <span
+                          className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase"
+                          style={{
+                            borderColor: entry.tier === 'fast' ? 'var(--accent-blue)' : 'var(--border-strong)',
+                            backgroundColor: entry.tier === 'fast' ? 'var(--accent-blue-soft)' : 'transparent',
+                            color: entry.tier === 'fast' ? 'var(--accent-blue)' : 'var(--fg)',
+                          }}
+                        >
+                          {entry.tier === 'fast' ? <Zap className="h-2.5 w-2.5" /> : <Sparkles className="h-2.5 w-2.5" />}
+                          {entry.tierLabel}
+                        </span>
                         {installed && (
                           <span
                             className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold"
@@ -352,11 +452,15 @@ export function VoiceSettingsScreen({
                     </span>
                   </div>
 
+                  <div className="inline-flex items-center gap-1.5 font-mono text-[11px]" style={{ color: 'var(--fg-muted)' }}>
+                    <Gauge className="h-3 w-3 shrink-0" />
+                    {entry.speedBenchmark}
+                  </div>
+
                   <p className="text-xs leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
                     {entry.description}
                   </p>
 
-                  {/* Live Download / Extraction Progress Bar */}
                   {isBusy && prog && prog.phase !== 'ready' && (
                     <div className="space-y-1 pt-1">
                       <div className="flex justify-between text-[11px]" style={{ color: 'var(--fg-muted)' }}>
@@ -384,7 +488,7 @@ export function VoiceSettingsScreen({
                       type="button"
                       disabled={isBusy}
                       onClick={() => handleDownload(entry)}
-                      className="studio-btn-primary inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
+                      className="studio-btn-primary inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold disabled:opacity-50"
                     >
                       {isBusy ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -395,7 +499,7 @@ export function VoiceSettingsScreen({
                     </button>
                   ) : isActive ? (
                     <span
-                      className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold"
+                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold"
                       style={{
                         borderColor: 'var(--ok)',
                         backgroundColor: 'var(--ok-soft)',
@@ -410,7 +514,7 @@ export function VoiceSettingsScreen({
                       type="button"
                       disabled={isBusy}
                       onClick={() => handleActivate(entry.id)}
-                      className="studio-btn-primary inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold"
+                      className="studio-btn-primary inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold"
                     >
                       Set Active
                     </button>
@@ -426,7 +530,7 @@ export function VoiceSettingsScreen({
                         entry.speakerId,
                       )
                     }
-                    className="studio-btn-secondary inline-flex min-h-[38px] items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-medium"
+                    className="studio-btn-secondary inline-flex min-h-[44px] items-center gap-1 rounded-xl px-3 py-2 text-xs font-medium"
                     title="Play sample narration"
                   >
                     {isPreviewing ? (
@@ -442,7 +546,7 @@ export function VoiceSettingsScreen({
                       type="button"
                       disabled={isBusy}
                       onClick={() => handleDelete(entry.id, entry.name)}
-                      className="studio-btn-secondary inline-flex h-[38px] w-[38px] items-center justify-center rounded-xl"
+                      className="studio-btn-secondary inline-flex h-[44px] w-[44px] items-center justify-center rounded-xl"
                       aria-label={`Delete ${entry.name}`}
                       title="Delete voice model"
                     >
@@ -483,7 +587,7 @@ export function VoiceSettingsScreen({
                       <button
                         type="button"
                         onClick={() => handleActivate(m.id)}
-                        className="studio-btn-primary rounded-lg px-3 py-1.5 text-xs font-semibold"
+                        className="studio-btn-primary min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-semibold"
                       >
                         Activate
                       </button>
@@ -491,7 +595,7 @@ export function VoiceSettingsScreen({
                     <button
                       type="button"
                       onClick={() => handleDelete(m.id, m.displayName)}
-                      className="studio-btn-secondary rounded-lg p-2"
+                      className="studio-btn-secondary flex h-[40px] w-[40px] items-center justify-center rounded-xl"
                       aria-label={`Delete ${m.displayName}`}
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -511,7 +615,7 @@ export function VoiceSettingsScreen({
           <div className="flex-1">
             <h2 className="text-base font-semibold">Import Local Sherpa-ONNX Model Files</h2>
             <p className="mt-0.5 text-xs" style={{ color: 'var(--fg-muted)' }}>
-              Already have a Kokoro or Piper voice on your device? Drop in <code>.onnx</code>, <code>tokens.txt</code>, and optional <code>voices.bin</code> for completely offline installation.
+              Drop in your own <code>.onnx</code>, <code>tokens.txt</code>, and optional <code>voices.bin</code> for 100% offline installation.
             </p>
 
             <form onSubmit={handleLocalImport} className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -521,7 +625,7 @@ export function VoiceSettingsScreen({
                   type="text"
                   value={importName}
                   onChange={(e) => setImportName(e.target.value)}
-                  className="w-full rounded-xl border px-3 py-2 text-xs outline-none"
+                  className="min-h-[42px] w-full rounded-xl border px-3 py-2 text-xs outline-none"
                   style={{
                     borderColor: 'var(--border)',
                     backgroundColor: 'var(--canvas-bg)',
@@ -535,15 +639,15 @@ export function VoiceSettingsScreen({
                 <select
                   value={importEngine}
                   onChange={(e) => setImportEngine(e.target.value as VoiceEngineType)}
-                  className="w-full rounded-xl border px-3 py-2 text-xs outline-none"
+                  className="min-h-[42px] w-full rounded-xl border px-3 py-2 text-xs outline-none"
                   style={{
                     borderColor: 'var(--border)',
                     backgroundColor: 'var(--canvas-bg)',
                     color: 'var(--fg)',
                   }}
                 >
-                  <option value="kokoro">Kokoro (model.onnx + tokens.txt + voices.bin)</option>
-                  <option value="vits">Piper / VITS (model.onnx + tokens.txt)</option>
+                  <option value="vits">Piper / VITS — Fast INT8 (model.onnx + tokens.txt)</option>
+                  <option value="kokoro">Kokoro — High Quality (model.onnx + tokens.txt + voices.bin)</option>
                 </select>
               </label>
 
@@ -553,7 +657,7 @@ export function VoiceSettingsScreen({
                   type="file"
                   accept=".onnx"
                   onChange={(e) => setOnnxFile(e.target.files?.[0] ?? null)}
-                  className="block w-full rounded-xl border px-3 py-1.5 text-xs"
+                  className="block w-full rounded-xl border px-3 py-2 text-xs"
                   style={{ borderColor: 'var(--border)', backgroundColor: 'var(--canvas-bg)' }}
                 />
               </label>
@@ -564,7 +668,7 @@ export function VoiceSettingsScreen({
                   type="file"
                   accept=".txt"
                   onChange={(e) => setTokensFile(e.target.files?.[0] ?? null)}
-                  className="block w-full rounded-xl border px-3 py-1.5 text-xs"
+                  className="block w-full rounded-xl border px-3 py-2 text-xs"
                   style={{ borderColor: 'var(--border)', backgroundColor: 'var(--canvas-bg)' }}
                 />
               </label>
@@ -575,7 +679,7 @@ export function VoiceSettingsScreen({
                   type="file"
                   accept=".bin"
                   onChange={(e) => setVoicesFile(e.target.files?.[0] ?? null)}
-                  className="block w-full rounded-xl border px-3 py-1.5 text-xs"
+                  className="block w-full rounded-xl border px-3 py-2 text-xs"
                   style={{ borderColor: 'var(--border)', backgroundColor: 'var(--canvas-bg)' }}
                 />
               </label>
@@ -584,7 +688,7 @@ export function VoiceSettingsScreen({
                 <button
                   type="submit"
                   disabled={importing || !onnxFile || !tokensFile}
-                  className="studio-btn-primary inline-flex min-h-[40px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold disabled:opacity-45"
+                  className="studio-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold disabled:opacity-45"
                 >
                   {importing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <FolderUp className="h-3.5 w-3.5" />}
                   {importing ? 'Importing Locally...' : 'Install Local Voice Model'}
@@ -600,7 +704,7 @@ export function VoiceSettingsScreen({
         <div>
           <h2 className="text-base font-semibold">Local Adaptive Memory</h2>
           <p className="mt-0.5 text-xs" style={{ color: 'var(--fg-muted)' }}>
-            Tracking {trackedConcepts} of {totalLessons} concepts locally · {flaggedPrereqs} prerequisite refreshers active · 100% private on this device.
+            Tracking {trackedConcepts} of {totalLessons} concepts locally · {flaggedPrereqs} recommended refreshers active · 100% private on this device.
           </p>
         </div>
 
@@ -608,7 +712,7 @@ export function VoiceSettingsScreen({
           <button
             type="button"
             onClick={() => setConfirmReset(true)}
-            className="studio-btn-secondary rounded-xl px-3.5 py-2 text-xs font-medium"
+            className="studio-btn-secondary min-h-[42px] rounded-xl px-4 py-2 text-xs font-medium"
           >
             Reset Local Progress
           </button>
@@ -621,7 +725,7 @@ export function VoiceSettingsScreen({
                 setConfirmReset(false);
                 setNotice({ tone: 'ok', text: 'Local adaptive mastery history cleared.' });
               }}
-              className="rounded-xl border px-3.5 py-2 text-xs font-semibold"
+              className="min-h-[42px] rounded-xl border px-4 py-2 text-xs font-semibold"
               style={{ borderColor: 'var(--danger)', color: 'var(--danger)' }}
             >
               Confirm Reset
@@ -629,7 +733,7 @@ export function VoiceSettingsScreen({
             <button
               type="button"
               onClick={() => setConfirmReset(false)}
-              className="studio-btn-secondary rounded-xl px-3 py-2 text-xs"
+              className="studio-btn-secondary min-h-[42px] rounded-xl px-4 py-2 text-xs"
             >
               Cancel
             </button>

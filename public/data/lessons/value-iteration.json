@@ -4,7 +4,7 @@
   "moduleId": "reinforcement-learning",
   "moduleTitle": "Reinforcement Learning",
   "title": "Value Iteration",
-  "subtitle": "Deep offline guide to Value Iteration inside Module 9: Reinforcement Learning.",
+  "subtitle": "Build clear intuition for Value Iteration through navigating for long-term reward, interactive exploration, and recall.",
   "domain": "Reinforcement Learning",
   "analogyTitle": "Navigating for Long-Term Reward",
   "analogySummary": "Treat Value Iteration as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and validate its downstream impact on.",
@@ -205,5 +205,40 @@
   "prerequisites": [
     "basic-probability",
     "gradient-descent"
-  ]
+  ],
+  "pythonLab": {
+    "title": "Bellman Value Backup for Value Iteration",
+    "intuitionBridge": "Watch how a single temporal-difference update blends immediate reward with discounted future value.",
+    "libraryBadge": "NumPy · Pure Python",
+    "code": "# Compact TD / Q-learning backup illustrating Value Iteration\nQ = {\"explore\": 0.0, \"exploit\": 1.0}\nalpha = 0.25   # Learning rate for value updates\ngamma = 0.90   # Discount factor for future rewards\n\nreward = 1.0\nnext_best_q = 2.0\ntd_target = reward + gamma * next_best_q\nQ[\"explore\"] += alpha * (td_target - Q[\"explore\"])\nprint(f\"TD target={td_target:.2f}  updated Q(explore)={Q['explore']:.2f}\")",
+    "expectedOutput": "TD target=2.80  updated Q(explore)=0.70",
+    "whyItWorks": [
+      "`td_target - Q[action]` is the surprise (TD error): positive surprise nudges the action's value upward.",
+      "Changing `gamma` shifts the agent from myopic (`0.0`) to long-horizon planning (`0.95+`)."
+    ],
+    "quiz": [
+      {
+        "id": "value-iteration-py-1",
+        "lessonId": "value-iteration",
+        "kind": "predict-output",
+        "title": "Predict the Discount Effect",
+        "codeSnippet": "reward, next_best_q = 0.0, 10.0\ntarget_myopic = reward + 0.0 * next_best_q\ntarget_future = reward + 0.9 * next_best_q",
+        "question": "What are `(target_myopic, target_future)`?",
+        "options": [
+          "`(0.0, 9.0)` — `gamma=0` ignores future rewards completely, while `gamma=0.9` backs up 90% of future value.",
+          "`(10.0, 9.0)` — `gamma=0` keeps full future value.",
+          "`(0.0, 10.0)` — `gamma` never shrinks future reward.",
+          "`(1.0, 0.9)` — targets are always normalized below 1."
+        ],
+        "correctIndex": 0,
+        "explanation": "Multiplying `next_best_q` by `gamma` directly controls how much delayed reward propagates backward.",
+        "wrongOptionExplanations": {
+          "1": "Multiplying by `gamma = 0.0` zeroes out `next_best_q` completely.",
+          "2": "`0.9 * 10.0 = 9.0`, discounting one step into the future.",
+          "3": "Q-values scale with cumulative reward and are not capped at `1.0`."
+        },
+        "errorTag": "rl-discount-gamma"
+      }
+    ]
+  }
 }

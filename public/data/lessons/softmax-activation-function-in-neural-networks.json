@@ -4,7 +4,7 @@
   "moduleId": "supervised-learning",
   "moduleTitle": "Supervised Learning",
   "title": "Softmax Activation Function in Neural Networks",
-  "subtitle": "Deep offline guide to Softmax Activation Function in Neural Networks inside Module 6: Supervised Learning.",
+  "subtitle": "Build clear intuition for Softmax Activation Function in Neural Networks through carving the margin, interactive exploration, and recall.",
   "domain": "Supervised Learning",
   "analogyTitle": "Carving the Margin",
   "analogySummary": "Treat Softmax Activation Function in Neural Networks as a composable building block in the ML pipeline: inspect its inputs, verify its invariants, and.",
@@ -209,5 +209,40 @@
   "prerequisites": [
     "logistic-regression",
     "gradient-descent"
-  ]
+  ],
+  "pythonLab": {
+    "title": "Turning Raw Logits into Probabilities Safely",
+    "intuitionBridge": "Observe how subtracting the maximum logit prevents overflow while temperature controls sharpness.",
+    "libraryBadge": "NumPy · Pure Python",
+    "code": "import numpy as np\n\ndef softmax(logits, temperature=1.0):\n    scaled = np.asarray(logits, dtype=float) / temperature\n    shifted = scaled - np.max(scaled)   # Prevents exp() overflow without altering probabilities\n    exp_v = np.exp(shifted)\n    return exp_v / np.sum(exp_v)\n\nlogits = [2.4, 1.0, -0.5]\nprint(\"tau=1.0:\", np.round(softmax(logits, 1.0), 3))\nprint(\"tau=0.4:\", np.round(softmax(logits, 0.4), 3))\nprint(\"tau=2.5:\", np.round(softmax(logits, 2.5), 3))",
+    "expectedOutput": "tau=1.0: [0.768 0.189 0.042]\ntau=0.4: [0.970 0.029 0.001]\ntau=2.5: [0.531 0.303 0.166]",
+    "whyItWorks": [
+      "Every output stays strictly between 0 and 1 and sums to 1.0, forming a valid probability distribution over classes or tokens.",
+      "Lower temperature sharpens confidence onto the top logit; higher temperature spreads probability more evenly."
+    ],
+    "quiz": [
+      {
+        "id": "sm-py-1",
+        "lessonId": "softmax-activation-function-in-neural-networks",
+        "kind": "spot-bug",
+        "title": "Preventing Floating-Point Overflow",
+        "codeSnippet": "logits = np.array([1000.0, 1001.0, 999.0])\nprobs = np.exp(logits) / np.sum(np.exp(logits))",
+        "question": "Why does this naive Softmax return `[nan, nan, nan]`, and how do we fix it?",
+        "options": [
+          "`np.exp(1000.0)` overflows to `inf`, producing `inf / inf = nan`; subtract `np.max(logits)` before `np.exp`.",
+          "Softmax cannot accept logits larger than `1.0`.",
+          "`np.sum` returns `0.0` for positive arrays.",
+          "We must replace `np.exp` with `np.log`."
+        ],
+        "correctIndex": 0,
+        "explanation": "Shifting every logit by a constant `-max(logits)` cancels cleanly out of the numerator and denominator while keeping every exponent `<= 0`.",
+        "wrongOptionExplanations": {
+          "1": "Logits can be any real number; only raw exponentiation overflows without max-shifting.",
+          "2": "`np.sum` overflows to `inf`, not `0.0`.",
+          "3": "Replacing `exp` with `log` breaks positivity and produces a completely different function."
+        },
+        "errorTag": "softmax-stability"
+      }
+    ]
+  }
 }

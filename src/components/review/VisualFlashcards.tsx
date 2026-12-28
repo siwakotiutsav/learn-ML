@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2, Eye, RotateCw } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Eye, RotateCw, SkipForward } from 'lucide-react';
 import type { VisualFlashcard } from '../../types/lesson';
 import {
   computeSm2Next,
@@ -116,11 +116,17 @@ function FlashcardDiagram({ type }: { type: VisualFlashcard['diagramType'] }) {
   }
 }
 
-const RATINGS: { quality: ReviewQuality; label: string; tone: string }[] = [
-  { quality: 1, label: 'Again', tone: 'var(--danger)' },
-  { quality: 3, label: 'Hard', tone: 'var(--warn)' },
-  { quality: 4, label: 'Good', tone: 'var(--accent-blue)' },
-  { quality: 5, label: 'Easy', tone: 'var(--ok)' },
+const RATINGS: {
+  quality: ReviewQuality;
+  label: string;
+  hint: string;
+  tone: string;
+  softBg: string;
+}[] = [
+  { quality: 1, label: 'Again', hint: 'Review soon', tone: 'var(--danger)', softBg: 'var(--danger-soft)' },
+  { quality: 3, label: 'Hard', hint: 'Took effort', tone: 'var(--warn)', softBg: 'var(--warn-soft)' },
+  { quality: 4, label: 'Good', hint: 'Recalled well', tone: 'var(--accent-blue)', softBg: 'var(--accent-blue-soft)' },
+  { quality: 5, label: 'Easy', hint: 'Instant recall', tone: 'var(--ok)', softBg: 'var(--ok-soft)' },
 ];
 
 export function VisualFlashcards({
@@ -136,7 +142,7 @@ export function VisualFlashcards({
   const card = flashcards[index];
   if (!card || finished) {
     return (
-      <div className="studio-card flex flex-col items-center rounded-2xl p-8 text-center">
+      <div className="studio-card mx-auto flex max-w-2xl flex-col items-center rounded-2xl p-8 text-center">
         <div
           className="flex h-12 w-12 items-center justify-center rounded-full border"
           style={{ borderColor: 'var(--ok)', backgroundColor: 'var(--ok-soft)', color: 'var(--ok)' }}
@@ -145,7 +151,7 @@ export function VisualFlashcards({
         </div>
         <h3 className="mt-4 text-2xl font-semibold">Active Recall Complete</h3>
         <p className="mt-2 max-w-md text-sm" style={{ color: 'var(--fg-muted)' }}>
-          Your SM-2 review intervals are saved locally. Continue to test these concepts on physical scenarios.
+          Your SM-2 review intervals are saved locally. Continue to scenario practice whenever you&apos;re ready.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
@@ -155,7 +161,7 @@ export function VisualFlashcards({
               setFlipped(false);
               setFinished(false);
             }}
-            className="studio-btn-secondary inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-medium"
+            className="studio-btn-secondary inline-flex min-h-[48px] items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium"
           >
             <RotateCw className="h-4 w-4" />
             Review Cards Again
@@ -163,9 +169,10 @@ export function VisualFlashcards({
           <button
             type="button"
             onClick={onCompleteStage}
-            className="studio-btn-primary inline-flex min-h-[42px] items-center gap-2 rounded-xl px-5 py-2 text-sm font-semibold"
+            className="studio-btn-primary inline-flex min-h-[48px] items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
           >
             Continue to Scenario Quiz
+            <ArrowRight className="h-4 w-4" />
           </button>
         </div>
       </div>
@@ -184,140 +191,164 @@ export function VisualFlashcards({
     }
   };
 
+  const handleSkipCard = () => {
+    setFlipped(false);
+    if (index + 1 < flashcards.length) {
+      setIndex((i) => i + 1);
+    } else {
+      onCompleteStage();
+    }
+  };
+
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      <div className="flex items-center justify-between text-xs" style={{ color: 'var(--fg-muted)' }}>
-        <span className="font-semibold" style={{ color: 'var(--fg)' }}>
-          Visual Flashcard {index + 1} of {flashcards.length}
-        </span>
-        {existingState ? (
-          <span className="font-mono">
-            Ease {existingState.easeFactor.toFixed(2)} · Rep #{existingState.repetitions}
+    <div className="mx-auto max-w-3xl space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs" style={{ color: 'var(--fg-muted)' }}>
+        <div className="flex items-center gap-2.5">
+          <span className="font-semibold" style={{ color: 'var(--fg)' }}>
+            Visual Flashcard {index + 1} of {flashcards.length}
           </span>
-        ) : (
-          <span>New concept card</span>
-        )}
+          {existingState ? (
+            <span className="font-mono">
+              Ease {existingState.easeFactor.toFixed(2)} · Rep #{existingState.repetitions}
+            </span>
+          ) : (
+            <span>New concept card</span>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={handleSkipCard}
+          className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border px-3 py-1 text-xs font-medium transition hover:opacity-80"
+          style={{ borderColor: 'var(--border)', color: 'var(--fg-muted)' }}
+        >
+          Skip card
+          <SkipForward className="h-3.5 w-3.5" />
+        </button>
       </div>
 
-      <div className="perspective-1200">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={card.id}
-            initial={{ opacity: 0, x: 14 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -14 }}
-            transition={{ duration: 0.22 }}
-            onClick={() => !flipped && setFlipped(true)}
-            className="relative min-h-[340px] cursor-pointer"
-          >
-            <motion.div
-              animate={{ rotateY: flipped ? 180 : 0 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="preserve-3d relative min-h-[340px] w-full"
-            >
-              {/* Front */}
-              <div className="studio-card backface-hidden absolute inset-0 flex flex-col justify-between rounded-2xl p-6 sm:p-8">
-                <div className="flex items-center justify-between text-xs">
-                  <span
-                    className="rounded-full border px-3 py-1 font-medium"
-                    style={{ borderColor: 'var(--border-strong)', color: 'var(--fg-muted)' }}
-                  >
-                    Intuition Recall
-                  </span>
-                  <span style={{ color: 'var(--fg-faint)' }}>Tap card to flip</span>
-                </div>
-
-                <div className="my-auto py-6 text-center">
-                  <h3 className="text-xl leading-snug font-semibold sm:text-2xl">
-                    {card.frontQuestion}
-                  </h3>
-                  <p className="mx-auto mt-4 max-w-lg text-sm" style={{ color: 'var(--fg-muted)' }}>
-                    {card.promptHint}
-                  </p>
-                </div>
-
-                <div className="flex justify-center">
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setFlipped(true);
-                    }}
-                    className="studio-btn-primary inline-flex min-h-[42px] items-center gap-2 rounded-xl px-5 py-2 text-sm font-semibold"
-                  >
-                    <Eye className="h-4 w-4" />
-                    Reveal Intuition
-                  </button>
-                </div>
+      {/* Main Card Surface — cleanly sized so front & back never clip on small screens */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={`${card.id}-${flipped ? 'back' : 'front'}`}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.2 }}
+          onClick={() => !flipped && setFlipped(true)}
+          className={`studio-card flex min-h-[300px] flex-col justify-between rounded-2xl p-6 sm:p-8 ${
+            !flipped ? 'cursor-pointer' : ''
+          }`}
+          style={{ borderColor: flipped ? 'var(--border-strong)' : 'var(--border)' }}
+        >
+          {!flipped ? (
+            <>
+              <div className="flex items-center justify-between text-xs">
+                <span
+                  className="rounded-full border px-3 py-1 font-medium"
+                  style={{ borderColor: 'var(--border-strong)', color: 'var(--fg-muted)' }}
+                >
+                  Intuition Recall
+                </span>
+                <span style={{ color: 'var(--fg-faint)' }}>Tap anywhere to reveal</span>
               </div>
 
-              {/* Back */}
+              <div className="my-auto py-8 text-center">
+                <h3 className="text-xl leading-snug font-semibold sm:text-2xl">
+                  {card.frontQuestion}
+                </h3>
+                <p className="mx-auto mt-4 max-w-lg text-sm" style={{ color: 'var(--fg-muted)' }}>
+                  {card.promptHint}
+                </p>
+              </div>
+
+              <div className="flex justify-center">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setFlipped(true);
+                  }}
+                  className="studio-btn-primary inline-flex min-h-[52px] w-full max-w-xs items-center justify-center gap-2 rounded-2xl px-6 py-3 text-sm font-semibold active:scale-[0.98]"
+                >
+                  <Eye className="h-4 w-4" />
+                  Reveal Intuition
+                </button>
+              </div>
+            </>
+          ) : (
+            <div className="flex flex-col items-center gap-4 text-center">
               <div
-                className="studio-card backface-hidden absolute inset-0 flex flex-col justify-between rounded-2xl p-6 sm:p-7"
-                style={{ transform: 'rotateY(180deg)', borderColor: 'var(--border-strong)' }}
+                className="flex w-full items-center justify-center rounded-xl border py-2.5"
+                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--canvas-bg)' }}
               >
-                <div className="flex flex-col items-center gap-3 text-center">
-                  <div
-                    className="flex w-full items-center justify-center rounded-xl border py-2"
-                    style={{ borderColor: 'var(--border)', backgroundColor: 'var(--canvas-bg)' }}
-                  >
-                    <FlashcardDiagram type={card.diagramType} />
-                  </div>
-
-                  {card.equationLatex && (
-                    <div
-                      className="rounded-lg border px-4 py-1.5"
-                      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-elevated)' }}
-                    >
-                      <MathFormula latex={card.equationLatex} />
-                    </div>
-                  )}
-
-                  <p className="text-sm leading-relaxed font-medium sm:text-base">
-                    {card.backTakeaway}
-                  </p>
-                  <p className="text-xs italic" style={{ color: 'var(--fg-muted)' }}>
-                    Analogy: {card.analogyCue}
-                  </p>
-                </div>
-
-                <div className="mt-4 border-t pt-4" style={{ borderColor: 'var(--border)' }}>
-                  <p className="mb-2.5 text-center text-xs" style={{ color: 'var(--fg-muted)' }}>
-                    Rate your recall (SM-2 Spaced Repetition)
-                  </p>
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                    {RATINGS.map((r) => {
-                      const preview = computeSm2Next(existingState, {
-                        id: card.id,
-                        lessonId: card.lessonId,
-                        kind: 'flashcard',
-                        quality: r.quality,
-                      });
-                      return (
-                        <button
-                          key={r.quality}
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleRate(r.quality);
-                          }}
-                          className="studio-btn-secondary flex min-h-[48px] flex-col items-center justify-center rounded-xl px-3 py-2 text-xs font-semibold"
-                          style={{ borderColor: r.tone, color: r.tone }}
-                        >
-                          <span>{r.label}</span>
-                          <span className="mt-0.5 text-[10px] font-normal opacity-80">
-                            {formatIntervalLabel(preview.intervalDays)}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+                <FlashcardDiagram type={card.diagramType} />
               </div>
-            </motion.div>
-          </motion.div>
-        </AnimatePresence>
-      </div>
+
+              {card.equationLatex && (
+                <div
+                  className="max-w-full overflow-x-auto rounded-xl border px-4 py-2"
+                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-elevated)' }}
+                >
+                  <MathFormula latex={card.equationLatex} />
+                </div>
+              )}
+
+              <p className="text-base leading-relaxed font-medium sm:text-lg">
+                {card.backTakeaway}
+              </p>
+              <p className="text-xs italic sm:text-sm" style={{ color: 'var(--fg-muted)' }}>
+                Mental Model: {card.analogyCue}
+              </p>
+            </div>
+          )}
+        </motion.div>
+      </AnimatePresence>
+
+      {/* Bottom-Anchored Oversized Thumb-Zone Rating Bar (min 60px touch height, wide spacing) */}
+      {flipped && (
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="sticky bottom-16 z-20 rounded-2xl border p-4 shadow-lg lg:static lg:shadow-none"
+          style={{
+            borderColor: 'var(--border-strong)',
+            backgroundColor: 'var(--surface)',
+          }}
+        >
+          <p className="mb-3 text-center text-xs font-medium" style={{ color: 'var(--fg-muted)' }}>
+            How easily did you recall this? (Non-blocking — schedules next review)
+          </p>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {RATINGS.map((r) => {
+              const preview = computeSm2Next(existingState, {
+                id: card.id,
+                lessonId: card.lessonId,
+                kind: 'flashcard',
+                quality: r.quality,
+              });
+              return (
+                <button
+                  key={r.quality}
+                  type="button"
+                  onClick={() => handleRate(r.quality)}
+                  className="flex min-h-[64px] touch-manipulation flex-col items-center justify-center rounded-2xl border-2 px-3 py-3 text-center transition active:scale-[0.96]"
+                  style={{
+                    borderColor: r.tone,
+                    backgroundColor: r.softBg,
+                    color: r.tone,
+                  }}
+                >
+                  <span className="text-base font-bold leading-tight">{r.label}</span>
+                  <span className="mt-1 text-[11px] font-medium opacity-90" style={{ color: 'var(--fg)' }}>
+                    {formatIntervalLabel(preview.intervalDays)}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </motion.div>
+      )}
     </div>
   );
 }

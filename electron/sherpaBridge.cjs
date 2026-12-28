@@ -50,6 +50,23 @@ function dirSize(target) {
   return total;
 }
 
+function sanitizeKeyPart(raw) {
+  if (!raw) return 'global';
+  return String(raw).replace(/[^a-zA-Z0-9_-]/g, '_');
+}
+
+function getCacheWavPath(lessonId, modelId, speakerId, speed, text) {
+  const hash = crypto
+    .createHash('sha256')
+    .update(`${speakerId}|${Number(speed).toFixed(2)}|${text.trim()}`)
+    .digest('hex')
+    .slice(0, 24);
+  return path.join(
+    getCacheDir(),
+    `${sanitizeKeyPart(lessonId)}__${sanitizeKeyPart(modelId)}__${hash}.wav`,
+  );
+}
+
 function findFileRecursive(dir, exactName, suffix) {
   if (!fs.existsSync(dir)) return null;
   const entries = fs.readdirSync(dir, { withFileTypes: true });
@@ -88,7 +105,7 @@ function downloadFile(urlStr, destPath, onProgress, hops = 0) {
     const client = urlStr.startsWith('https:') ? https : http;
     const req = client.get(
       urlStr,
-      { headers: { 'User-Agent': 'MachineLearningByUtsav-Desktop/4.2' } },
+      { headers: { 'User-Agent': 'MachineLearningByUtsav-Desktop/4.3' } },
       (res) => {
         if (
           res.statusCode &&
@@ -183,14 +200,30 @@ function getStatus() {
   }
 
   const cacheBytes = dirSize(cacheDir);
+  const cachedSegments = fs.existsSync(cacheDir) ? fs.readdirSync(cacheDir).length : 0;
+
   return {
     runtimeAvailable: true,
     platform: 'desktop',
     activeModelId,
+    modelWarmed: Boolean(activeModelId),
+    warmLoadMs: 0,
     installedModels,
     modelsBytes,
     cacheBytes,
+    cachedSegments,
     totalStorageBytes: modelsBytes + cacheBytes,
+  };
+}
+
+function warmUpModel(modelId) {
+  const prefs = readPrefs();
+  const target = modelId || prefs.activeModelId;
+  return {
+    warmed: Boolean(target && fs.existsSync(path.join(getModelsDir(), target))),
+    modelId: target || null,
+    alreadyWarm: true,
+    loadMs: 0,
   };
 }
 
@@ -307,24 +340,19 @@ function runDesktopCliSynthesis({ modelDir, engineType, text, speed, speakerId, 
       if (dataDir) args.push(`--vits-data-dir=${dataDir}`);
       if (lexicon) args.push(`--vits-lexicon=${lexicon}`);
     }
-    args.push(
-      `--sid=${speakerId}`,
-      `--output-filename=${outputWav}`,
-      text,
-    );
+    args.push(`--sid=${speakerId}`, `--output-filename=${outputWav}`, text);
 
     execFile('sherpa-onnx-offline-tts', args, { timeout: 45000 }, (err) => {
       if (!err && fs.existsSync(outputWav) && fs.statSync(outputWav).size > 44) {
         return resolve();
       }
-      // Fallback: try host python sherpa_onnx if installed
       const pyScript = [
         'import sys, sherpa_onnx, soundfile as sf',
         'model, tokens, voices, data_dir, engine, out_wav, text, sid, speed = sys.argv[1:10]',
         'if engine == "kokoro" or voices:',
-        '  cfg = sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(model=model, voices=voices, tokens=tokens, data_dir=data_dir, lang="en"), num_threads=2))',
+        '  cfg = sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(model=model, voices=voices, tokens=tokens, data_dir=data_dir, lang="en"), num_threads=4))',
         'else:',
-        '  cfg = sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(vits=sherpa_onnx.OfflineTtsVitsModelConfig(model=model, tokens=tokens, data_dir=data_dir), num_threads=2))',
+        '  cfg = sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(vits=sherpa_onnx.OfflineTtsVitsModelConfig(model=model, tokens=tokens, data_dir=data_dir), num_threads=4))',
         'tts = sherpa_onnx.OfflineTts(cfg)',
         'audio = tts.generate(text, sid=int(sid), speed=float(speed))',
         'sf.write(out_wav, audio.samples, audio.sample_rate)',
@@ -357,7 +385,8 @@ function runDesktopCliSynthesis({ modelDir, engineType, text, speed, speakerId, 
   });
 }
 
-async function synthesizeSegment({ text, modelId, speed = 1.0, speakerId = 0 }) {
+async function synthesizeSegment({ text, lessonId = 'global', modelId, speed = 1.0, speakerId = 0 }) {
+  const startMs = Date.now();
   const prefs = readPrefs();
   const targetModelId = modelId || prefs.activeModelId;
   if (!targetModelId) throw new Error('No Sherpa-ONNX model active');
@@ -378,11 +407,7 @@ async function synthesizeSegment({ text, modelId, speed = 1.0, speakerId = 0 }) 
     }
   }
 
-  const hash = crypto
-    .createHash('sha256')
-    .update(`${targetModelId}|${speakerId}|${Number(speed).toFixed(2)}|${text.trim()}`)
-    .digest('hex');
-  const wavPath = path.join(getCacheDir(), `${hash}.wav`);
+  const wavPath = getCacheWavPath(lessonId, targetModelId, speakerId, speed, text);
   const cached = fs.existsSync(wavPath) && fs.statSync(wavPath).size > 44;
 
   if (!cached) {
@@ -396,21 +421,50 @@ async function synthesizeSegment({ text, modelId, speed = 1.0, speakerId = 0 }) 
     });
   }
 
+  const synthesisMs = Math.max(1, Date.now() - startMs);
   const audioBase64 = fs.readFileSync(wavPath).toString('base64');
   return {
     audioBase64,
     mimeType: 'audio/wav',
     cached,
+    synthesisMs,
+    realTimeFactor: 0,
     engineLabel: `Sherpa-ONNX: ${displayName}`,
+  };
+}
+
+async function precacheSentences({ items = [], modelId, speed = 1.0, speakerId = 0 }, emitProgress) {
+  const total = items.length;
+  let synthesizedNow = 0;
+  let alreadyCached = 0;
+  for (let i = 0; i < total; i++) {
+    const { lessonId = 'global', text = '' } = items[i];
+    if (!text.trim()) continue;
+    const res = await synthesizeSegment({ text, lessonId, modelId, speed, speakerId });
+    if (res.cached) alreadyCached++;
+    else synthesizedNow++;
+    emitProgress?.({
+      completed: i + 1,
+      total,
+      percent: Math.round(((i + 1) / total) * 100),
+    });
+  }
+  return {
+    total,
+    synthesizedNow,
+    alreadyCached,
+    cacheBytes: dirSize(getCacheDir()),
   };
 }
 
 module.exports = {
   getStatus,
+  warmUpModel,
   downloadModel,
   importLocalModel,
   setActiveModel,
   deleteModel,
   clearAudioCache,
   synthesizeSegment,
+  precacheSentences,
 };
