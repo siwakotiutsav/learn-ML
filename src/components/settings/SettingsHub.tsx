@@ -735,7 +735,7 @@ export function SettingsHub({
             {/* Live Mood Preview Strip */}
             <div className="mt-4 flex flex-wrap items-center gap-2 border-t pt-4 text-xs" style={{ borderColor: 'var(--border)' }}>
               <span style={{ color: 'var(--fg-muted)' }}>Preview animation mood:</span>
-              {(['idle', 'exploring', 'celebrating', 'empathetic', 'warning'] as CompanionMood[]).map((m) => (
+              {(['idle', 'exploring', 'celebrating', 'empathetic', 'warning', 'diverging'] as CompanionMood[]).map((m) => (
                 <button
                   key={m}
                   type="button"
@@ -800,6 +800,16 @@ export function SettingsHub({
                     <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
                       {item.personality}
                     </p>
+                    <div
+                      className="mt-2 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10.5px] font-semibold"
+                      style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--canvas-bg)', color: 'var(--fg)' }}
+                    >
+                      <span>Power:</span>
+                      <span style={{ color: 'var(--accent-blue)' }}>{item.powerName}</span>
+                    </div>
+                    <p className="mt-1 text-[11px]" style={{ color: 'var(--fg-faint)' }}>
+                      {item.powerDescription}
+                    </p>
                   </div>
                 </button>
               );
@@ -821,7 +831,7 @@ export function SettingsHub({
           </div>
 
           <p className="max-w-2xl text-sm leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
-            Built for deep geometric and physical intuition across 170 ordered machine learning lessons—featuring on-device Sherpa-ONNX neural narration, Interactive Skill Tree, Memory Decay Heatmap, Eyes-Free Commute Audio Mode, Interactive Formula Sliders, Misconception Traps, optional Python labs, and zero-account Wi-Fi + Cloud Folder progress sync.
+            Built for deep geometric and physical intuition across {totalLessons} ordered machine learning lessons—including the full Road to Transformers track, winding vertical Skill Tree, tappable Companion Powers, 3-beat visual story narration, on-device Sherpa-ONNX voices, Memory Decay Heatmap, Commute Audio Mode, Interactive Formula Sliders, Misconception Traps, optional Python labs, and zero-account Wi-Fi + Cloud Folder progress sync.
           </p>
 
           <div className="flex flex-wrap gap-2.5 pt-2">

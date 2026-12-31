@@ -3,22 +3,26 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   Film,
   Headphones,
+  Lightbulb,
   Loader2,
   Pause,
   Play,
   RotateCcw,
   Settings2,
   SlidersHorizontal,
+  Sparkles,
   Volume2,
 } from 'lucide-react';
-import type { CaptionCue, Lesson, MediaManifest, PlaybackSpeed } from '../../types/lesson';
+import type { Lesson, MediaManifest, PlaybackSpeed } from '../../types/lesson';
 import { assetUrl } from '../../lib/assetUrl';
 import {
   HybridNarrationEngine,
   type NarrationStateSnapshot,
 } from '../../lib/audioEngine';
+import { getEverydayAnalogy } from '../companions/CompanionPowerOverlays';
 import { MathFormula } from '../ui/MathFormula';
 import { InteractiveVisual } from '../visuals/InteractiveVisual';
+import { BeatStoryVisual } from './BeatStoryVisual';
 import { WaveformVisualizer } from './WaveformVisualizer';
 
 export interface SmartReplayRequest {
@@ -32,6 +36,8 @@ interface HybridMediaStageProps {
   lesson: Lesson;
   mediaManifest: MediaManifest;
   smartReplay?: SmartReplayRequest | null;
+  simplerAnalogyActive?: boolean;
+  onToggleSimplerAnalogy?: () => void;
   onClearSmartReplay?: () => void;
   onNarrationComplete?: () => void;
   onJumpToExplore?: () => void;
@@ -40,6 +46,35 @@ interface HybridMediaStageProps {
 
 const SPEEDS: PlaybackSpeed[] = [0.75, 1, 1.25, 1.5];
 
+const TERM_GLOSSARY: Record<string, string> = {
+  query: 'A vector asking "what context or clue do I need right now?"',
+  key: 'A label vector advertising "here is what information I hold."',
+  value: 'The actual meaning payload blended once a Query matches a Key.',
+  softmax: 'Converts any list of raw scores into positive percentages that sum to 100%.',
+  temperature: 'Controls sharpness: low values lock onto one winner; high values spread evenly.',
+  'dot product': 'Multiply matching entries and add—big when two arrows point the same way.',
+  gradient: 'The uphill slope direction; subtract it to walk downhill toward lower loss.',
+  variance: 'How wildly a model bends when you swap in a slightly different dataset.',
+  bias: 'Error caused by a model being too rigid or oversimplified to capture the pattern.',
+  embedding: 'A numeric coordinate placing words with similar meanings close together.',
+  token: 'A word or subword chunk turned into an integer ID before entering a model.',
+  residual: 'A direct skip highway letting information and gradients bypass deep layers cleanly.',
+  layernorm: 'Re-centers and scales each token vector so numbers never explode or vanish.',
+  positional: 'Sine/cosine wave fingerprints stamped onto tokens so order stays visible.',
+  bottleneck: 'Squeezing a whole sentence through one tiny fixed-size memory vector.',
+  parallel: 'Processing every token simultaneously instead of waiting step by step.',
+  scaling: 'Dividing raw scores by √d_k so variance stays near 1 before Softmax.',
+  mask: 'Hiding future words with −∞ so a Decoder predicts honestly one token at a time.',
+};
+
+function lookupTermGloss(term: string, fallback: string): string {
+  const lower = term.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim();
+  for (const [k, v] of Object.entries(TERM_GLOSSARY)) {
+    if (lower.includes(k) || k.includes(lower)) return v;
+  }
+  return fallback;
+}
+
 function formatClock(sec: number): string {
   const s = Math.max(0, Math.floor(sec));
   const m = Math.floor(s / 60);
@@ -47,69 +82,18 @@ function formatClock(sec: number): string {
   return `${m}:${rem.toString().padStart(2, '0')}`;
 }
 
-function SyncedCaptionLine({
-  cue,
-  currentTime,
-}: {
-  cue: CaptionCue;
-  currentTime: number;
-}) {
-  const duration = Math.max(0.5, cue.endTime - cue.startTime);
-  const progress = Math.max(0, Math.min(1, (currentTime - cue.startTime) / duration));
-
-  const segments = useMemo(() => {
-    const words = cue.text.split(' ');
-    const highlightLower = cue.highlights.map((h) => h.toLowerCase());
-    return words.map((word, idx) => {
-      const clean = word.replace(/[^a-zA-Z0-9-]/g, '').toLowerCase();
-      const isHighlight =
-        clean.length > 2 &&
-        highlightLower.some((phrase) =>
-          phrase.split(/\s+/).some((tok) => tok.replace(/[^a-zA-Z0-9-]/g, '') === clean),
-        );
-      return { word, idx, isHighlight };
-    });
-  }, [cue]);
-
-  const activeWordCutoff = Math.floor(progress * segments.length);
-
-  return (
-    <p className="text-[15px] leading-relaxed font-medium sm:text-base">
-      {segments.map((seg, i) => {
-        const spoken = i <= activeWordCutoff;
-        if (seg.isHighlight) {
-          return (
-            <span
-              key={seg.idx}
-              className="mr-1.5 inline-block rounded px-1 transition-colors duration-150"
-              style={{
-                backgroundColor: spoken ? 'var(--accent-blue-soft)' : 'transparent',
-                color: spoken ? 'var(--accent-blue)' : 'var(--fg)',
-                fontWeight: 600,
-              }}
-            >
-              {seg.word}
-            </span>
-          );
-        }
-        return (
-          <span
-            key={seg.idx}
-            className="mr-1.5 inline-block transition-colors duration-150"
-            style={{ color: spoken ? 'var(--fg)' : 'var(--fg-muted)' }}
-          >
-            {seg.word}
-          </span>
-        );
-      })}
-    </p>
-  );
+function trimToCrispSentences(text: string, maxSentences = 2): string {
+  const parts = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g);
+  if (!parts || parts.length <= maxSentences) return text;
+  return parts.slice(0, maxSentences).join(' ').trim();
 }
 
 export function HybridMediaStage({
   lesson,
   mediaManifest,
   smartReplay,
+  simplerAnalogyActive = false,
+  onToggleSimplerAnalogy,
   onClearSmartReplay,
   onNarrationComplete,
   onJumpToExplore,
@@ -128,6 +112,7 @@ export function HybridMediaStage({
   const [surfaceMode, setSurfaceMode] = useState<'video' | 'interactive'>(
     hasPrebuiltVideo ? 'video' : 'interactive',
   );
+  const [selectedTerm, setSelectedTerm] = useState<string | null>(null);
 
   const [snap, setSnap] = useState<NarrationStateSnapshot>({
     isPlaying: false,
@@ -145,6 +130,7 @@ export function HybridMediaStage({
 
   useEffect(() => {
     setSurfaceMode(hasPrebuiltVideo ? 'video' : 'interactive');
+    setSelectedTerm(null);
   }, [lesson.id, hasPrebuiltVideo]);
 
   useEffect(() => {
@@ -177,6 +163,26 @@ export function HybridMediaStage({
   }, [snap.speed]);
 
   const activeCue = lesson.captions[snap.activeCueIndex] ?? lesson.captions[0];
+  const hookCue = lesson.captions[0];
+  const definitionCue = lesson.captions[1] ?? lesson.captions[0];
+
+  const keyTerms = useMemo(() => {
+    const pool = [...(activeCue?.highlights ?? []), ...(definitionCue?.highlights ?? [])];
+    const seen = new Set<string>();
+    const unique: string[] = [];
+    for (const raw of pool) {
+      const clean = raw.replace(/^[“”"']+|[“”"']+$/g, '').trim();
+      const key = clean.toLowerCase();
+      if (!clean || seen.has(key)) continue;
+      seen.add(key);
+      unique.push(clean);
+      if (unique.length >= 4) break;
+    }
+    return unique;
+  }, [activeCue, definitionCue]);
+
+  const everyday = useMemo(() => getEverydayAnalogy(lesson), [lesson]);
+
   const progressPct =
     snap.duration > 0 ? Math.min(100, (snap.currentTime / snap.duration) * 100) : 0;
 
@@ -218,21 +224,45 @@ export function HybridMediaStage({
         )}
       </AnimatePresence>
 
-      {/* Adaptive Two-Pane Layout on Tablets & Desktops */}
-      <div className="grid gap-4 xl:grid-cols-[1.45fr_1fr] xl:items-start">
+      {/* Adaptive Two-Pane Layout */}
+      <div className="grid gap-4 xl:grid-cols-[1.35fr_1fr] xl:items-start">
         {/* Left Pane: Hybrid Video / Live Synced Visual */}
         <div className="studio-card rounded-2xl p-4 sm:p-5">
           <div className="mb-3.5 flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <span
-                className="text-[11px] font-semibold tracking-wider uppercase"
-                style={{ color: 'var(--fg-muted)' }}
-              >
-                Physical Analogy · {lesson.analogyTitle}
-              </span>
-              <p className="mt-0.5 text-xs" style={{ color: 'var(--fg-faint)' }}>
-                {lesson.analogySummary}
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className="text-[11px] font-semibold tracking-wider uppercase"
+                  style={{ color: simplerAnalogyActive ? 'var(--warn)' : 'var(--fg-muted)' }}
+                >
+                  {simplerAnalogyActive
+                    ? `Bram's Simpler Analogy · ${everyday.headline}`
+                    : `Physical Analogy · ${lesson.analogyTitle}`}
+                </span>
+                {onToggleSimplerAnalogy && (
+                  <button
+                    type="button"
+                    onClick={onToggleSimplerAnalogy}
+                    className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold transition hover:opacity-85"
+                    style={{
+                      borderColor: simplerAnalogyActive ? 'var(--warn)' : 'var(--border)',
+                      backgroundColor: simplerAnalogyActive ? 'var(--warn-soft)' : 'transparent',
+                      color: simplerAnalogyActive ? 'var(--warn)' : 'var(--fg-muted)',
+                    }}
+                  >
+                    <Lightbulb className="h-3 w-3" />
+                    {simplerAnalogyActive ? 'Standard view' : 'Simpler analogy'}
+                  </button>
+                )}
+              </div>
+              <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--fg-muted)' }}>
+                {simplerAnalogyActive ? everyday.body : lesson.analogySummary}
               </p>
+              {simplerAnalogyActive && (
+                <p className="mt-1 text-[11px] font-semibold" style={{ color: 'var(--fg)' }}>
+                  Plain takeaway: {everyday.takeaway}
+                </p>
+              )}
             </div>
 
             {hasPrebuiltVideo ? (
@@ -267,7 +297,7 @@ export function HybridMediaStage({
               </div>
             ) : (
               <span
-                className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px]"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px]"
                 style={{ borderColor: 'var(--border)', color: 'var(--fg-muted)' }}
               >
                 Live Synced Visual
@@ -313,7 +343,6 @@ export function HybridMediaStage({
             )}
           </AnimatePresence>
 
-          {/* Synced KaTeX Equation Overlay */}
           <AnimatePresence mode="wait">
             {activeCue?.equationLatex && (
               <motion.div
@@ -333,9 +362,9 @@ export function HybridMediaStage({
           </AnimatePresence>
         </div>
 
-        {/* Right Pane: Voice Narration Controls + Synced Captions + Chapters */}
-        <div className="studio-card flex flex-col gap-4 rounded-2xl p-4 sm:p-5">
-          {/* Active Voice Engine Indicator + 1-Tap Link to Voice Settings */}
+        {/* Right Pane: 3-Beat Visual Story Layout + Playback Controls */}
+        <div className="studio-card flex flex-col gap-3.5 rounded-2xl p-4 sm:p-5">
+          {/* Voice Engine Badge + Clock */}
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex flex-wrap items-center gap-2">
               <span
@@ -364,7 +393,7 @@ export function HybridMediaStage({
                   style={{ borderColor: 'var(--border)', color: 'var(--fg-muted)' }}
                 >
                   <Settings2 className="h-3 w-3" />
-                  {snap.isNeuralVoice ? 'Switch Voice' : 'Get Neural Voice'}
+                  {snap.isNeuralVoice ? 'Switch' : 'Offline Voice'}
                 </button>
               )}
             </div>
@@ -374,14 +403,111 @@ export function HybridMediaStage({
             </span>
           </div>
 
-          {/* Synced Caption Box */}
-          <div
-            className="min-h-[116px] rounded-xl border p-4"
-            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--canvas-bg)' }}
-          >
-            {activeCue && (
-              <SyncedCaptionLine cue={activeCue} currentTime={snap.currentTime} />
-            )}
+          {/* 3-BEAT VISUAL STORY */}
+          <div className="space-y-2.5">
+            {/* Beat 1: Example / Hook First */}
+            <div
+              className="rounded-xl border px-3.5 py-3"
+              style={{
+                borderColor: snap.activeCueIndex === 0 ? 'var(--accent-blue)' : 'var(--border)',
+                backgroundColor: snap.activeCueIndex === 0 ? 'var(--accent-blue-soft)' : 'var(--canvas-bg)',
+              }}
+            >
+              <div className="flex items-center gap-1.5 text-[10px] font-bold tracking-wider uppercase" style={{ color: 'var(--accent-blue)' }}>
+                <Sparkles className="h-3 w-3" />
+                Beat 1 · Example First
+              </div>
+              <p className="mt-1 text-xs leading-relaxed font-medium sm:text-[13px]" style={{ color: 'var(--fg)' }}>
+                {simplerAnalogyActive
+                  ? everyday.headline + ' — ' + trimToCrispSentences(everyday.body, 1)
+                  : trimToCrispSentences(hookCue?.text ?? lesson.analogySummary, 2)}
+              </p>
+            </div>
+
+            {/* Beat 2: Crisp Definition + Tappable Key Terms */}
+            <div
+              className="rounded-xl border px-3.5 py-3"
+              style={{
+                borderColor: snap.activeCueIndex === 1 ? 'var(--border-strong)' : 'var(--border)',
+                backgroundColor: 'var(--surface-elevated)',
+              }}
+            >
+              <div className="text-[10px] font-bold tracking-wider uppercase" style={{ color: 'var(--fg-muted)' }}>
+                Beat 2 · Crisp Definition
+              </div>
+              <p className="mt-1 text-xs leading-relaxed sm:text-[13px]" style={{ color: 'var(--fg)' }}>
+                {trimToCrispSentences(definitionCue?.text ?? lesson.subtitle, 2)}
+              </p>
+
+              {keyTerms.length > 0 && (
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {keyTerms.map((term) => {
+                    const active = selectedTerm === term;
+                    return (
+                      <button
+                        key={term}
+                        type="button"
+                        onClick={() => setSelectedTerm(active ? null : term)}
+                        className="rounded-full border px-2.5 py-1 text-[10.5px] font-semibold transition active:scale-95"
+                        style={{
+                          borderColor: active ? 'var(--accent-blue)' : 'var(--border-strong)',
+                          backgroundColor: active ? 'var(--accent-blue)' : 'var(--surface)',
+                          color: active ? '#ffffff' : 'var(--fg)',
+                        }}
+                      >
+                        {term}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              <AnimatePresence>
+                {selectedTerm && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="overflow-hidden"
+                  >
+                    <p
+                      className="mt-2 rounded-lg border px-2.5 py-2 text-[11px] leading-relaxed"
+                      style={{
+                        borderColor: 'var(--accent-blue)',
+                        backgroundColor: 'var(--accent-blue-soft)',
+                        color: 'var(--fg)',
+                      }}
+                    >
+                      <strong>{selectedTerm}:</strong>{' '}
+                      {lookupTermGloss(selectedTerm, lesson.sandbox.keyInsight)}
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Beat 3: Synced Micro-Animation beside Current Beat */}
+            <div
+              className="flex items-center gap-3 rounded-xl border px-3.5 py-2.5"
+              style={{
+                borderColor: snap.activeCueIndex >= 2 ? 'var(--accent-blue)' : 'var(--border)',
+                backgroundColor: 'var(--canvas-bg)',
+              }}
+            >
+              <BeatStoryVisual
+                sandboxKind={lesson.sandboxKind}
+                visualPhase={activeCue?.visualPhase ?? 0}
+                isPlaying={snap.isPlaying}
+              />
+              <div className="min-w-0 flex-1">
+                <div className="text-[10px] font-bold tracking-wider uppercase" style={{ color: 'var(--fg-faint)' }}>
+                  Beat 3 · Now Playing ({activeCue?.label ?? `Part ${snap.activeCueIndex + 1}`})
+                </div>
+                <p className="mt-0.5 line-clamp-3 text-xs leading-relaxed" style={{ color: 'var(--fg)' }}>
+                  {activeCue ? trimToCrispSentences(activeCue.text, 2) : lesson.subtitle}
+                </p>
+              </div>
+            </div>
           </div>
 
           {/* Subtle Audio Waveform */}
@@ -473,34 +599,29 @@ export function HybridMediaStage({
             </div>
           </div>
 
-          {/* Timestamp Chapters */}
-          <div className="space-y-1.5 border-t pt-3" style={{ borderColor: 'var(--border)' }}>
-            <div className="text-[11px] font-semibold tracking-wider uppercase" style={{ color: 'var(--fg-faint)' }}>
-              Narration Segments
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {lesson.captions.map((c, idx) => {
-                const isCurrent = idx === snap.activeCueIndex;
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    onClick={() => {
-                      engineRef.current?.seek(c.startTime);
-                      if (!snap.isPlaying) engineRef.current?.play();
-                    }}
-                    className="rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition"
-                    style={{
-                      borderColor: isCurrent ? 'var(--border-strong)' : 'var(--border)',
-                      backgroundColor: isCurrent ? 'var(--surface-subtle)' : 'transparent',
-                      color: isCurrent ? 'var(--fg)' : 'var(--fg-muted)',
-                    }}
-                  >
-                    {formatClock(c.startTime)} · {c.label ?? c.highlights[0] ?? `Part ${idx + 1}`}
-                  </button>
-                );
-              })}
-            </div>
+          {/* Beat Jump Pills */}
+          <div className="flex flex-wrap gap-1.5 border-t pt-3" style={{ borderColor: 'var(--border)' }}>
+            {lesson.captions.map((c, idx) => {
+              const isCurrent = idx === snap.activeCueIndex;
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => {
+                    engineRef.current?.seek(c.startTime);
+                    if (!snap.isPlaying) engineRef.current?.play();
+                  }}
+                  className="rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition"
+                  style={{
+                    borderColor: isCurrent ? 'var(--border-strong)' : 'var(--border)',
+                    backgroundColor: isCurrent ? 'var(--surface-subtle)' : 'transparent',
+                    color: isCurrent ? 'var(--fg)' : 'var(--fg-muted)',
+                  }}
+                >
+                  {formatClock(c.startTime)} · {c.label ?? c.highlights[0] ?? `Beat ${idx + 1}`}
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>

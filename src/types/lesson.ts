@@ -18,7 +18,16 @@ export type SandboxKind =
   | 'clustering-centroids'
   | 'rl-policy'
   | 'time-series'
-  | 'ml-systems';
+  | 'ml-systems'
+  | 'vector-dot-product'
+  | 'matrix-transform'
+  | 'softmax-explorer'
+  | 'embeddings-tokenizer'
+  | 'rnn-bottleneck'
+  | 'scaled-attention'
+  | 'multi-head-attention'
+  | 'positional-encoding'
+  | 'transformer-block';
 
 export interface CaptionCue {
   id: string;

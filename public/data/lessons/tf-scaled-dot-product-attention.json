@@ -1,0 +1,144 @@
+{
+  "id": "tf-scaled-dot-product-attention",
+  "orderIndex": 177,
+  "title": "Scaled Dot-Product Attention (1/√d_k)",
+  "subtitle": "Core Paper Concept 3: Why one tiny square-root division saves high-dimensional Transformers from vanishing gradients.",
+  "analogyTitle": "Turning Down the Microphone Gain",
+  "analogySummary": "Add 512 random terms together and the dot product shouts way too loud. Dividing by √d_k dials volume right back to variance ≈ 1.",
+  "durationSeconds": 64,
+  "sandboxKind": "scaled-attention",
+  "prerequisites": [
+    "tf-qkv-attention-intuition"
+  ],
+  "coreEquation": {
+    "label": "Variance Scaling Factor",
+    "latex": "\\mathrm{Var}(\\mathbf{q}\\cdot\\mathbf{k}) = d_k \\implies \\mathrm{Var}\\!\\left(\\frac{\\mathbf{q}\\cdot\\mathbf{k}}{\\sqrt{d_k}}\\right) = 1",
+    "caption": "Scaling by 1/√d_k keeps Softmax firmly in its responsive gradient-rich zone."
+  },
+  "captions": [
+    {
+      "id": "tfsa-c1",
+      "label": "Microphone Hook",
+      "startTime": 0,
+      "endTime": 15,
+      "visualPhase": 0,
+      "highlights": [
+        "scaling",
+        "variance"
+      ],
+      "text": "Scale a Transformer head from 16 dimensions up to 512 and suddenly training stalls flat. Why? Summing 512 multiplications inflates the raw dot product like turning a microphone gain way too high."
+    },
+    {
+      "id": "tfsa-c2",
+      "label": "Crisp Definition",
+      "startTime": 15,
+      "endTime": 31,
+      "visualPhase": 1,
+      "highlights": [
+        "sqrt(d_k)",
+        "Softmax"
+      ],
+      "text": "If q and k have unit variance, their dot product has variance d_k (std √d_k). Dividing by √d_k pulls scores safely back to variance 1 before Softmax.",
+      "equationLatex": "\\frac{QK^\\top}{\\sqrt{d_k}}"
+    },
+    {
+      "id": "tfsa-c3",
+      "label": "Gradient Rescue",
+      "startTime": 31,
+      "endTime": 48,
+      "visualPhase": 2,
+      "highlights": [
+        "gradient"
+      ],
+      "text": "Without scaling, extreme scores slam Softmax to 100% / 0% where slopes are essentially zero—halting backpropagation cold."
+    },
+    {
+      "id": "tfsa-c4",
+      "label": "One Line Magic",
+      "startTime": 48,
+      "endTime": 64,
+      "visualPhase": 2,
+      "highlights": [
+        "trainable"
+      ],
+      "text": "One effortless division keeps attention smoothly trainable whether your model width is 64 or 4,096."
+    }
+  ],
+  "sandbox": {
+    "title": "Scaled vs. Unscaled Attention Visualizer",
+    "objective": "Drag head dimension d_k toward 512 and toggle Scaling ON vs OFF to compare peak saturation and gradient health.",
+    "interactionHint": "Tap Scout's Break It to turn scaling OFF at d_k = 512 and watch gradients die.",
+    "keyInsight": "Because variance grows as d_k, dividing by √d_k (not d_k!) restores exact unit standard deviation."
+  },
+  "pythonLab": {
+    "title": "Verify Variance Growth Without √d_k",
+    "intuitionBridge": "Measure raw vs scaled dot-product std across 2,000 random vectors at `d_k = 512`.",
+    "libraryBadge": "NumPy · Pure Python",
+    "code": "import numpy as np\nrng = np.random.default_rng(0)\nd_k = 512\nQ = rng.normal(size=(1000, d_k))\nK = rng.normal(size=(1000, d_k))\nraw = np.sum(Q * K, axis=1)\nprint('unscaled std:', round(float(np.std(raw)), 2))\nprint('scaled   std:', round(float(np.std(raw / np.sqrt(d_k))), 2))",
+    "expectedOutput": "unscaled std: 22.8\nscaled   std: 1.01",
+    "whyItWorks": [
+      "√512 ≈ 22.63 — dividing cancels that exact spread factor back to ~1.0."
+    ],
+    "quiz": [
+      {
+        "id": "tfsa-py-1",
+        "lessonId": "tf-scaled-dot-product-attention",
+        "kind": "complete-expression",
+        "title": "Pick the Right Divisor",
+        "codeSnippet": "scores = (Q @ K.T) / ___  # Restore std ≈ 1",
+        "question": "Which factor restores unit variance?",
+        "options": [
+          "`np.sqrt(d_k)`",
+          "`d_k ** 2`",
+          "`1 / d_k`",
+          "`np.log(d_k)`"
+        ],
+        "correctIndex": 0,
+        "explanation": "Variance is proportional to d_k, so standard deviation scales as √d_k.",
+        "errorTag": "missing-sqrt-dk"
+      }
+    ]
+  },
+  "flashcards": [
+    {
+      "id": "tfsa-fc-1",
+      "lessonId": "tf-scaled-dot-product-attention",
+      "frontQuestion": "Why divide by √d_k instead of d_k?",
+      "promptHint": "Variance vs standard deviation.",
+      "backTakeaway": "The variance of a sum of d_k independent terms is d_k, so its standard deviation is √d_k. Dividing by √d_k brings std cleanly back to 1.",
+      "analogyCue": "Scaling down by the square root of speaker count restores safe volume.",
+      "equationLatex": "\\mathrm{std}(QK^\\top/\\sqrt{d_k}) \\approx 1",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "tfsa-q-1",
+      "lessonId": "tf-scaled-dot-product-attention",
+      "difficulty": "intermediate",
+      "errorTag": "softmax-saturation",
+      "scenario": "A team scales attention heads up to d_k = 512 and forgets to divide by √d_k.",
+      "question": "What symptom appears first during training?",
+      "options": [
+        "Softmax outputs snap near 100%/0%, causing gradients to vanish and loss to stall.",
+        "Probabilities turn negative.",
+        "Matrix shapes mismatch.",
+        "Training runs infinitely fast."
+      ],
+      "correctIndex": 0,
+      "explanation": "Large variance pushes Softmax onto its flat tails where derivatives approach zero.",
+      "replayStart": 15,
+      "replayEnd": 48,
+      "replayLabel": "Variance & Gradient Rescue (0:15 – 0:48)"
+    }
+  ],
+  "order": 177,
+  "stageNumber": 6,
+  "stageId": "road-to-transformers",
+  "stageTitle": "Stage 6 — Road to Transformers",
+  "moduleNumber": 14,
+  "moduleId": "road-to-transformers",
+  "moduleTitle": "Road to Transformers",
+  "domain": "Road to Transformers",
+  "audioUrl": "audio/tf-scaled-dot-product-attention.wav"
+}

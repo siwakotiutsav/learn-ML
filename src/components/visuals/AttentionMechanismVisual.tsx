@@ -1,10 +1,13 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
+import type { CompanionMood } from '../../lib/companionStore';
 
 interface AttentionMechanismVisualProps {
   mode: 'narration' | 'sandbox';
   visualPhase: number;
   currentTime?: number;
+  breakItNonce?: number;
+  onReaction?: (mood: CompanionMood, message?: string) => void;
 }
 
 const BASE_TOKENS = ['The', 'trophy', 'did', 'not', 'fit', 'in', 'the', 'suitcase', 'because', 'it', 'was', 'too'];
@@ -59,10 +62,19 @@ function softmaxWithTemp(scores: number[], temp: number): number[] {
 export function AttentionMechanismVisual({
   mode,
   visualPhase,
+  breakItNonce = 0,
+  onReaction,
 }: AttentionMechanismVisualProps) {
   const [selectedQueryIdx, setSelectedQueryIdx] = useState<number>(9);
   const [ending, setEnding] = useState<'big' | 'small'>('big');
   const [temperature, setTemperature] = useState<number>(0.75);
+
+  useEffect(() => {
+    if (breakItNonce === 0 || mode !== 'sandbox') return;
+    setTemperature(0.18);
+    setSelectedQueryIdx(9);
+    onReaction?.('diverging', 'Temperature snapped to 0.18 — spotlight locked almost 100% onto one word and blinded context!');
+  }, [breakItNonce, mode, onReaction]);
 
   const activeQuery = mode === 'narration' ? (visualPhase === 1 ? 4 : 9) : selectedQueryIdx;
   const activeEnding = mode === 'narration' ? 'big' : ending;
@@ -333,7 +345,11 @@ export function AttentionMechanismVisual({
               max={2.2}
               step={0.05}
               value={temperature}
-              onChange={(e) => setTemperature(parseFloat(e.target.value))}
+              onChange={(e) => {
+                const v = parseFloat(e.target.value);
+                setTemperature(v);
+                onReaction?.(v < 0.32 ? 'diverging' : 'exploring');
+              }}
               className="studio-slider w-full"
               aria-label="Softmax Temperature"
             />

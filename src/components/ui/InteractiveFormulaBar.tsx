@@ -125,6 +125,129 @@ function getFormulaPreset(kind: SandboxKind): FormulaPreset {
         xLabel: 'Model score',
         yLabel: 'Alert trigger rate',
       };
+    case 'scaled-attention':
+    case 'softmax-explorer':
+      return {
+        label: 'Interactive Attention Scale / Temperature',
+        before: 'α = softmax( (Q·Kᵀ) / ',
+        symbol: 'τ',
+        after: ' )',
+        min: 0.2,
+        max: 3.0,
+        step: 0.1,
+        initial: 1.0,
+        describe: (v) =>
+          v < 0.45
+            ? 'Too sharp! Softmax saturates near 100% / 0% and gradients vanish.'
+            : v > 2.0
+              ? 'Too flat: attention diffuses evenly across irrelevant tokens.'
+              : 'Healthy scale: sharp focus without killing gradient flow.',
+        plotPoints: (tau) => {
+          const logits = [0.2, 0.5, 2.2, 0.9, 0.3, 0.1];
+          const exps = logits.map((s) => Math.exp(s / tau));
+          const sum = exps.reduce((a, b) => a + b, 0);
+          return exps.map((e, i) => ({ x: i / (logits.length - 1), y: e / sum }));
+        },
+        xLabel: 'Token index',
+        yLabel: 'Probability α',
+      };
+    case 'positional-encoding':
+      return {
+        label: 'Interactive Wave Frequency',
+        before: 'PE(pos, 2i) = sin( pos · ',
+        symbol: 'ω',
+        after: ' )',
+        min: 0.2,
+        max: 2.2,
+        step: 0.1,
+        initial: 0.8,
+        describe: (v) =>
+          v < 0.45
+            ? 'Low frequency: smooth gradual ripple encoding long-range order.'
+            : v > 1.6
+              ? 'High frequency: rapid oscillations distinguishing neighboring words.'
+              : 'Balanced wavelength for crisp unique position fingerprints.',
+        plotPoints: (omega) =>
+          Array.from({ length: 24 }, (_, i) => {
+            const x = i / 23;
+            return { x, y: 0.5 + 0.42 * Math.sin(x * Math.PI * 2 * omega) };
+          }),
+        xLabel: 'Token position',
+        yLabel: 'Wave value',
+      };
+    case 'vector-dot-product':
+      return {
+        label: 'Interactive Alignment Angle',
+        before: 'a·b = ‖a‖‖b‖ · cos( ',
+        symbol: 'θ',
+        after: '° )',
+        min: 0,
+        max: 180,
+        step: 10,
+        initial: 30,
+        describe: (v) =>
+          v < 45
+            ? 'Strong alignment: cosine stays near +1.'
+            : v > 135
+              ? 'Opposite direction: dot product turns strongly negative.'
+              : 'Near orthogonal: low or zero directional overlap.',
+        plotPoints: (theta) =>
+          Array.from({ length: 18 }, (_, i) => {
+            const deg = (i / 17) * 180;
+            const y = 0.5 + 0.42 * Math.cos((deg * Math.PI) / 180) * (deg <= theta ? 1 : 0.35);
+            return { x: i / 17, y };
+          }),
+        xLabel: 'Angle 0° → 180°',
+        yLabel: 'cos(θ)',
+      };
+    case 'rnn-bottleneck':
+      return {
+        label: 'Interactive Memory Retention',
+        before: 'm_t = ',
+        symbol: 'ρ',
+        after: 'ᵗ · m₀',
+        min: 0.3,
+        max: 0.99,
+        step: 0.03,
+        initial: 0.81,
+        describe: (v) =>
+          v < 0.65
+            ? 'Severe vanishing! Earliest words evaporate after just a few hops.'
+            : v > 0.93
+              ? 'Slow decay keeps memory longer—yet remains sequential on GPUs.'
+              : 'Notice how multiplying ρ step by step steadily compresses old clues.',
+        plotPoints: (rho) =>
+          Array.from({ length: 14 }, (_, t) => ({
+            x: t / 13,
+            y: Math.pow(rho, t),
+          })),
+        xLabel: 'Sequence hop t',
+        yLabel: 'Retained clue',
+      };
+    case 'transformer-block':
+      return {
+        label: 'Interactive Residual Blend',
+        before: 'out = ',
+        symbol: 'α',
+        after: '·x + (1−α)·SubLayer(x)',
+        min: 0,
+        max: 1,
+        step: 0.05,
+        initial: 0.5,
+        describe: (v) =>
+          v < 0.15
+            ? 'Skip nearly cut! Gradients struggle through deep stacked blocks.'
+            : v > 0.85
+              ? 'Almost pure identity highway: very safe gradients, minimal mixing.'
+              : 'Balanced skip + transformation enables 100-layer Transformers.',
+        plotPoints: (alpha) =>
+          Array.from({ length: 16 }, (_, l) => ({
+            x: l / 15,
+            y: Math.max(0.06, Math.min(0.96, Math.pow(0.45 + alpha * 0.54, l))),
+          })),
+        xLabel: 'Layer depth',
+        yLabel: 'Gradient flow',
+      };
     case 'rl-policy':
       return {
         label: 'Interactive Bellman Discount',

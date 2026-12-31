@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Pause, Play, RotateCcw, StepForward } from 'lucide-react';
+import type { CompanionMood } from '../../lib/companionStore';
 import { MathFormula } from '../ui/MathFormula';
 
 interface GradientDescentVisualProps {
   mode: 'narration' | 'sandbox';
   visualPhase: number;
   currentTime?: number;
+  breakItNonce?: number;
+  onReaction?: (mood: CompanionMood, message?: string) => void;
 }
 
 function lossFn(x: number): number {
@@ -45,6 +48,8 @@ export function GradientDescentVisual({
   mode,
   visualPhase,
   currentTime = 0,
+  breakItNonce = 0,
+  onReaction,
 }: GradientDescentVisualProps) {
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [theta, setTheta] = useState<number>(-2.45);
@@ -52,6 +57,16 @@ export function GradientDescentVisual({
   const [trail, setTrail] = useState<number[]>([-2.45]);
   const [autoRolling, setAutoRolling] = useState<boolean>(false);
   const [dragging, setDragging] = useState<boolean>(false);
+
+  // Scout "Break It" extreme edge case: oversized learning rate causes wild overshoot!
+  useEffect(() => {
+    if (breakItNonce === 0 || mode !== 'sandbox') return;
+    setLr(1.15);
+    setTheta(-2.4);
+    setTrail([-2.4, 2.1, -2.55]);
+    setAutoRolling(true);
+    onReaction?.('diverging', 'Whoa! Learning rate η = 1.15 is way too large — watch the marble ricochet out of the valley!');
+  }, [breakItNonce, mode, onReaction]);
 
   const narrationTheta = useMemo(() => {
     if (mode !== 'narration') return theta;
@@ -364,7 +379,20 @@ export function GradientDescentVisual({
               max={1.15}
               step={0.01}
               value={lr}
-              onChange={(e) => setLr(parseFloat(e.target.value))}
+              onChange={(e) => {
+                const nextLr = parseFloat(e.target.value);
+                setLr(nextLr);
+                onReaction?.(
+                  nextLr > 0.88
+                    ? 'diverging'
+                    : nextLr < 0.12
+                      ? 'empathetic'
+                      : 'exploring',
+                  nextLr > 0.88
+                    ? 'Careful! That step size overshoots the canyon walls.'
+                    : undefined,
+                );
+              }}
               className="studio-slider w-full"
               aria-label="Learning Rate"
             />

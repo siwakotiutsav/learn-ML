@@ -1,0 +1,155 @@
+{
+  "id": "tf-full-transformer-block",
+  "orderIndex": 180,
+  "title": "Full Transformer Block",
+  "subtitle": "Core Paper Concept 6: Combining Masked Attention, Feed-Forward MLPs, Residual Skip Highways, and LayerNorm.",
+  "analogyTitle": "Assembly Line with Express Elevators",
+  "analogySummary": "Tokens chat in Attention, think privately in the MLP, ride Residual express elevators past vanishing gradients, and keep steady balance via LayerNorm.",
+  "durationSeconds": 76,
+  "sandboxKind": "transformer-block",
+  "prerequisites": [
+    "tf-positional-encoding"
+  ],
+  "coreEquation": {
+    "label": "Pre/Post-Norm Residual Transformer Sub-Layer",
+    "latex": "h = \\text{LayerNorm}\\big(x + \\text{SubLayer}(x)\\big), \\; M_{ij}=-\\infty\\;(j>i)",
+    "caption": "Skip shortcuts guard gradient flow while causal masks prevent Decoder tokens from peeking ahead."
+  },
+  "captions": [
+    {
+      "id": "tfb-c1",
+      "label": "Assembly Hook",
+      "startTime": 0,
+      "endTime": 16,
+      "visualPhase": 0,
+      "highlights": [
+        "residual",
+        "layernorm"
+      ],
+      "text": "Stack 96 neural layers straight on top of each other and naive training collapses instantly. Two humble stabilizers—Residual skip highways and LayerNorm—let Transformers scale cleanly to billions of parameters."
+    },
+    {
+      "id": "tfb-c2",
+      "label": "Crisp Definition",
+      "startTime": 16,
+      "endTime": 34,
+      "visualPhase": 1,
+      "highlights": [
+        "Encoder",
+        "Decoder",
+        "mask"
+      ],
+      "text": "A Transformer block alternates Multi-Head Attention (tokens communicate) with a Feed-Forward MLP (tokens think), wrapped in residual skips and LayerNorm. Decoders add a causal mask (−∞) so future words stay hidden.",
+      "equationLatex": "\\text{Mask}(i,j) = \\begin{cases} 0 & j \\le i \\\\ -\\infty & j > i \\end{cases}"
+    },
+    {
+      "id": "tfb-c3",
+      "label": "Encoder vs Decoder",
+      "startTime": 34,
+      "endTime": 54,
+      "visualPhase": 2,
+      "highlights": [
+        "bidirectional"
+      ],
+      "text": "Encoders (like BERT) attend bidirectionally across every word for understanding. Decoders (like GPT) mask the future to generate text cleanly one token at a time."
+    },
+    {
+      "id": "tfb-c4",
+      "label": "Full Stack Complete",
+      "startTime": 54,
+      "endTime": 76,
+      "visualPhase": 2,
+      "highlights": [
+        "residual"
+      ],
+      "text": "Every modern foundation model repeats this exact intuitive recipe—from embeddings and positional waves all the way to next-token prediction."
+    }
+  ],
+  "sandbox": {
+    "title": "Interactive Encoder / Decoder Block Builder",
+    "objective": "Switch between Encoder and Decoder, then toggle Causal Mask, Residual Skip (+x), and LayerNorm to watch future-leak alerts and gradient health.",
+    "interactionHint": "Tap Scout's Break It to disable Mask, Skip, and Norm all at once and watch everything flash red!",
+    "keyInsight": "Attention alone is only half the story—Residual highways, LayerNorm, and Causal Masks make deep generation actually work."
+  },
+  "pythonLab": {
+    "title": "Causal Masking & LayerNorm in Pure NumPy",
+    "intuitionBridge": "Block future tokens with `-1e9` before Softmax and stabilize token vectors with zero-mean unit-variance scaling.",
+    "libraryBadge": "NumPy · Pure Python",
+    "code": "import numpy as np\nT = 4\nscores = np.ones((T, T))\nmask = np.triu(np.ones((T, T), dtype=bool), k=1)\nscores[mask] = -1e9\nweights = np.exp(scores - scores.max(axis=-1, keepdims=True))\nweights /= weights.sum(axis=-1, keepdims=True)\nprint('Masked Decoder Weights:\\n', np.round(weights, 2))",
+    "expectedOutput": "Masked Decoder Weights:\n [[1.   0.   0.   0.  ]\n  [0.5  0.5  0.   0.  ]\n  [0.33 0.33 0.33 0.  ]\n  [0.25 0.25 0.25 0.25]]",
+    "whyItWorks": [
+      "Upper-triangle entries exponentiate to exact 0.0 so token `t` never reads future token `t+1`."
+    ],
+    "quiz": [
+      {
+        "id": "tfb-py-1",
+        "lessonId": "tf-full-transformer-block",
+        "kind": "spot-bug",
+        "title": "Spot the Autoregressive Leak",
+        "codeSnippet": "mask = np.tril(np.ones((T, T), dtype=bool), k=-1)  # Wrong triangle!",
+        "question": "What does this inverted mask accidentally do?",
+        "options": [
+          "It hides PAST tokens and forces each word to peek into the FUTURE.",
+          "It speeds up LayerNorm.",
+          "It fixes gradient vanishing.",
+          "Nothing changes."
+        ],
+        "correctIndex": 0,
+        "explanation": "`np.triu(..., k=1)` masks future columns; `tril(..., k=-1)` hides past history instead.",
+        "errorTag": "decoder-mask-leak"
+      }
+    ]
+  },
+  "flashcards": [
+    {
+      "id": "tfb-fc-1",
+      "lessonId": "tf-full-transformer-block",
+      "frontQuestion": "Why does a Decoder fill the upper triangle of attention scores with −∞?",
+      "promptHint": "What is exp(−∞)?",
+      "backTakeaway": "exp(−∞) = 0, guaranteeing tokens only attend to themselves and earlier words—never cheating by peeking ahead.",
+      "analogyCue": "Covering the bottom half of an answer key during a test.",
+      "equationLatex": "e^{-\\infty} = 0",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "tfb-fc-2",
+      "lessonId": "tf-full-transformer-block",
+      "frontQuestion": "What do Residual Skip Connections (+ x) protect inside deep Transformer stacks?",
+      "promptHint": "Think about gradients traveling backwards through 96 layers.",
+      "backTakeaway": "They create a direct identity highway so gradients flow unobstructed without vanishing to zero across dozens of layers.",
+      "analogyCue": "An express elevator skipping crowded floors.",
+      "equationLatex": "y = x + \\text{SubLayer}(x)",
+      "diagramType": "spotlight-qkv"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "tfb-q-1",
+      "lessonId": "tf-full-transformer-block",
+      "difficulty": "foundational",
+      "errorTag": "encoder-vs-decoder",
+      "scenario": "A text-generation model hits 99.9% training accuracy instantly yet produces nonsense when generating new sentences live.",
+      "question": "What critical Decoder component was most likely forgotten?",
+      "options": [
+        "The causal mask preventing tokens from reading future targets.",
+        "Positional encoding waves.",
+        "Subword tokenization.",
+        "Feed-forward ReLU/GELU activation."
+      ],
+      "correctIndex": 0,
+      "explanation": "Without causal masking, training becomes trivial copying of the next visible input token instead of real prediction.",
+      "replayStart": 16,
+      "replayEnd": 54,
+      "replayLabel": "Encoder vs Decoder & Masking (0:16 – 0:54)"
+    }
+  ],
+  "order": 180,
+  "stageNumber": 6,
+  "stageId": "road-to-transformers",
+  "stageTitle": "Stage 6 — Road to Transformers",
+  "moduleNumber": 14,
+  "moduleId": "road-to-transformers",
+  "moduleTitle": "Road to Transformers",
+  "domain": "Road to Transformers",
+  "audioUrl": "audio/tf-full-transformer-block.wav"
+}

@@ -10,11 +10,15 @@ interface CompanionFigureProps {
   displayMode?: CompanionDisplayMode;
   mood?: CompanionMood;
   message?: string;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
   className?: string;
+  onClick?: () => void;
+  title?: string;
+  powerBadge?: string;
 }
 
 const SIZE_MAP = {
+  xs: { full: 46, badge: 28 },
   sm: { full: 74, badge: 34 },
   md: { full: 98, badge: 40 },
   lg: { full: 124, badge: 48 },
@@ -422,9 +426,11 @@ function CompanionBadgeSvg({ companion, mood }: { companion: CompanionId; mood: 
   const accent =
     mood === 'celebrating'
       ? 'var(--ok)'
-      : mood === 'warning'
-        ? 'var(--warn)'
-        : 'var(--accent-blue)';
+      : mood === 'diverging'
+        ? 'var(--danger)'
+        : mood === 'warning'
+          ? 'var(--warn)'
+          : 'var(--accent-blue)';
   return (
     <svg viewBox="0 0 48 48" className="h-full w-full" aria-hidden="true">
       <rect x="3" y="3" width="42" height="42" rx="12" fill="var(--surface-elevated)" stroke="var(--fg)" strokeWidth="2" />
@@ -467,40 +473,114 @@ export function CompanionFigure({
   message,
   size = 'md',
   className = '',
+  onClick,
+  title,
+  powerBadge,
 }: CompanionFigureProps) {
   const reduced = Boolean(useReducedMotion());
 
   if (displayMode === 'off') return null;
 
   const px = SIZE_MAP[size][displayMode];
+  const isInteractive = Boolean(onClick);
+  const wobbleAnimate =
+    reduced
+      ? undefined
+      : mood === 'diverging'
+        ? { rotate: [-10, 10, -8, 8, -4, 4, 0], x: [-3, 3, -2, 2, 0] }
+        : mood === 'celebrating'
+          ? { y: [0, -7, 0], scale: [1, 1.06, 1] }
+          : undefined;
+
+  const visual = (
+    <motion.div
+      className="relative shrink-0 select-none overflow-hidden"
+      style={{ width: px, height: px }}
+      role={isInteractive ? undefined : 'img'}
+      aria-label={isInteractive ? undefined : `${companion} companion (${mood})`}
+      initial={false}
+      animate={wobbleAnimate}
+      transition={
+        mood === 'diverging'
+          ? { duration: 0.55, repeat: Infinity, repeatDelay: 0.9, ease: 'easeInOut' }
+          : mood === 'celebrating'
+            ? { duration: 0.7, ease: 'easeOut' }
+            : undefined
+      }
+    >
+      {displayMode === 'badge' ? (
+        <CompanionBadgeSvg companion={companion} mood={mood} />
+      ) : companion === 'scout' ? (
+        <ScoutFullSvg mood={mood} reduced={reduced} />
+      ) : companion === 'aria' ? (
+        <AriaFullSvg mood={mood} reduced={reduced} />
+      ) : companion === 'bram' ? (
+        <BramFullSvg mood={mood} reduced={reduced} />
+      ) : (
+        <EntropyFullSvg mood={mood} reduced={reduced} />
+      )}
+    </motion.div>
+  );
 
   return (
     <div className={`flex items-center gap-3 ${className}`}>
-      <div
-        className="shrink-0 select-none overflow-hidden"
-        style={{ width: px, height: px }}
-        role="img"
-        aria-label={`${companion} companion (${mood})`}
-      >
-        {displayMode === 'badge' ? (
-          <CompanionBadgeSvg companion={companion} mood={mood} />
-        ) : companion === 'scout' ? (
-          <ScoutFullSvg mood={mood} reduced={reduced} />
-        ) : companion === 'aria' ? (
-          <AriaFullSvg mood={mood} reduced={reduced} />
-        ) : companion === 'bram' ? (
-          <BramFullSvg mood={mood} reduced={reduced} />
-        ) : (
-          <EntropyFullSvg mood={mood} reduced={reduced} />
-        )}
-      </div>
+      {isInteractive ? (
+        <button
+          type="button"
+          onClick={onClick}
+          title={title}
+          aria-label={title ?? `Trigger ${companion} companion power`}
+          className="group relative flex shrink-0 touch-manipulation flex-col items-center rounded-2xl border p-1 transition hover:border-[var(--border-strong)] active:scale-95"
+          style={{
+            borderColor:
+              mood === 'diverging'
+                ? 'var(--danger)'
+                : mood === 'celebrating'
+                  ? 'var(--ok)'
+                  : mood === 'warning'
+                    ? 'var(--warn)'
+                    : 'var(--border)',
+            backgroundColor:
+              mood === 'diverging'
+                ? 'var(--danger-soft)'
+                : mood === 'celebrating'
+                  ? 'var(--ok-soft)'
+                  : 'var(--surface)',
+          }}
+        >
+          {visual}
+          {powerBadge && (
+            <span
+              className="mt-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-semibold tracking-wide whitespace-nowrap uppercase"
+              style={{
+                backgroundColor: 'var(--surface-subtle)',
+                color: 'var(--fg)',
+              }}
+            >
+              {powerBadge}
+            </span>
+          )}
+        </button>
+      ) : (
+        visual
+      )}
 
       {message && (
         <div
           className="rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed"
           style={{
-            borderColor: mood === 'warning' ? 'var(--warn)' : 'var(--border)',
-            backgroundColor: mood === 'warning' ? 'var(--warn-soft)' : 'var(--surface-elevated)',
+            borderColor:
+              mood === 'diverging'
+                ? 'var(--danger)'
+                : mood === 'warning'
+                  ? 'var(--warn)'
+                  : 'var(--border)',
+            backgroundColor:
+              mood === 'diverging'
+                ? 'var(--danger-soft)'
+                : mood === 'warning'
+                  ? 'var(--warn-soft)'
+                  : 'var(--surface-elevated)',
             color: 'var(--fg)',
           }}
         >

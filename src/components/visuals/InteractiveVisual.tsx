@@ -1,3 +1,4 @@
+import type { CompanionMood } from '../../lib/companionStore';
 import type { SandboxKind } from '../../types/lesson';
 import { AttentionMechanismVisual } from './AttentionMechanismVisual';
 import { BiasVarianceVisual } from './BiasVarianceVisual';
@@ -13,12 +14,25 @@ import {
   TimeSeriesVisual,
 } from './DomainSandboxes';
 import { GradientDescentVisual } from './GradientDescentVisual';
+import {
+  EmbeddingsTokenizerVisual,
+  MatrixTransformVisual,
+  MultiHeadAttentionVisual,
+  PositionalEncodingVisual,
+  RnnBottleneckVisual,
+  ScaledAttentionVisual,
+  SoftmaxExplorerVisual,
+  TransformerBlockVisual,
+  VectorDotProductVisual,
+} from './TransformerSandboxes';
 
 interface InteractiveVisualProps {
   sandboxKind: SandboxKind;
   mode: 'narration' | 'sandbox';
   visualPhase: number;
   currentTime?: number;
+  breakItNonce?: number;
+  onReaction?: (mood: CompanionMood, message?: string) => void;
 }
 
 export function InteractiveVisual({
@@ -26,14 +40,130 @@ export function InteractiveVisual({
   mode,
   visualPhase,
   currentTime,
+  breakItNonce = 0,
+  onReaction,
 }: InteractiveVisualProps) {
   switch (sandboxKind) {
     case 'gradient-descent':
-      return <GradientDescentVisual mode={mode} visualPhase={visualPhase} currentTime={currentTime} />;
+      return (
+        <GradientDescentVisual
+          mode={mode}
+          visualPhase={visualPhase}
+          currentTime={currentTime}
+          breakItNonce={breakItNonce}
+          onReaction={onReaction}
+        />
+      );
     case 'bias-variance':
-      return <BiasVarianceVisual mode={mode} visualPhase={visualPhase} currentTime={currentTime} />;
+      return (
+        <BiasVarianceVisual
+          mode={mode}
+          visualPhase={visualPhase}
+          currentTime={currentTime}
+          breakItNonce={breakItNonce}
+          onReaction={onReaction}
+        />
+      );
     case 'attention-spotlight':
-      return <AttentionMechanismVisual mode={mode} visualPhase={visualPhase} currentTime={currentTime} />;
+      return (
+        <AttentionMechanismVisual
+          mode={mode}
+          visualPhase={visualPhase}
+          currentTime={currentTime}
+          breakItNonce={breakItNonce}
+          onReaction={onReaction}
+        />
+      );
+    case 'vector-dot-product':
+      return (
+        <VectorDotProductVisual
+          mode={mode}
+          visualPhase={visualPhase}
+          currentTime={currentTime}
+          breakItNonce={breakItNonce}
+          onReaction={onReaction}
+        />
+      );
+    case 'matrix-transform':
+      return (
+        <MatrixTransformVisual
+          mode={mode}
+          visualPhase={visualPhase}
+          currentTime={currentTime}
+          breakItNonce={breakItNonce}
+          onReaction={onReaction}
+        />
+      );
+    case 'softmax-explorer':
+      return (
+        <SoftmaxExplorerVisual
+          mode={mode}
+          visualPhase={visualPhase}
+          currentTime={currentTime}
+          breakItNonce={breakItNonce}
+          onReaction={onReaction}
+        />
+      );
+    case 'embeddings-tokenizer':
+      return (
+        <EmbeddingsTokenizerVisual
+          mode={mode}
+          visualPhase={visualPhase}
+          currentTime={currentTime}
+          breakItNonce={breakItNonce}
+          onReaction={onReaction}
+        />
+      );
+    case 'rnn-bottleneck':
+      return (
+        <RnnBottleneckVisual
+          mode={mode}
+          visualPhase={visualPhase}
+          currentTime={currentTime}
+          breakItNonce={breakItNonce}
+          onReaction={onReaction}
+        />
+      );
+    case 'scaled-attention':
+      return (
+        <ScaledAttentionVisual
+          mode={mode}
+          visualPhase={visualPhase}
+          currentTime={currentTime}
+          breakItNonce={breakItNonce}
+          onReaction={onReaction}
+        />
+      );
+    case 'multi-head-attention':
+      return (
+        <MultiHeadAttentionVisual
+          mode={mode}
+          visualPhase={visualPhase}
+          currentTime={currentTime}
+          breakItNonce={breakItNonce}
+          onReaction={onReaction}
+        />
+      );
+    case 'positional-encoding':
+      return (
+        <PositionalEncodingVisual
+          mode={mode}
+          visualPhase={visualPhase}
+          currentTime={currentTime}
+          breakItNonce={breakItNonce}
+          onReaction={onReaction}
+        />
+      );
+    case 'transformer-block':
+      return (
+        <TransformerBlockVisual
+          mode={mode}
+          visualPhase={visualPhase}
+          currentTime={currentTime}
+          breakItNonce={breakItNonce}
+          onReaction={onReaction}
+        />
+      );
     case 'probability-bayes':
       return <ProbabilityBayesVisual mode={mode} visualPhase={visualPhase} currentTime={currentTime} />;
     case 'linear-geometry':

@@ -156,7 +156,7 @@ export function ReviewDashboard({
       ? `Review these ${totalDue} concept${totalDue > 1 ? 's' : ''} before entropy fades half your memory.`
       : lastVisited
         ? `Ready to pick up #${lastVisited.orderIndex} ${lastVisited.lessonTitle}, or explore any track below.`
-        : 'Pick any node in the 5-track Skill Tree—every chapter is open right away.';
+        : `Pick any node in the ${curriculum.totalStages}-track Skill Tree—every chapter is open right away.`;
 
   return (
     <div className="mx-auto max-w-6xl space-y-6 pb-28 lg:pb-12">
@@ -165,7 +165,7 @@ export function ReviewDashboard({
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-2xl space-y-3">
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wider uppercase" style={{ color: 'var(--fg-muted)' }}>
-              <span>Machine Learning by Utsav · 5 Tracks · {curriculum.totalLessons} Open Lessons</span>
+              <span>Machine Learning by Utsav · {curriculum.totalStages} Tracks · {curriculum.totalLessons} Open Lessons</span>
               {discoveredPeerCount > 0 && (
                 <button
                   type="button"
@@ -349,6 +349,7 @@ export function ReviewDashboard({
           onSelectStageNumber={onSelectStageNumber}
           adaptiveStore={adaptiveStore}
           lastVisited={lastVisited}
+          companionSettings={companionSettings}
           onOpenLesson={onOpenLesson}
           onStartCommuteChapter={onStartCommuteChapter}
         />

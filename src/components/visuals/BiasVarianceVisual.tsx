@@ -1,10 +1,13 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
+import type { CompanionMood } from '../../lib/companionStore';
 
 interface BiasVarianceVisualProps {
   mode: 'narration' | 'sandbox';
   visualPhase: number;
   currentTime?: number;
+  breakItNonce?: number;
+  onReaction?: (mood: CompanionMood, message?: string) => void;
 }
 
 const SAMPLE_X = [-1.0, -0.82, -0.62, -0.42, -0.22, -0.02, 0.18, 0.38, 0.58, 0.78, 0.98];
@@ -74,9 +77,18 @@ const ARCHER_RADII = [0.62, 0.94, 0.45, 0.85, 0.72, 1.0, 0.52, 0.88, 0.36, 0.78]
 export function BiasVarianceVisual({
   mode,
   visualPhase,
+  breakItNonce = 0,
+  onReaction,
 }: BiasVarianceVisualProps) {
   const [degree, setDegree] = useState<number>(3);
   const [noiseScale, setNoiseScale] = useState<number>(0.75);
+
+  useEffect(() => {
+    if (breakItNonce === 0 || mode !== 'sandbox') return;
+    setDegree(9);
+    setNoiseScale(1.35);
+    onReaction?.('diverging', 'Degree 9 + heavy noise! The model memorized every wiggle — textbook overfitting.');
+  }, [breakItNonce, mode, onReaction]);
 
   const activeDegree =
     mode === 'narration'
@@ -316,7 +328,11 @@ export function BiasVarianceVisual({
               max={9}
               step={1}
               value={degree}
-              onChange={(e) => setDegree(parseInt(e.target.value, 10))}
+              onChange={(e) => {
+                const v = parseInt(e.target.value, 10);
+                setDegree(v);
+                onReaction?.(v >= 7 ? 'diverging' : v <= 2 ? 'warning' : 'celebrating');
+              }}
               className="studio-slider w-full"
               aria-label="Polynomial Degree"
             />

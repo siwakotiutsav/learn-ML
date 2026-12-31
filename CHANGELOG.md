@@ -3,6 +3,29 @@
 All notable changes to **Machine Learning by Utsav** are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
 
+## [4.5.0] - 2026-12-30
+
+### Added
+- **Winding Vertical Skill Tree (`InteractiveSkillTree.tsx`):** Upgraded every track into a curved SVG stepping-stone path (alternating left/center/right nodes connected by smooth cubic Bézier curves) showing exact states (`Unseen`, `In Progress` stage ring, `Mastered`, `Due for Review`) and the user's **active companion hopping smoothly beside the current node** via Framer Motion `layoutId`. Zero lockouts preserved—every node opens freely.
+- **Interactive Companion Powers & Live Reactions (`CompanionFigure.tsx`, `CompanionPowerOverlays.tsx`, `LessonPlayer.tsx`):**
+  - Added `'diverging'` wobble reaction when sandboxes overshoot or break, plus cheering/nodding reactions on quiz mastery.
+  - Made the active companion **tappable inside every lesson** alongside a 1-tap Power Strip:
+    - **Scout — *Break It*:** Jumps the live sandbox to an extreme edge case (overshooting `η = 1.15`, degree-9 overfitting, unscaled `d_k = 512` saturation, zero PE order blindness, unmasked Decoder leak, etc.).
+    - **Aria — *Show the Math*:** Opens a focused KaTeX formula overlay with symbol-by-symbol breakdowns.
+    - **Bram — *Simpler Analogy*:** Toggles summary cards into plain-language everyday analogies.
+    - **Entropy — *60-Sec Rescue*:** Launches a timed 3-card lightning review prioritizing overdue SM-2 cards.
+- **Redesigned 3-Beat Visual Story `Listen` Tab (`HybridMediaStage.tsx`, `BeatStoryVisual.tsx`):** Replaced dense transcript-first walls of text with **Beat 1 (Example / Hook First)**, **Beat 2 (Crisp 1–2 sentence definition with tappable key term glosses)**, and **Beat 3 (Looping SVG micro-animation synced beside the active caption beat)** alongside `0.75x–1.5x` speed, Sherpa-ONNX local voice controls, and 10s replay.
+- **New Track 6 — *Road to Transformers* ("Attention Is All You Need") (`TransformerSandboxes.tsx`):** Added 10 intuitive lessons (`#171–#180`, 180 total) with 9 new interactive sandboxes, prerequisite DAG links, 3-beat stories, flashcards, quizzes, and pure NumPy labs:
+  - *Prerequisites:* Vectors & Dot Product Similarity → Matrix Multiplication as Space Transformation → Softmax & Temperature → Embeddings & Tokenization.
+  - *Core Paper Concepts:* Why RNNs Bottlenecked, Query/Key/Value Intuition, Scaled Dot-Product Attention (`1/√d_k`), Multi-Head Attention, Positional Encoding (sine/cosine visualizer), and Full Transformer Block (Encoder/Decoder, Causal Mask, Residual Skip, LayerNorm).
+
+### Changed
+- Bumped app version to `4.5.0` (`versionCode 9` on Android) across `package.json`, `src/lib/appVersion.ts`, and `android/app/build.gradle`.
+- Updated `App.tsx`, `ReviewDashboard.tsx`, and `SettingsHub.tsx` to read dynamic track/lesson counts (`6 Tracks`, `180 Lessons`) and display Companion Powers.
+- Preserved exact GitHub Pages routing (`https://siwakotiutsav.com.np/learn-ML/`) and full backward compatibility with existing `localStorage` SM-2 adaptive state.
+
+---
+
 ## [4.4.0] - 2026-12-28
 
 ### Added

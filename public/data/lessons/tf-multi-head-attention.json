@@ -1,0 +1,143 @@
+{
+  "id": "tf-multi-head-attention",
+  "orderIndex": 178,
+  "title": "Multi-Head Attention",
+  "subtitle": "Core Paper Concept 4: Running parallel attention perspectives on the same sentence simultaneously.",
+  "analogyTitle": "Four Specialists Reading One Contract",
+  "analogySummary": "One reader tracks pronouns, another watches verbs, a third spots adjectives, and a fourth tracks cause-and-effect—all merging their notes at once.",
+  "durationSeconds": 66,
+  "sandboxKind": "multi-head-attention",
+  "prerequisites": [
+    "tf-scaled-dot-product-attention"
+  ],
+  "coreEquation": {
+    "label": "Multi-Head Concatenation",
+    "latex": "\\text{MHA}(Q,K,V) = \\text{Concat}(\\text{head}_1,\\dots,\\text{head}_h)W^O",
+    "caption": "Distinct learned subspaces let one layer attend to syntax, meaning, and position at once."
+  },
+  "captions": [
+    {
+      "id": "tfmha-c1",
+      "label": "Specialists Hook",
+      "startTime": 0,
+      "endTime": 15,
+      "visualPhase": 0,
+      "highlights": [
+        "parallel",
+        "perspectives"
+      ],
+      "text": "In \"The tired chef tasted it because she cooked,\" one single attention spotlight has to choose between linking \"she → chef,\" \"tired → chef,\" or \"cooked → it.\" Multi-head attention tracks all of them at once."
+    },
+    {
+      "id": "tfmha-c2",
+      "label": "Crisp Definition",
+      "startTime": 15,
+      "endTime": 33,
+      "visualPhase": 1,
+      "highlights": [
+        "heads",
+        "subspaces"
+      ],
+      "text": "Multi-head attention splits d_model into h smaller heads (like 8 × 64 = 512), runs scaled dot-product attention independently per head, concatenates results, and blends via W^O.",
+      "equationLatex": "\\text{head}_i = \\text{Attention}(XW_i^Q, XW_i^K, XW_i^V)"
+    },
+    {
+      "id": "tfmha-c3",
+      "label": "Same Total Cost",
+      "startTime": 33,
+      "endTime": 50,
+      "visualPhase": 2,
+      "highlights": [
+        "compute"
+      ],
+      "text": "Because each head shrinks to d_model / h width, running 8 parallel heads costs roughly the SAME compute as 1 giant head—with dramatically richer intuition."
+    },
+    {
+      "id": "tfmha-c4",
+      "label": "Output Projection",
+      "startTime": 50,
+      "endTime": 66,
+      "visualPhase": 2,
+      "highlights": [
+        "W^O"
+      ],
+      "text": "The final mixing matrix W^O lets every specialist head combine its clue into one unified token representation."
+    }
+  ],
+  "sandbox": {
+    "title": "Multi-Head Perspective Switcher",
+    "objective": "Toggle individual heads (Pronoun, Action, Adjective, Cause) or view All 4 Heads simultaneously on the same sentence.",
+    "interactionHint": "Tap Scout's Break It to simulate Head Collapse where every head redundantly tracks the same word.",
+    "keyInsight": "Splitting width into independent subspaces yields multiple specialized viewpoints at nearly zero extra FLOP cost."
+  },
+  "pythonLab": {
+    "title": "Splitting & Merging Multi-Head Dimensions",
+    "intuitionBridge": "Reshape `(T, d_model)` into `(h, T, d_k)` cleanly without changing total element count.",
+    "libraryBadge": "NumPy · Pure Python",
+    "code": "import numpy as np\nT, d_model, h = 8, 512, 8\nd_k = d_model // h\nX = np.zeros((T, d_model))\nheads = X.reshape(T, h, d_k).transpose(1, 0, 2)\nmerged = heads.transpose(1, 0, 2).reshape(T, d_model)\nprint('heads :', heads.shape)\nprint('merged:', merged.shape)",
+    "expectedOutput": "heads : (8, 8, 64)\nmerged: (8, 512)",
+    "whyItWorks": [
+      "Total elements stay constant (`8×512 = 8×8×64 = 4096`); each head sees its own 64-dim lens."
+    ],
+    "quiz": [
+      {
+        "id": "tfmha-py-1",
+        "lessonId": "tf-multi-head-attention",
+        "kind": "predict-output",
+        "title": "Per-Head Width",
+        "codeSnippet": "d_model = 768\nnum_heads = 12\nd_k = d_model // num_heads\nprint(d_k)",
+        "question": "What width does each individual head get?",
+        "options": [
+          "`64`",
+          "`768`",
+          "`12`",
+          "`9216`"
+        ],
+        "correctIndex": 0,
+        "explanation": "768 ÷ 12 = 64 dimensions per head, matching standard Transformer architectures like BERT-base.",
+        "errorTag": "mha-dimensions"
+      }
+    ]
+  },
+  "flashcards": [
+    {
+      "id": "tfmha-fc-1",
+      "lessonId": "tf-multi-head-attention",
+      "frontQuestion": "Why doesn't 8-head attention cost 8× more compute than 1 full-width head?",
+      "promptHint": "Compare each head's width d_k to d_model.",
+      "backTakeaway": "Each head operates in a smaller d_model / h subspace, so the combined work across all h heads stays nearly identical to 1 full-width head.",
+      "analogyCue": "Splitting one 8-person team into four focused pairs.",
+      "diagramType": "spotlight-qkv"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "tfmha-q-1",
+      "lessonId": "tf-multi-head-attention",
+      "difficulty": "foundational",
+      "errorTag": "mha-redundancy",
+      "scenario": "A developer accidentally initializes every attention head with identical weights.",
+      "question": "What happens during training?",
+      "options": [
+        "All heads receive identical updates and collapse into one redundant viewpoint.",
+        "Heads automatically split up by position.",
+        "Softmax speeds up 8×.",
+        "Accuracy doubles."
+      ],
+      "correctIndex": 0,
+      "explanation": "Symmetry forces identical behavior unless each head starts with independent random weights.",
+      "replayStart": 15,
+      "replayEnd": 33,
+      "replayLabel": "Independent Subspaces (0:15 – 0:33)"
+    }
+  ],
+  "order": 178,
+  "stageNumber": 6,
+  "stageId": "road-to-transformers",
+  "stageTitle": "Stage 6 — Road to Transformers",
+  "moduleNumber": 14,
+  "moduleId": "road-to-transformers",
+  "moduleTitle": "Road to Transformers",
+  "domain": "Road to Transformers",
+  "audioUrl": "audio/tf-multi-head-attention.wav"
+}

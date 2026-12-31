@@ -1,0 +1,146 @@
+{
+  "id": "tf-qkv-attention-intuition",
+  "orderIndex": 176,
+  "title": "Query, Key & Value (Q, K, V) Intuition",
+  "subtitle": "Core Paper Concept 2: The dynamic searchlight turning static word vectors into rich context-aware meaning.",
+  "analogyTitle": "The Dynamic Library Spotlight",
+  "analogySummary": "Query asks 'what clue do I need?', Key advertises 'what clue do I hold?', and Value carries the actual meaning poured into the winning spotlight.",
+  "durationSeconds": 74,
+  "sandboxKind": "attention-spotlight",
+  "prerequisites": [
+    "tf-why-rnns-bottlenecked",
+    "attention-mechanism"
+  ],
+  "coreEquation": {
+    "label": "Q, K, V Attention Matrix",
+    "latex": "A = \\text{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt{d_k}}\\right), \\quad \\text{Output} = A V",
+    "caption": "Rows of A show exactly how much each Query token blends every Value vector."
+  },
+  "captions": [
+    {
+      "id": "tfq-c1",
+      "label": "Trophy Hook",
+      "startTime": 0,
+      "endTime": 16,
+      "visualPhase": 0,
+      "highlights": [
+        "trophy",
+        "suitcase"
+      ],
+      "text": "Read \"The trophy did not fit in the suitcase because it was too big.\" Flip just the last word to \"small\" and your brain instantly redirects \"it\" from trophy to suitcase."
+    },
+    {
+      "id": "tfq-c2",
+      "label": "Crisp Definition",
+      "startTime": 16,
+      "endTime": 34,
+      "visualPhase": 1,
+      "highlights": [
+        "Query",
+        "Key",
+        "Value"
+      ],
+      "text": "Self-attention splits each token into three roles: a Query asking what it needs, a Key advertising what it offers, and a Value carrying the meaning payload blended afterward.",
+      "equationLatex": "Q = XW_Q,\\; K = XW_K,\\; V = XW_V"
+    },
+    {
+      "id": "tfq-c3",
+      "label": "Weight Matrix",
+      "startTime": 34,
+      "endTime": 54,
+      "visualPhase": 2,
+      "highlights": [
+        "dot product",
+        "Softmax"
+      ],
+      "text": "Q @ Kᵀ scores every token pair in parallel; Softmax turns each row into clean attention percentages summing to 100%."
+    },
+    {
+      "id": "tfq-c4",
+      "label": "Value Blending",
+      "startTime": 54,
+      "endTime": 74,
+      "visualPhase": 3,
+      "highlights": [
+        "Value"
+      ],
+      "text": "Multiplying weights by V blends those illuminated clues directly into the word's updated vector—context is now baked into geometry."
+    }
+  ],
+  "sandbox": {
+    "title": "Interactive Q, K, V Attention Matrix Sandbox",
+    "objective": "Tap any token to move the Query beam, toggle 'big' vs 'small', and inspect how the attention matrix updates live.",
+    "interactionHint": "Tap Scout's Break It to collapse temperature τ = 0.18 into a brittle hard lookup.",
+    "keyInsight": "Attention weights are NEVER frozen—they recompute freshly for every single sentence."
+  },
+  "pythonLab": {
+    "title": "Full Q, K, V Attention Matrix in NumPy",
+    "intuitionBridge": "Compute pairwise query-key scores, normalize rows with Softmax, and blend Values.",
+    "libraryBadge": "NumPy · Pure Python",
+    "code": "import numpy as np\n\ndef softmax(x):\n    e = np.exp(x - np.max(x, axis=-1, keepdims=True))\n    return e / np.sum(e, axis=-1, keepdims=True)\n\nQ = np.array([[1.0, 0.0], [0.2, 1.0]])\nK = np.array([[1.0, 0.0], [0.0, 1.0]])\nV = np.array([[10.0, 0.0], [0.0, 20.0]])\nA = softmax((Q @ K.T) / np.sqrt(Q.shape[-1]))\nprint('Matrix A:', np.round(A, 2).tolist())\nprint('Blended :', np.round(A @ V, 2).tolist())",
+    "expectedOutput": "Matrix A: [[0.67, 0.33], [0.36, 0.64]]\nBlended : [[6.7, 6.6], [3.62, 12.76]]",
+    "whyItWorks": [
+      "Each row of `A` acts as dynamic recipe percentages blending rows of `V`."
+    ],
+    "quiz": [
+      {
+        "id": "tfq-py-1",
+        "lessonId": "tf-qkv-attention-intuition",
+        "kind": "predict-output",
+        "title": "Row Sum Property",
+        "codeSnippet": "row_sums = A.sum(axis=-1)",
+        "question": "What does every entry of `row_sums` equal?",
+        "options": [
+          "`1.0` — every Query distributes 100% of its attention budget.",
+          "`0.0`",
+          "`d_k`",
+          "Depends on sentence length."
+        ],
+        "correctIndex": 0,
+        "explanation": "Softmax across the last axis ensures every Query row is a valid probability distribution summing to 1.0.",
+        "errorTag": "attention-row-sum"
+      }
+    ]
+  },
+  "flashcards": [
+    {
+      "id": "tfq-fc-1",
+      "lessonId": "tf-qkv-attention-intuition",
+      "frontQuestion": "Why separate Key (K) and Value (V) instead of reusing K as the output?",
+      "promptHint": "Think of a book cover label vs the chapters inside.",
+      "backTakeaway": "Key is optimized purely for matching queries accurately; Value is optimized to carry the rich semantic payload once matched.",
+      "analogyCue": "Library catalog label (Key) vs actual book contents (Value).",
+      "diagramType": "spotlight-qkv"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "tfq-q-1",
+      "lessonId": "tf-qkv-attention-intuition",
+      "difficulty": "foundational",
+      "errorTag": "qkv-roles",
+      "scenario": "The word \"it\" searches earlier in the sentence to figure out whether it refers to a trophy or a suitcase.",
+      "question": "Which role is \"it\" using to ask, and which role do \"trophy\" and \"suitcase\" answer with?",
+      "options": [
+        "\"It\" emits a Query; \"trophy\" and \"suitcase\" advertise Keys and share Values.",
+        "\"It\" emits a Value; others emit Softmax.",
+        "All words share a single frozen vector.",
+        "Keys are only used after Softmax."
+      ],
+      "correctIndex": 0,
+      "explanation": "Query matches against Keys to build weights, which then blend Values.",
+      "replayStart": 16,
+      "replayEnd": 34,
+      "replayLabel": "Q, K, V Roles (0:16 – 0:34)"
+    }
+  ],
+  "order": 176,
+  "stageNumber": 6,
+  "stageId": "road-to-transformers",
+  "stageTitle": "Stage 6 — Road to Transformers",
+  "moduleNumber": 14,
+  "moduleId": "road-to-transformers",
+  "moduleTitle": "Road to Transformers",
+  "domain": "Road to Transformers",
+  "audioUrl": "audio/tf-qkv-attention-intuition.wav"
+}

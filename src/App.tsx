@@ -502,7 +502,7 @@ export function App() {
                 className="mb-1.5 px-3 text-[11px] font-semibold tracking-wider uppercase"
                 style={{ color: 'var(--fg-faint)' }}
               >
-                5 Skill Tracks
+                {curriculum.totalStages} Skill Tracks
               </div>
               <div className="flex-1 space-y-1 overflow-y-auto pr-1">
                 {curriculum.stages.map((st) => {

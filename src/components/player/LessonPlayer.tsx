@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -7,10 +7,14 @@ import {
   ChevronRight,
   Code2,
   Compass,
+  Flame,
   Headphones,
   Layers,
+  Lightbulb,
   Mic,
+  Sigma,
   SlidersHorizontal,
+  Zap,
 } from 'lucide-react';
 import type {
   Lesson,
@@ -28,10 +32,20 @@ import {
   type AdaptiveStore,
   type ReviewQuality,
 } from '../../lib/adaptiveEngine';
-import type { CompanionMood, CompanionSettings } from '../../lib/companionStore';
+import {
+  getCompanionMeta,
+  type CompanionId,
+  type CompanionMood,
+  type CompanionSettings,
+} from '../../lib/companionStore';
 import { MathFormula } from '../ui/MathFormula';
 import { InteractiveFormulaBar } from '../ui/InteractiveFormulaBar';
 import { CompanionFigure } from '../companions/CompanionFigure';
+import {
+  AriaMathOverlay,
+  EntropyRescueModal,
+  getEverydayAnalogy,
+} from '../companions/CompanionPowerOverlays';
 import { InteractiveVisual } from '../visuals/InteractiveVisual';
 import { PythonOptionalStage } from '../python/PythonOptionalStage';
 import { VisualFlashcards } from '../review/VisualFlashcards';
@@ -115,13 +129,66 @@ export function LessonPlayer({
   const [companionMsg, setCompanionMsg] = useState<string | undefined>(undefined);
   const [showExplainMic, setShowExplainMic] = useState(false);
 
+  // Interactive Companion Powers state
+  const [breakItNonce, setBreakItNonce] = useState(0);
+  const [mathOverlayOpen, setMathOverlayOpen] = useState(false);
+  const [simplerAnalogyActive, setSimplerAnalogyActive] = useState(false);
+  const [rescueOpen, setRescueOpen] = useState(false);
+
   useEffect(() => {
     setStage(resolvedInitial);
     setSmartReplay(null);
     setCompanionMood('idle');
     setCompanionMsg(undefined);
     setShowExplainMic(false);
+    setBreakItNonce(0);
+    setMathOverlayOpen(false);
+    setSimplerAnalogyActive(false);
+    setRescueOpen(false);
   }, [lesson.id, resolvedInitial]);
+
+  const activeMeta = getCompanionMeta(companionSettings.activeCompanion);
+  const everyday = useMemo(() => getEverydayAnalogy(lesson), [lesson]);
+
+  const handleVisualReaction = useCallback((mood: CompanionMood, message?: string) => {
+    setCompanionMood(mood);
+    if (message) setCompanionMsg(message);
+  }, []);
+
+  const triggerCompanionPower = useCallback(
+    (powerId: CompanionId) => {
+      if (powerId === 'scout') {
+        // Jump directly to Explore sandbox and trigger extreme edge case
+        setStage('explore');
+        onStageChange?.('explore');
+        setBreakItNonce((n) => n + 1);
+        setCompanionMood('diverging');
+        setCompanionMsg(
+          'Scout broke it! Inspect this extreme edge case to see why the concept fails when pushed too far.',
+        );
+      } else if (powerId === 'aria') {
+        setMathOverlayOpen(true);
+        setCompanionMood('exploring');
+        setCompanionMsg('Aria opened the full KaTeX formula breakdown.');
+      } else if (powerId === 'bram') {
+        setSimplerAnalogyActive((prev) => {
+          const next = !prev;
+          setCompanionMood(next ? 'celebrating' : 'idle');
+          setCompanionMsg(
+            next
+              ? `Bram switched to plain everyday mode: "${everyday.headline}".`
+              : 'Switched back to the standard technical analogy.',
+          );
+          return next;
+        });
+      } else if (powerId === 'entropy') {
+        setRescueOpen(true);
+        setCompanionMood('warning');
+        setCompanionMsg('Entropy launched a 60-second 3-card lightning rescue!');
+      }
+    },
+    [everyday.headline, onStageChange],
+  );
 
   const mastery = getAdaptiveLessonMasteryPercent(lesson, adaptiveStore);
   const completedStages = adaptiveStore.completedStages[lesson.id] ?? [];
@@ -198,6 +265,9 @@ export function LessonPlayer({
               displayMode={companionSettings.displayMode}
               mood={companionMood}
               size="sm"
+              onClick={() => triggerCompanionPower(companionSettings.activeCompanion)}
+              title={`Tap ${activeMeta.name}: ${activeMeta.powerName} — ${activeMeta.powerDescription}`}
+              powerBadge={activeMeta.powerName}
             />
             <div
               className="flex items-center gap-3 rounded-xl border px-3.5 py-2"
@@ -223,6 +293,65 @@ export function LessonPlayer({
               </div>
             </div>
           </div>
+        </div>
+
+        {/* 1-Tap Companion Powers Bar */}
+        <div className="flex flex-wrap items-center gap-2 pt-0.5">
+          <span className="text-[10.5px] font-semibold tracking-wider uppercase" style={{ color: 'var(--fg-faint)' }}>
+            Powers:
+          </span>
+          <button
+            type="button"
+            onClick={() => triggerCompanionPower('scout')}
+            className="inline-flex min-h-[34px] touch-manipulation items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold transition hover:border-[var(--danger)] active:scale-95"
+            style={{
+              borderColor: companionMood === 'diverging' ? 'var(--danger)' : 'var(--border)',
+              backgroundColor: companionMood === 'diverging' ? 'var(--danger-soft)' : 'var(--surface)',
+              color: companionMood === 'diverging' ? 'var(--danger)' : 'var(--fg)',
+            }}
+          >
+            <Flame className="h-3 w-3" />
+            Scout · Break It
+          </button>
+          <button
+            type="button"
+            onClick={() => triggerCompanionPower('aria')}
+            className="inline-flex min-h-[34px] touch-manipulation items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold transition hover:border-[var(--accent-blue)] active:scale-95"
+            style={{
+              borderColor: mathOverlayOpen ? 'var(--accent-blue)' : 'var(--border)',
+              backgroundColor: mathOverlayOpen ? 'var(--accent-blue-soft)' : 'var(--surface)',
+              color: mathOverlayOpen ? 'var(--accent-blue)' : 'var(--fg)',
+            }}
+          >
+            <Sigma className="h-3 w-3" />
+            Aria · Show the Math
+          </button>
+          <button
+            type="button"
+            onClick={() => triggerCompanionPower('bram')}
+            className="inline-flex min-h-[34px] touch-manipulation items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold transition hover:border-[var(--ok)] active:scale-95"
+            style={{
+              borderColor: simplerAnalogyActive ? 'var(--ok)' : 'var(--border)',
+              backgroundColor: simplerAnalogyActive ? 'var(--ok-soft)' : 'var(--surface)',
+              color: simplerAnalogyActive ? 'var(--ok)' : 'var(--fg)',
+            }}
+          >
+            <Lightbulb className="h-3 w-3" />
+            Bram · Simpler Analogy
+          </button>
+          <button
+            type="button"
+            onClick={() => triggerCompanionPower('entropy')}
+            className="inline-flex min-h-[34px] touch-manipulation items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold transition hover:border-[var(--warn)] active:scale-95"
+            style={{
+              borderColor: rescueOpen ? 'var(--warn)' : 'var(--border)',
+              backgroundColor: rescueOpen ? 'var(--warn-soft)' : 'var(--surface)',
+              color: rescueOpen ? 'var(--warn)' : 'var(--fg)',
+            }}
+          >
+            <Zap className="h-3 w-3" />
+            Entropy · 60-Sec Rescue
+          </button>
         </div>
 
         {/* Gentle, Non-Blocking "Recommended first" Guidance */}
@@ -324,6 +453,8 @@ export function LessonPlayer({
               lesson={lesson}
               mediaManifest={mediaManifest}
               smartReplay={smartReplay}
+              simplerAnalogyActive={simplerAnalogyActive}
+              onToggleSimplerAnalogy={() => triggerCompanionPower('bram')}
               onClearSmartReplay={() => {
                 setSmartReplay(null);
                 goStage('reinforce');
@@ -393,6 +524,26 @@ export function LessonPlayer({
               </div>
 
               {/* Interactive Formula Variable Scrubber + Live Graph Underneath */}
+              {simplerAnalogyActive && (
+                <div
+                  className="rounded-xl border px-4 py-3 text-xs leading-relaxed"
+                  style={{ borderColor: 'var(--ok)', backgroundColor: 'var(--ok-soft)', color: 'var(--fg)' }}
+                >
+                  <strong>Bram&apos;s Everyday Analogy — {everyday.headline}:</strong> {everyday.body}{' '}
+                  <span className="font-semibold">{everyday.takeaway}</span>
+                </div>
+              )}
+
+              {companionMsg && companionSettings.displayMode !== 'off' && (
+                <CompanionFigure
+                  companion={companionSettings.activeCompanion}
+                  displayMode={companionSettings.displayMode}
+                  mood={companionMood}
+                  message={companionMsg}
+                  size="sm"
+                />
+              )}
+
               <InteractiveFormulaBar
                 sandboxKind={lesson.sandboxKind}
                 onInteract={() => {
@@ -401,7 +552,13 @@ export function LessonPlayer({
                 }}
               />
 
-              <InteractiveVisual sandboxKind={lesson.sandboxKind} mode="sandbox" visualPhase={3} />
+              <InteractiveVisual
+                sandboxKind={lesson.sandboxKind}
+                mode="sandbox"
+                visualPhase={3}
+                breakItNonce={breakItNonce}
+                onReaction={handleVisualReaction}
+              />
 
               <div
                 className="rounded-xl border px-4 py-3 text-xs leading-relaxed"
@@ -633,6 +790,23 @@ export function LessonPlayer({
           </span>
         )}
       </footer>
+
+      {/* Aria's "Show the Math" KaTeX Overlay */}
+      <AriaMathOverlay
+        open={mathOverlayOpen}
+        lesson={lesson}
+        onClose={() => setMathOverlayOpen(false)}
+      />
+
+      {/* Entropy's "60-Sec Rescue" 3-Card Lightning Review */}
+      <EntropyRescueModal
+        open={rescueOpen}
+        lesson={lesson}
+        lessonMap={lessonMap}
+        adaptiveStore={adaptiveStore}
+        onRateFlashcard={onRateFlashcard}
+        onClose={() => setRescueOpen(false)}
+      />
     </div>
   );
 }

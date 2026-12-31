@@ -1,0 +1,156 @@
+{
+  "id": "tf-softmax-temperature",
+  "orderIndex": 173,
+  "title": "Softmax & Temperature",
+  "subtitle": "Turning raw alignment scores into sharp or calm probability spotlights summing cleanly to 100%.",
+  "analogyTitle": "Voting Pie Chart with a Hype Dial",
+  "analogySummary": "Raw logits like [2.8, 1.7, 0.9, -0.6] turn into tidy percentage slices. Temperature cranks the spotlight razor-sharp or spreads votes calmly.",
+  "durationSeconds": 62,
+  "sandboxKind": "softmax-explorer",
+  "prerequisites": [
+    "tf-matrix-space-transform",
+    "softmax-activation-function-in-neural-networks"
+  ],
+  "coreEquation": {
+    "label": "Temperature-Scaled Softmax",
+    "latex": "\\text{softmax}(z/\\tau)_i = \\frac{e^{z_i/\\tau}}{\\sum_j e^{z_j/\\tau}}",
+    "caption": "Low τ amplifies gaps into a winner-takes-all spike; high τ softens toward uniform shares."
+  },
+  "captions": [
+    {
+      "id": "tfs-c1",
+      "label": "Voting Hook",
+      "startTime": 0,
+      "endTime": 14,
+      "visualPhase": 0,
+      "highlights": [
+        "Softmax",
+        "100%"
+      ],
+      "text": "Suppose four words compete for the next slot with messy scores [2.8, 1.7, 0.9, -0.6]. Softmax turns those ugly numbers into a crisp pie chart where every slice is positive and sums to 100%."
+    },
+    {
+      "id": "tfs-c2",
+      "label": "Crisp Definition",
+      "startTime": 14,
+      "endTime": 30,
+      "visualPhase": 1,
+      "highlights": [
+        "temperature",
+        "exponentials"
+      ],
+      "text": "Softmax exponentiates each score divided by temperature τ, then normalizes. Dividing by small τ widens gaps before exp(), locking focus onto the top match.",
+      "equationLatex": "p_i = \\frac{e^{(z_i - z_{\\max})/\\tau}}{\\sum_j e^{(z_j - z_{\\max})/\\tau}}"
+    },
+    {
+      "id": "tfs-c3",
+      "label": "Saturation Trap",
+      "startTime": 30,
+      "endTime": 46,
+      "visualPhase": 2,
+      "highlights": [
+        "scaling",
+        "gradient"
+      ],
+      "text": "Push τ too tiny and one bar slams to 100% while all others drop to 0%—gradients freeze flat because tiny nudges can no longer move the winner."
+    },
+    {
+      "id": "tfs-c4",
+      "label": "Numerical Stability",
+      "startTime": 46,
+      "endTime": 62,
+      "visualPhase": 2,
+      "highlights": [
+        "shift"
+      ],
+      "text": "In code, always subtract the maximum logit before exponentiating so float32 never overflows to NaN."
+    }
+  ],
+  "sandbox": {
+    "title": "Softmax & Temperature Explorer",
+    "objective": "Slide Temperature τ between 0.12 and 3.5 and watch probability bars and entropy shift smoothly.",
+    "interactionHint": "Tap Scout's Break It to collapse τ = 0.12 into a rigid one-hot spike.",
+    "keyInsight": "Temperature controls exploration vs. certainty—identical math drives both Transformer attention focus and LLM text creativity."
+  },
+  "pythonLab": {
+    "title": "Numerically Stable Softmax with Temperature",
+    "intuitionBridge": "Subtract `max(z)` before calling `exp` so huge scores never crash into `NaN`.",
+    "libraryBadge": "NumPy · Pure Python",
+    "code": "import numpy as np\n\ndef softmax(logits, tau=1.0):\n    scaled = logits / tau\n    shifted = scaled - np.max(scaled)  # Prevents exp overflow\n    e = np.exp(shifted)\n    return e / np.sum(e)\n\nz = np.array([2.8, 1.7, 0.9, -0.6])\nprint('tau=0.3:', np.round(softmax(z, 0.3), 2).tolist())\nprint('tau=1.0:', np.round(softmax(z, 1.0), 2).tolist())\nprint('tau=2.5:', np.round(softmax(z, 2.5), 2).tolist())",
+    "expectedOutput": "tau=0.3: [0.97, 0.03, 0.0, 0.0]\ntau=1.0: [0.66, 0.22, 0.1, 0.02]\ntau=2.5: [0.44, 0.28, 0.2, 0.08]",
+    "whyItWorks": [
+      "Subtracting a constant multiplies numerator and denominator by the same factor, leaving probabilities exact."
+    ],
+    "quiz": [
+      {
+        "id": "tfs-py-1",
+        "lessonId": "tf-softmax-temperature",
+        "kind": "spot-bug",
+        "title": "Find the Overflow Risk",
+        "codeSnippet": "z = np.array([15.0, 99.0, 104.0])\ne = np.exp(z)\nprobs = e / np.sum(e)",
+        "question": "What goes wrong in float32?",
+        "options": [
+          "`np.exp(104)` overflows to `inf`, producing `NaN` probabilities.",
+          "Negative probabilities appear.",
+          "Output stops summing to 1 due to `tau` missing.",
+          "Nothing fails."
+        ],
+        "correctIndex": 0,
+        "explanation": "Subtract `np.max(z)` first so the largest exponent is always `exp(0) = 1.0`.",
+        "errorTag": "softmax-overflow"
+      }
+    ]
+  },
+  "flashcards": [
+    {
+      "id": "tfs-fc-1",
+      "lessonId": "tf-softmax-temperature",
+      "frontQuestion": "What happens as temperature τ approaches 0?",
+      "promptHint": "Imagine dividing a gap of 1.0 by 0.05 before exponentiating.",
+      "backTakeaway": "Softmax approaches a hard one-hot argmax—100% weight on the top score and ~0% on everything else.",
+      "analogyCue": "A winner-takes-all landslide.",
+      "equationLatex": "\\tau\\to 0^+ \\implies \\text{softmax}(z/\\tau)\\to\\text{argmax}",
+      "diagramType": "softmax-temperature"
+    },
+    {
+      "id": "tfs-fc-2",
+      "lessonId": "tf-softmax-temperature",
+      "frontQuestion": "Why subtract max(z) inside Softmax?",
+      "promptHint": "Think about float32 limits on exp(x).",
+      "backTakeaway": "It prevents numerical overflow (inf/NaN) while mathematically cancelling out to leave exact identical probabilities.",
+      "analogyCue": "Measuring mountain heights relative to the tallest peak instead of Earth's core.",
+      "equationLatex": "e^{z_i-c}/\\sum e^{z_j-c} = e^{z_i}/\\sum e^{z_j}",
+      "diagramType": "softmax-temperature"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "tfs-q-1",
+      "lessonId": "tf-softmax-temperature",
+      "difficulty": "foundational",
+      "errorTag": "temperature-spread",
+      "scenario": "You increase Softmax temperature from τ = 0.5 to τ = 3.0.",
+      "question": "How does the attention weight distribution change?",
+      "options": [
+        "It flattens toward a more even blend across all tokens.",
+        "It sharpens onto a single token.",
+        "Half the weights turn negative.",
+        "Probabilities sum to 3.0."
+      ],
+      "correctIndex": 0,
+      "explanation": "Dividing logits by a large τ shrinks gaps between scores, flattening the distribution.",
+      "replayStart": 14,
+      "replayEnd": 30,
+      "replayLabel": "Temperature Dial (0:14 – 0:30)"
+    }
+  ],
+  "order": 173,
+  "stageNumber": 6,
+  "stageId": "road-to-transformers",
+  "stageTitle": "Stage 6 — Road to Transformers",
+  "moduleNumber": 14,
+  "moduleId": "road-to-transformers",
+  "moduleTitle": "Road to Transformers",
+  "domain": "Road to Transformers",
+  "audioUrl": "audio/tf-softmax-temperature.wav"
+}

@@ -1,0 +1,193 @@
+{
+  "id": "tf-vectors-dot-product",
+  "orderIndex": 171,
+  "title": "Vectors & Dot Product Similarity",
+  "subtitle": "How neural models measure whether two word directions point together, drift apart, or cancel out.",
+  "analogyTitle": "Two Compass Needles",
+  "analogySummary": "Picture two flashlights mounted on a pivot. When they aim the same way, their beams reinforce; at 90° they share nothing; pointing opposite ways they oppose.",
+  "durationSeconds": 64,
+  "sandboxKind": "vector-dot-product",
+  "prerequisites": [
+    "vectors",
+    "dot-product"
+  ],
+  "coreEquation": {
+    "label": "Dot Product & Cosine Alignment",
+    "latex": "\\mathbf{a} \\cdot \\mathbf{b} = \\sum_{i=1}^{d} a_i b_i = \\|\\mathbf{a}\\|\\,\\|\\mathbf{b}\\|\\cos\\theta",
+    "caption": "Positive when aligned, zero when perpendicular, negative when opposing."
+  },
+  "captions": [
+    {
+      "id": "tfv-c1",
+      "label": "Compass Hook",
+      "startTime": 0,
+      "endTime": 14,
+      "visualPhase": 0,
+      "highlights": [
+        "dot product",
+        "same direction"
+      ],
+      "text": "Imagine searching a music playlist for \"rainy jazz.\" Songs with similar vibe arrows point almost the same way, while heavy metal points sideways—the dot product spots that match in one multiplication."
+    },
+    {
+      "id": "tfv-c2",
+      "label": "Crisp Definition",
+      "startTime": 14,
+      "endTime": 29,
+      "visualPhase": 1,
+      "highlights": [
+        "Dot Product",
+        "cosine similarity"
+      ],
+      "text": "A dot product multiplies matching coordinates and adds them into one alignment score. Dividing by vector lengths yields cosine similarity—pure angle without length bias.",
+      "equationLatex": "\\cos\\theta = \\frac{\\mathbf{a}\\cdot\\mathbf{b}}{\\|\\mathbf{a}\\|\\,\\|\\mathbf{b}\\|}"
+    },
+    {
+      "id": "tfv-c3",
+      "label": "Perpendicular Zero",
+      "startTime": 29,
+      "endTime": 46,
+      "visualPhase": 1,
+      "highlights": [
+        "orthogonal",
+        "zero"
+      ],
+      "text": "When two vectors sit at ninety degrees, they are orthogonal and their dot product drops straight to zero—meaning neither carries any clue about the other."
+    },
+    {
+      "id": "tfv-c4",
+      "label": "Attention Preview",
+      "startTime": 46,
+      "endTime": 64,
+      "visualPhase": 2,
+      "highlights": [
+        "Query",
+        "Key"
+      ],
+      "text": "Transformers compute thousands of dot products in parallel every time a Query vector checks which Key vectors share its direction.",
+      "equationLatex": "\\text{score}(i,j) = \\mathbf{q}_i \\cdot \\mathbf{k}_j"
+    }
+  ],
+  "sandbox": {
+    "title": "Vector Angle & Alignment Explorer",
+    "objective": "Sweep angle θ from 0° to 180° and stretch Query length to see how the projection shadow and cosine similarity respond.",
+    "interactionHint": "Drag the angle slider to 90° (orthogonal) or tap Scout's Break It to flip vectors opposite.",
+    "keyInsight": "Dot product mixes angle AND length; cosine similarity isolates pure direction so long sentences do not overpower crisp matches."
+  },
+  "pythonLab": {
+    "title": "Cosine Similarity vs Raw Dot Product",
+    "intuitionBridge": "See how dividing by vector norms keeps alignment cleanly bounded between −1 and +1.",
+    "libraryBadge": "NumPy · Pure Python",
+    "code": "import numpy as np\n\na = np.array([1.0, 0.2])       # Key vector\nb = np.array([0.9, 0.35])      # Aligned Query\nc = np.array([-0.8, 0.4])      # Opposite Query\n\ndef cosine(u, v):\n    return float(np.dot(u, v) / (np.linalg.norm(u) * np.linalg.norm(v)))\n\nprint('aligned dot / cos:', round(float(a @ b), 2), '/', round(cosine(a, b), 2))\nprint('oppose  dot / cos:', round(float(a @ c), 2), '/', round(cosine(a, c), 2))",
+    "expectedOutput": "aligned dot / cos: 0.97 / 0.98\noppose  dot / cos: -0.72 / -0.79",
+    "whyItWorks": [
+      "Matching positive coordinates add constructively while opposing signs cancel.",
+      "Cosine normalization guarantees every similarity sits cleanly inside [-1, 1]."
+    ],
+    "quiz": [
+      {
+        "id": "tfv-py-1",
+        "lessonId": "tf-vectors-dot-product",
+        "kind": "predict-output",
+        "title": "Perpendicular Dot Product",
+        "codeSnippet": "import numpy as np\nq = np.array([1.0, 0.0])\nk = np.array([0.0, 5.0])\nprint(float(q @ k))",
+        "question": "What does `q @ k` print?",
+        "options": [
+          "`0.0` — perpendicular vectors have zero overlap.",
+          "`5.0` — length always dominates.",
+          "`-1.0` — different axes are opposite.",
+          "`1.0` — unit vector preserves score."
+        ],
+        "correctIndex": 0,
+        "explanation": "1×0 + 0×5 = 0.0 regardless of how long `k` grows because the vectors sit at 90°.",
+        "wrongOptionExplanations": {
+          "1": "Zero multiplies 5, cancelling the magnitude.",
+          "2": "Negative occurs past 90°, not at 90°.",
+          "3": "Unit vectors only yield 1.0 when parallel."
+        },
+        "errorTag": "dot-product-orthogonality"
+      }
+    ]
+  },
+  "flashcards": [
+    {
+      "id": "tfv-fc-1",
+      "lessonId": "tf-vectors-dot-product",
+      "frontQuestion": "What does a dot product of 0 tell a Transformer about a Query and Key?",
+      "promptHint": "Think about a 90° angle between two arrows.",
+      "backTakeaway": "They are orthogonal—no shared alignment in that subspace, so attention treats them as unrelated.",
+      "analogyCue": "Two flashlights shining perpendicular beams cast zero shadow on each other.",
+      "equationLatex": "\\mathbf{q}\\cdot\\mathbf{k} = 0 \\iff \\theta = 90^\\circ",
+      "diagramType": "spotlight-qkv"
+    },
+    {
+      "id": "tfv-fc-2",
+      "lessonId": "tf-vectors-dot-product",
+      "frontQuestion": "When should you prefer cosine similarity over raw dot product?",
+      "promptHint": "Think about one very long vector vs a short focused vector.",
+      "backTakeaway": "When direction matters more than magnitude—cosine normalizes both vectors to length 1.",
+      "analogyCue": "Comparing compass bearings instead of walking distance.",
+      "equationLatex": "\\cos\\theta = \\frac{\\mathbf{a}\\cdot\\mathbf{b}}{\\|\\mathbf{a}\\|\\,\\|\\mathbf{b}\\|}",
+      "diagramType": "spotlight-qkv"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "tfv-q-1",
+      "lessonId": "tf-vectors-dot-product",
+      "difficulty": "foundational",
+      "errorTag": "dot-product-alignment",
+      "scenario": "A Query vector points toward \"royal female\" and a Key vector for \"queen\" points nearly the exact same direction.",
+      "question": "How does their dot product compare to the dot product with \"bicycle\"?",
+      "options": [
+        "\"Queen\" produces a strongly positive score while \"bicycle\" sits near zero.",
+        "Both produce identical positive scores.",
+        "\"Queen\" produces a negative score.",
+        "Dot product ignores direction and only counts vector dimensions."
+      ],
+      "correctIndex": 0,
+      "explanation": "Small angle means cos(θ) ≈ +1, yielding a high alignment score between \"queen\" and the query.",
+      "wrongOptionExplanations": {
+        "1": "Unrelated concepts sit near orthogonal angles with near-zero scores.",
+        "2": "Negative scores appear when vectors point opposite (>90°).",
+        "3": "Dot product directly measures directional overlap."
+      },
+      "replayStart": 0,
+      "replayEnd": 29,
+      "replayLabel": "Compass Hook & Definition (0:00 – 0:29)"
+    },
+    {
+      "id": "tfv-q-2",
+      "lessonId": "tf-vectors-dot-product",
+      "difficulty": "intermediate",
+      "errorTag": "magnitude-bias",
+      "scenario": "A Key vector doubles its length while keeping its exact same angle toward your Query.",
+      "question": "What happens to the raw dot product vs. cosine similarity?",
+      "options": [
+        "Raw dot product doubles, while cosine similarity stays unchanged.",
+        "Both double.",
+        "Both stay unchanged.",
+        "Cosine similarity drops to zero."
+      ],
+      "correctIndex": 0,
+      "explanation": "Raw dot product scales linearly with ‖k‖, whereas cosine divides out both lengths.",
+      "wrongOptionExplanations": {
+        "1": "Cosine cancels vector length by dividing by ‖a‖‖b‖.",
+        "2": "Raw dot product scales directly with vector length.",
+        "3": "Angle did not change, so cosine stays identical."
+      },
+      "replayStart": 14,
+      "replayEnd": 29,
+      "replayLabel": "Cosine Alignment (0:14 – 0:29)"
+    }
+  ],
+  "order": 171,
+  "stageNumber": 6,
+  "stageId": "road-to-transformers",
+  "stageTitle": "Stage 6 — Road to Transformers",
+  "moduleNumber": 14,
+  "moduleId": "road-to-transformers",
+  "moduleTitle": "Road to Transformers",
+  "domain": "Road to Transformers",
+  "audioUrl": "audio/tf-vectors-dot-product.wav"
+}

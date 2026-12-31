@@ -1,11 +1,11 @@
 {
   "appName": "Machine Learning by Utsav",
-  "totalStages": 5,
-  "totalLessons": 170,
+  "totalStages": 6,
+  "totalLessons": 180,
   "featuredIds": [
-    "gradient-descent",
-    "bias-variance-tradeoff",
-    "attention-mechanism"
+    "tf-qkv-attention-intuition",
+    "tf-scaled-dot-product-attention",
+    "gradient-descent"
   ],
   "stages": [
     {
@@ -9399,6 +9399,396 @@
             }
           ],
           "hasPythonLab": true
+        }
+      ]
+    },
+    {
+      "stageNumber": 6,
+      "stageId": "road-to-transformers",
+      "title": "Stage 6 — Road to Transformers",
+      "description": "From dot products and Softmax to Q/K/V, √d_k scaling, multi-head perspectives, positional waves, and full Transformer blocks—inspired by Attention Is All You Need.",
+      "lessons": [
+        {
+          "id": "tf-vectors-dot-product",
+          "orderIndex": 171,
+          "order": 171,
+          "stageNumber": 6,
+          "stageId": "road-to-transformers",
+          "stageTitle": "Stage 6 — Road to Transformers",
+          "moduleNumber": 14,
+          "moduleId": "road-to-transformers",
+          "moduleTitle": "Road to Transformers",
+          "title": "Vectors & Dot Product Similarity",
+          "subtitle": "How neural models measure whether two word directions point together, drift apart, or cancel out.",
+          "analogyTitle": "Two Compass Needles",
+          "durationSeconds": 64,
+          "sandboxKind": "vector-dot-product",
+          "prerequisites": [
+            "vectors",
+            "dot-product"
+          ],
+          "hasPythonLab": true,
+          "coreEquationLatex": "\\mathbf{a} \\cdot \\mathbf{b} = \\sum_{i=1}^{d} a_i b_i = \\|\\mathbf{a}\\|\\,\\|\\mathbf{b}\\|\\cos\\theta",
+          "flashcards": [
+            {
+              "id": "tfv-fc-1",
+              "question": "What does a dot product of 0 tell a Transformer about a Query and Key?"
+            },
+            {
+              "id": "tfv-fc-2",
+              "question": "When should you prefer cosine similarity over raw dot product?"
+            }
+          ],
+          "quizzes": [
+            {
+              "id": "tfv-q-1",
+              "question": "How does their dot product compare to the dot product with \"bicycle\"?",
+              "difficulty": "foundational",
+              "errorTag": "dot-product-alignment"
+            },
+            {
+              "id": "tfv-q-2",
+              "question": "What happens to the raw dot product vs. cosine similarity?",
+              "difficulty": "intermediate",
+              "errorTag": "magnitude-bias"
+            }
+          ]
+        },
+        {
+          "id": "tf-matrix-space-transform",
+          "orderIndex": 172,
+          "order": 172,
+          "stageNumber": 6,
+          "stageId": "road-to-transformers",
+          "stageTitle": "Stage 6 — Road to Transformers",
+          "moduleNumber": 14,
+          "moduleId": "road-to-transformers",
+          "moduleTitle": "Road to Transformers",
+          "title": "Matrix Multiplication as Space Transformation",
+          "subtitle": "Matrices are geometric moves that rotate, shear, and stretch word embeddings into Query, Key, and Value lenses.",
+          "analogyTitle": "Stretching a Rubber Grid",
+          "durationSeconds": 66,
+          "sandboxKind": "matrix-transform",
+          "prerequisites": [
+            "tf-vectors-dot-product"
+          ],
+          "hasPythonLab": true,
+          "coreEquationLatex": "Q = XW_Q, \\quad K = XW_K, \\quad V = XW_V \\;\\;\\big(\\det(A)=ad-bc\\big)",
+          "flashcards": [
+            {
+              "id": "tfm-fc-1",
+              "question": "What does det(A) = 0 mean geometrically?"
+            },
+            {
+              "id": "tfm-fc-2",
+              "question": "Why does a Transformer multiply X by three separate matrices W_Q, W_K, W_V?"
+            }
+          ],
+          "quizzes": [
+            {
+              "id": "tfm-q-1",
+              "question": "What happens to the matrix determinant and the vectors transformed by it?",
+              "difficulty": "foundational",
+              "errorTag": "matrix-determinant"
+            },
+            {
+              "id": "tfm-q-2",
+              "question": "What flexibility does the Transformer lose?",
+              "difficulty": "intermediate",
+              "errorTag": "matrix-role"
+            }
+          ]
+        },
+        {
+          "id": "tf-softmax-temperature",
+          "orderIndex": 173,
+          "order": 173,
+          "stageNumber": 6,
+          "stageId": "road-to-transformers",
+          "stageTitle": "Stage 6 — Road to Transformers",
+          "moduleNumber": 14,
+          "moduleId": "road-to-transformers",
+          "moduleTitle": "Road to Transformers",
+          "title": "Softmax & Temperature",
+          "subtitle": "Turning raw alignment scores into sharp or calm probability spotlights summing cleanly to 100%.",
+          "analogyTitle": "Voting Pie Chart with a Hype Dial",
+          "durationSeconds": 62,
+          "sandboxKind": "softmax-explorer",
+          "prerequisites": [
+            "tf-matrix-space-transform",
+            "softmax-activation-function-in-neural-networks"
+          ],
+          "hasPythonLab": true,
+          "coreEquationLatex": "\\text{softmax}(z/\\tau)_i = \\frac{e^{z_i/\\tau}}{\\sum_j e^{z_j/\\tau}}",
+          "flashcards": [
+            {
+              "id": "tfs-fc-1",
+              "question": "What happens as temperature τ approaches 0?"
+            },
+            {
+              "id": "tfs-fc-2",
+              "question": "Why subtract max(z) inside Softmax?"
+            }
+          ],
+          "quizzes": [
+            {
+              "id": "tfs-q-1",
+              "question": "How does the attention weight distribution change?",
+              "difficulty": "foundational",
+              "errorTag": "temperature-spread"
+            }
+          ]
+        },
+        {
+          "id": "tf-embeddings-tokenization",
+          "orderIndex": 174,
+          "order": 174,
+          "stageNumber": 6,
+          "stageId": "road-to-transformers",
+          "stageTitle": "Stage 6 — Road to Transformers",
+          "moduleNumber": 14,
+          "moduleId": "road-to-transformers",
+          "moduleTitle": "Road to Transformers",
+          "title": "Embeddings & Tokenization",
+          "subtitle": "Snapping raw text into reusable subword LEGO bricks and placing them onto a semantic geometry map.",
+          "analogyTitle": "LEGO Bricks on a Meaning Map",
+          "durationSeconds": 65,
+          "sandboxKind": "embeddings-tokenizer",
+          "prerequisites": [
+            "tf-vectors-dot-product",
+            "tf-softmax-temperature"
+          ],
+          "hasPythonLab": true,
+          "coreEquationLatex": "\\mathbf{x}_t = E[\\text{id}(w_t)] \\in \\mathbb{R}^{d_{\\text{model}}}",
+          "flashcards": [
+            {
+              "id": "tfe-fc-1",
+              "question": "Why do modern LLMs use subword tokenization (like BPE) instead of whole words?"
+            }
+          ],
+          "quizzes": [
+            {
+              "id": "tfe-q-1",
+              "question": "Why are dense embeddings dramatically more useful for attention?",
+              "difficulty": "foundational",
+              "errorTag": "embedding-vs-onehot"
+            }
+          ]
+        },
+        {
+          "id": "tf-why-rnns-bottlenecked",
+          "orderIndex": 175,
+          "order": 175,
+          "stageNumber": 6,
+          "stageId": "road-to-transformers",
+          "stageTitle": "Stage 6 — Road to Transformers",
+          "moduleNumber": 14,
+          "moduleId": "road-to-transformers",
+          "moduleTitle": "Road to Transformers",
+          "title": "Why RNNs Bottlenecked",
+          "subtitle": "Core Paper Concept 1: Why passing memories word-by-word through a narrow hidden state hit a speed and fading wall.",
+          "analogyTitle": "Whispering Telephone Down a Hallway",
+          "durationSeconds": 68,
+          "sandboxKind": "rnn-bottleneck",
+          "prerequisites": [
+            "tf-embeddings-tokenization"
+          ],
+          "hasPythonLab": true,
+          "coreEquationLatex": "h_t = f(h_{t-1}, x_t) \\;\\text{ vs. }\\; O(1) \\text{ parallel attention path}",
+          "flashcards": [
+            {
+              "id": "tfr-fc-1",
+              "question": "What TWO major bottlenecks did removing recurrence solve?"
+            }
+          ],
+          "quizzes": [
+            {
+              "id": "tfr-q-1",
+              "question": "What mathematical rule blocks full parallelism across sequence positions?",
+              "difficulty": "foundational",
+              "errorTag": "rnn-sequential-lock"
+            }
+          ]
+        },
+        {
+          "id": "tf-qkv-attention-intuition",
+          "orderIndex": 176,
+          "order": 176,
+          "stageNumber": 6,
+          "stageId": "road-to-transformers",
+          "stageTitle": "Stage 6 — Road to Transformers",
+          "moduleNumber": 14,
+          "moduleId": "road-to-transformers",
+          "moduleTitle": "Road to Transformers",
+          "title": "Query, Key & Value (Q, K, V) Intuition",
+          "subtitle": "Core Paper Concept 2: The dynamic searchlight turning static word vectors into rich context-aware meaning.",
+          "analogyTitle": "The Dynamic Library Spotlight",
+          "durationSeconds": 74,
+          "sandboxKind": "attention-spotlight",
+          "prerequisites": [
+            "tf-why-rnns-bottlenecked",
+            "attention-mechanism"
+          ],
+          "hasPythonLab": true,
+          "coreEquationLatex": "A = \\text{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt{d_k}}\\right), \\quad \\text{Output} = A V",
+          "flashcards": [
+            {
+              "id": "tfq-fc-1",
+              "question": "Why separate Key (K) and Value (V) instead of reusing K as the output?"
+            }
+          ],
+          "quizzes": [
+            {
+              "id": "tfq-q-1",
+              "question": "Which role is \"it\" using to ask, and which role do \"trophy\" and \"suitcase\" answer with?",
+              "difficulty": "foundational",
+              "errorTag": "qkv-roles"
+            }
+          ]
+        },
+        {
+          "id": "tf-scaled-dot-product-attention",
+          "orderIndex": 177,
+          "order": 177,
+          "stageNumber": 6,
+          "stageId": "road-to-transformers",
+          "stageTitle": "Stage 6 — Road to Transformers",
+          "moduleNumber": 14,
+          "moduleId": "road-to-transformers",
+          "moduleTitle": "Road to Transformers",
+          "title": "Scaled Dot-Product Attention (1/√d_k)",
+          "subtitle": "Core Paper Concept 3: Why one tiny square-root division saves high-dimensional Transformers from vanishing gradients.",
+          "analogyTitle": "Turning Down the Microphone Gain",
+          "durationSeconds": 64,
+          "sandboxKind": "scaled-attention",
+          "prerequisites": [
+            "tf-qkv-attention-intuition"
+          ],
+          "hasPythonLab": true,
+          "coreEquationLatex": "\\mathrm{Var}(\\mathbf{q}\\cdot\\mathbf{k}) = d_k \\implies \\mathrm{Var}\\!\\left(\\frac{\\mathbf{q}\\cdot\\mathbf{k}}{\\sqrt{d_k}}\\right) = 1",
+          "flashcards": [
+            {
+              "id": "tfsa-fc-1",
+              "question": "Why divide by √d_k instead of d_k?"
+            }
+          ],
+          "quizzes": [
+            {
+              "id": "tfsa-q-1",
+              "question": "What symptom appears first during training?",
+              "difficulty": "intermediate",
+              "errorTag": "softmax-saturation"
+            }
+          ]
+        },
+        {
+          "id": "tf-multi-head-attention",
+          "orderIndex": 178,
+          "order": 178,
+          "stageNumber": 6,
+          "stageId": "road-to-transformers",
+          "stageTitle": "Stage 6 — Road to Transformers",
+          "moduleNumber": 14,
+          "moduleId": "road-to-transformers",
+          "moduleTitle": "Road to Transformers",
+          "title": "Multi-Head Attention",
+          "subtitle": "Core Paper Concept 4: Running parallel attention perspectives on the same sentence simultaneously.",
+          "analogyTitle": "Four Specialists Reading One Contract",
+          "durationSeconds": 66,
+          "sandboxKind": "multi-head-attention",
+          "prerequisites": [
+            "tf-scaled-dot-product-attention"
+          ],
+          "hasPythonLab": true,
+          "coreEquationLatex": "\\text{MHA}(Q,K,V) = \\text{Concat}(\\text{head}_1,\\dots,\\text{head}_h)W^O",
+          "flashcards": [
+            {
+              "id": "tfmha-fc-1",
+              "question": "Why doesn't 8-head attention cost 8× more compute than 1 full-width head?"
+            }
+          ],
+          "quizzes": [
+            {
+              "id": "tfmha-q-1",
+              "question": "What happens during training?",
+              "difficulty": "foundational",
+              "errorTag": "mha-redundancy"
+            }
+          ]
+        },
+        {
+          "id": "tf-positional-encoding",
+          "orderIndex": 179,
+          "order": 179,
+          "stageNumber": 6,
+          "stageId": "road-to-transformers",
+          "stageTitle": "Stage 6 — Road to Transformers",
+          "moduleNumber": 14,
+          "moduleId": "road-to-transformers",
+          "moduleTitle": "Road to Transformers",
+          "title": "Positional Encoding",
+          "subtitle": "Core Paper Concept 5: Stamping smooth sine and cosine wave fingerprints so parallel tokens never lose word order.",
+          "analogyTitle": "Musical Timestamps on Every Seat",
+          "durationSeconds": 65,
+          "sandboxKind": "positional-encoding",
+          "prerequisites": [
+            "tf-multi-head-attention"
+          ],
+          "hasPythonLab": true,
+          "coreEquationLatex": "PE_{(pos,2i)} = \\sin\\!\\left(\\frac{pos}{10000^{2i/d}}\\right), \\; PE_{(pos,2i+1)} = \\cos\\!\\left(\\frac{pos}{10000^{2i/d}}\\right)",
+          "flashcards": [
+            {
+              "id": "tfpe-fc-1",
+              "question": "Why does pure self-attention confuse 'Dog bites man' and 'Man bites dog'?"
+            }
+          ],
+          "quizzes": [
+            {
+              "id": "tfpe-q-1",
+              "question": "Why does the Transformer combine BOTH fast and slow waves?",
+              "difficulty": "foundational",
+              "errorTag": "sinusoidal-clock"
+            }
+          ]
+        },
+        {
+          "id": "tf-full-transformer-block",
+          "orderIndex": 180,
+          "order": 180,
+          "stageNumber": 6,
+          "stageId": "road-to-transformers",
+          "stageTitle": "Stage 6 — Road to Transformers",
+          "moduleNumber": 14,
+          "moduleId": "road-to-transformers",
+          "moduleTitle": "Road to Transformers",
+          "title": "Full Transformer Block",
+          "subtitle": "Core Paper Concept 6: Combining Masked Attention, Feed-Forward MLPs, Residual Skip Highways, and LayerNorm.",
+          "analogyTitle": "Assembly Line with Express Elevators",
+          "durationSeconds": 76,
+          "sandboxKind": "transformer-block",
+          "prerequisites": [
+            "tf-positional-encoding"
+          ],
+          "hasPythonLab": true,
+          "coreEquationLatex": "h = \\text{LayerNorm}\\big(x + \\text{SubLayer}(x)\\big), \\; M_{ij}=-\\infty\\;(j>i)",
+          "flashcards": [
+            {
+              "id": "tfb-fc-1",
+              "question": "Why does a Decoder fill the upper triangle of attention scores with −∞?"
+            },
+            {
+              "id": "tfb-fc-2",
+              "question": "What do Residual Skip Connections (+ x) protect inside deep Transformer stacks?"
+            }
+          ],
+          "quizzes": [
+            {
+              "id": "tfb-q-1",
+              "question": "What critical Decoder component was most likely forgotten?",
+              "difficulty": "foundational",
+              "errorTag": "encoder-vs-decoder"
+            }
+          ]
         }
       ]
     }

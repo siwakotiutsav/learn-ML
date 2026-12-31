@@ -1,0 +1,143 @@
+{
+  "id": "tf-positional-encoding",
+  "orderIndex": 179,
+  "title": "Positional Encoding",
+  "subtitle": "Core Paper Concept 5: Stamping smooth sine and cosine wave fingerprints so parallel tokens never lose word order.",
+  "analogyTitle": "Musical Timestamps on Every Seat",
+  "analogySummary": "Because attention reads all words at once, 'Dog bites man' looks identical to 'Man bites dog' until gentle waves stamp each seat number uniquely.",
+  "durationSeconds": 65,
+  "sandboxKind": "positional-encoding",
+  "prerequisites": [
+    "tf-multi-head-attention"
+  ],
+  "coreEquation": {
+    "label": "Sinusoidal Positional Encoding",
+    "latex": "PE_{(pos,2i)} = \\sin\\!\\left(\\frac{pos}{10000^{2i/d}}\\right), \\; PE_{(pos,2i+1)} = \\cos\\!\\left(\\frac{pos}{10000^{2i/d}}\\right)",
+    "caption": "Slow and fast waves combine like binary clock hands to mark every index smoothly."
+  },
+  "captions": [
+    {
+      "id": "tfpe-c1",
+      "label": "Order Hook",
+      "startTime": 0,
+      "endTime": 15,
+      "visualPhase": 0,
+      "highlights": [
+        "positional",
+        "order"
+      ],
+      "text": "Feed \"Dog bites man\" and \"Man bites dog\" into bare self-attention and it outputs the EXACT same numbers—because parallel attention has no built-in sense of left or right."
+    },
+    {
+      "id": "tfpe-c2",
+      "label": "Crisp Definition",
+      "startTime": 15,
+      "endTime": 33,
+      "visualPhase": 1,
+      "highlights": [
+        "sine",
+        "cosine"
+      ],
+      "text": "Positional encoding adds a unique vector of alternating sine and cosine waves at different wavelengths to every token embedding before layer 1.",
+      "equationLatex": "X_0 = \\text{Embed}(tokens) + PE"
+    },
+    {
+      "id": "tfpe-c3",
+      "label": "Relative Shifts",
+      "startTime": 33,
+      "endTime": 49,
+      "visualPhase": 2,
+      "highlights": [
+        "rotation"
+      ],
+      "text": "Because shifting sine/cosine by offset k is just a clean linear rotation, attention easily learns patterns like \"look 3 words to my left.\""
+    },
+    {
+      "id": "tfpe-c4",
+      "label": "Clock Hands Intuition",
+      "startTime": 49,
+      "endTime": 65,
+      "visualPhase": 2,
+      "highlights": [
+        "fingerprint"
+      ],
+      "text": "Think of fast waves as the second hand and slow waves as the hour hand—together every position gets a crisp, non-repeating ripple signature."
+    }
+  ],
+  "sandbox": {
+    "title": "Sine/Cosine Wave Fingerprint Visualizer",
+    "objective": "Slide token position (pos) from 0 to 16 and watch the three frequency waves form a unique fingerprint at every index.",
+    "interactionHint": "Tap Scout's Break It to zero out PE amplitude and lose all word order.",
+    "keyInsight": "Smooth multi-frequency waves stay bounded inside [-1, 1] and generalize beyond training sentence lengths."
+  },
+  "pythonLab": {
+    "title": "Generate Sinusoidal PE Matrix in NumPy",
+    "intuitionBridge": "Build the exact alternating sin/cos wave fingerprint for 10 positions and width 6.",
+    "libraryBadge": "NumPy · Pure Python",
+    "code": "import numpy as np\npos = np.arange(5)[:, None]\ni = np.arange(0, 4, 2)[None, :]\ndiv = 10000 ** (i / 4)\npe = np.zeros((5, 4))\npe[:, 0::2] = np.sin(pos / div)\npe[:, 1::2] = np.cos(pos / div)\nprint(np.round(pe, 2))",
+    "expectedOutput": "[[ 0.    1.    0.    1.  ]\n [ 0.84  0.54  0.01  1.  ]\n [ 0.91 -0.42  0.02  1.  ]\n [ 0.14 -0.99  0.03  1.  ]\n [-0.76 -0.65  0.04  1.  ]]",
+    "whyItWorks": [
+      "Fast dimensions flip every token; slow dimensions drift gradually across long paragraphs."
+    ],
+    "quiz": [
+      {
+        "id": "tfpe-py-1",
+        "lessonId": "tf-positional-encoding",
+        "kind": "spot-bug",
+        "title": "Why Add PE Before Attention?",
+        "codeSnippet": "X = embed(tokens)  # Missing + PE",
+        "question": "What property breaks without adding PE?",
+        "options": [
+          "Swapping any two input words yields the exact same attention interactions.",
+          "Softmax stops summing to 1.",
+          "Dot products become illegal.",
+          "GPU memory doubles."
+        ],
+        "correctIndex": 0,
+        "explanation": "Pure self-attention is permutation-equivariant and ignores token order without positional signals.",
+        "errorTag": "no-positional-encoding"
+      }
+    ]
+  },
+  "flashcards": [
+    {
+      "id": "tfpe-fc-1",
+      "lessonId": "tf-positional-encoding",
+      "frontQuestion": "Why does pure self-attention confuse 'Dog bites man' and 'Man bites dog'?",
+      "promptHint": "Does Q @ Kᵀ care which row came first?",
+      "backTakeaway": "Self-attention compares every pair symmetrically—without positional encodings, it acts like an order-blind bag of words.",
+      "analogyCue": "A shuffled deck of flashcards with no page numbers.",
+      "diagramType": "spotlight-qkv"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "tfpe-q-1",
+      "lessonId": "tf-positional-encoding",
+      "difficulty": "foundational",
+      "errorTag": "sinusoidal-clock",
+      "scenario": "You compare low-frequency and high-frequency dimensions inside positional encoding.",
+      "question": "Why does the Transformer combine BOTH fast and slow waves?",
+      "options": [
+        "Like clock hands, fast waves tell neighbors apart while slow waves track long-range document position.",
+        "Slow waves delete punctuation.",
+        "Fast waves replace Softmax.",
+        "They are identical duplicates."
+      ],
+      "correctIndex": 0,
+      "explanation": "Multiple geometric wavelengths give every position a unique, smooth coordinate signature.",
+      "replayStart": 49,
+      "replayEnd": 65,
+      "replayLabel": "Clock Hands Intuition (0:49 – 1:05)"
+    }
+  ],
+  "order": 179,
+  "stageNumber": 6,
+  "stageId": "road-to-transformers",
+  "stageTitle": "Stage 6 — Road to Transformers",
+  "moduleNumber": 14,
+  "moduleId": "road-to-transformers",
+  "moduleTitle": "Road to Transformers",
+  "domain": "Road to Transformers",
+  "audioUrl": "audio/tf-positional-encoding.wav"
+}

@@ -1,0 +1,143 @@
+{
+  "id": "tf-why-rnns-bottlenecked",
+  "orderIndex": 175,
+  "title": "Why RNNs Bottlenecked",
+  "subtitle": "Core Paper Concept 1: Why passing memories word-by-word through a narrow hidden state hit a speed and fading wall.",
+  "analogyTitle": "Whispering Telephone Down a Hallway",
+  "analogySummary": "RNNs whisper a compressed summary note one word at a time down a long hallway. Attention builds a speakerphone connecting everyone at once.",
+  "durationSeconds": 68,
+  "sandboxKind": "rnn-bottleneck",
+  "prerequisites": [
+    "tf-embeddings-tokenization"
+  ],
+  "coreEquation": {
+    "label": "Sequential Dependency vs Direct Hop",
+    "latex": "h_t = f(h_{t-1}, x_t) \\;\\text{ vs. }\\; O(1) \\text{ parallel attention path}",
+    "caption": "Recurrence waits T steps in sequence; self-attention links every pair in 1 hop."
+  },
+  "captions": [
+    {
+      "id": "tfr-c1",
+      "label": "Telephone Hook",
+      "startTime": 0,
+      "endTime": 16,
+      "visualPhase": 0,
+      "highlights": [
+        "bottleneck",
+        "sequential"
+      ],
+      "text": "Read a 20-page mystery novel, then try remembering the exact clue on page 1 using only one tiny sticky note passed forward line by line. That is the exact bottleneck RNNs faced."
+    },
+    {
+      "id": "tfr-c2",
+      "label": "Crisp Definition",
+      "startTime": 16,
+      "endTime": 33,
+      "visualPhase": 1,
+      "highlights": [
+        "parallel",
+        "hidden state"
+      ],
+      "text": "An RNN computes h_t strictly from h_{t-1}, forcing sequential steps that block GPU parallelism and decay distant gradients exponentially across hops.",
+      "equationLatex": "\\left\\|\\frac{\\partial h_T}{\\partial h_1}\\right\\| \\propto \\rho^{T-1} \\to 0"
+    },
+    {
+      "id": "tfr-c3",
+      "label": "The Breakthrough",
+      "startTime": 33,
+      "endTime": 50,
+      "visualPhase": 2,
+      "highlights": [
+        "Attention"
+      ],
+      "text": "Attention Is All You Need removed recurrence entirely—giving every token a direct single-hop bridge to every other token simultaneously."
+    },
+    {
+      "id": "tfr-c4",
+      "label": "GPU Advantage",
+      "startTime": 50,
+      "endTime": 68,
+      "visualPhase": 2,
+      "highlights": [
+        "matrix multiply"
+      ],
+      "text": "Now a massive dataset trains 10×–100× faster because GPUs crunch entire sequences in one parallel matrix multiply instead of waiting word by word."
+    }
+  ],
+  "sandbox": {
+    "title": "Sequential RNN vs. Parallel Attention Race",
+    "objective": "Slide sequence length from 3 to 28 tokens and watch early word #1 memory fade in the RNN chain while Attention stays crisp at 100%.",
+    "interactionHint": "Tap Scout's Break It to jump to 24 tokens and watch early memory collapse.",
+    "keyInsight": "Removing recurrence solved TWO problems at once: long-range forgetting AND GPU training speed."
+  },
+  "pythonLab": {
+    "title": "Measure Exponential Decay Across Hops",
+    "intuitionBridge": "Even a gentle 0.85 retention factor fades early clues fast over 24 tokens.",
+    "libraryBadge": "NumPy · Pure Python",
+    "code": "import numpy as np\nfor length in [4, 12, 24]:\n    rnn_signal = 0.85 ** (length - 1)\n    print(f'len={length:2d} -> RNN={rnn_signal*100:5.1f}% | Attention=100.0% (1 hop)')",
+    "expectedOutput": "len= 4 -> RNN= 61.4% | Attention=100.0% (1 hop)\nlen=12 -> RNN= 16.7% | Attention=100.0% (1 hop)\nlen=24 -> RNN=  2.4% | Attention=100.0% (1 hop)",
+    "whyItWorks": [
+      "Repeated multiplication decays exponentially with distance, whereas self-attention has constant path length O(1)."
+    ],
+    "quiz": [
+      {
+        "id": "tfr-py-1",
+        "lessonId": "tf-why-rnns-bottlenecked",
+        "kind": "predict-output",
+        "title": "Path Length Comparison",
+        "codeSnippet": "# Sequence length T = 100\nrnn_hops = 99\nattention_hops = 1",
+        "question": "Why does `attention_hops = 1` help gradients flow?",
+        "options": [
+          "Every word connects directly without multiplying through 99 decaying layers.",
+          "It deletes the first 98 words.",
+          "It shrinks GPU memory to zero.",
+          "It avoids Softmax."
+        ],
+        "correctIndex": 0,
+        "explanation": "Constant O(1) distance eliminates the long recurrent gradient chain.",
+        "errorTag": "rnn-gradient-decay"
+      }
+    ]
+  },
+  "flashcards": [
+    {
+      "id": "tfr-fc-1",
+      "lessonId": "tf-why-rnns-bottlenecked",
+      "frontQuestion": "What TWO major bottlenecks did removing recurrence solve?",
+      "promptHint": "Think about long memories AND hardware speed.",
+      "backTakeaway": "1) Fading long-range dependencies (now O(1) direct hops) and 2) sequential training lock (now parallel matrix multiplies across tokens).",
+      "analogyCue": "Replacing a hallway Telephone chain with a conference room speakerphone.",
+      "diagramType": "spotlight-qkv"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "tfr-q-1",
+      "lessonId": "tf-why-rnns-bottlenecked",
+      "difficulty": "foundational",
+      "errorTag": "rnn-sequential-lock",
+      "scenario": "You upgrade to a GPU with 10× more parallel cores, yet your vanilla RNN over long documents barely speeds up.",
+      "question": "What mathematical rule blocks full parallelism across sequence positions?",
+      "options": [
+        "Each hidden state h_t must wait until h_{t-1} finishes.",
+        "Matrix multiplication cannot run on GPUs.",
+        "Embeddings only work on CPUs.",
+        "Softmax requires sequential loops."
+      ],
+      "correctIndex": 0,
+      "explanation": "Strict temporal recurrence enforces serial computation step by step.",
+      "replayStart": 16,
+      "replayEnd": 33,
+      "replayLabel": "Sequential Lock (0:16 – 0:33)"
+    }
+  ],
+  "order": 175,
+  "stageNumber": 6,
+  "stageId": "road-to-transformers",
+  "stageTitle": "Stage 6 — Road to Transformers",
+  "moduleNumber": 14,
+  "moduleId": "road-to-transformers",
+  "moduleTitle": "Road to Transformers",
+  "domain": "Road to Transformers",
+  "audioUrl": "audio/tf-why-rnns-bottlenecked.wav"
+}

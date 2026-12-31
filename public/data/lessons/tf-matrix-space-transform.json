@@ -1,0 +1,192 @@
+{
+  "id": "tf-matrix-space-transform",
+  "orderIndex": 172,
+  "title": "Matrix Multiplication as Space Transformation",
+  "subtitle": "Matrices are geometric moves that rotate, shear, and stretch word embeddings into Query, Key, and Value lenses.",
+  "analogyTitle": "Stretching a Rubber Grid",
+  "analogySummary": "Draw a neat grid on a stretchy rubber mat. Multiplying by a matrix pulls the two corner arrows (î, ĵ) to new spots—warping every point smoothly with them.",
+  "durationSeconds": 66,
+  "sandboxKind": "matrix-transform",
+  "prerequisites": [
+    "tf-vectors-dot-product"
+  ],
+  "coreEquation": {
+    "label": "Linear Projection & Determinant",
+    "latex": "Q = XW_Q, \\quad K = XW_K, \\quad V = XW_V \\;\\;\\big(\\det(A)=ad-bc\\big)",
+    "caption": "Each learned matrix projects every token vector simultaneously into a specialized role."
+  },
+  "captions": [
+    {
+      "id": "tfm-c1",
+      "label": "Rubber Grid Hook",
+      "startTime": 0,
+      "endTime": 15,
+      "visualPhase": 0,
+      "highlights": [
+        "matrix",
+        "transform"
+      ],
+      "text": "Instead of treating a matrix as a boring grid of algebra, picture dragging the two pins of a rubber map—every word sitting on that sheet slides cleanly into a brand-new coordinate view."
+    },
+    {
+      "id": "tfm-c2",
+      "label": "Crisp Definition",
+      "startTime": 15,
+      "endTime": 31,
+      "visualPhase": 1,
+      "highlights": [
+        "basis vectors",
+        "determinant"
+      ],
+      "text": "A matrix encodes where the basis arrows î and ĵ land after a linear move. Its determinant measures how much area scales—hit zero and the whole 2D plane collapses flat.",
+      "equationLatex": "\\det\\begin{bmatrix}a & b\\\\c & d\\end{bmatrix} = ad - bc"
+    },
+    {
+      "id": "tfm-c3",
+      "label": "Q, K, V Lenses",
+      "startTime": 31,
+      "endTime": 48,
+      "visualPhase": 2,
+      "highlights": [
+        "Query",
+        "Key",
+        "Value"
+      ],
+      "text": "Transformers apply three learned projection matrices—W_Q, W_K, W_V—so the exact same token embedding acts as three specialized views at once."
+    },
+    {
+      "id": "tfm-c4",
+      "label": "Batch Power",
+      "startTime": 48,
+      "endTime": 66,
+      "visualPhase": 2,
+      "highlights": [
+        "parallel"
+      ],
+      "text": "Multiplying the whole sentence matrix X by W_Q transforms every token in parallel in one blazing GPU kernel.",
+      "equationLatex": "X \\in \\mathbb{R}^{T \\times d},\\; XW_Q \\in \\mathbb{R}^{T \\times d_k}"
+    }
+  ],
+  "sandbox": {
+    "title": "2×2 Linear Space Warp Sandbox",
+    "objective": "Drag matrix entries a, b, c, d to tilt and stretch the grid. Watch î, ĵ, the shaded area, and det(A) update live.",
+    "interactionHint": "Tap Scout's Break It to squash the determinant to 0 and watch 2D space flatten.",
+    "keyInsight": "Every linear layer in a Transformer learns the best geometric angle to separate useful clues before taking dot products."
+  },
+  "pythonLab": {
+    "title": "Projecting Tokens with Learned Matrices",
+    "intuitionBridge": "Project a 3-token sentence matrix `X` into Query and Key spaces in two lines of NumPy.",
+    "libraryBadge": "NumPy · Pure Python",
+    "code": "import numpy as np\n\nX = np.array([[1.0, 0.2], [0.1, 1.0], [0.8, 0.8]])  # (3 tokens, d=2)\nW_Q = np.array([[1.2, 0.3], [0.1, 0.9]])\nQ = X @ W_Q\nprint('Q shape:', Q.shape)\nprint('det(W_Q):', round(float(np.linalg.det(W_Q)), 2))",
+    "expectedOutput": "Q shape: (3, 2)\ndet(W_Q): 1.05",
+    "whyItWorks": [
+      "`(3, 2) @ (2, 2)` applies the same geometric warp to all 3 tokens simultaneously.",
+      "Non-zero determinant confirms the transformation preserves distinct directions."
+    ],
+    "quiz": [
+      {
+        "id": "tfm-py-1",
+        "lessonId": "tf-matrix-space-transform",
+        "kind": "complete-expression",
+        "title": "Match Matrix Dimensions",
+        "codeSnippet": "# 10 tokens, embedding size 64 -> head size 16\nX = np.zeros((10, 64))\nW_Q = np.zeros((64, 16))\nQ = X @ W_Q",
+        "question": "What is `Q.shape`?",
+        "options": [
+          "`(10, 16)`",
+          "`(64, 64)`",
+          "`(16, 10)`",
+          "`(10, 64)`"
+        ],
+        "correctIndex": 0,
+        "explanation": "Inner dimension 64 contracts, leaving 10 tokens each mapped into a 16-dim Query vector.",
+        "wrongOptionExplanations": {
+          "1": "Contracted dim disappears.",
+          "2": "Row order remains tokens first.",
+          "3": "Projection reduces width from 64 to 16."
+        },
+        "errorTag": "matrix-order"
+      }
+    ]
+  },
+  "flashcards": [
+    {
+      "id": "tfm-fc-1",
+      "lessonId": "tf-matrix-space-transform",
+      "frontQuestion": "What does det(A) = 0 mean geometrically?",
+      "promptHint": "Watch the shaded unit square in the sandbox.",
+      "backTakeaway": "The matrix squashes 2D area down into a flat line or single point—collapsing distinct vectors together irreversibly.",
+      "analogyCue": "Flattening a cardboard box completely until width disappears.",
+      "equationLatex": "\\det(A) = 0 \\implies \\text{dimension collapse}",
+      "diagramType": "spotlight-qkv"
+    },
+    {
+      "id": "tfm-fc-2",
+      "lessonId": "tf-matrix-space-transform",
+      "frontQuestion": "Why does a Transformer multiply X by three separate matrices W_Q, W_K, W_V?",
+      "promptHint": "Does asking a question look identical to carrying the answer?",
+      "backTakeaway": "Each matrix warps the same token into a specialized role: what it searches for (Q), what it advertises (K), and what meaning it shares (V).",
+      "analogyCue": "Viewing the same statue under three colored spotlights.",
+      "equationLatex": "Q=XW_Q,\\; K=XW_K,\\; V=XW_V",
+      "diagramType": "spotlight-qkv"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "tfm-q-1",
+      "lessonId": "tf-matrix-space-transform",
+      "difficulty": "foundational",
+      "errorTag": "matrix-determinant",
+      "scenario": "A projection matrix maps both [1, 0] and [0, 1] onto the exact same diagonal direction.",
+      "question": "What happens to the matrix determinant and the vectors transformed by it?",
+      "options": [
+        "det(A) = 0, and distinct 2D points collapse onto a single 1D line.",
+        "det(A) grows to infinity.",
+        "Vectors rotate cleanly by 90°.",
+        "Nothing changes."
+      ],
+      "correctIndex": 0,
+      "explanation": "Linearly dependent basis columns collapse area to zero, making the map singular and non-invertible.",
+      "wrongOptionExplanations": {
+        "1": "Parallel columns collapse area, never inflate it.",
+        "2": "Rotation has det(A) = +1.",
+        "3": "Two perpendicular axes collapsed onto one line."
+      },
+      "replayStart": 15,
+      "replayEnd": 31,
+      "replayLabel": "Basis Vectors & Determinant (0:15 – 0:31)"
+    },
+    {
+      "id": "tfm-q-2",
+      "lessonId": "tf-matrix-space-transform",
+      "difficulty": "intermediate",
+      "errorTag": "matrix-role",
+      "scenario": "You replace W_Q, W_K, and W_V with the single fixed identity matrix I.",
+      "question": "What flexibility does the Transformer lose?",
+      "options": [
+        "Tokens can no longer ask for different features than they advertise or pass onward.",
+        "Attention stops summing to 100%.",
+        "Token IDs vanish.",
+        "Softmax becomes negative."
+      ],
+      "correctIndex": 0,
+      "explanation": "Learned projection matrices let a word query for verbs while advertising itself as a noun.",
+      "wrongOptionExplanations": {
+        "1": "Softmax still normalizes rows to 1.",
+        "2": "Embeddings still enter normally.",
+        "3": "Exponentials stay positive."
+      },
+      "replayStart": 31,
+      "replayEnd": 48,
+      "replayLabel": "Q, K, V Lenses (0:31 – 0:48)"
+    }
+  ],
+  "order": 172,
+  "stageNumber": 6,
+  "stageId": "road-to-transformers",
+  "stageTitle": "Stage 6 — Road to Transformers",
+  "moduleNumber": 14,
+  "moduleId": "road-to-transformers",
+  "moduleTitle": "Road to Transformers",
+  "domain": "Road to Transformers",
+  "audioUrl": "audio/tf-matrix-space-transform.wav"
+}

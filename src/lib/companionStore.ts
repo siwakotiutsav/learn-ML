@@ -2,7 +2,13 @@ export type CompanionId = 'scout' | 'aria' | 'bram' | 'entropy';
 
 export type CompanionDisplayMode = 'full' | 'badge' | 'off';
 
-export type CompanionMood = 'idle' | 'exploring' | 'celebrating' | 'empathetic' | 'warning';
+export type CompanionMood =
+  | 'idle'
+  | 'exploring'
+  | 'celebrating'
+  | 'empathetic'
+  | 'warning'
+  | 'diverging';
 
 export interface CompanionSettings {
   activeCompanion: CompanionId;
@@ -15,6 +21,8 @@ export interface CompanionMeta {
   role: string;
   tagline: string;
   personality: string;
+  powerName: string;
+  powerDescription: string;
 }
 
 export const COMPANION_CATALOG: CompanionMeta[] = [
@@ -24,6 +32,8 @@ export const COMPANION_CATALOG: CompanionMeta[] = [
     role: 'Curious Explorer',
     tagline: 'Compact rover-bot with tilting optical lenses',
     personality: 'Waves and bounces enthusiastically whenever you manipulate visual sandboxes and equations.',
+    powerName: 'Break It',
+    powerDescription: 'Jumps the visual sandbox to an extreme edge case so you see why the concept fails.',
   },
   {
     id: 'aria',
@@ -31,6 +41,8 @@ export const COMPANION_CATALOG: CompanionMeta[] = [
     role: 'Sleek Analyst',
     tagline: 'Floating geometric chassis with orbiting halo rings',
     personality: 'Glides smoothly and nods with quiet poise when you solve scenarios and build mastery.',
+    powerName: 'Show the Math',
+    powerDescription: 'Reveals a crisp KaTeX formula overlay with live variable breakdowns.',
   },
   {
     id: 'bram',
@@ -38,6 +50,8 @@ export const COMPANION_CATALOG: CompanionMeta[] = [
     role: 'Gentle Mentor',
     tagline: 'Warm articulated lantern-bot with attentive posture',
     personality: 'Leans in empathetically on tough concepts and gestures toward helpful audio replays.',
+    powerName: 'Simpler Analogy',
+    powerDescription: 'Switches the summary card to a plain-language everyday analogy.',
   },
   {
     id: 'entropy',
@@ -45,8 +59,14 @@ export const COMPANION_CATALOG: CompanionMeta[] = [
     role: 'Forgetting-Curve Timer',
     tagline: 'Playful hourglass & ring figure tracking SM-2 decay',
     personality: 'Gently nudges you when overdue reviews pile up before memory fades.',
+    powerName: '60-Sec Rescue',
+    powerDescription: 'Starts a quick 3-card lightning review for overdue concepts.',
   },
 ];
+
+export function getCompanionMeta(id: CompanionId): CompanionMeta {
+  return COMPANION_CATALOG.find((c) => c.id === id) ?? COMPANION_CATALOG[0];
+}
 
 const COMPANION_KEY = 'ml_by_utsav_companion_v1';
 

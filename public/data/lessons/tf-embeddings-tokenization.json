@@ -1,0 +1,144 @@
+{
+  "id": "tf-embeddings-tokenization",
+  "orderIndex": 174,
+  "title": "Embeddings & Tokenization",
+  "subtitle": "Snapping raw text into reusable subword LEGO bricks and placing them onto a semantic geometry map.",
+  "analogyTitle": "LEGO Bricks on a Meaning Map",
+  "analogySummary": "Unfamiliar words split into common subword bricks; each brick gets GPS coordinates where similar concepts live right down the street.",
+  "durationSeconds": 65,
+  "sandboxKind": "embeddings-tokenizer",
+  "prerequisites": [
+    "tf-vectors-dot-product",
+    "tf-softmax-temperature"
+  ],
+  "coreEquation": {
+    "label": "Token Embedding Lookup",
+    "latex": "\\mathbf{x}_t = E[\\text{id}(w_t)] \\in \\mathbb{R}^{d_{\\text{model}}}",
+    "caption": "An integer token ID indexes straight into a learned table of dense semantic vectors."
+  },
+  "captions": [
+    {
+      "id": "tfe-c1",
+      "label": "LEGO Hook",
+      "startTime": 0,
+      "endTime": 14,
+      "visualPhase": 0,
+      "highlights": [
+        "token",
+        "subword"
+      ],
+      "text": "Neural networks only multiply numbers—they cannot read the word \"unbelievable.\" Subword tokenizers snap it into reusable bricks like \"unbel\" + \"##ievable\" so no new word ever breaks the model."
+    },
+    {
+      "id": "tfe-c2",
+      "label": "Crisp Definition",
+      "startTime": 14,
+      "endTime": 31,
+      "visualPhase": 1,
+      "highlights": [
+        "embedding",
+        "semantic"
+      ],
+      "text": "Each token ID pulls a dense vector from an embedding matrix. During training, words appearing in similar contexts drift closer together—forming a rich geometric map of meaning.",
+      "equationLatex": "v_{\\text{king}} - v_{\\text{man}} + v_{\\text{woman}} \\approx v_{\\text{queen}}"
+    },
+    {
+      "id": "tfe-c3",
+      "label": "Why Not One-Hot?",
+      "startTime": 31,
+      "endTime": 48,
+      "visualPhase": 2,
+      "highlights": [
+        "orthogonal"
+      ],
+      "text": "Old one-hot vectors treat \"cat\" and \"dog\" as 100% unrelated orthogonal axes. Dense embeddings let meaning directions transfer directly across similar concepts."
+    },
+    {
+      "id": "tfe-c4",
+      "label": "Into the Transformer",
+      "startTime": 48,
+      "endTime": 65,
+      "visualPhase": 2,
+      "highlights": [
+        "d_model"
+      ],
+      "text": "Every sentence becomes a neat matrix of shape (sequence length × d_model)—ready for positional waves and parallel attention."
+    }
+  ],
+  "sandbox": {
+    "title": "Subword Tokenizer & Meaning Map",
+    "objective": "Switch sample sentences to inspect subword shards and toggle the King − Man + Woman semantic parallelogram.",
+    "interactionHint": "Tap Scout's Break It to shatter long words into subword pieces.",
+    "keyInsight": "Dense embeddings turn discrete language into smooth geometry where dot products actually measure meaning."
+  },
+  "pythonLab": {
+    "title": "Embedding Lookup Matrix in NumPy",
+    "intuitionBridge": "Token IDs simply select rows from a learned `(vocab_size, d_model)` matrix.",
+    "libraryBadge": "NumPy · Pure Python",
+    "code": "import numpy as np\nE = np.array([\n    [0.9, 0.2],  # 0: king\n    [0.8, 0.8],  # 1: queen\n    [0.1, 0.2],  # 2: man\n    [0.0, 0.8],  # 3: woman\n])\nanalogy = E[0] - E[2] + E[3]\nprint('analogy:', np.round(analogy, 2).tolist())\nprint('queen  :', E[1].tolist())",
+    "expectedOutput": "analogy: [0.8, 0.8]\nqueen  : [0.8, 0.8]",
+    "whyItWorks": [
+      "Subtracting `man` removes the gender axis; adding `woman` shifts royalty straight to `queen`."
+    ],
+    "quiz": [
+      {
+        "id": "tfe-py-1",
+        "lessonId": "tf-embeddings-tokenization",
+        "kind": "predict-output",
+        "title": "Embedding Output Shape",
+        "codeSnippet": "E = np.zeros((50000, 512))\ntoken_ids = [12, 88, 405, 7]\nX = E[token_ids]",
+        "question": "What is `X.shape`?",
+        "options": [
+          "`(4, 512)`",
+          "`(50000, 4)`",
+          "`(4, 50000)`",
+          "`(512,)`"
+        ],
+        "correctIndex": 0,
+        "explanation": "Indexing 4 token rows pulls 4 dense vectors each of width `d_model = 512`.",
+        "errorTag": "embedding-lookup"
+      }
+    ]
+  },
+  "flashcards": [
+    {
+      "id": "tfe-fc-1",
+      "lessonId": "tf-embeddings-tokenization",
+      "frontQuestion": "Why do modern LLMs use subword tokenization (like BPE) instead of whole words?",
+      "promptHint": "Think about rare typos, names, and code.",
+      "backTakeaway": "It keeps vocabulary size manageable while breaking unfamiliar words into meaningful reusable chunks—avoiding <UNK> blind spots.",
+      "analogyCue": "Spelling new words from familiar LEGO bricks.",
+      "diagramType": "spotlight-qkv"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "tfe-q-1",
+      "lessonId": "tf-embeddings-tokenization",
+      "difficulty": "foundational",
+      "errorTag": "embedding-vs-onehot",
+      "scenario": "You compare one-hot encodings versus dense learned embeddings for \"cat\" and \"kitten\".",
+      "question": "Why are dense embeddings dramatically more useful for attention?",
+      "options": [
+        "Their dot product is naturally high because they sit near each other in meaning space.",
+        "One-hot vectors always have dot product 1.",
+        "Dense embeddings delete word meaning.",
+        "Embeddings use fewer dimensions than 1."
+      ],
+      "correctIndex": 0,
+      "explanation": "Every distinct pair of one-hot vectors has dot product 0, hiding semantic closeness completely.",
+      "replayStart": 31,
+      "replayEnd": 48,
+      "replayLabel": "Why Not One-Hot (0:31 – 0:48)"
+    }
+  ],
+  "order": 174,
+  "stageNumber": 6,
+  "stageId": "road-to-transformers",
+  "stageTitle": "Stage 6 — Road to Transformers",
+  "moduleNumber": 14,
+  "moduleId": "road-to-transformers",
+  "moduleTitle": "Road to Transformers",
+  "domain": "Road to Transformers",
+  "audioUrl": "audio/tf-embeddings-tokenization.wav"
+}
